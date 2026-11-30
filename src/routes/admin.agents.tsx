@@ -380,7 +380,16 @@ function AgentsInner() {
                     }
                   >
                     <td className="sticky left-0 whitespace-nowrap bg-card px-3 py-3 font-sans tabular-nums text-xs font-bold text-[color:var(--ledger-brown)]">
-                      {a.user_code ?? "—"}
+                      {editing ? (
+                        <input
+                          className="w-24 rounded border border-border bg-white px-2 py-1 text-xs font-bold uppercase tracking-wider text-[#141413]"
+                          value={draft.user_code ?? ""}
+                          placeholder="RIT-XXXXX"
+                          onChange={(e) => setDraft({ ...draft, user_code: e.target.value.toUpperCase() })}
+                        />
+                      ) : (
+                        a.user_code ?? "—"
+                      )}
                       <details className="mt-1 lg:hidden">
                         <summary className="cursor-pointer text-[10px] font-semibold text-navy">View details</summary>
                         <span className="mt-1 block min-w-44 whitespace-normal font-sans font-normal text-foreground">{a.agency_name}<br />{a.contact_person}<br />{a.email}<br />{a.country_code} {a.cell_number}<br />{a.city}</span>

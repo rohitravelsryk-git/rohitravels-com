@@ -116,7 +116,7 @@ function RegisterPage() {
                   className="mt-2 w-full rounded-lg border border-border bg-secondary/50 px-4 py-3 text-foreground outline-none focus:border-gold"
                 >
                   {COUNTRY_CODES.map((c) => (
-                    <option key={c.code} value={c.code} className="bg-navy">{c.label}</option>
+                    <option key={c.code} value={c.code} className="bg-[#141413] text-white">{c.label}</option>
                   ))}
                 </select>
               </div>
@@ -144,13 +144,13 @@ function RegisterPage() {
       </div>
 
       {ok && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-gold/40 bg-background shadow-[0_30px_80px_-20px_rgba(11,37,69,.6)]">
-            <div className="bg-navy px-8 py-7 text-center text-navy-foreground">
-              <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-gold text-3xl text-gold-foreground">✓</div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-gold">Rohi International Travels</p>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#141413]/70 p-4 backdrop-blur-sm">
+          <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-[#D97757]/30 bg-background shadow-2xl">
+            <div className="bg-[#141413] px-8 py-7 text-center text-white">
+              <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-[#D97757] text-3xl text-white font-bold">✓</div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#D97757]">Rohi International Travels</p>
               <h2 className="mt-2 font-sans text-3xl font-bold">Registration Received</h2>
-              <div className="mx-auto mt-3 h-0.5 w-14 bg-gold" />
+              <div className="mx-auto mt-3 h-0.5 w-14 bg-[#D97757]" />
             </div>
 
             <div className="px-8 py-7">
@@ -162,7 +162,7 @@ function RegisterPage() {
 
               <div className="mt-6 rounded-xl border border-border bg-card p-5 text-center">
                 <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[color:var(--ledger-brown)]">Your Agency Code</p>
-                <p className="mt-2 font-sans text-3xl font-black tracking-[0.2em] text-navy">{ok.user_code}</p>
+                <p className="mt-2 font-sans text-3xl font-black tracking-[0.2em] text-[#D97757]">{ok.user_code}</p>
                 <p className="mt-2 text-[11px] text-muted-foreground">Keep this code for all correspondence with our team.</p>
               </div>
 
@@ -175,7 +175,7 @@ function RegisterPage() {
               <div className="mt-7">
                 <button
                   onClick={() => navigate({ to: "/agent/login" })}
-                  className="w-full rounded-full bg-gold px-6 py-3 text-sm font-black uppercase tracking-wider text-gold-foreground shadow-md transition hover:opacity-90"
+                  className="w-full rounded-full bg-[#D97757] px-6 py-3 text-sm font-black uppercase tracking-wider text-white shadow-md transition hover:bg-[#c26243]"
                 >
                   Go to sign in →
                 </button>

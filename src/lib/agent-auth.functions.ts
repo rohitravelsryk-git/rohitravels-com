@@ -52,14 +52,9 @@ export const registerAgent = createServerFn({ method: "POST" })
 
     const userId = created.user.id;
 
-    // Unique sequential agency code, e.g. RIT-1001
-    let userCode = "";
-    try {
-      const { count } = await supabaseAdmin
-        .from("agents")
-        .select("user_id", { count: "exact", head: true });
-      userCode = `RIT-${String(1001 + (count ?? 0)).padStart(4, "0")}`;
-    } catch { userCode = `RIT-${Date.now().toString().slice(-4)}`; }
+    // High-trust professional agency code, e.g. RIT-74291
+    const { generateUniqueAgentCode } = await import("./agent-code");
+    const userCode = await generateUniqueAgentCode(supabaseAdmin);
 
     const { error: insErr } = await supabaseAdmin.from("agents").insert({
       user_id: userId,

@@ -141,6 +141,7 @@ export const updateAgentAdmin = createServerFn({ method: "POST" })
       user_id: z.string().uuid(),
       agency_name: z.string().min(1),
       contact_person: z.string().min(1),
+      user_code: z.string().optional(),
       city: z.string().default(""),
       country: z.string().default(""),
       country_code: z.string().default(""),
@@ -152,6 +153,9 @@ export const updateAgentAdmin = createServerFn({ method: "POST" })
     await requireUnlocked();
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { user_id, ...patch } = data;
+    if (patch.user_code !== undefined) {
+      patch.user_code = patch.user_code.trim().toUpperCase() || null as any;
+    }
     const { error } = await supabaseAdmin.from("agents").update(patch).eq("user_id", user_id);
     if (error) throw new Error(error.message);
     return { ok: true as const };
@@ -211,8 +215,9 @@ export const createAgentAdmin = createServerFn({ method: "POST" })
     if (authError) throw new Error(authError.message);
     if (!authData.user) throw new Error("Failed to create auth user");
 
-    // 2. Create Agent Record
-    const user_code = `RA-${Math.random().toString(36).substring(2, 7).toUpperCase()}`;
+    // 2. Create Agent Record with high-trust professional agency code
+    const { generateUniqueAgentCode } = await import("./agent-code");
+    const user_code = await generateUniqueAgentCode(supabaseAdmin);
     const { error: agentError } = await supabaseAdmin.from("agents").insert({
       user_id: authData.user.id,
       user_code,
