@@ -992,7 +992,7 @@ function AdminPanel({
     if (!draft.price_text.trim()) missing.push("Fare");
     if (!draft.seats.trim()) missing.push("Seats available");
     if (missing.length) {
-      alert("Please complete the required official fare details:\\n\\n• " + missing.join("\\n• "));
+      alert("Please complete the required official fare details:\n\n• " + missing.join("\n• "));
       return;
     }
     if (draft.group_type === "self" && !draft.pnr.trim()) {
