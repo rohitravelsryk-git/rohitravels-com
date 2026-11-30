@@ -12,12 +12,6 @@ import {
   Mail,
   MessageCircle,
   Plane,
-  ShieldCheck,
-  CheckCircle2,
-  Ticket,
-  FileSpreadsheet,
-  Headphones,
-  Sparkles,
   PhoneCall,
   ChevronRight,
 } from "lucide-react";
@@ -276,90 +270,8 @@ function LoginPage() {
       </nav>
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex items-center justify-center">
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          
-          {/* Left Column: B2B Highlights & Perks (TravelUstaad marketing showcase) */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#D97757]/20 bg-[#D97757]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#D97757]">
-              <ShieldCheck className="h-4 w-4 text-[#D97757]" />
-              <span>Official B2B Partner Portal</span>
-            </div>
-
-            <div className="space-y-3">
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#141413] tracking-tight leading-tight">
-                Pakistan’s Trusted <br className="hidden sm:inline" />
-                <span className="text-[#D97757]">B2B Travel Network</span>
-              </h1>
-              <p className="text-sm sm:text-base text-[#78716C] max-w-xl leading-relaxed">
-                Empowering travel agencies across Pakistan with direct consolidated group fares, real-time PNR booking, automated ledger accounting, and 24/7 dedicated support.
-              </p>
-            </div>
-
-            {/* 4 Feature Cards (TravelUstaad Style Perks Grid) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div className="bg-white rounded-xl border border-[#E7E5E4] p-4.5 shadow-xs hover:border-[#D97757]/40 transition-colors">
-                <div className="h-9 w-9 rounded-lg bg-[#D97757]/10 text-[#D97757] flex items-center justify-center mb-3">
-                  <Ticket className="h-5 w-5" />
-                </div>
-                <h3 className="text-sm font-bold text-[#141413] mb-1">Airline Group Fares</h3>
-                <p className="text-xs text-[#78716C] leading-normal">
-                  Exclusive locked seat allocations on SalamAir, PIA, Saudia, AirSial, Fly Jinnah, and more.
-                </p>
-              </div>
-
-              <div className="bg-white rounded-xl border border-[#E7E5E4] p-4.5 shadow-xs hover:border-[#D97757]/40 transition-colors">
-                <div className="h-9 w-9 rounded-lg bg-[#141413]/5 text-[#141413] flex items-center justify-center mb-3">
-                  <Sparkles className="h-5 w-5" />
-                </div>
-                <h3 className="text-sm font-bold text-[#141413] mb-1">Instant PNR Confirmation</h3>
-                <p className="text-xs text-[#78716C] leading-normal">
-                  Reserve, hold, and confirm seats in real time with automatic agency branding on e-tickets.
-                </p>
-              </div>
-
-              <div className="bg-white rounded-xl border border-[#E7E5E4] p-4.5 shadow-xs hover:border-[#D97757]/40 transition-colors">
-                <div className="h-9 w-9 rounded-lg bg-[#141413]/5 text-[#141413] flex items-center justify-center mb-3">
-                  <FileSpreadsheet className="h-5 w-5" />
-                </div>
-                <h3 className="text-sm font-bold text-[#141413] mb-1">Live Agent Ledger</h3>
-                <p className="text-xs text-[#78716C] leading-normal">
-                  Transparent running balances, receipt postings, bank transfers, and automated reconciliation.
-                </p>
-              </div>
-
-              <div className="bg-white rounded-xl border border-[#E7E5E4] p-4.5 shadow-xs hover:border-[#D97757]/40 transition-colors">
-                <div className="h-9 w-9 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center mb-3">
-                  <Headphones className="h-5 w-5" />
-                </div>
-                <h3 className="text-sm font-bold text-[#141413] mb-1">24/7 Priority Support</h3>
-                <p className="text-xs text-[#78716C] leading-normal">
-                  Direct WhatsApp priority line for rapid flight reissues, date modifications, and refunds.
-                </p>
-              </div>
-            </div>
-
-            {/* Trust Banner Bar */}
-            <div className="flex items-center gap-4 pt-2 text-xs text-[#78716C]">
-              <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                <span>Zero Hidden Fees</span>
-              </div>
-              <span>•</span>
-              <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                <span>Instant Ticket Issuance</span>
-              </div>
-              <span>•</span>
-              <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                <span>Verified Partner Desk</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Clean Form Box (Exact TravelUstaad Form Layout) */}
-          <div className="lg:col-span-5 w-full">
+      <main className="flex-1 max-w-lg w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 flex items-center justify-center">
+        <div className="w-full">
             <div className="bg-white rounded-2xl border border-[#E7E5E4] shadow-md p-6 sm:p-8">
               
               {/* Form Header with Logo */}
@@ -626,8 +538,6 @@ function LoginPage() {
               </a>
 
             </div>
-          </div>
-
         </div>
       </main>
 
