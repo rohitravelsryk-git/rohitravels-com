@@ -1095,15 +1095,15 @@ function AdminPanel({
         <AdminTabs staffTabs={staffTabs} panelRole={staffUsername ? "staff" : "admin"} />
       </header>
 
-      <div className="mx-auto max-w-full px-4 py-6">
-        <div className="mb-4 flex items-center justify-between">
+      <div className="mx-auto w-full max-w-[1920px] px-3 py-4 sm:px-4 lg:px-5">
+        <div className="mb-3 flex items-center justify-between">
           <div className="inline-flex items-center gap-2 rounded-md bg-navy px-4 py-2 text-sm font-bold uppercase tracking-wider text-white">
             <Ticket className="h-4 w-4" /> Group Fares
             <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px]">{fares.length}</span>
           </div>
         </div>
 
-        <div className="mb-3 flex flex-wrap items-center gap-2 rounded-lg border border-dashed border-gold bg-gold/10 px-3 py-2">
+        <div className="mb-2 flex flex-wrap items-center gap-2 rounded-lg border border-gold/40 bg-card px-3 py-2 shadow-sm">
           <span className="text-[11px] font-bold uppercase tracking-widest text-navy">Homepage PSF Markup</span>
           <label className="flex items-center gap-1.5 text-xs text-navy">
             <span>Amount (PKR):</span>
@@ -1127,7 +1127,7 @@ function AdminPanel({
         </div>
 
         {/* AdminNotifications is now globally mounted in __root */}
-        <div className="mb-3 flex flex-wrap items-center gap-2 rounded-lg bg-card px-3 py-2 ring-1 ring-border">
+        <div className="mb-2 flex flex-wrap items-center gap-2 rounded-lg bg-card px-3 py-2 shadow-sm ring-1 ring-border">
           <div className="relative flex-1 min-w-[220px]">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
             <input
@@ -1148,7 +1148,7 @@ function AdminPanel({
         </div>
 
         {/* Filter row — dropdowns (screenshot 1 style) */}
-        <div className="mb-3 grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-4 xl:grid-cols-4">
+        <div className="mb-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
           <FilterSelect label="From" value={originFilter} onChange={setOriginFilter} options={originsList} allLabel="All Origins" />
           <FilterSelect label="To" value={destFilter} onChange={setDestFilter} options={destinations} allLabel="All Destinations" />
           <FilterSelect label="Airline" value={airlineFilter} onChange={setAirlineFilter} options={airlinesList} allLabel="All Airlines" />
@@ -1163,7 +1163,7 @@ function AdminPanel({
         </div>
 
         {(originFilter !== "ALL" || destFilter !== "ALL" || airlineFilter !== "ALL" || groupTypeFilter !== "ALL") && (
-          <div className="mb-3 flex flex-wrap items-center gap-2">
+          <div className="mb-2 flex flex-wrap items-center gap-1.5">
             <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Active:</span>
             {originFilter !== "ALL" && <ActiveChip label={`From: ${originFilter}`} onClear={() => setOriginFilter("ALL")} />}
             {destFilter !== "ALL" && <ActiveChip label={`To: ${destFilter}`} onClear={() => setDestFilter("ALL")} />}
@@ -1179,7 +1179,7 @@ function AdminPanel({
         )}
 
         {/* Fare strips — group rail | strip card | vendor | actions */}
-        <div className="mb-3 flex flex-wrap items-end justify-between gap-2 px-1">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
           <div>
             <p className="text-sm font-black uppercase tracking-widest text-navy">Live Group Fares</p>
           </div>
@@ -1464,33 +1464,33 @@ function AdminPanel({
             groupTypeFilter !== "ALL";
 
           return (
-            <div className="overflow-x-auto rounded-xl border border-gray-300 bg-white shadow-lg">
-              <table className="w-full table-fixed border-collapse text-sm">
+            <div className="overflow-x-auto rounded-xl border border-border bg-white shadow-sm ring-1 ring-border/60">
+              <table className="w-full min-w-[1180px] table-fixed border-collapse text-[12px]">
                 <thead className="bg-secondary">
                   <tr>
                     {[
-                      { label: "GROUP", w: "60px" },
-                      { label: "AIRLINE", w: "80px" },
-                      { label: "FROM", w: "90px" },
-                      { label: "TO", w: "90px" },
-                      { label: "FLIGHT DETAILS", w: "240px" },
-                      { label: "BAGGAGE", w: "90px" },
-                      { label: "FARE", w: "100px" },
-                      { label: "MEAL", w: "90px" },
-                      { label: "SEATS", w: "100px" },
-                      { label: "SECTOR", w: "150px" },
-                      { label: "FARE ID", w: "90px" },
-                      { label: "V.FARE", w: "90px" },
-                      { label: "VENDOR", w: "90px" },
-                      { label: "PNR", w: "100px" },
-                      { label: "UPDATED", w: "132px" },
-                      { label: "ACTIONS", w: "160px" },
+                      { label: "TYPE", w: "54px" },
+                      { label: "AIRLINE", w: "64px" },
+                      { label: "FROM", w: "76px" },
+                      { label: "TO", w: "76px" },
+                      { label: "FLIGHT", w: "174px" },
+                      { label: "BAG", w: "66px" },
+                      { label: "FARE", w: "86px" },
+                      { label: "MEAL", w: "66px" },
+                      { label: "SEATS", w: "70px" },
+                      { label: "SECTOR", w: "112px" },
+                      { label: "ID", w: "66px" },
+                      { label: "V.FARE", w: "72px" },
+                      { label: "VENDOR", w: "76px" },
+                      { label: "PNR", w: "76px" },
+                      { label: "UPDATED", w: "106px" },
+                      { label: "ACTIONS", w: "116px" },
 
                     ].map((col, i) => (
                       <th
                         key={i}
                         style={{ width: col.w }}
-                        className="whitespace-nowrap border-r border-gray-200 px-2 py-3.5 text-center text-[11px] font-semibold uppercase tracking-wide text-muted-foreground last:border-r-0"
+                        className="whitespace-nowrap border-r border-border px-1.5 py-2 text-center text-[9px] font-black uppercase tracking-wider text-muted-foreground last:border-r-0"
                       >
                         {col.label}
                       </th>
@@ -1661,15 +1661,15 @@ function AdminPanel({
                       out.push(
                         <tr
                           key={f.id}
-                          className={`border-t border-gray-200 align-middle transition-colors hover:bg-gold/5 ${idx % 2 === 1 ? "bg-gray-50/40" : ""}`}
+                          className={`border-t border-border/70 align-middle transition-colors hover:bg-gold/5 ${idx % 2 === 1 ? "bg-gray-50/50" : ""}`}
                         >
-                          <td className="px-2 py-3 text-center">
+                          <td className="px-1.5 py-2 text-center">
                             <span className={`inline-block rounded-md px-2.5 py-1 text-[10px] font-black uppercase tracking-widest shadow-sm ${isSelf ? "bg-navy text-white" : "bg-gold text-navy"}`}>
                               {isSelf ? "SELF" : "PARTY"}
                             </span>
                           </td>
-                          <td className="px-2 py-3 text-center"><LogoPreview airline={air} /></td>
-                          <td className="px-2 py-2.5 text-center font-bold text-navy whitespace-nowrap align-middle" title={f.origin || ""}>
+                          <td className="px-1 py-1.5 text-center"><LogoPreview airline={air} /></td>
+                          <td className="px-1 py-1.5 text-center text-[11px] font-bold text-navy whitespace-nowrap align-middle" title={f.origin || ""}>
                             <div className="flex flex-col items-center leading-tight">
                               <span>{f.origin || "—"}</span>
                               {f.origin_code && (
@@ -1751,26 +1751,26 @@ function AdminPanel({
                           <td className="px-2 py-2.5 text-center text-[11px] font-bold uppercase text-gray-600 whitespace-nowrap" title={f.vendor_name ?? ""}>
                             {f.vendor_name || "—"}
                           </td>
-                          <td className="px-2 py-2.5 text-center text-[11px] font-bold text-navy truncate" title={f.pnr ?? ""}>
+                          <td className="px-1 py-1.5 text-center text-[10px] font-bold text-navy truncate" title={f.pnr ?? ""}>
                             {f.pnr || "—"}
                           </td>
-                          <td className="px-2 py-2.5 text-center text-[11px] font-semibold text-muted-foreground whitespace-nowrap" title={formatDateTimeShort(f.updated_at)}>
+                          <td className="px-1 py-1.5 text-center text-[10px] font-semibold text-muted-foreground whitespace-nowrap" title={formatDateTimeShort(f.updated_at)}>
                             <MaskingCell fare={f} onSave={onSaveMasking} />
                           </td>
-                          <td className="px-2 py-3">
-                            <div className="flex flex-wrap items-center justify-center gap-1.5">
-                              <CopyButton text={buildCommunityText(f)} label="Community" />
-                              <CopyButton text={buildBroadcastText(f)} label="Broadcast" />
+                          <td className="px-1.5 py-1.5">
+                            <div className="flex flex-wrap items-center justify-center gap-1">
+                              <CopyButton text={buildCommunityText(f)} label="Copy community" iconOnly />
+                              <CopyButton text={buildBroadcastText(f)} label="Copy broadcast" iconOnly />
                               <button
                                 onClick={() => startEdit(f)}
-                                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-white text-navy shadow-sm transition-all hover:bg-navy hover:text-white"
+                                className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-white text-navy transition-colors hover:bg-navy hover:text-white"
                                 title="Edit Fare"
                               >
                                 <Edit3 className="h-4 w-4" />
                               </button>
                                <button
                                 onClick={() => setConfirmDelete({ id: f.id, type: f.group_type as "self" | "party" })}
-                                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-destructive/20 bg-destructive/5 text-destructive shadow-sm transition-all hover:bg-destructive hover:text-white"
+                                className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-destructive/20 bg-destructive/5 text-destructive transition-colors hover:bg-destructive hover:text-white"
                                 title="Delete Fare"
                               >
                                 <Trash2 className="h-4 w-4" />
@@ -1785,7 +1785,7 @@ function AdminPanel({
                   })}
                 </tbody>
               </table>
-              <div className="flex items-center justify-center border-t border-border bg-secondary/30 px-3 py-3">
+              <div className="flex items-center justify-center border-t border-border bg-secondary/20 px-3 py-2">
                 <SimplePager
                   page={safePage}
                   totalPages={totalPages}
