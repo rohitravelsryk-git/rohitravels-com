@@ -6,14 +6,15 @@ import { getPsf } from "@/lib/fares.functions";
 import { supabase } from "@/integrations/supabase/client";
 import {
   ArrowRight,
+  ChevronRight,
   Eye,
   EyeOff,
+  Home,
   Lock,
   Mail,
   MessageCircle,
   Plane,
-  PhoneCall,
-  ChevronRight,
+  Users,
 } from "lucide-react";
 import {
   requestAgentLoginCode,
@@ -22,6 +23,9 @@ import {
   syncAgentProfile,
 } from "@/lib/agent-otp.functions";
 import { cleanAuthErrorMessage } from "@/lib/auth-error-cleanup";
+
+const WA_COMMUNITY_URL = "https://chat.whatsapp.com/K295wuWsea1I5TP026UGqA";
+const WA_SUPPORT_URL = "https://wa.me/923056622988?text=Hello%20Rohi%20Travels%20Desk%2C%20I%20need%20assistance%20logging%20in%20to%20my%20B2B%20Agent%20Account";
 
 export const Route = createFileRoute("/agent/login")({
   ssr: false,
@@ -227,7 +231,7 @@ function LoginPage() {
 
   return (
     <div className="min-h-screen bg-[#F4EFEA] text-[#1C1917] flex flex-col font-sans selection:bg-[#D97757] selection:text-white">
-      {/* Top Navbar — TravelUstaad Style: Crisp, Clean, Professional */}
+      {/* Top Navbar — Clean, Professional, with Home and WhatsApp Community links */}
       <nav className="w-full bg-white border-b border-[#E7E5E4] sticky top-0 z-30 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group" aria-label="Rohi International Travels">
@@ -244,16 +248,28 @@ function LoginPage() {
             </div>
           </Link>
 
-          <div className="flex items-center gap-3 sm:gap-4">
-            <a
-              href="https://wa.me/923056622988?text=Hello%20Rohi%20Travels%20Desk%2C%20I%20need%20assistance%20with%20my%20B2B%20Agent%20Portal"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 text-xs font-semibold text-[#1C1917] hover:text-[#D97757] transition-colors"
+          <div className="flex items-center gap-2 sm:gap-3">
+            {/* Home Button */}
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-[#FAF9F5] px-3 py-1.5 text-xs font-semibold text-[#1C1917] hover:bg-white hover:border-[#D97757] hover:text-[#D97757] transition-all shadow-xs"
+              title="Return to Rohi Travels Homepage"
             >
-              <MessageCircle className="h-4 w-4 text-emerald-600" />
-              <span className="hidden sm:inline">Partner Help Desk:</span>
-              <span className="font-bold">+92 305 6622988</span>
+              <Home className="h-3.5 w-3.5" />
+              <span>Home</span>
+            </Link>
+
+            {/* WhatsApp Community Link */}
+            <a
+              href={WA_COMMUNITY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300/70 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-600 hover:text-white transition-all shadow-xs"
+              title="Join Rohi Travels WhatsApp Community for live fare alerts"
+            >
+              <Users className="h-3.5 w-3.5 text-emerald-600 group-hover:text-white" />
+              <span className="hidden sm:inline">Join WhatsApp Community</span>
+              <span className="sm:hidden">Community</span>
             </a>
 
             {!psfData?.registrationHidden ? (
@@ -272,261 +288,303 @@ function LoginPage() {
       {/* Main Content Area */}
       <main className="flex-1 max-w-lg w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 flex items-center justify-center">
         <div className="w-full">
-            <div className="bg-white rounded-2xl border border-[#E7E5E4] shadow-md p-6 sm:p-8">
-              
-              {/* Form Header with Logo */}
-              <div className="text-center mb-6">
-                <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#D97757] text-white shadow-sm mb-3">
-                  <Plane className="h-6 w-6 -rotate-12" />
-                </div>
-                <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#141413] tracking-tight">
-                  {step === "password" ? "Sign in to Rohi B2B" : "Security Verification"}
-                </h2>
-                <p className="text-xs sm:text-sm text-[#78716C] mt-1">
-                  {step === "password"
-                    ? "Enter your registered agent credentials below"
-                    : `Enter the 6-digit code sent to ${maskedEmail || "your email"}`}
-                </p>
+          {/* Quick Breadcrumbs / Navigation Helper */}
+          <div className="mb-4 flex items-center justify-between text-xs">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#78716C] hover:text-[#D97757] transition-colors"
+            >
+              <Home className="h-3.5 w-3.5" />
+              <span>← Back to Homepage</span>
+            </Link>
+
+            <a
+              href={WA_COMMUNITY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 hover:text-emerald-800 transition-colors"
+            >
+              <Users className="h-3.5 w-3.5" />
+              <span>WhatsApp Group</span>
+            </a>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-[#E7E5E4] shadow-md p-6 sm:p-8">
+            
+            {/* Form Header with Logo */}
+            <div className="text-center mb-6">
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#D97757] text-white shadow-sm mb-3">
+                <Plane className="h-6 w-6 -rotate-12" />
               </div>
+              <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#141413] tracking-tight">
+                {step === "password" ? "Sign in to Rohi B2B" : "Security Verification"}
+              </h2>
+              <p className="text-xs sm:text-sm text-[#78716C] mt-1">
+                {step === "password"
+                  ? "Enter your registered agent credentials below"
+                  : `Enter the 6-digit code sent to ${maskedEmail || "your email"}`}
+              </p>
+            </div>
 
-              {/* Status Note Banner */}
-              {note && (
-                <div role="status" className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs leading-relaxed text-emerald-800">
-                  {note}
-                </div>
-              )}
+            {/* Status Note Banner */}
+            {note && (
+              <div role="status" className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs leading-relaxed text-emerald-800">
+                {note}
+              </div>
+            )}
 
-              {/* Error Alert Banner */}
-              {err && (
-                <div role="alert" className="mb-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs leading-relaxed text-rose-800">
-                  {err}
-                </div>
-              )}
+            {/* Error Alert Banner */}
+            {err && (
+              <div role="alert" className="mb-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs leading-relaxed text-rose-800">
+                {err}
+              </div>
+            )}
 
-              {step === "password" ? (
-                <form onSubmit={submit} className="space-y-4">
-                  {/* Email Field */}
-                  <div>
-                    <label htmlFor="agent-email" className="block text-xs font-semibold text-[#1C1917] mb-1.5">
-                      Email <span className="text-[#D97757]">*</span>
-                    </label>
-                    <div className="relative">
-                      <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#78716C]" />
-                      <input
-                        id="agent-email"
-                        type="email"
-                        autoComplete="username"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="agent@agency.com"
-                        className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] py-3 pl-10 pr-3.5 text-sm text-[#1C1917] placeholder:text-[#A8A29E] outline-none transition focus:bg-white focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Password Field */}
-                  <div>
-                    <div className="flex items-center justify-between mb-1.5">
-                      <label htmlFor="agent-password" className="text-xs font-semibold text-[#1C1917]">
-                        Password <span className="text-[#D97757]">*</span>
-                      </label>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setShowForgotNote((v) => !v);
-                          setErr(null);
-                          setNote(null);
-                        }}
-                        className="text-xs font-medium text-[#D97757] hover:underline"
-                      >
-                        Forgot password?
-                      </button>
-                    </div>
-
-                    {showForgotNote && (
-                      <div className="mb-3 rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] p-3 space-y-2">
-                        <p className="text-xs text-[#78716C] leading-relaxed">
-                          We will send a secure password reset link to the email entered above.
-                        </p>
-                        <button
-                          type="button"
-                          onClick={sendPasswordReset}
-                          disabled={busy}
-                          className="w-full rounded-lg bg-[#141413] py-2 px-3 text-xs font-bold text-white transition hover:bg-[#262624] disabled:opacity-50"
-                        >
-                          {busy ? "Sending link..." : "Send Password Reset Link"}
-                        </button>
-                      </div>
-                    )}
-
-                    <div className="relative">
-                      <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#78716C]" />
-                      <input
-                        id="agent-password"
-                        type={showPw ? "text" : "password"}
-                        autoComplete="current-password"
-                        required
-                        minLength={6}
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        placeholder="••••••••"
-                        className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] py-3 pl-10 pr-10 text-sm text-[#1C1917] placeholder:text-[#A8A29E] outline-none transition focus:bg-white focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setShowPw((v) => !v)}
-                        className="absolute inset-y-0 right-0 flex items-center px-3 text-[#78716C] hover:text-[#1C1917]"
-                        aria-label={showPw ? "Hide password" : "Show password"}
-                      >
-                        {showPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Remember Me */}
-                  <div className="flex items-center justify-between pt-1">
-                    <label className="flex items-center gap-2 text-xs text-[#78716C] cursor-pointer select-none">
-                      <input
-                        type="checkbox"
-                        checked={rememberMe}
-                        onChange={(e) => setRememberMe(e.target.checked)}
-                        className="h-4 w-4 rounded border-[#E7E5E4] text-[#D97757] accent-[#D97757] focus:ring-[#D97757]"
-                      />
-                      <span>Remember my email</span>
-                    </label>
-                  </div>
-
-                  {/* Submit Button (TravelUstaad Style: Full-width prominent button) */}
-                  <div className="pt-2">
-                    <button
-                      type="submit"
-                      disabled={busy}
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#D97757] py-3 px-4 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#BD6346] focus:outline-none focus:ring-2 focus:ring-[#D97757] focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
-                    >
-                      {busy ? (
-                        <span>Please Wait...</span>
-                      ) : (
-                        <>
-                          <span>Login</span>
-                          <ArrowRight className="h-4 w-4" />
-                        </>
-                      )}
-                    </button>
-                  </div>
-
-                  {/* Sign-up Prompt (Exact TravelUstaad Style: "Don't have account? Click Here to Sign-up") */}
-                  <div className="text-center pt-2 text-xs text-[#78716C]">
-                    {!psfData?.registrationHidden ? (
-                      <p>
-                        Don’t have an account?{" "}
-                        <Link to="/agent/register" className="font-bold text-[#D97757] hover:underline">
-                          Click Here to Sign-up
-                        </Link>
-                      </p>
-                    ) : (
-                      <p>
-                        Don’t have an account?{" "}
-                        <a
-                          href="https://wa.me/923056622988?text=Hello%20Rohi%20Travels%2C%20I%20want%20to%20register%20my%20agency%20for%20the%20B2B%20Agent%20Portal"
-                          target="_blank"
-                          rel="noreferrer"
-                          className="font-bold text-[#D97757] hover:underline"
-                        >
-                          Contact Desk to Register
-                        </a>
-                      </p>
-                    )}
-                  </div>
-                </form>
-              ) : (
-                <form onSubmit={submitCode} className="space-y-4">
-                  <div>
-                    <label htmlFor="agent-code" className="block text-xs font-semibold text-[#1C1917] mb-1.5">
-                      6-Digit Security Code <span className="text-[#D97757]">*</span>
-                    </label>
+            {step === "password" ? (
+              <form onSubmit={submit} className="space-y-4">
+                {/* Email Field */}
+                <div>
+                  <label htmlFor="agent-email" className="block text-xs font-semibold text-[#1C1917] mb-1.5">
+                    Email <span className="text-[#D97757]">*</span>
+                  </label>
+                  <div className="relative">
+                    <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#78716C]" />
                     <input
-                      id="agent-code"
-                      inputMode="numeric"
-                      autoComplete="one-time-code"
-                      autoFocus
-                      maxLength={6}
+                      id="agent-email"
+                      type="email"
+                      autoComplete="username"
                       required
-                      value={code}
-                      onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-                      placeholder="••••••"
-                      className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] py-3 px-4 text-center font-mono text-2xl tracking-[.4em] text-[#1C1917] outline-none transition focus:bg-white focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="agent@agency.com"
+                      className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] py-3 pl-10 pr-3.5 text-sm text-[#1C1917] placeholder:text-[#A8A29E] outline-none transition focus:bg-white focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20"
                     />
                   </div>
+                </div>
 
-                  <div className="pt-2">
-                    <button
-                      type="submit"
-                      disabled={busy || code.length < 6}
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#141413] py-3 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#262624] disabled:opacity-50"
-                    >
-                      {busy ? "Verifying..." : "Verify & Enter Portal"}
-                    </button>
-                  </div>
-
-                  <div className="flex items-center justify-between text-xs pt-2">
+                {/* Password Field */}
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label htmlFor="agent-password" className="text-xs font-semibold text-[#1C1917]">
+                      Password <span className="text-[#D97757]">*</span>
+                    </label>
                     <button
                       type="button"
                       onClick={() => {
-                        setStep("password");
-                        setCode("");
+                        setShowForgotNote((v) => !v);
                         setErr(null);
+                        setNote(null);
                       }}
-                      className="text-[#78716C] hover:text-[#1C1917] hover:underline"
+                      className="text-xs font-medium text-[#D97757] hover:underline"
                     >
-                      ← Back to password
-                    </button>
-                    <button
-                      type="button"
-                      disabled={busy}
-                      onClick={async () => {
-                        setBusy(true);
-                        setErr(null);
-                        try {
-                          const r = await resendCode({ data: { challenge } });
-                          if (r.ok) {
-                            setChallenge(r.challenge);
-                            setNote(`New verification code delivered to ${r.maskedEmail}.`);
-                          } else {
-                            setErr(cleanAuthErrorMessage(r.error, "Failed to resend code. Please try signing in again."));
-                          }
-                        } catch (e2) {
-                          setErr(cleanAuthErrorMessage(e2, "Failed to resend code. Please try signing in again."));
-                        } finally {
-                          setBusy(false);
-                        }
-                      }}
-                      className="font-bold text-[#D97757] hover:underline disabled:opacity-50"
-                    >
-                      Resend code
+                      Forgot password?
                     </button>
                   </div>
-                </form>
-              )}
 
-              {/* Divider & WhatsApp Direct Contact */}
-              <div className="relative my-6">
-                <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-[#E7E5E4]"></div>
+                  {showForgotNote && (
+                    <div className="mb-3 rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] p-3 space-y-2">
+                      <p className="text-xs text-[#78716C] leading-relaxed">
+                        We will send a secure password reset link to the email entered above.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={sendPasswordReset}
+                        disabled={busy}
+                        className="w-full rounded-lg bg-[#141413] py-2 px-3 text-xs font-bold text-white transition hover:bg-[#262624] disabled:opacity-50"
+                      >
+                        {busy ? "Sending link..." : "Send Password Reset Link"}
+                      </button>
+                    </div>
+                  )}
+
+                  <div className="relative">
+                    <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#78716C]" />
+                    <input
+                      id="agent-password"
+                      type={showPw ? "text" : "password"}
+                      autoComplete="current-password"
+                      required
+                      minLength={6}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="••••••••"
+                      className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] py-3 pl-10 pr-10 text-sm text-[#1C1917] placeholder:text-[#A8A29E] outline-none transition focus:bg-white focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPw((v) => !v)}
+                      className="absolute inset-y-0 right-0 flex items-center px-3 text-[#78716C] hover:text-[#1C1917]"
+                      aria-label={showPw ? "Hide password" : "Show password"}
+                    >
+                      {showPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
+                  </div>
                 </div>
-                <div className="relative flex justify-center text-xs">
-                  <span className="bg-white px-3 text-[#78716C]">Need Immediate Help?</span>
+
+                {/* Remember Me */}
+                <div className="flex items-center justify-between pt-1">
+                  <label className="flex items-center gap-2 text-xs text-[#78716C] cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={rememberMe}
+                      onChange={(e) => setRememberMe(e.target.checked)}
+                      className="h-4 w-4 rounded border-[#E7E5E4] text-[#D97757] accent-[#D97757] focus:ring-[#D97757]"
+                    />
+                    <span>Remember my email</span>
+                  </label>
                 </div>
+
+                {/* Submit Button */}
+                <div className="pt-2">
+                  <button
+                    type="submit"
+                    disabled={busy}
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#D97757] py-3 px-4 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#BD6346] focus:outline-none focus:ring-2 focus:ring-[#D97757] focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                  >
+                    {busy ? (
+                      <span>Please Wait...</span>
+                    ) : (
+                      <>
+                        <span>Login</span>
+                        <ArrowRight className="h-4 w-4" />
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {/* Sign-up Prompt */}
+                <div className="text-center pt-2 text-xs text-[#78716C]">
+                  {!psfData?.registrationHidden ? (
+                    <p>
+                      Don’t have an account?{" "}
+                      <Link to="/agent/register" className="font-bold text-[#D97757] hover:underline">
+                        Click Here to Sign-up
+                      </Link>
+                    </p>
+                  ) : (
+                    <p>
+                      Don’t have an account?{" "}
+                      <a
+                        href="https://wa.me/923056622988?text=Hello%20Rohi%20Travels%2C%20I%20want%20to%20register%20my%20agency%20for%20the%20B2B%20Agent%20Portal"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="font-bold text-[#D97757] hover:underline"
+                      >
+                        Contact Desk to Register
+                      </a>
+                    </p>
+                  )}
+                </div>
+              </form>
+            ) : (
+              <form onSubmit={submitCode} className="space-y-4">
+                <div>
+                  <label htmlFor="agent-code" className="block text-xs font-semibold text-[#1C1917] mb-1.5">
+                    6-Digit Security Code <span className="text-[#D97757]">*</span>
+                  </label>
+                  <input
+                    id="agent-code"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    autoFocus
+                    maxLength={6}
+                    required
+                    value={code}
+                    onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+                    placeholder="••••••"
+                    className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] py-3 px-4 text-center font-mono text-2xl tracking-[.4em] text-[#1C1917] outline-none transition focus:bg-white focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20"
+                  />
+                </div>
+
+                <div className="pt-2">
+                  <button
+                    type="submit"
+                    disabled={busy || code.length < 6}
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#141413] py-3 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#262624] disabled:opacity-50"
+                  >
+                    {busy ? "Verifying..." : "Verify & Enter Portal"}
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-between text-xs pt-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setStep("password");
+                      setCode("");
+                      setErr(null);
+                    }}
+                    className="text-[#78716C] hover:text-[#1C1917] hover:underline"
+                  >
+                    ← Back to password
+                  </button>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={async () => {
+                      setBusy(true);
+                      setErr(null);
+                      try {
+                        const r = await resendCode({ data: { challenge } });
+                        if (r.ok) {
+                          setChallenge(r.challenge);
+                          setNote(`New verification code delivered to ${r.maskedEmail}.`);
+                        } else {
+                          setErr(cleanAuthErrorMessage(r.error, "Failed to resend code. Please try signing in again."));
+                        }
+                      } catch (e2) {
+                        setErr(cleanAuthErrorMessage(e2, "Failed to resend code. Please try signing in again."));
+                      } finally {
+                        setBusy(false);
+                      }
+                    }}
+                    className="font-bold text-[#D97757] hover:underline disabled:opacity-50"
+                  >
+                    Resend code
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {/* Community & Support Section */}
+            <div className="relative my-6">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-[#E7E5E4]"></div>
               </div>
+              <div className="relative flex justify-center text-xs">
+                <span className="bg-white px-3 text-[#78716C]">Community & Support</span>
+              </div>
+            </div>
 
+            <div className="space-y-2.5">
+              {/* WhatsApp Community Join Card */}
               <a
-                href="https://wa.me/923056622988?text=Hello%20Rohi%20Travels%20Desk%2C%20I%20need%20assistance%20logging%20in%20to%20my%20B2B%20Agent%20Account"
+                href={WA_COMMUNITY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 transition hover:border-emerald-400 hover:bg-emerald-50"
+              >
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-xs">
+                    <Users className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <p className="text-xs font-bold text-[#1C1917]">Join WhatsApp Community</p>
+                    <p className="text-[11px] text-[#78716C]">Real-time group fare broadcasts & seat alerts</p>
+                  </div>
+                </div>
+                <ArrowRight className="h-4 w-4 text-emerald-700 transition-transform group-hover:translate-x-1" />
+              </a>
+
+              {/* Priority Help Desk */}
+              <a
+                href={WA_SUPPORT_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="group flex items-center justify-between rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] p-3 transition hover:border-[#D97757] hover:bg-white"
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-xs">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#141413] text-white shadow-xs">
                     <MessageCircle className="h-4 w-4" />
                   </span>
                   <div>
@@ -536,16 +594,21 @@ function LoginPage() {
                 </div>
                 <ArrowRight className="h-4 w-4 text-[#78716C] transition-transform group-hover:translate-x-1 group-hover:text-[#D97757]" />
               </a>
-
             </div>
+
+          </div>
         </div>
       </main>
 
       {/* Clean Minimal Footer */}
       <footer className="w-full border-t border-[#E7E5E4] bg-white py-4 text-center text-xs text-[#78716C]">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <div className="flex items-center gap-3">
+            <Link to="/" className="hover:text-[#D97757] transition-colors font-medium">Home</Link>
+            <span>·</span>
+            <a href={WA_COMMUNITY_URL} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-700 transition-colors font-medium">WhatsApp Community</a>
+          </div>
           <p>© {new Date().getFullYear()} Rohi International Travels. All rights reserved.</p>
-          <p className="text-[11px] text-[#A8A29E]">Authorized B2B Portal · Encrypted 256-bit Connection</p>
         </div>
       </footer>
     </div>
