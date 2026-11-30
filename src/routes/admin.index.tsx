@@ -1295,7 +1295,7 @@ function AdminPanel({
 
                   {draft.is_return && (
                     <div className="md:col-span-1">
-                      <Field label="Return Flight Details" hint="One flight per line">
+                      <Field label="Return Flight Details *" hint="Required · One flight per line">
                         <div className="rounded-xl border border-border bg-background px-3 py-2">
                           <MultiLineCell value={draft.return_details_raw} onChange={(v)=>setDraft({...draft, return_details_raw: v})} />
                         </div>
@@ -1365,9 +1365,7 @@ function AdminPanel({
                     <div><p className="text-sm font-black uppercase tracking-wider text-navy">02 · Publishing controls</p><p className="mt-1 text-xs text-muted-foreground">Optional rules that control how this fare appears on the website.</p></div>
                     <span className="rounded-full bg-secondary px-3 py-1 text-[10px] font-black uppercase tracking-wider text-muted-foreground">Optional</span>
                   </div>
-                  <div className="md:col-span-2 rounded-xl border border-border bg-white p-4 space-y-3">
-                      {/* Copy Share Text button removed as per request */}
-                    </div>
+                  <div className="md:col-span-2 rounded-xl border border-border bg-white p-4">
                     <div className="flex items-center gap-2">
                       <input
                         type="checkbox"
@@ -1381,7 +1379,7 @@ function AdminPanel({
                       </label>
                     </div>
                     {draft.hide_fare_after_2h && (
-                      <div className="flex items-center gap-3 pl-6">
+                      <div className="mt-3 flex items-center gap-3 pl-6">
                         <span className="text-[10px] font-bold uppercase text-muted-foreground">After how many hours?</span>
                         <select
                           value={draft.auto_hide_hours}
