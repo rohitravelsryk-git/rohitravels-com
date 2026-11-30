@@ -983,8 +983,16 @@ function AdminPanel({
   }
 
   async function addRow() {
-    if (!draft.origin || !draft.destination || !draft.airline) {
-      alert("Please select Airline, From (Origin) and To (Destination) before adding a fare.");
+    const missing: string[] = [];
+    if (!draft.airline.trim()) missing.push("Airline");
+    if (!draft.origin.trim()) missing.push("Origin");
+    if (!draft.destination.trim()) missing.push("Destination");
+    if (!draft.flight_details_raw.trim()) missing.push(draft.is_return ? "Departure flight details" : "Flight details");
+    if (draft.is_return && !draft.return_details_raw.trim()) missing.push("Return flight details");
+    if (!draft.price_text.trim()) missing.push("Fare");
+    if (!draft.seats.trim()) missing.push("Seats available");
+    if (missing.length) {
+      alert("Please complete the required official fare details:\\n\\n• " + missing.join("\\n• "));
       return;
     }
     if (draft.group_type === "self" && !draft.pnr.trim()) {
@@ -1200,7 +1208,7 @@ function AdminPanel({
         {/* Add fare — separate modal with clear labelled fields */}
         {showAddRow && (
           <div className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-navy/60 p-4 backdrop-blur-sm">
-            <div className="my-6 w-full max-w-4xl overflow-hidden rounded-2xl bg-card shadow-2xl ring-1 ring-border">
+            <div className="my-4 w-full max-w-5xl overflow-hidden rounded-2xl bg-card shadow-2xl ring-1 ring-border">
 
               <div className="flex items-center justify-between gap-4 bg-navy px-6 py-4 text-white">
                 <div>
@@ -1212,8 +1220,12 @@ function AdminPanel({
                 </button>
               </div>
 
-              <div className="max-h-[72vh] overflow-y-auto bg-secondary/20 px-7 py-6">
-                <div className="grid grid-cols-1 gap-x-8 gap-y-5 md:grid-cols-2">
+              <div className="max-h-[78vh] overflow-y-auto bg-secondary/20 px-4 py-5 sm:px-7 sm:py-7">
+                <div className="grid grid-cols-1 gap-x-7 gap-y-6 md:grid-cols-2">
+                  <div className="md:col-span-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-gold/30 bg-white px-4 py-3 shadow-sm">
+                    <div><p className="text-sm font-black uppercase tracking-wider text-navy">01 · Official fare details</p><p className="mt-1 text-xs text-muted-foreground">These details describe the fare shown to customers. Complete every field marked <span className="font-black text-destructive">*</span>.</p></div>
+                    <span className="rounded-full bg-gold/10 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-navy">Customer-facing</span>
+                  </div>
                   <Field label="Group Type">
                     <select
                       value={draft.group_type}
@@ -1232,21 +1244,21 @@ function AdminPanel({
                     </select>
                   </Field>
 
-                  <Field label="Airline" hint="Logo preview">
+                  <Field label="Airline *" hint="Required · Logo preview">
                     <div className={`${shellBase} gap-3`}>
                       <LogoPreview airline={airlineByName.get(draft.airline)} />
                       <div className="min-w-0 flex-1"><SelectCell value={draft.airline} onChange={(v)=>setDraft({...draft, airline: v})} options={airlines.map((a)=>a.name)} keywords={airlineKeywords} placeholder="Choose airline…" /></div>
                     </div>
                   </Field>
 
-                  <Field label="Origin" hint="Departure city">
+                  <Field label="Origin *" hint="Required · Departure city">
                     <div className={shellBase}>
                       {draft.origin_code && <span className={chipBase}>{draft.origin_code}</span>}
                       <div className="min-w-0 flex-1"><SelectCell value={draft.origin} onChange={(v)=>setDraft(pickOrigin(draft, v))} options={locations.map((l)=>l.city)} keywords={locationKeywords} placeholder="Departure city…" /></div>
                     </div>
                   </Field>
 
-                  <Field label="Destination" hint="Arrival city">
+                  <Field label="Destination *" hint="Required · Arrival city">
                     <div className={shellBase}>
                       {draft.destination_code && <span className={chipBase}>{draft.destination_code}</span>}
                       <div className="min-w-0 flex-1"><SelectCell value={draft.destination} onChange={(v)=>setDraft(pickDestination(draft, v))} options={locations.map((l)=>l.city)} keywords={locationKeywords} placeholder="Arrival city…" /></div>
@@ -1274,7 +1286,7 @@ function AdminPanel({
                   </div>
 
                   <div className={draft.is_return ? "md:col-span-1" : "md:col-span-2"}>
-                    <Field label={draft.is_return ? "Departure Flight Details" : "Flight Details"} hint="One flight per line">
+                    <Field label={draft.is_return ? "Departure Flight Details *" : "Flight Details *"} hint="Required · One flight per line">
                       <div className="rounded-xl border border-border bg-background px-3 py-2">
                         <MultiLineCell value={draft.flight_details_raw} onChange={(v)=>setDraft({...draft, flight_details_raw: v})} />
                       </div>
@@ -1297,7 +1309,7 @@ function AdminPanel({
                     </div>
                   </Field>
 
-                  <Field label="Fare" hint="Number or FARE ON WHATSAPP">
+                  <Field label="Fare *" hint="Required · Amount or FARE ON WHATSAPP">
                     <div className={shellBase}><div className="min-w-0 flex-1"><Cell value={draft.price_text} onChange={(v)=>setDraft({...draft, price_text: v})} placeholder="e.g. 92,500" /></div></div>
                   </Field>
 
@@ -1307,7 +1319,7 @@ function AdminPanel({
                     </select>
                   </Field>
 
-                  <Field label="Seats Available" hint="Block size">
+                  <Field label="Seats Available *" hint="Required · Enter available seat count">
                     <div className="flex items-stretch overflow-hidden rounded-xl border border-border bg-background">
                       <button type="button" onClick={()=>setDraft({...draft, seats: String(Math.max(0, (parseInt(draft.seats || "0", 10) || 0) - 1))})} className="w-12 shrink-0 border-r border-border text-lg font-bold text-muted-foreground hover:bg-secondary">−</button>
                       <input value={draft.seats} onChange={(e)=>setDraft({...draft, seats: e.target.value})} placeholder="0" className="min-w-0 flex-1 bg-transparent px-3 py-3 text-center text-base font-black text-navy outline-none" />
@@ -1349,8 +1361,11 @@ function AdminPanel({
                     </div>
                   </Field>
 
-                  <div className="md:col-span-2 space-y-3 py-2">
-                    <div className="flex flex-col gap-3 py-2 border-y border-dashed border-border my-2">
+                  <div className="md:col-span-2 mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-white px-4 py-3 shadow-sm">
+                    <div><p className="text-sm font-black uppercase tracking-wider text-navy">02 · Publishing controls</p><p className="mt-1 text-xs text-muted-foreground">Optional rules that control how this fare appears on the website.</p></div>
+                    <span className="rounded-full bg-secondary px-3 py-1 text-[10px] font-black uppercase tracking-wider text-muted-foreground">Optional</span>
+                  </div>
+                  <div className="md:col-span-2 rounded-xl border border-border bg-white p-4 space-y-3">
                       {/* Copy Share Text button removed as per request */}
                     </div>
                     <div className="flex items-center gap-2">
@@ -1382,8 +1397,13 @@ function AdminPanel({
                   </div>
 
                   {draft.group_type === "self" && (
+                    <>
+                    <div className="md:col-span-2 mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-navy/15 bg-navy/[0.03] px-4 py-3">
+                      <div><p className="text-sm font-black uppercase tracking-wider text-navy">03 · Internal office details</p><p className="mt-1 text-xs text-muted-foreground">Private supplier and booking references for your team; not customer-facing.</p></div>
+                      <span className="rounded-full bg-navy/10 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-navy">Internal</span>
+                    </div>
                     <Field 
-                      label="PNR" 
+                      label="PNR *" 
                       hint="Required for Self Group"
                     >
                       <div className={shellBase}>
@@ -1396,8 +1416,15 @@ function AdminPanel({
                         </div>
                       </div>
                     </Field>
+                    </>
                   )}
 
+                  {draft.group_type !== "self" && (
+                    <div className="md:col-span-2 mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-navy/15 bg-navy/[0.03] px-4 py-3">
+                      <div><p className="text-sm font-black uppercase tracking-wider text-navy">03 · Internal office details</p><p className="mt-1 text-xs text-muted-foreground">Private supplier details for your team; not customer-facing.</p></div>
+                      <span className="rounded-full bg-navy/10 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-navy">Internal</span>
+                    </div>
+                  )}
 
                   <Field label="Vendor Fare" hint="Internal only">
                     <div className={shellBase}><div className="min-w-0 flex-1"><Cell value={draft.vendor_fare} onChange={(v)=>setDraft({...draft, vendor_fare: v})} placeholder="e.g. 88,000" /></div></div>
