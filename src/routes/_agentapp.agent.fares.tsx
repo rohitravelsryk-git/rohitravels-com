@@ -306,7 +306,7 @@ function FaresPage() {
                           }`}
                         />
                         <div className="flex items-center gap-2.5 border-b border-gray-100 bg-gray-50/60 px-3.5 py-2.5">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-card shadow-sm">
+                          <div className="flex h-10 min-w-[56px] max-w-[80px] px-1.5 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-white shadow-xs">
                             <AirlineLogo name={f.airline} height={28} />
                           </div>
                           <div className="min-w-0 flex-1">
@@ -387,7 +387,7 @@ function FaresPage() {
                               className={`divide-x divide-gray-100 border-t align-middle transition-colors hover:bg-secondary/50 ${idx % 2 === 1 ? "bg-gray-50/60" : ""} border-gray-100`}
                             >
                               <td className="px-3 py-2 text-center">
-                                <div className="mx-auto flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg border border-border bg-card shadow-sm">
+                                <div className="mx-auto flex h-12 min-w-[64px] max-w-[96px] px-2 items-center justify-center overflow-hidden rounded-lg border border-border bg-white shadow-xs">
                                   <AirlineLogo name={f.airline} height={36} />
                                 </div>
                               </td>
@@ -464,7 +464,7 @@ function FaresPage() {
                           }`}
                         >
                           <div className="flex items-center gap-2.5 border-b border-gray-100 bg-gray-50/60 px-3 py-2">
-                            <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-card">
+                            <div className="flex h-9 min-w-[52px] max-w-[76px] px-1.5 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-white shadow-xs">
                               <AirlineLogo name={f.airline} height={24} />
                             </div>
                             <div className="min-w-0 flex-1 text-[12px] font-bold text-navy">
@@ -996,7 +996,7 @@ function BookingModalBody({ fare, onClose, sold }: { fare: Fare; onClose: () => 
       <div className="flex h-[100dvh] w-full max-w-[1100px] flex-col overflow-hidden animate-premium-scale bg-background shadow-2xl ring-1 ring-gold/30 sm:h-auto sm:max-h-[94vh] sm:rounded-2xl">
         <div className="sticky top-0 z-30 flex shrink-0 items-center justify-between gap-3 border-b border-border bg-white px-4 py-3 shadow-sm sm:px-6 sm:py-4">
           <div className="flex items-center gap-4">
-            <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg border border-border bg-card shadow-sm">
+            <div className="flex h-12 min-w-[64px] max-w-[100px] px-2.5 items-center justify-center overflow-hidden rounded-lg border border-border bg-white shadow-xs">
               <AirlineLogo name={selected.airline} height={36} />
             </div>
             <div>

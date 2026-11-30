@@ -344,8 +344,8 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                         <Text variant="body" className="mt-1 font-sans text-2xl font-semibold text-foreground leading-[normal]">{hero.origin} to {hero.destination}</Text>
                         {hero.airline && (
                           <div className="mt-2 flex items-center gap-3">
-                            <span className="flex h-11 w-[96px] shrink-0 items-center justify-center rounded-md border border-border bg-background px-2">
-                              <AirlineLogo name={hero.airline} height={34} />
+                            <span className="flex h-11 min-w-[96px] max-w-[120px] shrink-0 items-center justify-center rounded-md border border-border bg-white px-2.5 shadow-xs">
+                              <AirlineLogo name={hero.airline} height={34} className="max-h-8 w-auto" />
                             </span>
                             <span className="truncate text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">{hero.airline}</span>
                           </div>
@@ -838,8 +838,8 @@ Fare: *${displayPrice}*`;
             {isDirect ? "DIRECT FLIGHT" : "CONNECTING FLIGHT"}
           </Text>
 
-          <div className="mt-3 flex items-center justify-center">
-            <AirlineLogo name={f.airline} height={44} />
+          <div className="mt-3 flex items-center justify-center min-h-[52px] px-3 py-1.5 rounded-xl bg-white border border-border/70 shadow-xs">
+            <AirlineLogo name={f.airline} height={42} className="max-h-10 w-auto" />
           </div>
         </div>
 
