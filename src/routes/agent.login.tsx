@@ -13,8 +13,10 @@ import {
   Lock,
   Mail,
   MessageCircle,
+  Phone,
   Plane,
   Users,
+  X,
 } from "lucide-react";
 import {
   requestAgentLoginCode,
@@ -26,6 +28,8 @@ import { cleanAuthErrorMessage } from "@/lib/auth-error-cleanup";
 
 const WA_COMMUNITY_URL = "https://chat.whatsapp.com/K295wuWsea1I5TP026UGqA";
 const WA_SUPPORT_URL = "https://wa.me/923056622988?text=Hello%20Rohi%20Travels%20Desk%2C%20I%20need%20assistance%20logging%20in%20to%20my%20B2B%20Agent%20Account";
+const HOTLINE_PHONE = "+92 305 6622988";
+const HOTLINE_TEL = "tel:+923056622988";
 
 export const Route = createFileRoute("/agent/login")({
   ssr: false,
@@ -55,6 +59,10 @@ function LoginPage() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [emailFocused, setEmailFocused] = useState(false);
+  const [passwordFocused, setPasswordFocused] = useState(false);
+  const [resetEmail, setResetEmail] = useState("");
+  const [resetEmailFocused, setResetEmailFocused] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [showPw, setShowPw] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -64,7 +72,7 @@ function LoginPage() {
   const [maskedEmail, setMaskedEmail] = useState("");
   const [code, setCode] = useState("");
   const [note, setNote] = useState<string | null>(null);
-  const [showForgotNote, setShowForgotNote] = useState(false);
+  const [showForgotModal, setShowForgotModal] = useState(false);
 
   useEffect(() => {
     try {
@@ -77,27 +85,28 @@ function LoginPage() {
     }
   }, []);
 
-  async function sendPasswordReset() {
-    const trimmedEmail = email.trim().toLowerCase();
-    if (!trimmedEmail) {
-      setErr("Enter your agent email first, then click Forgot password.");
+  async function sendPasswordReset(e?: React.FormEvent) {
+    if (e) e.preventDefault();
+    const targetEmail = (resetEmail.trim() || email.trim()).toLowerCase();
+    if (!targetEmail) {
+      setErr("Please write your registered email address first.");
       return;
     }
     setBusy(true);
     setErr(null);
     setNote(null);
     try {
-      const { error } = await supabase.auth.resetPasswordForEmail(trimmedEmail, {
+      const { error } = await supabase.auth.resetPasswordForEmail(targetEmail, {
         redirectTo: `${window.location.origin}/agent/reset-password`,
       });
       if (error) {
-        setErr(cleanAuthErrorMessage(error, "Unable to send a password reset email. Please try again."));
+        setErr(cleanAuthErrorMessage(error, "Unable to send password reset email. Please try again."));
         return;
       }
-      setNote("If an account exists for this email, a password reset link has been sent. Check your inbox and spam folder.");
-      setShowForgotNote(false);
+      setNote("If an account exists for this email, password reset instructions have been sent. Please check your inbox and spam folder.");
+      setShowForgotModal(false);
     } catch (resetError) {
-      setErr(cleanAuthErrorMessage(resetError, "Unable to send a password reset email. Please try again."));
+      setErr(cleanAuthErrorMessage(resetError, "Unable to send password reset email. Please try again."));
     } finally {
       setBusy(false);
     }
@@ -121,8 +130,6 @@ function LoginPage() {
         } catch {}
       }
 
-      // Validate credentials through the server-side auth flow. This avoids
-      // browser-side key/session mismatches and returns a session when MFA is off.
       const res = await requestCode({ data: { email: trimmedEmail, password } });
       if (!res.ok) {
         setErr(cleanAuthErrorMessage(res.error, "Unable to sign in. Please verify your email and password."));
@@ -162,7 +169,6 @@ function LoginPage() {
         console.warn("syncProfile failed, continuing:", profileErr);
       }
 
-      // Preserve the legacy suspended-account guard for existing agent records.
       const { data: agent, error: agentLookupError } = await (supabase as any).from("registered_agents")
         .select("status")
         .eq("auth_user_id", sessionData.user.id)
@@ -230,33 +236,50 @@ function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F4EFEA] text-[#1C1917] flex flex-col font-sans selection:bg-[#D97757] selection:text-white">
-      {/* Top Navbar — Clean, Professional, with Home and WhatsApp Community links */}
-      <nav className="w-full bg-white border-b border-[#E7E5E4] sticky top-0 z-30 shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-3 group" aria-label="Rohi International Travels">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D97757] text-white shadow-sm transition-transform group-hover:scale-105">
-              <Plane className="h-5 w-5 -rotate-12" />
-            </span>
-            <div className="leading-tight">
-              <span className="block font-serif text-xl font-bold tracking-tight text-[#141413]">
-                Rohi <span className="text-[#D97757]">Travels</span>
+    <div className="min-h-screen bg-[#FAF9F5] text-[#1C1917] flex flex-col font-sans selection:bg-[#D97757] selection:text-white">
+      {/* Header — subsesastatickets.com style with Rohi Warm Clay branding */}
+      <header className="sticky top-0 z-30 w-full bg-white border-b border-[#E7E5E4] shadow-xs">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+          {/* Left: Brand Logo & Navigation Links */}
+          <div className="flex items-center gap-6 lg:gap-8">
+            <Link to="/" className="flex items-center gap-3 group" aria-label="Rohi International Travels">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#D97757] text-white shadow-sm transition-transform group-hover:scale-105">
+                <Plane className="h-6 w-6 -rotate-12" />
               </span>
-              <span className="block text-[9px] font-bold uppercase tracking-[.22em] text-[#78716C]">
-                B2B Agent Portal
-              </span>
-            </div>
-          </Link>
+              <div className="leading-tight">
+                <span className="block font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#141413]">
+                  Rohi <span className="text-[#D97757]">Travels</span>
+                </span>
+                <span className="block text-[9px] font-bold uppercase tracking-[.24em] text-[#78716C]">
+                  B2B Agent Portal
+                </span>
+              </div>
+            </Link>
 
+            {/* Desktop Navigation Links */}
+            <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#1C1917]">
+              <Link to="/agent/fares" className="hover:text-[#D97757] transition-colors">
+                Group Tickets
+              </Link>
+              <Link to="/#services" className="hover:text-[#D97757] transition-colors">
+                Umrah & Hajj
+              </Link>
+              <Link to="/contact-us" className="hover:text-[#D97757] transition-colors">
+                Contact Us
+              </Link>
+            </nav>
+          </div>
+
+          {/* Right: Quick actions & hotline */}
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* Home Button */}
+            {/* Home Link */}
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-[#FAF9F5] px-3 py-1.5 text-xs font-semibold text-[#1C1917] hover:bg-white hover:border-[#D97757] hover:text-[#D97757] transition-all shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-[#1C1917] hover:text-[#D97757] transition-colors"
               title="Return to Rohi Travels Homepage"
             >
-              <Home className="h-3.5 w-3.5" />
-              <span>Home</span>
+              <Home className="h-4 w-4" />
+              <span className="hidden md:inline">Home</span>
             </Link>
 
             {/* WhatsApp Community Link */}
@@ -264,141 +287,133 @@ function LoginPage() {
               href={WA_COMMUNITY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300/70 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-600 hover:text-white transition-all shadow-xs"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-600 hover:text-white transition-all shadow-xs"
               title="Join Rohi Travels WhatsApp Community for live fare alerts"
             >
-              <Users className="h-3.5 w-3.5 text-emerald-600 group-hover:text-white" />
-              <span className="hidden sm:inline">Join WhatsApp Community</span>
-              <span className="sm:hidden">Community</span>
+              <Users className="h-3.5 w-3.5 text-emerald-600" />
+              <span className="hidden sm:inline">WhatsApp Community</span>
+              <span className="sm:hidden">WhatsApp</span>
             </a>
 
+            {/* Hotline (Hidden on small mobile) */}
+            <a
+              href={HOTLINE_TEL}
+              className="hidden xl:inline-flex items-center gap-1.5 text-xs text-[#78716C] hover:text-[#1C1917] transition-colors"
+              title="Rohi Travels Helpline"
+            >
+              <Phone className="h-3.5 w-3.5 text-[#D97757]" />
+              <span className="font-semibold text-[#1C1917]">{HOTLINE_PHONE}</span>
+            </a>
+
+            {/* Active Sign In Button */}
+            <span className="inline-flex items-center px-3.5 py-2 rounded-lg bg-[#FAF9F5] border border-[#E7E5E4] text-xs sm:text-sm font-semibold text-[#D97757]">
+              Sign In
+            </span>
+
+            {/* Register Button */}
             {!psfData?.registrationHidden ? (
               <Link
                 to="/agent/register"
-                className="hidden md:inline-flex items-center gap-1.5 rounded-lg border border-[#D97757]/30 bg-[#FAF9F5] px-3 py-1.5 text-xs font-semibold text-[#D97757] hover:bg-[#D97757] hover:text-white transition-all shadow-xs"
+                className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg bg-[#141413] text-white hover:bg-[#D97757] text-xs sm:text-sm font-semibold transition-colors shadow-xs"
               >
-                <span>Register Agency</span>
-                <ChevronRight className="h-3.5 w-3.5" />
+                <span>Register</span>
               </Link>
             ) : null}
           </div>
         </div>
-      </nav>
+      </header>
 
-      {/* Main Content Area */}
-      <main className="flex-1 max-w-lg w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 flex items-center justify-center">
-        <div className="w-full">
-          {/* Quick Breadcrumbs / Navigation Helper */}
-          <div className="mb-4 flex items-center justify-between text-xs">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-1.5 font-semibold text-[#78716C] hover:text-[#D97757] transition-colors"
-            >
-              <Home className="h-3.5 w-3.5" />
-              <span>← Back to Homepage</span>
-            </Link>
+      {/* Main Hero & Login Section — subsesastatickets.com main_back style */}
+      <section
+        className="relative flex-1 flex items-center justify-center py-16 sm:py-24 md:py-28 px-4 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: "url('/assets/login-hero-bg.jpg')",
+        }}
+      >
+        {/* Subtle dark backdrop overlay to ensure contrast and readability */}
+        <div className="absolute inset-0 bg-black/40 backdrop-blur-[1px]" />
 
-            <a
-              href={WA_COMMUNITY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 hover:text-emerald-800 transition-colors"
-            >
-              <Users className="h-3.5 w-3.5" />
-              <span>WhatsApp Group</span>
-            </a>
-          </div>
-
-          <div className="bg-white rounded-2xl border border-[#E7E5E4] shadow-md p-6 sm:p-8">
+        <div className="relative z-10 w-full max-w-xl mx-auto">
+          {/* Card Container — subsesastatickets style */}
+          <div className="bg-white rounded-lg shadow-[0px_10px_60px_0px_rgba(20,20,19,0.22)] border border-[#E7E5E4] px-6 py-8 sm:px-12 sm:py-12">
             
-            {/* Form Header with Logo */}
-            <div className="text-center mb-6">
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#D97757] text-white shadow-sm mb-3">
-                <Plane className="h-6 w-6 -rotate-12" />
-              </div>
-              <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#141413] tracking-tight">
-                {step === "password" ? "Sign in to Rohi B2B" : "Security Verification"}
-              </h2>
-              <p className="text-xs sm:text-sm text-[#78716C] mt-1">
-                {step === "password"
-                  ? "Enter your registered agent credentials below"
-                  : `Enter the 6-digit code sent to ${maskedEmail || "your email"}`}
-              </p>
-            </div>
-
-            {/* Status Note Banner */}
+            {/* Status & Error Alerts */}
             {note && (
-              <div role="status" className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs leading-relaxed text-emerald-800">
+              <div role="status" className="mb-6 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-xs sm:text-sm text-emerald-800 leading-relaxed">
                 {note}
               </div>
             )}
 
-            {/* Error Alert Banner */}
             {err && (
-              <div role="alert" className="mb-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs leading-relaxed text-rose-800">
+              <div role="alert" className="mb-6 rounded-lg border border-rose-200 bg-rose-50 p-4 text-xs sm:text-sm text-rose-800 leading-relaxed">
                 {err}
               </div>
             )}
 
             {step === "password" ? (
-              <form onSubmit={submit} className="space-y-4">
-                {/* Email Field */}
-                <div>
-                  <label htmlFor="agent-email" className="block text-xs font-semibold text-[#1C1917] mb-1.5">
-                    Email <span className="text-[#D97757]">*</span>
-                  </label>
-                  <div className="relative">
-                    <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#78716C]" />
+              <div>
+                {/* Form Title & Subtitle */}
+                <div className="mb-6 sm:mb-8">
+                  <h1 className="text-2xl sm:text-[28px] font-semibold text-[#1C1917] tracking-tight">
+                    Welcome back
+                  </h1>
+                  <p className="mt-2 text-sm text-[#78716C]">
+                    Don't have an account yet?{" "}
+                    {!psfData?.registrationHidden ? (
+                      <Link to="/agent/register" className="text-[#D97757] font-semibold hover:underline">
+                        Sign up for free
+                      </Link>
+                    ) : (
+                      <a
+                        href="https://wa.me/923056622988?text=Hello%20Rohi%20Travels%2C%20I%20want%20to%20register%20my%20agency%20for%20the%20B2B%20Agent%20Portal"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[#D97757] font-semibold hover:underline"
+                      >
+                        Contact desk to register
+                      </a>
+                    )}
+                  </p>
+                </div>
+
+                <form onSubmit={submit} className="space-y-5">
+                  {/* Floating Label: Email (GoTrip / subsesastatickets style) */}
+                  <div className="relative flex flex-col justify-center rounded-md border border-[#E7E5E4] bg-white transition-all focus-within:border-[#D97757] focus-within:ring-2 focus-within:ring-[#D97757]/20 min-h-[66px] px-4 pt-4 pb-1">
+                    <label
+                      htmlFor="agent-email"
+                      className={`absolute left-4 transition-all duration-200 pointer-events-none select-none ${
+                        email || emailFocused
+                          ? "top-2 text-[11px] font-medium text-[#78716C]"
+                          : "top-1/2 -translate-y-1/2 text-sm text-[#78716C]"
+                      }`}
+                    >
+                      Email
+                    </label>
                     <input
                       id="agent-email"
                       type="email"
                       autoComplete="username"
                       required
                       value={email}
+                      onFocus={() => setEmailFocused(true)}
+                      onBlur={() => setEmailFocused(false)}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="agent@agency.com"
-                      className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] py-3 pl-10 pr-3.5 text-sm text-[#1C1917] placeholder:text-[#A8A29E] outline-none transition focus:bg-white focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20"
+                      className="w-full bg-transparent text-sm text-[#1C1917] font-normal outline-none pt-2"
                     />
                   </div>
-                </div>
 
-                {/* Password Field */}
-                <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <label htmlFor="agent-password" className="text-xs font-semibold text-[#1C1917]">
-                      Password <span className="text-[#D97757]">*</span>
-                    </label>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setShowForgotNote((v) => !v);
-                        setErr(null);
-                        setNote(null);
-                      }}
-                      className="text-xs font-medium text-[#D97757] hover:underline"
+                  {/* Floating Label: Password (GoTrip / subsesastatickets style) */}
+                  <div className="relative flex flex-col justify-center rounded-md border border-[#E7E5E4] bg-white transition-all focus-within:border-[#D97757] focus-within:ring-2 focus-within:ring-[#D97757]/20 min-h-[66px] px-4 pt-4 pb-1">
+                    <label
+                      htmlFor="agent-password"
+                      className={`absolute left-4 transition-all duration-200 pointer-events-none select-none ${
+                        password || passwordFocused
+                          ? "top-2 text-[11px] font-medium text-[#78716C]"
+                          : "top-1/2 -translate-y-1/2 text-sm text-[#78716C]"
+                      }`}
                     >
-                      Forgot password?
-                    </button>
-                  </div>
-
-                  {showForgotNote && (
-                    <div className="mb-3 rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] p-3 space-y-2">
-                      <p className="text-xs text-[#78716C] leading-relaxed">
-                        We will send a secure password reset link to the email entered above.
-                      </p>
-                      <button
-                        type="button"
-                        onClick={sendPasswordReset}
-                        disabled={busy}
-                        className="w-full rounded-lg bg-[#141413] py-2 px-3 text-xs font-bold text-white transition hover:bg-[#262624] disabled:opacity-50"
-                      >
-                        {busy ? "Sending link..." : "Send Password Reset Link"}
-                      </button>
-                    </div>
-                  )}
-
-                  <div className="relative">
-                    <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#78716C]" />
+                      Password
+                    </label>
                     <input
                       id="agent-password"
                       type={showPw ? "text" : "password"}
@@ -406,209 +421,277 @@ function LoginPage() {
                       required
                       minLength={6}
                       value={password}
+                      onFocus={() => setPasswordFocused(true)}
+                      onBlur={() => setPasswordFocused(false)}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder="••••••••"
-                      className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] py-3 pl-10 pr-10 text-sm text-[#1C1917] placeholder:text-[#A8A29E] outline-none transition focus:bg-white focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20"
+                      className="w-full bg-transparent text-sm text-[#1C1917] font-normal outline-none pt-2 pr-10"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPw((v) => !v)}
-                      className="absolute inset-y-0 right-0 flex items-center px-3 text-[#78716C] hover:text-[#1C1917]"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-[#78716C] hover:text-[#1C1917] transition-colors p-1"
                       aria-label={showPw ? "Hide password" : "Show password"}
                     >
                       {showPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
                   </div>
-                </div>
 
-                {/* Remember Me */}
-                <div className="flex items-center justify-between pt-1">
-                  <label className="flex items-center gap-2 text-xs text-[#78716C] cursor-pointer select-none">
-                    <input
-                      type="checkbox"
-                      checked={rememberMe}
-                      onChange={(e) => setRememberMe(e.target.checked)}
-                      className="h-4 w-4 rounded border-[#E7E5E4] text-[#D97757] accent-[#D97757] focus:ring-[#D97757]"
-                    />
-                    <span>Remember my email</span>
-                  </label>
-                </div>
+                  {/* Submit Button — subsesastatickets style */}
+                  <div className="pt-2">
+                    <button
+                      type="submit"
+                      disabled={busy}
+                      className="w-full h-14 rounded-md bg-[#D97757] hover:bg-[#c66748] text-white font-medium text-base shadow-sm transition-colors flex items-center justify-center cursor-pointer disabled:opacity-60"
+                    >
+                      {busy ? "Signing In..." : "Login"}
+                    </button>
+                  </div>
 
-                {/* Submit Button */}
-                <div className="pt-2">
-                  <button
-                    type="submit"
-                    disabled={busy}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#D97757] py-3 px-4 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#BD6346] focus:outline-none focus:ring-2 focus:ring-[#D97757] focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
-                  >
-                    {busy ? (
-                      <span>Please Wait...</span>
-                    ) : (
-                      <>
-                        <span>Login</span>
-                        <ArrowRight className="h-4 w-4" />
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                {/* Sign-up Prompt */}
-                <div className="text-center pt-2 text-xs text-[#78716C]">
-                  {!psfData?.registrationHidden ? (
-                    <p>
-                      Don’t have an account?{" "}
-                      <Link to="/agent/register" className="font-bold text-[#D97757] hover:underline">
-                        Click Here to Sign-up
-                      </Link>
-                    </p>
-                  ) : (
-                    <p>
-                      Don’t have an account?{" "}
-                      <a
-                        href="https://wa.me/923056622988?text=Hello%20Rohi%20Travels%2C%20I%20want%20to%20register%20my%20agency%20for%20the%20B2B%20Agent%20Portal"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="font-bold text-[#D97757] hover:underline"
-                      >
-                        Contact Desk to Register
-                      </a>
-                    </p>
-                  )}
-                </div>
-              </form>
+                  {/* Forgot Password Link */}
+                  <div className="pt-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setResetEmail(email);
+                        setShowForgotModal(true);
+                        setErr(null);
+                      }}
+                      className="text-sm text-[#1C1917] hover:text-[#D97757] transition-colors font-normal cursor-pointer"
+                    >
+                      Forgot your password?
+                    </button>
+                  </div>
+                </form>
+              </div>
             ) : (
-              <form onSubmit={submitCode} className="space-y-4">
-                <div>
-                  <label htmlFor="agent-code" className="block text-xs font-semibold text-[#1C1917] mb-1.5">
-                    6-Digit Security Code <span className="text-[#D97757]">*</span>
-                  </label>
-                  <input
-                    id="agent-code"
-                    inputMode="numeric"
-                    autoComplete="one-time-code"
-                    autoFocus
-                    maxLength={6}
-                    required
-                    value={code}
-                    onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-                    placeholder="••••••"
-                    className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] py-3 px-4 text-center font-mono text-2xl tracking-[.4em] text-[#1C1917] outline-none transition focus:bg-white focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20"
-                  />
+              /* OTP Verification Step */
+              <div>
+                <div className="mb-6">
+                  <h2 className="text-xl sm:text-2xl font-semibold text-[#1C1917]">
+                    Security Verification
+                  </h2>
+                  <p className="mt-1 text-sm text-[#78716C]">
+                    Enter the 6-digit code sent to <span className="font-semibold text-[#1C1917]">{maskedEmail || "your email"}</span>.
+                  </p>
                 </div>
 
-                <div className="pt-2">
+                <form onSubmit={submitCode} className="space-y-5">
+                  <div className="relative flex flex-col justify-center rounded-md border border-[#E7E5E4] bg-white transition-all focus-within:border-[#D97757] focus-within:ring-2 focus-within:ring-[#D97757]/20 min-h-[66px] px-4 py-2">
+                    <label htmlFor="agent-code" className="text-[11px] font-medium text-[#78716C]">
+                      6-Digit Security Code
+                    </label>
+                    <input
+                      id="agent-code"
+                      inputMode="numeric"
+                      autoComplete="one-time-code"
+                      autoFocus
+                      maxLength={6}
+                      required
+                      value={code}
+                      onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+                      placeholder="••••••"
+                      className="w-full bg-transparent text-center font-mono text-2xl tracking-[.4em] text-[#1C1917] outline-none"
+                    />
+                  </div>
+
                   <button
                     type="submit"
                     disabled={busy || code.length < 6}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#141413] py-3 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#262624] disabled:opacity-50"
+                    className="w-full h-14 rounded-md bg-[#141413] hover:bg-[#D97757] text-white font-medium text-base shadow-sm transition-colors flex items-center justify-center cursor-pointer disabled:opacity-50"
                   >
                     {busy ? "Verifying..." : "Verify & Enter Portal"}
                   </button>
-                </div>
 
-                <div className="flex items-center justify-between text-xs pt-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setStep("password");
-                      setCode("");
-                      setErr(null);
-                    }}
-                    className="text-[#78716C] hover:text-[#1C1917] hover:underline"
-                  >
-                    ← Back to password
-                  </button>
-                  <button
-                    type="button"
-                    disabled={busy}
-                    onClick={async () => {
-                      setBusy(true);
-                      setErr(null);
-                      try {
-                        const r = await resendCode({ data: { challenge } });
-                        if (r.ok) {
-                          setChallenge(r.challenge);
-                          setNote(`New verification code delivered to ${r.maskedEmail}.`);
-                        } else {
-                          setErr(cleanAuthErrorMessage(r.error, "Failed to resend code. Please try signing in again."));
+                  <div className="flex items-center justify-between text-xs pt-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setStep("password");
+                        setCode("");
+                        setErr(null);
+                      }}
+                      className="text-[#78716C] hover:text-[#1C1917] hover:underline"
+                    >
+                      ← Back to password
+                    </button>
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={async () => {
+                        setBusy(true);
+                        setErr(null);
+                        try {
+                          const r = await resendCode({ data: { challenge } });
+                          if (r.ok) {
+                            setChallenge(r.challenge);
+                            setNote(`New verification code delivered to ${r.maskedEmail}.`);
+                          } else {
+                            setErr(cleanAuthErrorMessage(r.error, "Failed to resend code. Please try signing in again."));
+                          }
+                        } catch (e2) {
+                          setErr(cleanAuthErrorMessage(e2, "Failed to resend code. Please try signing in again."));
+                        } finally {
+                          setBusy(false);
                         }
-                      } catch (e2) {
-                        setErr(cleanAuthErrorMessage(e2, "Failed to resend code. Please try signing in again."));
-                      } finally {
-                        setBusy(false);
-                      }
-                    }}
-                    className="font-bold text-[#D97757] hover:underline disabled:opacity-50"
-                  >
-                    Resend code
-                  </button>
-                </div>
-              </form>
+                      }}
+                      className="font-semibold text-[#D97757] hover:underline disabled:opacity-50"
+                    >
+                      Resend code
+                    </button>
+                  </div>
+                </form>
+              </div>
             )}
 
-            {/* Community & Support Section */}
-            <div className="relative my-6">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-[#E7E5E4]"></div>
-              </div>
-              <div className="relative flex justify-center text-xs">
-                <span className="bg-white px-3 text-[#78716C]">Community & Support</span>
-              </div>
-            </div>
-
-            <div className="space-y-2.5">
-              {/* WhatsApp Community Join Card */}
+            {/* Quick WhatsApp Support Row */}
+            <div className="mt-8 pt-6 border-t border-[#E7E5E4] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#78716C]">
               <a
                 href={WA_COMMUNITY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 transition hover:border-emerald-400 hover:bg-emerald-50"
+                className="inline-flex items-center gap-2 text-emerald-700 hover:text-emerald-800 font-medium"
               >
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-xs">
-                    <Users className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-bold text-[#1C1917]">Join WhatsApp Community</p>
-                    <p className="text-[11px] text-[#78716C]">Real-time group fare broadcasts & seat alerts</p>
-                  </div>
-                </div>
-                <ArrowRight className="h-4 w-4 text-emerald-700 transition-transform group-hover:translate-x-1" />
+                <Users className="h-4 w-4" />
+                <span>Join B2B WhatsApp Community</span>
               </a>
 
-              {/* Priority Help Desk */}
               <a
                 href={WA_SUPPORT_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex items-center justify-between rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] p-3 transition hover:border-[#D97757] hover:bg-white"
+                className="inline-flex items-center gap-1.5 hover:text-[#D97757] font-medium"
               >
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#141413] text-white shadow-xs">
-                    <MessageCircle className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-bold text-[#1C1917]">Chat with Partner Support</p>
-                    <p className="text-[11px] text-[#78716C]">WhatsApp Priority Desk (+92 305 6622988)</p>
-                  </div>
-                </div>
-                <ArrowRight className="h-4 w-4 text-[#78716C] transition-transform group-hover:translate-x-1 group-hover:text-[#D97757]" />
+                <MessageCircle className="h-4 w-4 text-[#D97757]" />
+                <span>Helpline: {HOTLINE_PHONE}</span>
               </a>
             </div>
 
           </div>
         </div>
-      </main>
 
-      {/* Clean Minimal Footer */}
-      <footer className="w-full border-t border-[#E7E5E4] bg-white py-4 text-center text-xs text-[#78716C]">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <div className="flex items-center gap-3">
-            <Link to="/" className="hover:text-[#D97757] transition-colors font-medium">Home</Link>
-            <span>·</span>
-            <a href={WA_COMMUNITY_URL} target="_blank" rel="noopener noreferrer" className="hover:text-emerald-700 transition-colors font-medium">WhatsApp Community</a>
+        {/* Forgot Password Modal — subsesastatickets.com style */}
+        {showForgotModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
+            <div className="bg-white rounded-lg shadow-2xl max-w-md w-full overflow-hidden border border-[#E7E5E4]">
+              {/* Modal Header */}
+              <div className="flex items-center justify-between px-6 py-5 border-b border-[#E7E5E4]">
+                <h3 className="text-lg font-semibold text-[#1C1917]">
+                  Write your email address.
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setShowForgotModal(false)}
+                  className="text-[#78716C] hover:text-[#1C1917] p-1 rounded-md transition-colors"
+                  aria-label="Close"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              {/* Modal Body */}
+              <form onSubmit={sendPasswordReset} className="p-6 space-y-5">
+                <div className="relative flex flex-col justify-center rounded-md border border-[#E7E5E4] bg-white transition-all focus-within:border-[#D97757] focus-within:ring-2 focus-within:ring-[#D97757]/20 min-h-[66px] px-4 pt-4 pb-1">
+                  <label
+                    htmlFor="reset-email"
+                    className={`absolute left-4 transition-all duration-200 pointer-events-none select-none ${
+                      resetEmail || resetEmailFocused
+                        ? "top-2 text-[11px] font-medium text-[#78716C]"
+                        : "top-1/2 -translate-y-1/2 text-sm text-[#78716C]"
+                    }`}
+                  >
+                    Email
+                  </label>
+                  <input
+                    id="reset-email"
+                    type="email"
+                    required
+                    value={resetEmail}
+                    onFocus={() => setResetEmailFocused(true)}
+                    onBlur={() => setResetEmailFocused(false)}
+                    onChange={(e) => setResetEmail(e.target.value)}
+                    className="w-full bg-transparent text-sm text-[#1C1917] font-normal outline-none pt-2"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={busy}
+                  className="w-full h-14 rounded-md bg-[#D97757] hover:bg-[#c66748] text-white font-medium text-base shadow-sm transition-colors flex items-center justify-center cursor-pointer disabled:opacity-60"
+                >
+                  {busy ? "Sending..." : "Send Me Password"}
+                </button>
+              </form>
+            </div>
           </div>
-          <p>© {new Date().getFullYear()} Rohi International Travels. All rights reserved.</p>
+        )}
+      </section>
+
+      {/* Footer — subsesastatickets.com style with Rohi Warm Clay branding */}
+      <footer className="w-full bg-[#141413] text-[#FAF9F5] pt-12 pb-8 border-t border-[#262624]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-[#262624]">
+            {/* Col 1: Brand Info */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D97757] text-white shadow-sm">
+                  <Plane className="h-5 w-5 -rotate-12" />
+                </span>
+                <span className="font-serif text-xl font-bold text-white">
+                  Rohi <span className="text-[#D97757]">Travels</span>
+                </span>
+              </div>
+              <p className="text-xs text-[#A8A29E] leading-relaxed">
+                Authorized consolidated B2B travel distributor. Exclusive airline group allocations, Umrah packages, and real-time confirmations.
+              </p>
+            </div>
+
+            {/* Col 2: Company */}
+            <div>
+              <h4 className="text-sm font-semibold text-white mb-4">Company</h4>
+              <ul className="space-y-2.5 text-xs text-[#A8A29E]">
+                <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
+                <li><Link to="/agent/login" className="hover:text-white transition-colors text-white font-medium">Sign In</Link></li>
+                {!psfData?.registrationHidden ? (
+                  <li><Link to="/agent/register" className="hover:text-white transition-colors">Register Agency</Link></li>
+                ) : null}
+                <li><Link to="/contact-us" className="hover:text-white transition-colors">Contact Us</Link></li>
+              </ul>
+            </div>
+
+            {/* Col 3: Services */}
+            <div>
+              <h4 className="text-sm font-semibold text-white mb-4">Services</h4>
+              <ul className="space-y-2.5 text-xs text-[#A8A29E]">
+                <li><Link to="/#services" className="hover:text-white transition-colors">Umrah & Hajj Groups</Link></li>
+                <li><Link to="/agent/fares" className="hover:text-white transition-colors">Gulf & Middle East Groups</Link></li>
+                <li><Link to="/agent/fares" className="hover:text-white transition-colors">Domestic Group Fares</Link></li>
+                <li><Link to="/contact-us" className="hover:text-white transition-colors">Visit Visas & Hotel Stays</Link></li>
+              </ul>
+            </div>
+
+            {/* Col 4: Community & Desk */}
+            <div>
+              <h4 className="text-sm font-semibold text-white mb-4">Support & Community</h4>
+              <div className="space-y-3 text-xs text-[#A8A29E]">
+                <p>Helpline: <a href={HOTLINE_TEL} className="text-white hover:text-[#D97757] font-semibold">{HOTLINE_PHONE}</a></p>
+                <a
+                  href={WA_COMMUNITY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-emerald-900/60 border border-emerald-700/60 text-emerald-200 hover:bg-emerald-800 text-xs font-medium transition-colors"
+                >
+                  <Users className="h-3.5 w-3.5 text-emerald-400" />
+                  <span>Join WhatsApp Community</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Copyright */}
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#78716C]">
+            <p>© {new Date().getFullYear()} Rohi International Travels. All rights reserved.</p>
+            <p className="text-[11px]">B2B Agent Portal · Authorized Partner Network</p>
+          </div>
         </div>
       </footer>
     </div>
