@@ -60,10 +60,14 @@ function AgentLayout() {
         supabase.from("agents").select("*").eq("user_id", uid).maybeSingle(),
         supabase.from("user_roles").select("role").eq("user_id", uid).eq("role", "admin"),
       ]);
-      readErrors.push(agentErr?.message, rolesErr?.message);
+      // The admin-role lookup is only a convenience flag for the portal. If the
+      // database refuses it (e.g. missing table grant), treat the user as a
+      // regular agent instead of blocking their own records.
+      readErrors.push(agentErr?.message);
+      if (rolesErr) console.warn("Admin role lookup skipped:", rolesErr.message);
       
       let finalAgent = a as AgentRow | null;
-      let finalIsAdmin = (roles ?? []).length > 0;
+      let finalIsAdmin = !rolesErr && (roles ?? []).length > 0;
 
       // Email fallback for agent record
       if (!finalAgent && userEmail) {
