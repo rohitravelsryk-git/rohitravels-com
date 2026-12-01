@@ -119,6 +119,29 @@ function LoginPage() {
         return;
       }
 
+      if ("session" in res) {
+        if (!res.session?.access_token || !res.session?.refresh_token) {
+          setErr("A secure login session could not be created. Please try again.");
+          return;
+        }
+        const { data: sessionData, error: sessionError } = await supabase.auth.setSession({
+          access_token: res.session.access_token,
+          refresh_token: res.session.refresh_token,
+        });
+        if (sessionError || !sessionData.user) {
+          setErr(cleanAuthErrorMessage(sessionError, "Unable to establish your login session. Please try again."));
+          return;
+        }
+        try {
+          await syncProfile({ data: { email: trimmedEmail, userId: sessionData.user.id } });
+        } catch (profileErr) {
+          console.warn("syncProfile failed, continuing:", profileErr);
+        }
+        await router.invalidate();
+        navigate({ to: "/agent/fares" });
+        return;
+      }
+
       setChallenge(res.challenge);
       setMaskedEmail(res.maskedEmail);
       setStep("code");
