@@ -987,10 +987,10 @@ function PaxRow({
       <td className="p-1">
         <div className="flex flex-wrap gap-1">
           {attachments.length === 0 && <span className="text-[10px] text-muted-foreground italic">No files</span>}
-          {attachments.map((a, i) => (
-            <a 
-              key={i} 
-              href={a.url || `https://jqanltwhgdmckrlltdnh.supabase.co/storage/v1/object/public/booking-attachments/${a.path}`}
+          {attachments.map((a, i) => a.url ? (
+            <a
+              key={i}
+              href={a.url}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 rounded bg-navy/10 px-1.5 py-0.5 text-[10px] font-bold text-navy hover:bg-navy/20"
@@ -999,6 +999,15 @@ function PaxRow({
               <Paperclip className="h-2.5 w-2.5" />
               File {i + 1}
             </a>
+          ) : (
+            <span
+              key={i}
+              className="inline-flex items-center gap-1 rounded bg-muted px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground"
+              title="Private file link unavailable; refresh the admin panel"
+            >
+              <Paperclip className="h-2.5 w-2.5" />
+              File {i + 1}
+            </span>
           ))}
         </div>
       </td>
