@@ -533,7 +533,7 @@ function fixFlightDetailYear(details: string): string {
   }).join("\n");
 }
 
-function FlightDetailsBlock({ isReturn, details }: { isReturn: boolean; details: string; dense?: boolean }) {
+function FlightDetailsBlock({ isReturn, details, dense = false }: { isReturn: boolean; details: string; dense?: boolean }) {
   const cls = dense
     ? "font-sans tabular-nums text-[11px] font-bold leading-tight uppercase whitespace-pre"
     : "font-sans tabular-nums text-[12.5px] font-bold leading-relaxed uppercase whitespace-pre-line";
