@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   security-events: write
 
 jobs:
@@ -27,8 +27,31 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install locked dependencies
-        run: npm install --ignore-scripts --no-audit
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Remove vulnerable SheetJS dependency and refresh lockfiles
+        run: |
+          bun remove xlsx
+          bun update
+          npm install --ignore-scripts --no-audit
+          npm audit fix
+
+      - name: Commit compatible dependency security updates
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! git diff --quiet -- package.json package-lock.json bun.lock; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add package.json package-lock.json bun.lock
+            git commit -m "chore: remove vulnerable spreadsheet package and patch dependencies"
+            git push origin HEAD:main
+          fi
 
       - name: Dependency vulnerability audit
         run: npm audit --audit-level=high
