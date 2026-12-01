@@ -192,15 +192,15 @@ function FaresPage() {
   return (
     <div className="p-3 md:p-5 relative pb-32 animate-premium-fade">
 
-      <div className="mb-5 rounded-2xl border border-gray-200 bg-white/80 p-4 shadow-sm ring-1 ring-black/[0.02] backdrop-blur-sm transition-shadow hover:shadow-md md:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-navy text-gold">
+      <div className="mb-3 rounded-xl border border-gray-200 bg-white/90 p-3 shadow-sm backdrop-blur-sm sm:mb-4 sm:p-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-navy text-gold">
               <PlaneTakeoff className="h-4.5 w-4.5" />
             </span>
             <div>
-              <h1 className="font-sans text-xl font-bold leading-tight text-navy md:text-2xl">Group Fares</h1>
-              <p className="text-[11.5px] text-gray-500">Live inventory across all sectors — pick a fare and book instantly</p>
+              <h1 className="font-sans text-lg font-bold leading-tight text-navy sm:text-xl">Group Fares</h1>
+              <p className="text-[10px] leading-snug text-gray-500 sm:text-[11px]">Live fares · Choose a sector to book</p>
             </div>
           </div>
 
@@ -211,7 +211,7 @@ function FaresPage() {
                 value={filter}
                 onChange={(e) => setFilter(e.target.value)}
                 placeholder="Filter by airline, city, flight #…"
-                className="w-56 rounded-full border border-gray-300 bg-white py-2 pl-8 pr-3 text-[12.5px] shadow-sm outline-none transition focus:border-navy focus:ring-2 focus:ring-navy/10 sm:w-64"
+                className="w-full rounded-lg border border-gray-300 bg-white py-2 pl-8 pr-3 text-xs shadow-sm outline-none transition focus:border-navy focus:ring-2 focus:ring-navy/10 sm:w-56 sm:rounded-full"
               />
             </div>
 
@@ -226,7 +226,7 @@ function FaresPage() {
               {showSector ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />} Sector
             </button>
 
-            <div className="inline-flex items-center rounded-full border border-gray-300 bg-white p-0.5 shadow-sm">
+            <div className="col-span-2 inline-flex w-full items-center justify-center rounded-lg border border-gray-300 bg-white p-0.5 shadow-sm sm:col-span-1 sm:w-auto sm:rounded-full">
               <button
                 type="button"
                 onClick={() => setViewMode("row")}
@@ -249,10 +249,10 @@ function FaresPage() {
           </div>
         </div>
 
-        <div className="mt-4 flex flex-col gap-2.5 border-t border-gray-100 pt-3.5">
+        <div className="mt-3 grid gap-2 border-t border-gray-100 pt-3 sm:grid-cols-2 sm:gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <FilterPill active={origin === "ALL"} onClick={() => { setOrigin("ALL"); setDestination("ALL"); }}>
-              ALL ORIGINS
+              تمام روانگیاں
             </FilterPill>
             {origins.map((o) => (
               <FilterPill key={o} active={origin === o} onClick={() => { setOrigin(o); setDestination("ALL"); }}>
@@ -263,7 +263,7 @@ function FaresPage() {
 
           <div className="flex flex-wrap items-center gap-2">
             <FilterPill active={destination === "ALL"} onClick={() => setDestination("ALL")} variant="dest">
-              ALL DESTINATIONS
+              تمام منزلیں
             </FilterPill>
             {destinations.map((d) => (
               <FilterPill key={d} active={destination === d} onClick={() => setDestination(d)} variant="dest">
@@ -279,13 +279,13 @@ function FaresPage() {
       ) : grouped.length === 0 ? (
         <p className="text-gray-500">No fares match your filter.</p>
       ) : (
-        <div className="space-y-8">
+        <div className="space-y-4 sm:space-y-6">
           {grouped.map(([sector, rows]) => (
-            <section key={sector} className="animate-premium-fade rounded-xl border border-border bg-card p-3 shadow-sm">
-              <div className="mb-3 flex items-center justify-center gap-3">
+            <section key={sector} className="animate-premium-fade rounded-lg border border-border bg-card p-2 shadow-sm sm:rounded-xl sm:p-3">
+              <div className="mb-2 flex items-center justify-center gap-2">
                 <span className="h-px w-16 bg-gradient-to-r from-transparent to-gold/70" />
-                <h2 className="font-sans text-2xl md:text-3xl font-bold tracking-[0.28em] text-navy">{sector}</h2>
-                <span className="text-2xl text-gold">✈</span>
+                <h2 className="font-sans text-lg font-bold tracking-[0.16em] text-navy sm:text-xl sm:tracking-[0.22em]">{sector}</h2>
+                <span className="text-base text-gold">✈</span>
                 <span className="h-px w-16 bg-gradient-to-l from-transparent to-gold/70" />
               </div>
 
