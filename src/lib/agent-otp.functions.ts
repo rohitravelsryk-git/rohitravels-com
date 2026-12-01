@@ -102,8 +102,19 @@ export const requestAgentLoginCode = createServerFn({ method: "POST" })
       };
     }
 
-    // Every agent login requires an emailed one-time code. The profile's
-    // mfa_enabled flag is retained for compatibility, but cannot disable MFA.
+    // Login email verification follows each agency's saved MFA preference.
+    // Master/admin accounts without an agent row remain protected by OTP.
+    const loginMfaEnabled = agent ? agent.mfa_enabled !== false : true;
+    if (!loginMfaEnabled) {
+      return {
+        ok: true as const,
+        session: {
+          access_token: signIn.session?.access_token ?? "",
+          refresh_token: signIn.session?.refresh_token ?? "",
+        },
+      };
+    }
+
     const { createLoginOtp } = await import("./login-otp.server");
     const otp = await createLoginOtp({
       purpose: "agent",
@@ -251,3 +262,39 @@ export const revokeAgentMfaSession = createServerFn({ method: "POST" }).handler(
     return { ok: false as const };
   }
 });
+
+
+// Agent-controlled preference for email verification at sign-in.
+// The caller is authenticated by the Supabase bearer token; service-role writes
+// keep the protected mfa_enabled column out of direct browser updates.
+export const setAgentLoginMfa = createServerFn({ method: "POST" })
+  .validator((d: { enabled: boolean }) =>
+    z.object({ enabled: z.boolean() }).parse(d),
+  )
+  .handler(async ({ data }) => {
+    const { getRequest } = await import("@tanstack/react-start/server");
+    const token = getRequest()?.headers.get("authorization")?.replace(/^Bearer\\s+/i, "").trim();
+    if (!token) return { ok: false as const, error: "Please sign in again." };
+
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: authData, error: authError } = await supabaseAdmin.auth.getUser(token);
+    if (authError || !authData.user) {
+      return { ok: false as const, error: "Please sign in again." };
+    }
+
+    const { data: agent, error: agentError } = await supabaseAdmin
+      .from("agents")
+      .select("user_id")
+      .eq("user_id", authData.user.id)
+      .maybeSingle();
+    if (agentError || !agent) {
+      return { ok: false as const, error: "Agent profile not found." };
+    }
+
+    const { error } = await supabaseAdmin
+      .from("agents")
+      .update({ mfa_enabled: data.enabled })
+      .eq("user_id", authData.user.id);
+    if (error) return { ok: false as const, error: "Could not update login verification preference." };
+    return { ok: true as const, enabled: data.enabled };
+  });
