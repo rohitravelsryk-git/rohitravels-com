@@ -37,7 +37,6 @@ const GROUPS = [
 
 export function AgentTopBar({
   agencyName,
-  contactPerson,
   onToggleSidebar,
   onSignOut,
 }: {
