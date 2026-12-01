@@ -662,7 +662,7 @@ function LoginPage() {
             <div>
               <h4 className="text-sm font-semibold text-white mb-4">Services</h4>
               <ul className="space-y-2.5 text-xs text-[#A8A29E]">
-                <li><Link to="/#services" className="hover:text-white transition-colors">Umrah & Hajj Groups</Link></li>
+                <li><a href="/#services" className="hover:text-white transition-colors">Umrah & Hajj Groups</a></li>
                 <li><Link to="/agent/fares" className="hover:text-white transition-colors">Gulf & Middle East Groups</Link></li>
                 <li><Link to="/agent/fares" className="hover:text-white transition-colors">Domestic Group Fares</Link></li>
                 <li><Link to="/contact-us" className="hover:text-white transition-colors">Visit Visas & Hotel Stays</Link></li>
