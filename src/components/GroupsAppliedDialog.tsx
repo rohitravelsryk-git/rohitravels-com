@@ -218,11 +218,15 @@ export function GroupsAppliedPanel({ prefills = [] }: { prefills?: (AppliedPrefi
   }
 
   async function exportXlsx() {
-    const XLSX = await import("xlsx");
-    const aoa = [HEAD.slice(0, -1), ...bodyRows()];
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), "Groups Applied");
-    const out = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+    const ExcelJS = (await import("exceljs")).default;
+    const workbook = new ExcelJS.Workbook();
+    const sheet = workbook.addWorksheet("Groups Applied");
+    const rows = [HEAD.slice(0, -1), ...bodyRows()];
+    sheet.addRows(rows);
+    sheet.columns = (rows[0] ?? []).map((header, index) => ({
+      width: index === 0 ? 12 : 20,
+    }));
+    const out = await workbook.xlsx.writeBuffer();
     const url = URL.createObjectURL(
       new Blob([out], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }),
     );
