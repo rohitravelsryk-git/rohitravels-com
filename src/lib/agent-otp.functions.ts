@@ -164,10 +164,16 @@ export const resendAgentLoginCode = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: row } = await supabaseAdmin
       .from("login_otps")
-      .select("purpose, subject, email")
+      .select("purpose, subject, email, used_at, expires_at")
       .eq("id", data.challenge)
       .maybeSingle();
-    if (!row || row.purpose !== "agent") return { ok: false as const, error: "Please sign in again." };
+    if (
+      !row ||
+      row.purpose !== "agent" ||
+      row.used_at ||
+      !row.expires_at ||
+      new Date(row.expires_at as string).getTime() <= Date.now()
+    ) return { ok: false as const, error: "Please sign in again." };
     const { createLoginOtp } = await import("./login-otp.server");
     const otp = await createLoginOtp({
       purpose: "agent",
