@@ -207,24 +207,23 @@ function LoginPage() {
         }
         return;
       }
-      if ((res as any).tokenHash) {
-        const { error: otpError } = await supabase.auth.verifyOtp({
-          token_hash: (res as any).tokenHash,
-          type: "magiclink",
-        });
-        if (!otpError) {
-          await router.invalidate();
-          navigate({ to: "/agent/fares" });
-          return;
-        }
-      }
-      const { error } = await supabase.auth.signInWithPassword({
-        email: email.trim().toLowerCase(),
-        password,
-      });
-      if (error) {
-        setErr(cleanAuthErrorMessage(error, "Verification successful, but sign-in failed. Please check your password."));
+      if (!res.session?.access_token || !res.session?.refresh_token) {
+        setErr("Your email was verified, but a secure session could not be created. Please sign in again.");
+        setStep("password");
         return;
+      }
+      const { data: sessionData, error: sessionError } = await supabase.auth.setSession({
+        access_token: res.session.access_token,
+        refresh_token: res.session.refresh_token,
+      });
+      if (sessionError || !sessionData.user) {
+        setErr(cleanAuthErrorMessage(sessionError, "Unable to establish your verified session. Please try again."));
+        return;
+      }
+      try {
+        await syncProfile({ data: { email: email.trim().toLowerCase(), userId: sessionData.user.id } });
+      } catch (profileErr) {
+        console.warn("syncProfile failed, continuing:", profileErr);
       }
       await router.invalidate();
       navigate({ to: "/agent/fares" });
