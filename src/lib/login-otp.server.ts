@@ -84,6 +84,15 @@ export async function createLoginOtp(opts: {
   /** Sign-in code (default) or booking confirmation code. */
   kind?: OtpKind;
 }): Promise<{ challenge: string; maskedEmail: string; sent: boolean; error?: string }> {
+  const { consumeRateLimit } = await import("./rate-limit.server");
+  if (!(await consumeRateLimit({
+    scope: `otp-send-${opts.purpose}-${opts.kind ?? "signin"}`,
+    identity: opts.subject,
+    limit: 3,
+    windowSeconds: 15 * 60,
+  }))) {
+    return { challenge: "", maskedEmail: maskEmail(opts.email), sent: false, error: "Too many codes requested. Please wait 15 minutes." };
+  }
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
   const expiresAt = new Date(Date.now() + CODE_TTL_MS).toISOString();
@@ -130,6 +139,15 @@ export async function createLoginOtp(opts: {
 export async function consumeLoginOtp(opts: { challenge: string; code: string; purpose: OtpPurpose }): Promise<
   { ok: true; subject: string; email: string } | { ok: false; error: string }
 > {
+  const { consumeRateLimit } = await import("./rate-limit.server");
+  if (!(await consumeRateLimit({
+    scope: `otp-verify-${opts.purpose}`,
+    identity: opts.challenge,
+    limit: 8,
+    windowSeconds: 15 * 60,
+  }))) {
+    return { ok: false, error: "Too many verification attempts. Please wait and try again." };
+  }
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data: row } = await supabaseAdmin
     .from("login_otps")
