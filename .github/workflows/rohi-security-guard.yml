@@ -27,20 +27,38 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install dependencies
-        run: npm install --no-audit
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit
 
       - name: Dependency vulnerability audit
-        continue-on-error: true
         run: npm audit --audit-level=high
 
       - name: Check for accidental environment files
         shell: bash
         run: |
           set -euo pipefail
-          if find . -type f \( -name '.env' -o -name '.env.local' -o -name '.env.production' \) -not -path './node_modules/*' | grep -q .; then
-            echo '::error::Environment files must never be committed.'
-            find . -type f \( -name '.env' -o -name '.env.local' -o -name '.env.production' \) -not -path './node_modules/*'
+          if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -Ev '(^|/)\.env\.example
+
+      - name: Scan repository for high-risk credential patterns
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git grep -nEI '(BEGIN (RSA|OPENSSH|EC|DSA) PRIVATE KEY|sb_secret_[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|SUPABASE_SERVICE_ROLE_KEY[[:space:]]*=[[:space:]]*[^[:space:]]+|ROHI_SERVICE_ROLE_KEY[[:space:]]*=[[:space:]]*[^[:space:]]+|GOOGLE_SERVICE_ACCOUNT_JSON[[:space:]]*=' -- ':!package-lock.json'; then
+            echo '::error::Potential credential material found in tracked source.'
+            exit 1
+          fi
+
+      - name: Build verification
+        run: npm run build
+
+      - name: Security summary
+        run: |
+          echo 'ROHI security guard passed.'
+          echo 'Database authority: Supabase'
+          echo 'Emergency financial view: Google Sheets'
+          echo 'No Google sheet is treated as a second source of truth.'
+; then
+            echo '::error::Real environment files must never be committed.'
             exit 1
           fi
 
