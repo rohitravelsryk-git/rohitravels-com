@@ -46,12 +46,13 @@ export async function assertAgentMfaSession(userId: string, sessionId: unknown) 
     .select("mfa_enabled")
     .eq("user_id", userId)
     .maybeSingle();
-  if (agentError || !agent) {
+  if (agentError) {
     throw new Error("Agent profile could not be verified.");
   }
-  // When the agent has explicitly disabled login email verification, a valid
-  // Supabase password session is sufficient. Booking-confirmation OTP is separate.
-  if (agent.mfa_enabled === false) return;
+  // When an agency has explicitly disabled login email verification, a valid
+  // Supabase password session is sufficient. Accounts without an agent row
+  // (such as master admins) remain protected by OTP.
+  if (agent?.mfa_enabled === false) return;
 
   if (typeof sessionId !== "string" || !sessionId) {
     throw new Error("Email verification is required. Please sign in again.");
