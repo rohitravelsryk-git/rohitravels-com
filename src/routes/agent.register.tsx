@@ -4,7 +4,7 @@ import { useState } from "react";
 import { registerAgent } from "@/lib/agent-auth.functions";
 
 export const Route = createFileRoute("/agent/register")({
-  ssr: false,
+  // Keep this page server-rendered so link-preview crawlers receive its metadata in the initial HTML.
   head: () => ({
     meta: [
       { title: "ROHI INTERNATIONAL TRAVELS | Agent Registration" },
