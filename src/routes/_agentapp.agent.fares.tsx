@@ -204,8 +204,8 @@ function FaresPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative">
+          <div className="grid w-full grid-cols-2 items-center gap-1.5 sm:flex sm:w-auto sm:flex-wrap sm:gap-2">
+            <div className="relative col-span-2 sm:col-span-1">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400" />
               <input
                 value={filter}
@@ -223,7 +223,7 @@ function FaresPage() {
                 showSector ? "border-navy/25 bg-navy/[0.06] text-navy" : "border-gray-300 bg-white text-gray-400 hover:text-gray-600"
               }`}
             >
-              {showSector ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />} Sector
+              {showSector ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />} <span className="font-urdu" dir="rtl">سیکٹر</span>
             </button>
 
             <div className="col-span-2 inline-flex w-full items-center justify-center rounded-lg border border-gray-300 bg-white p-0.5 shadow-sm sm:col-span-1 sm:w-auto sm:rounded-full">
@@ -250,7 +250,9 @@ function FaresPage() {
         </div>
 
         <div className="mt-3 grid gap-2 border-t border-gray-100 pt-3 sm:grid-cols-2 sm:gap-3">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="min-w-0">
+            <div className="mb-1 text-[9px] font-bold text-gray-400" dir="rtl">روانگی</div>
+            <div className="flex gap-1.5 overflow-x-auto pb-1">
             <FilterPill active={origin === "ALL"} onClick={() => { setOrigin("ALL"); setDestination("ALL"); }}>
               تمام روانگیاں
             </FilterPill>
@@ -259,9 +261,12 @@ function FaresPage() {
                 {o}
               </FilterPill>
             ))}
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="min-w-0">
+            <div className="mb-1 text-[9px] font-bold text-gray-400" dir="rtl">منزل</div>
+            <div className="flex gap-1.5 overflow-x-auto pb-1">
             <FilterPill active={destination === "ALL"} onClick={() => setDestination("ALL")} variant="dest">
               تمام منزلیں
             </FilterPill>
@@ -270,6 +275,7 @@ function FaresPage() {
                 {d}
               </FilterPill>
             ))}
+            </div>
           </div>
         </div>
       </div>
