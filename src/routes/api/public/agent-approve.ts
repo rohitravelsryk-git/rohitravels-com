@@ -35,6 +35,7 @@ export const Route = createFileRoute("/api/public/agent-approve")({
           .from("agents")
           .update({ status: verified.status })
           .eq("user_id", verified.userId)
+          .eq("status", "pending")
           .select("agency_name, contact_person, email, status")
           .maybeSingle();
 
