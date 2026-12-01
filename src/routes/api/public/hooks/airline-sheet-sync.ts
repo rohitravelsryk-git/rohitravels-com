@@ -25,7 +25,9 @@ const MAX_CATCH_UP_LOOPS = 3;
 
 async function handle(request: Request) {
   const url = new URL(request.url);
-  const provided = request.headers.get("x-sync-token") ?? url.searchParams.get("token") ?? "";
+  // Secrets in query strings leak into access logs, browser history and referrers.
+  // Accept the shared secret only in a dedicated header and compare in constant time.
+  const provided = request.headers.get("x-sync-token") ?? "";
   const expected = typeof process !== "undefined" ? process.env.AIRLINE_SYNC_HOOK_TOKEN : undefined;
 
   if (!expected) {
@@ -38,7 +40,10 @@ async function handle(request: Request) {
       { status: 503 },
     );
   }
-  if (!provided || provided !== expected) {
+  const { createHash, timingSafeEqual } = await import("node:crypto");
+  const providedDigest = createHash("sha256").update(provided).digest();
+  const expectedDigest = createHash("sha256").update(expected).digest();
+  if (!provided || !timingSafeEqual(providedDigest, expectedDigest)) {
     return Response.json({ ok: false, error: "Invalid sync token" }, { status: 401 });
   }
 
