@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { useServerFn } from "@tanstack/react-start";
+import { listAgentsAdmin, setAgentStatusAdmin } from "@/lib/agent-admin.functions";
 
 export const Route = createFileRoute("/_agentapp/agent/admin")({
   ssr: false,
@@ -21,23 +22,34 @@ type Agent = {
 };
 
 function AdminAgents() {
+  const listAgents = useServerFn(listAgentsAdmin);
+  const updateAgentStatus = useServerFn(setAgentStatusAdmin);
   const [rows, setRows] = useState<Agent[]>([]);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState<string | null>(null);
 
   async function load() {
     setLoading(true);
-    const { data, error } = await supabase.from("agents").select("*").order("created_at", { ascending: false });
-    if (error) setErr(error.message); else setRows((data ?? []) as Agent[]);
-    setLoading(false);
+    try {
+      const data = await listAgents();
+      setRows((data ?? []) as Agent[]);
+      setErr(null);
+    } catch (error) {
+      setErr(error instanceof Error ? error.message : "Could not load agents.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   useEffect(() => { load(); }, []);
 
   async function setStatus(user_id: string, status: Agent["status"]) {
-    const { error } = await supabase.from("agents").update({ status }).eq("user_id", user_id);
-    if (error) return alert(error.message);
-    load();
+    try {
+      await updateAgentStatus({ data: { user_id, status } });
+      await load();
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Could not update agent status.");
+    }
   }
 
   return (
