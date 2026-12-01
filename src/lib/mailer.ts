@@ -14,6 +14,16 @@ const FROM_NAME = "Rohi International Travels";
 
 export type MailResult = { sent: boolean; error?: string };
 
+function isEmailAPIError(error: unknown): error is Error & { code?: string } {
+  return error instanceof Error && (
+    error.name === "EmailAPIError" || error.constructor.name === "EmailAPIError"
+  );
+}
+
+function isRecipientSuppressed(error: unknown): boolean {
+  return isEmailAPIError(error) && error.code === "recipient_suppressed";
+}
+
 export async function sendAppMail(opts: {
   to: string;
   subject: string;
@@ -43,7 +53,7 @@ export async function sendAppMail(opts: {
   const plainText = opts.text ?? html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
   try {
-    const { sendLovableEmail, EmailAPIError } = await import("@lovable.dev/email-js");
+    const { sendLovableEmail } = await import("@lovable.dev/email-js");
     const send = (domain: string, key: string) =>
       sendLovableEmail(
         {
@@ -65,23 +75,23 @@ export async function sendAppMail(opts: {
       return { sent: true };
     } catch (first) {
       // Suppression is recipient-level; changing the sender domain cannot clear it.
-      if (first instanceof EmailAPIError && first.code === "recipient_suppressed") {
+      if (isRecipientSuppressed(first)) {
         return {
           sent: false,
           error: "This email address is blocked by the email provider. Please contact Rohi support to have the recipient suppression reviewed.",
         };
       }
-      if (!(first instanceof EmailAPIError)) throw first;
+      if (!isEmailAPIError(first)) throw first;
       await send(SENDER_DOMAIN, `${idempotencyKey}-verified`);
       return { sent: true };
     }
-  } catch (e) {
-    if (e instanceof EmailAPIError && e.code === "recipient_suppressed") {
+  } catch (error) {
+    if (isRecipientSuppressed(error)) {
       return {
         sent: false,
         error: "This email address is blocked by the email provider. Please contact Rohi support to have the recipient suppression reviewed.",
       };
     }
-    return { sent: false, error: e instanceof Error ? e.message : String(e) };
+    return { sent: false, error: error instanceof Error ? error.message : String(error) };
   }
 }
