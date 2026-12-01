@@ -6,7 +6,8 @@ import {
   setAgentStatusAdmin, 
   updateAgentAdmin, 
   deleteAgentAdmin, 
-  createAgentAdmin, 
+  createAgentAdmin,
+  setAgentPasswordAdmin, 
   type AgentRow, 
   setRegistrationVisibility, 
   getRegistrationVisibility 
@@ -17,7 +18,7 @@ import { AdminNotifications } from "@/components/AdminNotifications";
 import { AdminHeaderExtras } from "@/components/AdminHeaderExtras";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Home, Users, LogOut, Plus, Trash2, X, Check, AlertCircle } from "lucide-react";
+import { Home, Users, LogOut, Plus, Trash2, X, Check, AlertCircle, KeyRound } from "lucide-react";
 import { validateAdminOpen } from "@/lib/admin-deeplink";
 import { formatDateShort } from "@/lib/date-format";
 import { SimplePager, paginate } from "@/components/ui/simple-pager";
@@ -66,6 +67,7 @@ function AgentsInner() {
   const getVisibility = useServerFn(getRegistrationVisibility);
   const deleteAgent = useServerFn(deleteAgentAdmin);
   const createAgent = useServerFn(createAgentAdmin);
+  const setAgentPassword = useServerFn(setAgentPasswordAdmin);
 
   const q = useQuery({
     queryKey: ["admin-agents"],
@@ -89,11 +91,25 @@ function AgentsInner() {
   const updateAgent = useServerFn(updateAgentAdmin);
   const [editId, setEditId] = useState<string | null>(null);
   const [draft, setDraft] = useState<Record<string, any>>({});
+  const [passwordAgent, setPasswordAgent] = useState<AgentRow | null>(null);
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   
   const saveMut = useMutation({
     mutationFn: (v: any) => updateAgent({ data: v }),
     onSuccess: () => { setEditId(null); qc.invalidateQueries({ queryKey: ["admin-agents"] }); },
     onError: (e: any) => alert(e?.message ?? "Update failed"),
+  });
+
+  const passwordMut = useMutation({
+    mutationFn: (v: { user_id: string; password: string }) => setAgentPassword({ data: v }),
+    onSuccess: () => {
+      setPasswordAgent(null);
+      setNewPassword("");
+      setConfirmPassword("");
+      alert("Agent password changed successfully. Share the new password with the agent securely.");
+    },
+    onError: (e: any) => alert(e?.message ?? "Password change failed"),
   });
 
   const deleteMut = useMutation({
@@ -187,6 +203,49 @@ function AgentsInner() {
               <p className="mt-2 text-[10px] uppercase font-black opacity-70">Share these details with the agent for their first login.</p>
             </div>
             <button onClick={() => setCreatedAgent(null)} className="text-success hover:text-success-strong">✕</button>
+          </div>
+        )}
+
+        {passwordAgent && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="agent-password-title">
+            <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-2xl">
+              <div className="mb-4 flex items-start justify-between gap-3">
+                <div>
+                  <h2 id="agent-password-title" className="text-lg font-bold text-navy">Change B2B Agent Password</h2>
+                  <p className="mt-1 text-sm text-muted-foreground">{passwordAgent.agency_name} · {passwordAgent.email}</p>
+                </div>
+                <button type="button" onClick={() => setPasswordAgent(null)} className="rounded p-1 text-muted-foreground hover:bg-secondary" aria-label="Close">
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+              <p className="mb-4 rounded-lg border border-amber-500/30 bg-amber-50 p-3 text-xs text-amber-900">
+                Set a new password directly from the admin panel. No forgot-password email is required. Share it with the agent through a secure channel.
+              </p>
+              <div className="space-y-3">
+                <div>
+                  <label htmlFor="agent-new-password" className="mb-1 block text-xs font-semibold text-navy">New password (minimum 12 characters)</label>
+                  <input id="agent-new-password" type="password" autoComplete="new-password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-[#141413]" />
+                </div>
+                <div>
+                  <label htmlFor="agent-confirm-password" className="mb-1 block text-xs font-semibold text-navy">Confirm new password</label>
+                  <input id="agent-confirm-password" type="password" autoComplete="new-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-[#141413]" />
+                </div>
+                {confirmPassword.length > 0 && newPassword !== confirmPassword && (
+                  <p className="text-xs font-medium text-error">Passwords do not match.</p>
+                )}
+              </div>
+              <div className="mt-6 flex justify-end gap-2">
+                <button type="button" onClick={() => setPasswordAgent(null)} className="rounded-md border border-border px-4 py-2 text-sm font-semibold text-navy hover:bg-secondary">Cancel</button>
+                <button
+                  type="button"
+                  disabled={passwordMut.isPending || newPassword.length < 12 || newPassword !== confirmPassword}
+                  onClick={() => passwordMut.mutate({ user_id: passwordAgent.user_id, password: newPassword })}
+                  className="rounded-md bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy/90 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {passwordMut.isPending ? "Updating..." : "Update Password"}
+                </button>
+              </div>
+            </div>
           </div>
         )}
 
@@ -440,6 +499,14 @@ function AgentsInner() {
                             className="rounded-md border border-navy/25 px-2.5 py-1 text-xs font-semibold text-navy hover:bg-secondary"
                           >✎ Edit</button>
                         )}
+                        <button
+                          type="button"
+                          onClick={() => { setPasswordAgent(a); setNewPassword(""); setConfirmPassword(""); }}
+                          className="inline-flex items-center gap-1 rounded-md border border-amber-500/40 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+                          title="Set a new password without using forgot password"
+                        >
+                          <KeyRound className="h-3 w-3" /> Change Password
+                        </button>
                         <button
                           disabled={deleteMut.isPending}
                           onClick={() => {
