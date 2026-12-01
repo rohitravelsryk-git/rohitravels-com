@@ -76,10 +76,14 @@ function RegisterPage() {
         },
       });
       setBusy(false);
+      if (res.ok !== true) {
+        setErr(res.error ?? "Registration could not be completed. Please try again later.");
+        return;
+      }
       setOk({
-        user_code: res?.user_code ?? "—",
-        agency_name: res?.agency_name ?? form.agency_name,
-        email: res?.email ?? form.email,
+        user_code: res.user_code,
+        agency_name: res.agency_name,
+        email: res.email,
       });
     } catch (e: unknown) {
       setBusy(false);
