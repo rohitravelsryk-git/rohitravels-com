@@ -221,8 +221,12 @@ async function verifyStoredPassword(pw: string, stored: string) {
   return verifyPassword(pw, stored);
 }
 async function hashCode(code: string) {
-  const { createHash } = await import("node:crypto");
-  return createHash("sha256").update(code, "utf8").digest("hex");
+  const { createHmac } = await import("node:crypto");
+  const pepper = typeof process !== "undefined"
+    ? process.env.ROHI_SESSION_SECRET || process.env.SESSION_SECRET
+    : undefined;
+  if (!pepper) throw new Error("ROHI_SESSION_SECRET is not configured");
+  return createHmac("sha256", pepper).update(code.trim(), "utf8").digest("hex");
 }
 
 async function getCreds() {
