@@ -131,7 +131,7 @@ function RegisterPage() {
               </div>
 
               <div className="md:col-span-2">
-                <Field label="Password (min 6 chars)" required type="password" value={form.password} onChange={(v) => upd("password", v)} placeholder="Choose a password" minLength={6} />
+                <Field label="Password (min 12 characters)" required type="password" value={form.password} onChange={(v) => upd("password", v)} placeholder="Use at least 12 characters" minLength={12} maxLength={128} />
               </div>
 
               {err && <p className="md:col-span-2 rounded-md border border-error bg-error-soft px-3 py-2 text-sm font-semibold text-error" role="alert">{err}</p>}
