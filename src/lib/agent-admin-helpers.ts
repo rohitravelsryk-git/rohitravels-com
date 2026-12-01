@@ -10,9 +10,12 @@ function secret() {
   return s;
 }
 
+const APPROVAL_TOKEN_TTL_MS = 24 * 60 * 60 * 1000;
+
 export async function signApprovalToken(userId: string, status: "approved" | "rejected") {
   const { createHmac } = await import("node:crypto");
-  const payload = `${userId}:${status}`;
+  const expiresAt = Date.now() + APPROVAL_TOKEN_TTL_MS;
+  const payload = `${userId}:${status}:${expiresAt}`;
   const sig = createHmac("sha256", secret()).update(payload).digest("hex");
   return `${Buffer.from(payload).toString("base64url")}.${sig}`;
 }
@@ -22,16 +25,19 @@ export async function verifyApprovalToken(token: string): Promise<
   | { ok: false }
 > {
   const { createHmac, timingSafeEqual } = await import("node:crypto");
-  const [b64, sig] = token.split(".");
-  if (!b64 || !sig) return { ok: false };
+  const [b64, sig, extra] = token.split(".");
+  if (!b64 || !sig || extra !== undefined || !/^[a-f0-9]{64}$/i.test(sig)) return { ok: false };
   let payload: string;
   try { payload = Buffer.from(b64, "base64url").toString("utf8"); } catch { return { ok: false }; }
-  const expected = createHmac("sha256", secret()).update(payload).digest("hex");
-  const a = Buffer.from(sig, "hex");
-  const b = Buffer.from(expected, "hex");
-  if (a.length !== b.length || !timingSafeEqual(a, b)) return { ok: false };
-  const [userId, status] = payload.split(":");
-  if (!userId || (status !== "approved" && status !== "rejected")) return { ok: false };
+  const expected = createHmac("sha256", secret()).update(payload).digest();
+  const actual = Buffer.from(sig, "hex");
+  if (actual.length !== expected.length || !timingSafeEqual(actual, expected)) return { ok: false };
+  const [userId, status, expiry, extraPayload] = payload.split(":");
+  if (!userId || (status !== "approved" && status !== "rejected") || !expiry || extraPayload !== undefined) {
+    return { ok: false };
+  }
+  const expiresAt = Number(expiry);
+  if (!Number.isSafeInteger(expiresAt) || expiresAt < Date.now()) return { ok: false };
   return { ok: true, userId, status };
 }
 
@@ -43,7 +49,7 @@ export async function sendMail(to: string, subject: string, html: string) {
 export function agentApprovedEmail(agencyName: string, contactPerson: string, loginUrl: string) {
   return brandedEmailHtml({
     category: "B2B AGENT PORTAL",
-    title: `Welcome aboard, ${contactPerson}!`,
+    title: `Welcome aboard, ${escapeEmailHtml(contactPerson)}!`,
     intro: `Your agency <strong>${escapeEmailHtml(agencyName)}</strong> has been approved. You can now access live group fares, bookings, and agent services.`,
     action: { label: "Sign in to portal", url: loginUrl },
     body: `<p style="color:#78716C;font-size:12px;line-height:19px">Fallback URL: ${escapeEmailHtml(loginUrl)}</p>`,
