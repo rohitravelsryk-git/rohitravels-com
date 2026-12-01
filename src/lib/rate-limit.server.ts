@@ -15,10 +15,11 @@ export async function consumeRateLimit(opts: {
 }): Promise<boolean> {
   const request = getRequest();
   const headers = request?.headers;
+  // Prefer proxy-supplied client IP headers only. Never trust the first
+  // x-forwarded-for entry, which can be supplied by the caller.
   const ip =
     headers?.get("cf-connecting-ip") ??
     headers?.get("x-real-ip") ??
-    headers?.get("x-forwarded-for")?.split(",")[0]?.trim() ??
     "unknown";
   const identity = opts.identity.trim().toLowerCase().slice(0, 320);
   const source = [opts.scope, identity, opts.includeIp === false ? "" : ip].join("|");
