@@ -40,10 +40,22 @@ export async function registerAgentMfaSession(accessToken: string, expectedUserI
 }
 
 export async function assertAgentMfaSession(userId: string, sessionId: unknown) {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data: agent, error: agentError } = await supabaseAdmin
+    .from("agents")
+    .select("mfa_enabled")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (agentError || !agent) {
+    throw new Error("Agent profile could not be verified.");
+  }
+  // When the agent has explicitly disabled login email verification, a valid
+  // Supabase password session is sufficient. Booking-confirmation OTP is separate.
+  if (agent.mfa_enabled === false) return;
+
   if (typeof sessionId !== "string" || !sessionId) {
     throw new Error("Email verification is required. Please sign in again.");
   }
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data, error } = await supabaseAdmin
     .from("agent_mfa_sessions")
     .select("session_id")
