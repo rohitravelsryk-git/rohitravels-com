@@ -49,10 +49,14 @@ export function AdminResetButton({
     setError("");
     try {
       const res = await request({ data: { target } });
+      if (!res.ok) {
+        setError(res.error ?? "Could not send the reset code.");
+        return;
+      }
       setChallenge(res.challenge);
       setMasked(res.maskedEmail);
       setMode("otp");
-      if (!res.sent) setError("Code created but the email could not be delivered. Use the password instead.");
+      if (!res.sent) setError("The email could not be delivered. Please try again later.");
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
