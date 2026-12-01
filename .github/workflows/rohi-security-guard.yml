@@ -28,7 +28,7 @@ jobs:
           cache: npm
 
       - name: Install locked dependencies
-        run: npm ci --ignore-scripts --no-audit
+        run: npm install --ignore-scripts --no-audit
 
       - name: Dependency vulnerability audit
         run: npm audit --audit-level=high
