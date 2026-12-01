@@ -104,8 +104,8 @@ export const listFares = createServerFn({ method: "GET" }).handler(async () => {
     try {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const res = await supabaseAdmin
-        .from("fares")
-        .select("*")
+        .from("public_fares")
+        .select(PUBLIC_FARE_COLUMNS)
         .order("is_featured", { ascending: false })
         .order("sort_order", { ascending: true })
         .order("created_at", { ascending: false });
@@ -184,8 +184,8 @@ export const listFaresAdmin = createServerFn({ method: "GET" })
       try {
         const { supabase } = await import("@/integrations/supabase/client");
         const { data: fares } = await supabase
-          .from("fares")
-          .select("*")
+          .from("public_fares")
+          .select(PUBLIC_FARE_COLUMNS)
           .order("is_featured", { ascending: false })
           .order("sort_order", { ascending: true })
           .order("created_at", { ascending: false });
