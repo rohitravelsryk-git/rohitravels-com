@@ -173,6 +173,17 @@ export async function consumeLoginOtp(opts: { challenge: string; code: string; p
     return { ok: false, error: left > 0 ? `Incorrect code. ${left} attempt${left > 1 ? "s" : ""} left.` : "Too many incorrect codes. Please sign in again." };
   }
 
-  await supabaseAdmin.from("login_otps").update({ used_at: new Date().toISOString() }).eq("id", row.id);
+  const { data: consumed, error: consumeError } = await supabaseAdmin
+    .from("login_otps")
+    .update({ used_at: new Date().toISOString() })
+    .eq("id", row.id)
+    .is("used_at", null)
+    .select("id")
+    .maybeSingle();
+  if (consumeError) {
+    console.error("[security] OTP consume failed:", consumeError.message);
+    return { ok: false, error: "Verification could not be completed. Please try again." };
+  }
+  if (!consumed) return { ok: false, error: "This code was already used. Please sign in again." };
   return { ok: true, subject: row.subject as string, email: row.email as string };
 }
