@@ -336,7 +336,7 @@ export const staffUnlock = createServerFn({ method: "POST" })
       .maybeSingle();
     if (error || !row || !row.active) return { ok: false as const, error: "Invalid staff credentials or account inactive" };
     const staffCheck = await verifyStoredPassword(data.password, row.password_hash ?? "");
-    if (!staffCheck.ok) return { ok: false as const };
+    if (!staffCheck.ok) return { ok: false as const, error: "Invalid staff credentials or account inactive" };
     if (staffCheck.needsRehash) {
       await supabaseAdmin
         .from("staff_users")
