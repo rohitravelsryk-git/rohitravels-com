@@ -40,11 +40,19 @@ async function sendCode(userId: string) {
 
 export const requestBookingOtp = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => sendCode(context.userId));
+  .handler(async ({ context }) => {
+    const { assertAgentMfaSession } = await import("./agent-mfa.server");
+    await assertAgentMfaSession(context.userId, (context.claims as any)?.session_id);
+    return sendCode(context.userId);
+  });
 
 export const resendBookingOtp = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => sendCode(context.userId));
+  .handler(async ({ context }) => {
+    const { assertAgentMfaSession } = await import("./agent-mfa.server");
+    await assertAgentMfaSession(context.userId, (context.claims as any)?.session_id);
+    return sendCode(context.userId);
+  });
 
 export const verifyBookingOtp = createServerFn({ method: "POST" })
   .validator((d: { challenge: string; code: string }) =>
@@ -52,6 +60,8 @@ export const verifyBookingOtp = createServerFn({ method: "POST" })
   )
   .middleware([requireSupabaseAuth])
   .handler(async ({ data, context }) => {
+    const { assertAgentMfaSession } = await import("./agent-mfa.server");
+    await assertAgentMfaSession(context.userId, (context.claims as any)?.session_id);
     const { consumeLoginOtp } = await import("./login-otp.server");
     const res = await consumeLoginOtp({ challenge: data.challenge, code: data.code, purpose: "agent" });
     if (!res.ok) return { ok: false as const, error: res.error };
@@ -86,6 +96,8 @@ export const createVerifiedBooking = createServerFn({ method: "POST" })
   .validator((d: unknown) => bookingInput.parse(d))
   .middleware([requireSupabaseAuth])
   .handler(async ({ data, context }) => {
+    const { assertAgentMfaSession } = await import("./agent-mfa.server");
+    await assertAgentMfaSession(context.userId, (context.claims as any)?.session_id);
     const { verifyBookingGrant } = await import("./booking-grant.server");
     const grant = verifyBookingGrant(data.grant, context.userId);
     if (!grant.ok) return { ok: false as const, error: grant.error };
