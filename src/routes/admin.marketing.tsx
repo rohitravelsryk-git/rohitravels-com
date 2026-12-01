@@ -139,10 +139,8 @@ function freeCopyForFare(
     fareLine,
     f.seats ? "SEATS: " + String(f.seats) : "",
     "",
-    urdu ? "ROHI INTERNATIONAL TRAVELS — WEB & GDS" : "*ROHI INTERNATIONAL TRAVELS*",
+    // No automatic agency/contact footer.
     support,
-    "*" + AGENCY_PHONE + "*",
-    AGENCY_ADDRESS,
   ].filter(Boolean);
 
   const status = lines.join("\n");
@@ -155,10 +153,7 @@ function freeCopyForFare(
     "",
     "Baggage: " + baggage,
     shareFare && f.price_text && !/whatsapp/i.test(f.price_text) ? "Fare: " + formatFareAmount(f.price_text) : "",
-    "",
-    "*ROHI INTERNATIONAL TRAVELS*",
-    "0305 6622988",
-    AGENCY_ADDRESS,
+    // No automatic agency/contact footer.
   ].filter(Boolean).join("\n");
   const community = [
     "💥 *GROUP FARE UPDATE* 💥",
@@ -169,9 +164,7 @@ function freeCopyForFare(
     "",
     "Baggage: " + baggage,
     shareFare && f.price_text && !/whatsapp/i.test(f.price_text) ? "Fare: " + formatFareAmount(f.price_text) : "",
-    "",
-    "Book Now: *0305 6622988*",
-    "Portal: *https://rohitravels.com/agent/register*",
+    // No automatic agency/contact footer or portal link.
   ].filter(Boolean).join("\n");
 
   return {
@@ -188,9 +181,7 @@ function freeCopyForFare(
       "Baggage: " + baggage,
       shareFare ? fareLine : "Do not print any fare amount.",
       f.seats ? "Seats: " + f.seats : "",
-      "Agency: " + AGENCY_NAME,
-      "Phone: " + AGENCY_PHONE,
-      "Office: " + AGENCY_ADDRESS,
+      "Do not add an agency/contact footer, phone number, address, or portal link.",
       "Use a premium navy/gold travel-agency layout and clear readable typography.",
     ].filter(Boolean).join("\n"),
   };
@@ -461,24 +452,10 @@ async function buildFreePoster(f: Fare, shareFare: boolean): Promise<Blob> {
 
   ctx.fillStyle = "#FFFFFF";
   ctx.font = "900 44px Arial,sans-serif";
-  ctx.fillText("WHATSAPP ROHI", margin + 32, ctaY + 112);
+  ctx.fillText("CONTACT YOUR TRAVEL AGENT", margin + 32, ctaY + 112);
   ctx.font = "800 28px Arial,sans-serif";
   ctx.fillStyle = "rgba(255,255,255,.78)";
-  ctx.fillText("Instant booking • Confirmation • Travel assistance", margin + 32, ctaY + 158);
-
-  posterRoundRect(ctx, margin + 32, ctaY + 190, width - margin * 2 - 64, 78, 22);
-  ctx.fillStyle = "#E9C46A";
-  ctx.fill();
-  ctx.fillStyle = "#061A3A";
-  ctx.font = "900 34px Arial,sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText(AGENCY_PHONE, width / 2, ctaY + 240);
-  ctx.textAlign = "left";
-
-  ctx.fillStyle = "rgba(255,255,255,.60)";
-  ctx.font = "700 18px Arial,sans-serif";
-  const address = AGENCY_ADDRESS;
-  ctx.fillText(address, margin + 32, ctaY + 316);
+  ctx.fillText("Booking assistance available", margin + 32, ctaY + 158);
 
   return await new Promise<Blob>((resolve, reject) => {
     canvas.toBlob((blob) => {
@@ -538,12 +515,7 @@ function buildShareText(f: Fare): string {
     lines.push(`Fare: ${fare.toUpperCase()}`);
   }
 
-  lines.push("");
-  lines.push(`*${AGENCY_NAME}*`);
-  lines.push(`Abdul Razzaq`);
-  lines.push(`${AGENCY_PHONE}`);
-  lines.push(`${AGENCY_ADDRESS}`);
-  lines.push(`Portal Link: https://rohitravels.com/agent/register`);
+  // No automatic agency/contact footer or portal link.
 
   return lines.join("\n");
 }
@@ -1070,11 +1042,7 @@ function SavedList() {
       `📢 *${service.title.toUpperCase()}*`,
       "",
       service.description.trim(),
-      "",
-      "*ROHI INTERNATIONAL TRAVELS*",
-      "📲 Book Now / WhatsApp for assistance",
-      AGENCY_PHONE,
-      AGENCY_ADDRESS,
+      // No automatic agency/contact footer.
     ].join(String.fromCharCode(10));
   }
 
@@ -2101,14 +2069,14 @@ function statusTextFor(f: Fare): string {
   const start = full.findIndex((l) => l.includes("*") && !l.includes("URGENT"));
   const end = full.findIndex((l) => l.startsWith(`*${AGENCY_NAME}`));
   const body = full.slice(start < 0 ? 0 : start, end < 0 ? undefined : end).join("\n").trim();
-  return `${body}\n\nBook Now: https://wa.me/923056622988`;
+  return body;
 }
 
 function communityTextFor(f: Fare): string {
   const full = buildShareText(f).split("\n");
   const end = full.findIndex((l) => l.startsWith(`*${AGENCY_NAME}`));
   const body = full.slice(0, end < 0 ? undefined : end).join("\n").trim();
-  return `${body}\n\nBook Now: *${AGENCY_PHONE}*\nPortal Link: *https://rohitravels.com/agent/register*`;
+  return body;
 }
 
 function AutomatedStudio({ fares }: { fares: Fare[] }) {
