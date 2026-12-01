@@ -558,3 +558,14 @@
 }
 
 
+
+/* Agent login: keep browser autofill from painting a coloured box over the fields */
+.rohi-login-input:-webkit-autofill,
+.rohi-login-input:-webkit-autofill:hover,
+.rohi-login-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #1C1917;
+  -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset;
+  box-shadow: 0 0 0 1000px #FFFFFF inset;
+  caret-color: #1C1917;
+  transition: background-color 9999s ease-in-out 0s;
+}

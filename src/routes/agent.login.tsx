@@ -58,10 +58,7 @@ function LoginPage() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [emailFocused, setEmailFocused] = useState(false);
-  const [passwordFocused, setPasswordFocused] = useState(false);
   const [resetEmail, setResetEmail] = useState("");
-  const [resetEmailFocused, setResetEmailFocused] = useState(false);
   const [showPw, setShowPw] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -72,9 +69,8 @@ function LoginPage() {
   const [note, setNote] = useState<string | null>(null);
   const [showForgotModal, setShowForgotModal] = useState(false);
 
-  // Never restore an agent email after sign-out. Start with a clean login form.
+  // The app never stores the agent email itself; saving/suggesting is left to the browser's password manager.
   useEffect(() => {
-    setEmail("");
     try {
       localStorage.removeItem("rohi_agent_login_email");
     } catch {
@@ -317,64 +313,56 @@ function LoginPage() {
                   </p>
                 </div>
 
-                <form onSubmit={submit} className="space-y-5">
-                  {/* Floating Label: Email (GoTrip / subsesastatickets style) */}
-                  <div className="relative flex flex-col justify-center rounded-md border border-[#E7E5E4] bg-white transition-all focus-within:border-[#D97757] focus-within:ring-2 focus-within:ring-[#D97757]/20 min-h-[66px] px-4 pt-4 pb-1">
-                    <label
-                      htmlFor="agent-email"
-                      className={`absolute left-4 transition-all duration-200 pointer-events-none select-none ${
-                        email || emailFocused
-                          ? "top-2 text-[11px] font-medium text-[#78716C]"
-                          : "top-1/2 -translate-y-1/2 text-sm text-[#78716C]"
-                      }`}
-                    >
+                <form onSubmit={submit} method="post" action="/agent/login" autoComplete="on" className="space-y-5">
+                  {/* Email — plain labelled field so browsers can save and suggest it */}
+                  <div className="space-y-1.5">
+                    <label htmlFor="agent-email" className="block text-sm font-medium text-[#1C1917]">
                       Email
                     </label>
                     <input
                       id="agent-email"
+                      name="username"
                       type="email"
-                      autoComplete="off"
+                      inputMode="email"
+                      autoComplete="username"
+                      autoCapitalize="none"
+                      autoCorrect="off"
+                      spellCheck={false}
                       required
                       value={email}
-                      onFocus={() => setEmailFocused(true)}
-                      onBlur={() => setEmailFocused(false)}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full bg-transparent text-sm text-[#1C1917] font-normal outline-none pt-2"
+                      placeholder="you@agency.com"
+                      className="rohi-login-input block w-full h-12 rounded-md border border-[#E7E5E4] bg-white px-4 text-sm text-[#1C1917] placeholder:text-[#A8A29E] outline-none shadow-none appearance-none focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20"
                     />
                   </div>
 
-                  {/* Floating Label: Password (GoTrip / subsesastatickets style) */}
-                  <div className="relative flex flex-col justify-center rounded-md border border-[#E7E5E4] bg-white transition-all focus-within:border-[#D97757] focus-within:ring-2 focus-within:ring-[#D97757]/20 min-h-[66px] px-4 pt-4 pb-1">
-                    <label
-                      htmlFor="agent-password"
-                      className={`absolute left-4 transition-all duration-200 pointer-events-none select-none ${
-                        password || passwordFocused
-                          ? "top-2 text-[11px] font-medium text-[#78716C]"
-                          : "top-1/2 -translate-y-1/2 text-sm text-[#78716C]"
-                      }`}
-                    >
+                  {/* Password */}
+                  <div className="space-y-1.5">
+                    <label htmlFor="agent-password" className="block text-sm font-medium text-[#1C1917]">
                       Password
                     </label>
-                    <input
-                      id="agent-password"
-                      type={showPw ? "text" : "password"}
-                      autoComplete="current-password"
-                      required
-                      minLength={6}
-                      value={password}
-                      onFocus={() => setPasswordFocused(true)}
-                      onBlur={() => setPasswordFocused(false)}
-                      onChange={(e) => setPassword(e.target.value)}
-                      className="w-full bg-transparent text-sm text-[#1C1917] font-normal outline-none pt-2 pr-10"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setShowPw((v) => !v)}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-[#78716C] hover:text-[#1C1917] transition-colors p-1"
-                      aria-label={showPw ? "Hide password" : "Show password"}
-                    >
-                      {showPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                    </button>
+                    <div className="relative">
+                      <input
+                        id="agent-password"
+                        name="password"
+                        type={showPw ? "text" : "password"}
+                        autoComplete="current-password"
+                        required
+                        minLength={6}
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder="Enter your password"
+                        className="rohi-login-input block w-full h-12 rounded-md border border-[#E7E5E4] bg-white pl-4 pr-12 text-sm text-[#1C1917] placeholder:text-[#A8A29E] outline-none shadow-none appearance-none focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPw((v) => !v)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#78716C] hover:text-[#1C1917] transition-colors p-1"
+                        aria-label={showPw ? "Hide password" : "Show password"}
+                      >
+                        {showPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      </button>
+                    </div>
                   </div>
 
                   {/* Submit Button — subsesastatickets style */}
@@ -531,26 +519,22 @@ function LoginPage() {
 
               {/* Modal Body */}
               <form onSubmit={sendPasswordReset} className="p-6 space-y-5">
-                <div className="relative flex flex-col justify-center rounded-md border border-[#E7E5E4] bg-white transition-all focus-within:border-[#D97757] focus-within:ring-2 focus-within:ring-[#D97757]/20 min-h-[66px] px-4 pt-4 pb-1">
-                  <label
-                    htmlFor="reset-email"
-                    className={`absolute left-4 transition-all duration-200 pointer-events-none select-none ${
-                      resetEmail || resetEmailFocused
-                        ? "top-2 text-[11px] font-medium text-[#78716C]"
-                        : "top-1/2 -translate-y-1/2 text-sm text-[#78716C]"
-                    }`}
-                  >
+                <div className="space-y-1.5">
+                  <label htmlFor="reset-email" className="block text-sm font-medium text-[#1C1917]">
                     Email
                   </label>
                   <input
                     id="reset-email"
+                    name="email"
                     type="email"
+                    autoComplete="username"
+                    autoCapitalize="none"
+                    spellCheck={false}
                     required
                     value={resetEmail}
-                    onFocus={() => setResetEmailFocused(true)}
-                    onBlur={() => setResetEmailFocused(false)}
                     onChange={(e) => setResetEmail(e.target.value)}
-                    className="w-full bg-transparent text-sm text-[#1C1917] font-normal outline-none pt-2"
+                    placeholder="you@agency.com"
+                    className="rohi-login-input block w-full h-12 rounded-md border border-[#E7E5E4] bg-white px-4 text-sm text-[#1C1917] placeholder:text-[#A8A29E] outline-none shadow-none appearance-none focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20"
                   />
                 </div>
 
