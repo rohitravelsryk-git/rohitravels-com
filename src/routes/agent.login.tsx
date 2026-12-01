@@ -136,55 +136,10 @@ function LoginPage() {
         return;
       }
 
-      if (!(res as any).skipMfa) {
-        setChallenge((res as any).challenge || "");
-        setMaskedEmail((res as any).maskedEmail || "");
-        setStep("code");
-        setNote(
-          (res as any).sent
-            ? `Verification code sent to ${(res as any).maskedEmail}.`
-            : "Code created, but the email could not be delivered. Contact priority desk."
-        );
-        return;
-      }
-
-      const session = (res as any).session;
-      if (!session?.access_token || !session?.refresh_token) {
-        setErr("Sign-in was verified, but a secure session could not be created. Please try again.");
-        return;
-      }
-
-      const { data: sessionData, error: sessionError } = await supabase.auth.setSession({
-        access_token: session.access_token,
-        refresh_token: session.refresh_token,
-      });
-      if (sessionError || !sessionData.user) {
-        setErr(cleanAuthErrorMessage(sessionError, "Unable to establish your session. Please try again."));
-        return;
-      }
-
-      try {
-        await syncProfile({ data: { email: trimmedEmail, userId: sessionData.user.id } });
-      } catch (profileErr) {
-        console.warn("syncProfile failed, continuing:", profileErr);
-      }
-
-      const { data: agent, error: agentLookupError } = await (supabase as any).from("registered_agents")
-        .select("status")
-        .eq("auth_user_id", sessionData.user.id)
-        .maybeSingle();
-
-      if (agentLookupError) {
-        console.warn("Agent status lookup failed after authentication:", agentLookupError);
-      }
-      if (agent?.status === "suspended") {
-        await supabase.auth.signOut();
-        setErr("Your agency account has been suspended. Please contact the priority partner desk.");
-        return;
-      }
-
-      await router.invalidate();
-      await navigate({ to: "/agent/fares" });
+      setChallenge(res.challenge);
+      setMaskedEmail(res.maskedEmail);
+      setStep("code");
+      setNote(`Verification code sent to ${res.maskedEmail}.`);
     } catch (e2) {
       setErr(cleanAuthErrorMessage(e2, "Unable to sign in. Please verify your connection and try again."));
     } finally {
