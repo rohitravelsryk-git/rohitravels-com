@@ -531,10 +531,10 @@ export const resetPasswordWithCode = createServerFn({ method: "POST" })
   .validator((d: { code: string; newPassword: string }) =>
     z.object({
       code: z.string().min(4),
-      newPassword: z.string().min(6, "New password must be at least 6 characters"),
+      newPassword: z.string().min(12, "New password must be at least 12 characters").max(128),
     }).parse(d),
   )
-  21874.handler(async ({ data }) => {
+  .handler(async ({ data }) => {
     const { consumeRateLimit } = await import("./rate-limit.server");
     if (!(await consumeRateLimit({ scope: "admin-password-reset-verify", identity: "admin", limit: 5, windowSeconds: 15 * 60 }))) {
       return { ok: false as const, error: "Too many reset attempts. Please wait and try again." };
