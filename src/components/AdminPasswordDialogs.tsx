@@ -18,7 +18,7 @@ export function ChangePasswordDialog({ onClose }: { onClose: () => void }) {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setMsg(null);
-    if (next.length < 6) return setMsg({ ok: false, text: "New password must be at least 6 characters" });
+    if (next.length < 12) return setMsg({ ok: false, text: "New password must be at least 12 characters" });
     if (next !== confirm) return setMsg({ ok: false, text: "Passwords do not match" });
     setBusy(true);
     try {
@@ -81,8 +81,8 @@ export function ForgotPasswordDialog({ onClose, onDone }: { onClose: () => void;
     setBusy(true); setMsg(null);
     try {
       const res = await request();
-      setMaskedEmail(res.maskedEmail);
       if (res.ok) {
+        setMaskedEmail(res.maskedEmail);
         setMsg({ ok: true, text: `A 6-digit code was sent to ${res.maskedEmail}. It expires in 15 minutes.` });
         setStep("verify");
       } else {
