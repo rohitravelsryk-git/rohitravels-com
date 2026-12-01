@@ -35,3 +35,15 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Private credentials and local secret material
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*service-account*.json
+*service_account*.json
+/secrets/
+/credentials/
