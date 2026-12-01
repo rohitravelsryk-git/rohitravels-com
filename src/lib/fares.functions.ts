@@ -273,6 +273,10 @@ export const getRecoveryEmail = createServerFn({ method: "GET" }).handler(async 
 export const adminUnlock = createServerFn({ method: "POST" })
   .validator((d: { password: string }) => z.object({ password: z.string().min(1) }).parse(d))
   .handler(async ({ data }) => {
+    const { consumeRateLimit, rateLimitedResponse } = await import("./rate-limit.server");
+    if (!(await consumeRateLimit({ scope: "admin-password", identity: "admin", limit: 5, windowSeconds: 15 * 60 }))) {
+      return rateLimitedResponse();
+    }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const creds = await getCreds();
     const currentHash = creds?.password_hash ?? "";
@@ -301,11 +305,17 @@ export const adminUnlock = createServerFn({ method: "POST" })
     }
     if (!ok) return { ok: false as const };
 
-    // Two-step email verification is disabled for admin sign-in: the session is
-    // established as soon as the password checks out.
-    const session = await useSession<GateSession>(sessionConfig());
-    await session.update({ unlocked: true, staffUsername: null, staffTabs: [] });
-    return { ok: true as const, skipMfa: true as const, role: "admin" as const };
+    // Password success alone never unlocks the panel. Require a one-time code
+    // sent to the recovery address before creating the signed admin session.
+    const { createLoginOtp } = await import("./login-otp.server");
+    const otp = await createLoginOtp({
+      purpose: "admin",
+      subject: "admin",
+      email: creds?.recovery_email ?? "rohitravelsryk@gmail.com",
+      who: "the site administrator",
+    });
+    if (!otp.sent) return { ok: false as const, error: "Could not send the verification code. Please try again later." };
+    return { ok: true as const, challenge: otp.challenge, maskedEmail: otp.maskedEmail, skipMfa: false as const };
   });
 
 /** Step 1 of staff sign-in: verify credentials, then email a code to the admin address. */
@@ -314,6 +324,10 @@ export const staffUnlock = createServerFn({ method: "POST" })
     z.object({ username: z.string().min(1), password: z.string().min(1) }).parse(d),
   )
   .handler(async ({ data }) => {
+    const { consumeRateLimit, rateLimitedResponse } = await import("./rate-limit.server");
+    if (!(await consumeRateLimit({ scope: "staff-password", identity: data.username, limit: 8, windowSeconds: 15 * 60 }))) {
+      return rateLimitedResponse();
+    }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: row, error } = await supabaseAdmin
       .from("staff_users")
@@ -330,13 +344,16 @@ export const staffUnlock = createServerFn({ method: "POST" })
         .eq("id", row.id);
     }
 
-    // Two-step email verification is disabled for staff sign-in.
-    const tabs: string[] = Array.isArray(row.allowed_tabs)
-      ? (row.allowed_tabs as unknown[]).filter((t): t is string => typeof t === "string")
-      : [];
-    const session = await useSession<GateSession>(sessionConfig());
-    await session.update({ unlocked: true, staffUsername: row.username, staffTabs: tabs });
-    return { ok: true as const, skipMfa: true as const, role: "staff" as const };
+    const creds = await getCreds();
+    const { createLoginOtp } = await import("./login-otp.server");
+    const otp = await createLoginOtp({
+      purpose: "staff",
+      subject: row.username,
+      email: creds?.recovery_email ?? "rohitravelsryk@gmail.com",
+      who: `staff user "${row.username}"`,
+    });
+    if (!otp.sent) return { ok: false as const, error: "Could not send the verification code. Please try again later." };
+    return { ok: true as const, challenge: otp.challenge, maskedEmail: otp.maskedEmail, skipMfa: false as const };
   });
 
 /** Re-sends a fresh code for an in-progress admin/staff sign-in. */
