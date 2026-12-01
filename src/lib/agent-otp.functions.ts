@@ -166,6 +166,9 @@ export const resendAgentLoginCode = createServerFn({ method: "POST" })
       email: row.email as string,
       who: row.email as string,
     });
+    if (!otp.sent || !otp.challenge) {
+      return { ok: false as const, error: otp.error ?? "Could not send a new verification code." };
+    }
     return { ok: true as const, challenge: otp.challenge, maskedEmail: otp.maskedEmail };
   });
 
