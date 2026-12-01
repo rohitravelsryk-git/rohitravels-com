@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
+import { setAgentLoginMfa } from "@/lib/agent-otp.functions";
 
 export const Route = createFileRoute("/_agentapp/agent/profile")({
   ssr: false,
@@ -8,6 +10,7 @@ export const Route = createFileRoute("/_agentapp/agent/profile")({
 });
 
 function ProfilePage() {
+  const updateLoginMfa = useServerFn(setAgentLoginMfa);
   const [agent, setAgent] = useState<any>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -140,13 +143,41 @@ function ProfilePage() {
       <h1 className="mb-4 text-xl font-semibold text-gray-800">My Profile</h1>
       <div className="mb-6 space-y-4">
         <div className="flex items-center justify-between rounded-lg border border-border bg-card p-4 shadow-sm">
-          <div>
-            <h3 className="font-bold text-navy">MFA for Login</h3>
-            <p className="text-xs text-muted-foreground">An email verification code is required for every agent sign-in and cannot be disabled.</p>
+          <div className="pr-4">
+            <h3 className="font-bold text-navy">Email Verification on Login</h3>
+            <p className="text-xs text-muted-foreground">
+              {agent.mfa_enabled === false
+                ? "Login uses your email and password without an additional email code."
+                : "An email verification code is required each time you sign in."}
+            </p>
           </div>
-          <div className="rounded-full bg-navy px-3 py-1 text-xs font-bold text-white">
-            Always on
-          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={agent.mfa_enabled !== false}
+            disabled={busy}
+            onClick={async () => {
+              const enabled = agent.mfa_enabled === false;
+              setBusy(true);
+              setMsg(null);
+              try {
+                const result = await updateLoginMfa({ data: { enabled } });
+                if (!result.ok) throw new Error(result.error);
+                setAgent((current: any) => ({ ...current, mfa_enabled: enabled }));
+                setMsg(enabled
+                  ? "Email verification on login enabled. It will apply from your next sign-in."
+                  : "Email verification on login disabled. It will apply from your next sign-in.");
+              } catch (error) {
+                setMsg(error instanceof Error ? error.message : "Could not update login verification.");
+              } finally {
+                setBusy(false);
+              }
+            }}
+            className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors disabled:opacity-50 ${agent.mfa_enabled === false ? "bg-gray-300" : "bg-navy"}`}
+          >
+            <span className={`inline-block h-5 w-5 rounded-full bg-white shadow transition-transform ${agent.mfa_enabled === false ? "translate-x-1" : "translate-x-6"}`} />
+            <span className="sr-only">Toggle email verification on login</span>
+          </button>
         </div>
 
         <div className="flex items-center justify-between rounded-lg border border-border bg-card p-4 shadow-sm">
