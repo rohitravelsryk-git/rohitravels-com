@@ -35,7 +35,6 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
-import * as XLSX from "xlsx";
 import { formatDateShort } from "@/lib/date-format";
 
 export const Route = createFileRoute("/admin/ledger")({
@@ -586,7 +585,7 @@ function PartyLedgerDetail({
   };
 
   // Export Excel
-  const handleExportExcel = () => {
+  const handleExportExcel = async () => {
     const rows = filteredEntries.map((l: any) => ({
       Date: l.date ? String(l.date).slice(0, 10) : "—",
       "Particulars / Details": l.details || "—",
@@ -595,10 +594,23 @@ function PartyLedgerDetail({
       "Balance (PKR)": Number(l.balance) || 0,
     }));
 
-    const ws = XLSX.utils.json_to_sheet(rows);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, "Statement");
-    XLSX.writeFile(wb, `Statement-${account.agency_name.replace(/\s+/g, "_")}.xlsx`);
+    const ExcelJS = (await import("exceljs")).default;
+    const workbook = new ExcelJS.Workbook();
+    const sheet = workbook.addWorksheet("Statement");
+    const headers = Object.keys(rows[0] ?? {
+      Date: "", "Particulars / Details": "", "Debit (PKR)": 0, "Credit (PKR)": 0, "Balance (PKR)": 0,
+    });
+    sheet.columns = headers.map((header) => ({ header, key: header, width: header.length < 12 ? 16 : 28 }));
+    sheet.addRows(rows);
+    const buffer = await workbook.xlsx.writeBuffer();
+    const url = URL.createObjectURL(new Blob([buffer], {
+      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    }));
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `Statement-${account.agency_name.replace(/\s+/g, "_")}.xlsx`;
+    anchor.click();
+    URL.revokeObjectURL(url);
   };
 
   return (
