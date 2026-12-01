@@ -555,10 +555,15 @@ export const resetPasswordWithCode = createServerFn({ method: "POST" })
     if (error) throw new Error(error.message);
     if (!row) return { ok: false as const, error: "Invalid or expired code" };
     const nowIso = new Date().toISOString();
-    await supabaseAdmin
+    const { data: consumed, error: consumeError } = await supabaseAdmin
       .from("admin_password_resets")
       .update({ used_at: nowIso })
-      .eq("id", row.id);
+      .eq("id", row.id)
+      .is("used_at", null)
+      .select("id")
+      .maybeSingle();
+    if (consumeError) throw new Error(consumeError.message);
+    if (!consumed) return { ok: false as const, error: "This reset code has already been used." };
     const { error: upErr } = await supabaseAdmin
       .from("admin_credentials")
       .update({ password_hash: await hashPassword(data.newPassword), updated_at: nowIso })
