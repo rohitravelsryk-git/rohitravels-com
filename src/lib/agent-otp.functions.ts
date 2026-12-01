@@ -262,3 +262,22 @@ export const syncAgentProfile = createServerFn({ method: "POST" })
       return { ok: false as const, agent: null };
     }
   });
+
+
+export const revokeAgentMfaSession = createServerFn({ method: "POST" }).handler(async () => {
+  const { getRequest } = await import("@tanstack/react-start/server");
+  const token = getRequest()?.headers.get("authorization")?.replace(/^Bearer\\s+/i, "").trim();
+  if (!token) return { ok: false as const };
+  try {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data, error } = await supabaseAdmin.auth.getUser(token);
+    if (error || !data.user) return { ok: false as const };
+    const { readAgentJwtClaims, revokeAgentMfaSession: revokeSessionGrant } = await import("./agent-mfa.server");
+    const claims = readAgentJwtClaims(token);
+    if (claims.sub !== data.user.id) return { ok: false as const };
+    await revokeSessionGrant(data.user.id, claims.session_id!);
+    return { ok: true as const };
+  } catch {
+    return { ok: false as const };
+  }
+});
