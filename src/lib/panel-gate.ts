@@ -72,6 +72,13 @@ export async function getAgentCaller(): Promise<{ userId: string; email: string;
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data, error } = await supabaseAdmin.auth.getUser(token);
   if (error || !data?.user) return null;
+  try {
+    const { readAgentJwtClaims, assertAgentMfaSession } = await import("./agent-mfa.server");
+    const claims = readAgentJwtClaims(token);
+    await assertAgentMfaSession(data.user.id, claims.session_id);
+  } catch {
+    return null;
+  }
   const { data: agent } = await supabaseAdmin
     .from("agents")
     .select("status")
