@@ -90,10 +90,16 @@ export const createVerifiedBooking = createServerFn({ method: "POST" })
     const grant = verifyBookingGrant(data.grant, context.userId);
     if (!grant.ok) return { ok: false as const, error: grant.error };
 
-    // Group → Self bookings inherit the PNR from their Admin Fare record so the
-    // admin booking request shows the correct PNR without manual entry.
+    const { consumeRateLimit, rateLimitedResponse } = await import("./rate-limit.server");
+    if (!(await consumeRateLimit({ scope: "agent-booking-create", identity: context.userId, limit: 5, windowSeconds: 15 * 60 }))) {
+      return rateLimitedResponse();
+    }
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+    // Group → Self bookings inherit the PNR from the authoritative Admin Fare record.
+    // Use the service client only after the caller's session and signed grant are verified.
     let snapshot = data.fare_snapshot ?? {};
-    const { data: fareRow } = await context.supabase
+    const { data: fareRow } = await supabaseAdmin
       .from("fares")
       .select("group_type, pnr")
       .eq("id", data.fare_id)
@@ -103,7 +109,7 @@ export const createVerifiedBooking = createServerFn({ method: "POST" })
       snapshot = { ...snapshot, group_type: "self", pnr: (fare.pnr ?? "").trim().toUpperCase() };
     }
 
-    const { data: inserted, error } = await context.supabase
+    const { data: inserted, error } = await supabaseAdmin
       .from("agent_bookings")
       .insert({
         agent_user_id: context.userId,
