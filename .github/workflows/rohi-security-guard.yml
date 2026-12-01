@@ -7,6 +7,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: rohi-security-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
   security-events: write
