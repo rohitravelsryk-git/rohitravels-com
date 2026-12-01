@@ -437,6 +437,11 @@ export const adminLogout = createServerFn({ method: "POST" }).handler(async () =
 export const verifyAdminPassword = createServerFn({ method: "POST" })
   .validator((d: { password: string }) => z.object({ password: z.string().min(1) }).parse(d))
   .handler(async ({ data }) => {
+    await requireAdmin();
+    const { consumeRateLimit } = await import("./rate-limit.server");
+    if (!(await consumeRateLimit({ scope: "admin-password-confirm", identity: "admin", limit: 5, windowSeconds: 15 * 60 }))) {
+      return { ok: false as const, error: "Too many password checks. Please wait and try again." };
+    }
     const creds = await getCreds();
     const currentHash = creds?.password_hash ?? "";
     if (currentHash) return { ok: (await verifyStoredPassword(data.password, currentHash)).ok };
@@ -450,11 +455,15 @@ export const changeAdminPassword = createServerFn({ method: "POST" })
   .validator((d: { currentPassword: string; newPassword: string }) =>
     z.object({
       currentPassword: z.string().min(1),
-      newPassword: z.string().min(6, "New password must be at least 6 characters"),
+      newPassword: z.string().min(12, "New password must be at least 12 characters").max(128),
     }).parse(d),
   )
   .handler(async ({ data }) => {
     await requireAdmin();
+    const { consumeRateLimit } = await import("./rate-limit.server");
+    if (!(await consumeRateLimit({ scope: "admin-password-change", identity: "admin", limit: 5, windowSeconds: 15 * 60 }))) {
+      return { ok: false as const, error: "Too many password changes attempted. Please wait and try again." };
+    }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const creds = await getCreds();
     const currentHash = creds?.password_hash ?? "";
@@ -474,11 +483,16 @@ export const changeAdminPassword = createServerFn({ method: "POST" })
   });
 
 export const requestPasswordReset = createServerFn({ method: "POST" }).handler(async () => {
+  const { consumeRateLimit } = await import("./rate-limit.server");
+  if (!(await consumeRateLimit({ scope: "admin-password-reset-send", identity: "admin", limit: 2, windowSeconds: 15 * 60 }))) {
+    return { ok: false as const, error: "Too many reset requests. Please wait 15 minutes." };
+  }
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const creds = await getCreds();
   const email = creds?.recovery_email ?? "rohitravelsryk@gmail.com";
   // Generate a 6-digit code
-  const code = String(Math.floor(100000 + Math.random() * 900000));
+  const { randomInt } = await import("node:crypto");
+  const code = String(randomInt(100000, 1000000));
   const expiresAt = new Date(Date.now() + 15 * 60 * 1000).toISOString();
   // Invalidate previous unused codes
   await supabaseAdmin
@@ -520,7 +534,11 @@ export const resetPasswordWithCode = createServerFn({ method: "POST" })
       newPassword: z.string().min(6, "New password must be at least 6 characters"),
     }).parse(d),
   )
-  .handler(async ({ data }) => {
+  21874.handler(async ({ data }) => {
+    const { consumeRateLimit } = await import("./rate-limit.server");
+    if (!(await consumeRateLimit({ scope: "admin-password-reset-verify", identity: "admin", limit: 5, windowSeconds: 15 * 60 }))) {
+      return { ok: false as const, error: "Too many reset attempts. Please wait and try again." };
+    }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const codeHash = await hashCode(data.code.trim());
     const { data: row, error } = await supabaseAdmin
