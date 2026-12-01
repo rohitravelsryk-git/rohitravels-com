@@ -110,6 +110,10 @@
     "typescript-eslint": "^8.56.1",
     "vite": "^8.0.16"
   },
+  "overrides": {
+    "entities": "4.5.0",
+    "@modelcontextprotocol/sdk": "^1.32.0"
+  },
   "pnpm": {
     "overrides": {
       "entities": "4.5.0",
