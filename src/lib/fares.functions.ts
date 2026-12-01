@@ -1486,6 +1486,10 @@ export const createAgentAdmin = createServerFn({ method: "POST" })
   .validator((d: unknown) => agentCreateInput.parse(d))
   .handler(async ({ data }) => {
     await requireAdmin();
+    const { consumeRateLimit } = await import("./rate-limit.server");
+    if (!(await consumeRateLimit({ scope: "admin-create-agent-account", identity: "admin", limit: 5, windowSeconds: 60 * 60 }))) {
+      throw new Error("Too many agent accounts created. Please wait and try again.");
+    }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: created, error: createErr } = await supabaseAdmin.auth.admin.createUser({
       email: data.email,
@@ -1529,8 +1533,14 @@ export const updateAgentAdmin = createServerFn({ method: "POST" })
   .validator((d: unknown) => agentUpdateInput.parse(d))
   .handler(async ({ data }) => {
     await requireAdmin();
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { user_id, new_password, ...rest } = data;
+    if (new_password) {
+      const { consumeRateLimit } = await import("./rate-limit.server");
+      if (!(await consumeRateLimit({ scope: "admin-agent-password-reset", identity: user_id, limit: 5, windowSeconds: 15 * 60 }))) {
+        throw new Error("Too many agent password changes. Please wait and try again.");
+      }
+    }
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("agents").update(rest).eq("user_id", user_id);
     if (error) throw new Error(error.message);
     if (new_password) {
@@ -1580,6 +1590,10 @@ export const createStaffUser = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => {
     await requireAdmin();
+    const { consumeRateLimit } = await import("./rate-limit.server");
+    if (!(await consumeRateLimit({ scope: "admin-create-staff", identity: data.username, limit: 5, windowSeconds: 60 * 60 }))) {
+      throw new Error("Too many staff accounts created. Please wait and try again.");
+    }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("staff_users").insert({
       username: data.username.trim(),
@@ -1603,6 +1617,12 @@ export const updateStaffUser = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => {
     await requireAdmin();
+    if (data.password) {
+      const { consumeRateLimit } = await import("./rate-limit.server");
+      if (!(await consumeRateLimit({ scope: "admin-staff-password-reset", identity: data.id, limit: 5, windowSeconds: 15 * 60 }))) {
+        throw new Error("Too many staff password changes. Please wait and try again.");
+      }
+    }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const update: { username?: string; password_hash?: string; allowed_tabs?: string[]; active?: boolean } = {};
     if (data.username) update.username = data.username.trim();
