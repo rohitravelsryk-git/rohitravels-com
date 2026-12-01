@@ -15,7 +15,6 @@ import {
   MessageCircle,
   Phone,
   Plane,
-  Users,
   X,
 } from "lucide-react";
 import {
@@ -334,7 +333,7 @@ function LoginPage() {
                     <input
                       id="agent-email"
                       type="email"
-                      autoComplete="username"
+                      autoComplete="off"
                       required
                       value={email}
                       onFocus={() => setEmailFocused(true)}
