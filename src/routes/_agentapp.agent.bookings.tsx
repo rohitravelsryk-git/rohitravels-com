@@ -203,22 +203,8 @@ function BookingsPage() {
       payment_status: r.payment_status ?? "unpaid",
     })) as Booking[];
 
-    // Group → Self bookings show the PNR of their linked Admin Fare record.
-    const fareIds = Array.from(new Set(list.map((b: any) => b.fare_id).filter(Boolean)));
-    if (fareIds.length) {
-      const { data: fareRows, error: fareErr } = await supabase
-        .from("fares")
-        .select("id, group_type, pnr")
-        .in("id", fareIds as string[]);
-      if (fareErr) readErrors.push(fareErr.message);
-      const fareById = new Map((fareRows ?? []).map((f: any) => [f.id, f]));
-      list = list.map((b: any) => {
-        const f = fareById.get(b.fare_id) as any;
-        const isSelf = (f?.group_type ?? b.fare_snapshot?.group_type ?? "").toLowerCase() === "self";
-        if (!isSelf || !String(f?.pnr ?? "").trim()) return b;
-        return { ...b, fare_snapshot: { ...(b.fare_snapshot ?? {}), group_type: "self", pnr: String(f.pnr).trim().toUpperCase() } };
-      });
-    }
+    // Self-group PNR is copied into the server-created booking snapshot.
+    // Do not query the public fare API for PNR values belonging to other bookings.
 
 
     // Stable arrival order, most recent received first — bookings keep the
