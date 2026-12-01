@@ -1,0 +1,66 @@
+import { getRequest } from "@tanstack/react-start/server";
+
+type AgentJwtClaims = {
+  sub?: string;
+  session_id?: string;
+  exp?: number;
+};
+
+export function readAgentJwtClaims(accessToken: string): AgentJwtClaims {
+  const parts = accessToken.split(".");
+  if (parts.length !== 3) throw new Error("Invalid authentication session");
+  const payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8")) as AgentJwtClaims;
+  if (!payload.sub || !payload.session_id) throw new Error("Authentication session is missing required claims");
+  return payload;
+}
+
+export async function registerAgentMfaSession(accessToken: string, expectedUserId: string) {
+  const claims = readAgentJwtClaims(accessToken);
+  if (claims.sub !== expectedUserId) throw new Error("Authentication session user mismatch");
+
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+  const { error } = await supabaseAdmin.from("agent_mfa_sessions").upsert(
+    {
+      session_id: claims.session_id,
+      user_id: claims.sub,
+      expires_at: expiresAt,
+    },
+    { onConflict: "session_id" },
+  );
+  if (error) throw new Error("Could not register verified login session");
+
+  // Opportunistic cleanup of expired MFA session grants.
+  await supabaseAdmin
+    .from("agent_mfa_sessions")
+    .delete()
+    .lt("expires_at", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString());
+
+  return claims.session_id;
+}
+
+export async function assertAgentMfaSession(userId: string, sessionId: unknown) {
+  if (typeof sessionId !== "string" || !sessionId) {
+    throw new Error("Email verification is required. Please sign in again.");
+  }
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin
+    .from("agent_mfa_sessions")
+    .select("session_id")
+    .eq("user_id", userId)
+    .eq("session_id", sessionId)
+    .gt("expires_at", new Date().toISOString())
+    .maybeSingle();
+  if (error || !data) {
+    throw new Error("Email verification is required. Please sign in again.");
+  }
+}
+
+export async function revokeAgentMfaSession(userId: string, sessionId: string) {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  await supabaseAdmin
+    .from("agent_mfa_sessions")
+    .delete()
+    .eq("user_id", userId)
+    .eq("session_id", sessionId);
+}
