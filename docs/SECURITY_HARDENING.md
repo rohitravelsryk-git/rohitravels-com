@@ -6,7 +6,7 @@ Supabase project: `zxcenmkxxshnlawnwans`
 
 ## Implemented
 
-- Enabled and verified RLS on all 41 public tables (41/41 enabled).
+- Enabled and verified RLS on all 42 public tables (42/42 enabled).
 - Kept server-managed tables deny-by-default: anon and authenticated have no SELECT, INSERT, or UPDATE grants where no client policy is required; the server service role is the only application access path.
 - Added a self-only SELECT policy for `user_roles` and changed `has_role()` to SECURITY INVOKER. Anonymous execution is revoked.
 - Added an atomic, database-backed rate limiter for agent registration, admin/staff/agent password login, OTP delivery and verification, public enquiries, agent booking creation, admin password checks, password reset, and destructive reset password checks. Bucket identifiers are HMACed with a server-only secret.
@@ -16,6 +16,7 @@ Supabase project: `zxcenmkxxshnlawnwans`
 - Created private `booking-attachments` and `query-attachments` buckets with per-agent ownership policies or server-only access, file-size caps, and MIME restrictions.
 - Revoked direct public/authenticated INSERT access to the PII-bearing `queries` table; public enquiries now pass through the rate-limited server endpoint.
 - Required email OTP verification for admin, staff, and all B2B agent logins. OTP hashes are HMACed with the server-only session secret.
+- Added an agent MFA session allowlist: the server consumes the magic link after OTP verification, registers that Supabase session for 24 hours, and RLS/server middleware reject direct password-grant sessions that did not complete OTP. Agent sign-out revokes the allowlist grant.
 - Increased new agent and admin password changes/resets to a 12-character minimum and added input length bounds to agent registration.
 - Hardened agent approval links: 24-hour expiry, signature verification, single-use pending-state transition, GET-only confirmation display, POST-only state change, escaped HTML output.
 - Hardened the airline sync hook: secret is accepted only in a request header, never in the URL, and is compared in constant time.
@@ -27,7 +28,7 @@ Supabase project: `zxcenmkxxshnlawnwans`
 
 ## Important remaining owner actions
 
-1. Supabase Security Advisor still reports **Leaked Password Protection Disabled**. Enable it in Supabase Dashboard → Authentication → Providers → Email → Password security. Supabase documents this feature as available on Pro plans and above: https://supabase.com/docs/guides/auth/password-security
+1. Supabase Security Advisor still reports **Leaked Password Protection Disabled**. Also set Supabase Auth's server-side minimum password length to 12 characters; the app UI and custom password flows already enforce 12, but Supabase Auth must enforce it for direct Auth API calls. Configure both in Supabase Dashboard → Authentication → Password security. Supabase documents leaked-password protection as available on Pro plans and above: https://supabase.com/docs/guides/auth/password-security
 2. Git history contains old commits that added and later removed `.env`. The historical service-role entry inspected was placeholder-like rather than a valid JWT, but treat any real production secret ever stored there as compromised and rotate it. The current CI scan checks tracked source; it does not erase past Git objects.
 3. Rewriting Git history to remove old `.env` blobs requires a coordinated force-push and may disrupt collaborators, forks, and open branches. Do not do this without a planned repository-wide history rewrite.
 4. Deployment environment variables and provider-side secrets are not readable through this repository audit. Confirm `ROHI_SESSION_SECRET`, Supabase secret/service-role key, `SITE_PASSWORD` (bootstrap only), and webhook tokens are set only in the deployment secret store. Rotate any value that may have been exposed.
