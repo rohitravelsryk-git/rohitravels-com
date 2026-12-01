@@ -201,10 +201,15 @@ export const createAgentAdmin = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => {
     await requireUnlocked();
+    const { consumeRateLimit } = await import("./rate-limit.server");
+    if (!(await consumeRateLimit({ scope: "admin-create-agent", identity: "admin", limit: 5, windowSeconds: 60 * 60 }))) {
+      throw new Error("Too many agent accounts created. Please wait and try again.");
+    }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
-    // 1. Create Auth User
-    const tempPassword = `RohiAgent${Math.floor(1000 + Math.random() * 9000)}!`;
+    // 1. Create Auth User with a cryptographically random one-time password.
+    const { randomBytes } = await import("node:crypto");
+    const tempPassword = `Rohi-${randomBytes(24).toString("base64url")}!`;
     const { data: authData, error: authError } = await supabaseAdmin.auth.admin.createUser({
       email: data.email,
       password: tempPassword,
