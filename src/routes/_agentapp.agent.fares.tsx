@@ -251,7 +251,7 @@ function FaresPage() {
 
         <div className="mt-3 grid gap-2 border-t border-gray-100 pt-3 sm:grid-cols-2 sm:gap-3">
           <div className="min-w-0">
-            <div className="mb-1 text-[9px] font-bold text-gray-400" dir="rtl">روانگی</div>
+            
             <div className="flex gap-1.5 overflow-x-auto pb-1">
             <FilterPill active={origin === "ALL"} onClick={() => { setOrigin("ALL"); setDestination("ALL"); }}>
               ALL ORIGINS
@@ -265,7 +265,7 @@ function FaresPage() {
           </div>
 
           <div className="min-w-0">
-            <div className="mb-1 text-[9px] font-bold text-gray-400" dir="rtl">منزل</div>
+            
             <div className="flex gap-1.5 overflow-x-auto pb-1">
             <FilterPill active={destination === "ALL"} onClick={() => setDestination("ALL")} variant="dest">
               ALL DESTINATIONS
