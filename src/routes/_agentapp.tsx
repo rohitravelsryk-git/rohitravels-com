@@ -1,4 +1,6 @@
 import { createFileRoute, Outlet, useNavigate, redirect, useLocation, Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { revokeAgentMfaSession } from "@/lib/agent-otp.functions";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { IdleSessionGuard } from "@/components/IdleSessionGuard";
@@ -30,6 +32,7 @@ export const Route = createFileRoute("/_agentapp")({
 
 function AgentLayout() {
   const navigate = useNavigate();
+  const revokeMfaSession = useServerFn(revokeAgentMfaSession);
   const location = useLocation();
   const [agent, setAgent] = useState<AgentRow | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -125,6 +128,11 @@ function AgentLayout() {
   }, [navigate, refetchStickyNote, reloadKey]);
 
   async function signOut() {
+    try {
+      await revokeMfaSession();
+    } catch {
+      // Supabase sign-out still revokes refresh credentials if the grant cleanup fails.
+    }
     await supabase.auth.signOut();
     navigate({ to: "/agent/login" });
   }
