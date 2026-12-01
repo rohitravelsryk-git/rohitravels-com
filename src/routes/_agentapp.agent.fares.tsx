@@ -219,7 +219,7 @@ function FaresPage() {
               type="button"
               onClick={() => setShowSector((v) => !v)}
               title="Show or hide the Urdu Sector column"
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-[10.5px] font-bold uppercase tracking-wide transition ${
+              className={`inline-flex min-h-8 items-center justify-center gap-1 rounded-lg border px-2 py-1.5 text-[10px] font-bold tracking-wide transition sm:rounded-full sm:px-3 ${
                 showSector ? "border-navy/25 bg-navy/[0.06] text-navy" : "border-gray-300 bg-white text-gray-400 hover:text-gray-600"
               }`}
             >
@@ -230,7 +230,7 @@ function FaresPage() {
               <button
                 type="button"
                 onClick={() => setViewMode("row")}
-                className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-wide transition ${
+                className={`inline-flex flex-1 items-center justify-center gap-1 rounded-full px-3 py-1.5 text-[10px] font-bold tracking-wide transition sm:flex-none sm:text-[10.5px] ${
                   viewMode === "row" ? "bg-navy text-navy-foreground shadow-sm" : "text-gray-500 hover:text-navy"
                 }`}
               >
