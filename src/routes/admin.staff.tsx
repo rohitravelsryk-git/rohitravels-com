@@ -184,7 +184,7 @@ function StaffAccessPage() {
               <div>
                 <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-muted-foreground">Password</label>
                 <input
-                  type="text"
+                  type="password"
                   required
                   minLength={12} maxLength={128}
                   value={form.password}
@@ -291,7 +291,7 @@ function StaffAccessPage() {
                     <div>
                       <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-muted-foreground">New Password (leave blank to keep current)</label>
                       <input
-                        type="text"
+                        type="password"
                         value={editForm[s.id].password}
                         onChange={(e) => setEditForm((p) => ({ ...p, [s.id]: { ...p[s.id], password: e.target.value } }))}
                         className="w-full max-w-xs rounded-lg border border-input bg-background px-3 py-2 text-sm text-navy outline-none focus:border-gold"
