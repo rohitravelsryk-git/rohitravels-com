@@ -68,6 +68,11 @@ function sanitizeFilename(n: string) {
 export const submitQuery = createServerFn({ method: "POST" })
   .validator((d: unknown) => createInput.parse(d))
   .handler(async ({ data }) => {
+    const { consumeRateLimit, rateLimitedResponse } = await import("./rate-limit.server");
+    const identity = data.email || data.phone;
+    if (!(await consumeRateLimit({ scope: "public-query-submit", identity, limit: 5, windowSeconds: 15 * 60 }))) {
+      return rateLimitedResponse();
+    }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const uploaded: QueryAttachment[] = [];
     for (const f of data.attachments ?? []) {
