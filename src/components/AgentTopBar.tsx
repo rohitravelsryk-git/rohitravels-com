@@ -89,14 +89,6 @@ export function AgentTopBar({
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-navy text-navy-foreground shadow-sm print:hidden">
-      <div className="hidden border-b border-white/10 bg-navy/95 lg:block">
-        <div className="mx-auto flex h-8 max-w-[1600px] items-center justify-end gap-5 px-4 text-[10px] font-semibold text-white/60">
-          <span>Rohi International Travels</span>
-          {contactPerson && <span className="hidden xl:inline">Contact: {contactPerson}</span>}
-          <Link to="/agent/latest-updates" className="transition-colors hover:text-white">Latest updates</Link>
-        </div>
-      </div>
-
       <div className="mx-auto flex min-h-[68px] max-w-[1600px] items-center justify-between gap-3 px-4 py-3">
         <div className="flex min-w-0 items-center gap-3">
           <button
@@ -130,12 +122,12 @@ export function AgentTopBar({
             <Home className="h-3.5 w-3.5" /> Home
           </a>
           {agencyName && (
-            <span className="hidden max-w-[240px] items-center gap-1.5 truncate rounded-lg border border-gold/35 bg-white/[0.05] px-3 py-2 text-[10px] font-bold uppercase tracking-wide text-gold lg:inline-flex" title={agencyName}>
+            <span className="max-w-[240px] items-center gap-1.5 truncate rounded-lg border border-gold/50 bg-gold px-3 py-2 text-[10px] font-black uppercase tracking-wide text-gold-foreground shadow-sm lg:inline-flex" title={agencyName}>
               <Building2 className="h-3.5 w-3.5 shrink-0" /><span className="truncate">{agencyName}</span>
             </span>
           )}
           {onSignOut && (
-            <button onClick={onSignOut} className="hidden items-center gap-2 rounded-lg bg-gold px-3 py-2 text-xs font-bold text-gold-foreground transition-opacity hover:opacity-90 sm:inline-flex">
+            <button onClick={onSignOut} className="hidden items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-xs font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white sm:inline-flex">
               <LogOut className="h-3.5 w-3.5" /> Logout
             </button>
           )}
