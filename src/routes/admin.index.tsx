@@ -229,12 +229,19 @@ function UnlockScreen() {
         ? await unlock({ data: { password } })
         : await staffLogin({ data: { username, password } });
       if (!res.ok) {
-        setErr(mode === "admin" ? "Incorrect password" : "Invalid staff credentials or account inactive");
+        setErr(res.error ?? (mode === "admin" ? "Incorrect password" : "Invalid staff credentials or account inactive"));
         return;
       }
-      // Two-step verification is disabled: the password alone signs in.
-      await qc.invalidateQueries({ queryKey: ["admin", "status"] });
-      await router.invalidate();
+      if (res.challenge) {
+        setChallenge(res.challenge);
+        setMaskedEmail(res.maskedEmail ?? "");
+        setCode("");
+        setStep("code");
+        setNote(`A verification code was sent to ${res.maskedEmail ?? "your registered recovery email"}.`);
+        return;
+      }
+      setErr("A verification challenge could not be created. Please try again.");
+      return;
     } catch (e) {
       setErr((e as Error).message);
     } finally {
