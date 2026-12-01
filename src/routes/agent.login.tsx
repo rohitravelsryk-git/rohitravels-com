@@ -261,9 +261,9 @@ function LoginPage() {
               <Link to="/agent/fares" className="hover:text-[#D97757] transition-colors">
                 Group Tickets
               </Link>
-              <Link to="/#services" className="hover:text-[#D97757] transition-colors">
+              <a href="/#services" className="hover:text-[#D97757] transition-colors">
                 Umrah & Hajj
-              </Link>
+              </a>
               <Link to="/contact-us" className="hover:text-[#D97757] transition-colors">
                 Contact Us
               </Link>
