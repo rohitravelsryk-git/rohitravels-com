@@ -1,15 +1,17 @@
 type AgentJwtClaims = {
-  sub?: string;
-  session_id?: string;
+  sub: string;
+  session_id: string;
   exp?: number;
 };
 
 export function readAgentJwtClaims(accessToken: string): AgentJwtClaims {
   const parts = accessToken.split(".");
   if (parts.length !== 3) throw new Error("Invalid authentication session");
-  const payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8")) as AgentJwtClaims;
-  if (!payload.sub || !payload.session_id) throw new Error("Authentication session is missing required claims");
-  return payload;
+  const payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8")) as Partial<AgentJwtClaims>;
+  if (typeof payload.sub !== "string" || typeof payload.session_id !== "string") {
+    throw new Error("Authentication session is missing required claims");
+  }
+  return { sub: payload.sub, session_id: payload.session_id, exp: payload.exp };
 }
 
 export async function registerAgentMfaSession(accessToken: string, expectedUserId: string) {
