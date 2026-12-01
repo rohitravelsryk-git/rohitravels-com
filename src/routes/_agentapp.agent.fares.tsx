@@ -223,7 +223,7 @@ function FaresPage() {
                 showSector ? "border-navy/25 bg-navy/[0.06] text-navy" : "border-gray-300 bg-white text-gray-400 hover:text-gray-600"
               }`}
             >
-              {showSector ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />} <span className="font-urdu" dir="rtl">سیکٹر</span>
+              {showSector ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />} <span className="font-urdu" dir="rtl">اردو</span>
             </button>
 
             <div className="col-span-2 inline-flex w-full items-center justify-center rounded-lg border border-gray-300 bg-white p-0.5 shadow-sm sm:col-span-1 sm:w-auto sm:rounded-full">
@@ -254,7 +254,7 @@ function FaresPage() {
             <div className="mb-1 text-[9px] font-bold text-gray-400" dir="rtl">روانگی</div>
             <div className="flex gap-1.5 overflow-x-auto pb-1">
             <FilterPill active={origin === "ALL"} onClick={() => { setOrigin("ALL"); setDestination("ALL"); }}>
-              تمام روانگیاں
+              ALL ORIGINS
             </FilterPill>
             {origins.map((o) => (
               <FilterPill key={o} active={origin === o} onClick={() => { setOrigin(o); setDestination("ALL"); }}>
@@ -268,7 +268,7 @@ function FaresPage() {
             <div className="mb-1 text-[9px] font-bold text-gray-400" dir="rtl">منزل</div>
             <div className="flex gap-1.5 overflow-x-auto pb-1">
             <FilterPill active={destination === "ALL"} onClick={() => setDestination("ALL")} variant="dest">
-              تمام منزلیں
+              ALL DESTINATIONS
             </FilterPill>
             {destinations.map((d) => (
               <FilterPill key={d} active={destination === d} onClick={() => setDestination(d)} variant="dest">
