@@ -142,20 +142,11 @@ function ProfilePage() {
         <div className="flex items-center justify-between rounded-lg border border-border bg-card p-4 shadow-sm">
           <div>
             <h3 className="font-bold text-navy">MFA for Login</h3>
-            <p className="text-xs text-muted-foreground">Require an email code every time you sign in to your portal.</p>
+            <p className="text-xs text-muted-foreground">An email verification code is required for every agent sign-in and cannot be disabled.</p>
           </div>
-          <button
-            onClick={async () => {
-              setBusy(true);
-              const { data: sess } = await supabase.auth.getSession();
-              await supabase.from("agents").update({ mfa_enabled: !agent.mfa_enabled }).eq("user_id", sess.session!.user.id);
-              setAgent({ ...agent, mfa_enabled: !agent.mfa_enabled });
-              setBusy(false);
-            }}
-            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${agent.mfa_enabled ? 'bg-navy' : 'bg-gray-200'}`}
-          >
-            <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${agent.mfa_enabled ? 'translate-x-6' : 'translate-x-1'}`} />
-          </button>
+          <div className="rounded-full bg-navy px-3 py-1 text-xs font-bold text-white">
+            Always on
+          </div>
         </div>
 
         <div className="flex items-center justify-between rounded-lg border border-border bg-card p-4 shadow-sm">
