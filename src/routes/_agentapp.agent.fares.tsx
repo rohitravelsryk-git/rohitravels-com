@@ -239,7 +239,7 @@ function FaresPage() {
               <button
                 type="button"
                 onClick={() => setViewMode("card")}
-                className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-wide transition ${
+                className={`inline-flex flex-1 items-center justify-center gap-1 rounded-full px-3 py-1.5 text-[10px] font-bold tracking-wide transition sm:flex-none sm:text-[10.5px] ${
                   viewMode === "card" ? "bg-navy text-navy-foreground shadow-sm" : "text-gray-500 hover:text-navy"
                 }`}
               >
