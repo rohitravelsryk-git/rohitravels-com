@@ -798,6 +798,27 @@ export type Database = {
         }
         Relationships: []
       }
+      agent_mfa_sessions: {
+        Row: {
+          session_id: string
+          user_id: string
+          expires_at: string
+          created_at: string
+        }
+        Insert: {
+          session_id: string
+          user_id: string
+          expires_at: string
+          created_at?: string
+        }
+        Update: {
+          session_id?: string
+          user_id?: string
+          expires_at?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
       public_fares: {
         Row: {
           id: string
