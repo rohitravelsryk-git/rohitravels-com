@@ -143,7 +143,7 @@ export async function consumeLoginOtp(opts: { challenge: string; code: string; p
   if (!(await consumeRateLimit({
     scope: `otp-verify-${opts.purpose}`,
     identity: opts.challenge,
-    limit: 8,
+    limit: 5,
     windowSeconds: 15 * 60,
   }))) {
     return { ok: false, error: "Too many verification attempts. Please wait and try again." };
