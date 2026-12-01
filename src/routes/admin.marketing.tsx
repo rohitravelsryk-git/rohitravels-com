@@ -1082,7 +1082,7 @@ function SavedList() {
     if (!selected) return;
     setCampaignTitle(selected.title || "");
     setSelectedServiceId(selected.serviceId || "group-air-tickets");
-    setDraftText((selected.channel === "broadcast" ? selected.broadcast : selected.channel === "community" ? selected.community : selected.status) || selected.text || "");
+    setDraftText((selected.channel === "broadcast" ? selected.broadcast : selected.channel === "community" ? selected.community : selected.status) ?? selected.text ?? "");
     setLanguage(selected.language || "mixed");
     setTone(selected.tone || "urgent");
     setShareFare(Boolean(selected.shareFare));
@@ -1111,9 +1111,7 @@ function SavedList() {
   const currentText = selected
     ? (textMode === "status" ? (selected.status || selected.text) : textMode === "broadcast" ? (selected.broadcast || selected.text) : (selected.community || selected.text))
     : "";
-  const liveText = draftText || (generated
-    ? (textMode === "status" ? generated.status : textMode === "broadcast" ? generated.broadcast : generated.community)
-    : currentText);
+  const liveText = draftText;
 
   async function saveSelectedChanges() {
     if (!selected) return;
@@ -1132,12 +1130,12 @@ function SavedList() {
         shareFare,
         instructions,
         channel: textMode,
-        status: textMode === "status" ? draftText : (generated?.status || selected.status || selected.text),
-        broadcast: textMode === "broadcast" ? draftText : (generated?.broadcast || selected.broadcast || selected.text),
-        community: textMode === "community" ? draftText : (generated?.community || selected.community || selected.text),
+        status: textMode === "status" ? draftText : (selected.status ?? selected.text ?? ""),
+        broadcast: textMode === "broadcast" ? draftText : (selected.broadcast ?? selected.text ?? ""),
+        community: textMode === "community" ? draftText : (selected.community ?? selected.text ?? ""),
         hashtags: generated?.hashtags || selected.hashtags,
         imagePrompt: generated?.imagePrompt || selected.imagePrompt,
-        text: draftText || liveText,
+        text: draftText,
         image: savedImage || selected.image,
       };
       const next = items.map((x) => x.id === selected.id ? updatedItem : x);
@@ -1329,7 +1327,7 @@ function SavedList() {
             <textarea value={instructions} onChange={(e) => setInstructions(e.target.value)} className="h-36 w-full rounded-xl border border-navy/10 bg-secondary/20 p-3 font-mono text-[10px] text-navy outline-none focus:border-gold" />
           </div>
           <div className="grid grid-cols-3 gap-1 rounded-lg bg-secondary p-1">
-            {(["status","broadcast","community"] as const).map((m) => <button key={m} type="button" onClick={() => { setTextMode(m); setDraftText(m === "status" ? (selected.status || selected.text) : m === "broadcast" ? (selected.broadcast || selected.text) : (selected.community || selected.text)); }} className={"rounded-md px-2 py-2 text-[10px] font-black uppercase " + (textMode === m ? "bg-navy text-white" : "text-navy hover:bg-white")}>{m}</button>)}
+            {(["status","broadcast","community"] as const).map((m) => <button key={m} type="button" onClick={() => { setTextMode(m); setDraftText(m === "status" ? (selected.status ?? selected.text ?? "") : m === "broadcast" ? (selected.broadcast ?? selected.text ?? "") : (selected.community ?? selected.text ?? "")); }} className={"rounded-md px-2 py-2 text-[10px] font-black uppercase " + (textMode === m ? "bg-navy text-white" : "text-navy hover:bg-white")}>{m}</button>)}
           </div>
           <label className="block"><span className="mb-1 block text-[9px] font-black uppercase text-muted-foreground">Editable campaign text · {textMode}</span><textarea value={draftText || liveText} onChange={(e) => setDraftText(e.target.value)} className="min-h-[220px] w-full rounded-xl border border-navy/10 bg-secondary/20 p-4 font-sans text-[12px] leading-relaxed text-navy outline-none focus:border-gold" placeholder="Edit the WhatsApp campaign text here..." /></label>
           <div className="grid grid-cols-2 gap-2">
