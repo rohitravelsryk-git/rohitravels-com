@@ -37,6 +37,10 @@ function AuthPage() {
     e.preventDefault();
     setBusy(true);
     setErr(null);
+    if (mode === "signup" && password.length < 12) {
+      setBusy(false);
+      return setErr("Choose a password with at least 12 characters.");
+    }
     const fn =
       mode === "signin"
         ? supabase.auth.signInWithPassword({ email, password })
@@ -87,8 +91,9 @@ function AuthPage() {
             <input
               type={showPassword ? "text" : "password"}
               required
-              minLength={6}
-              placeholder="Password"
+              minLength={mode === "signup" ? 12 : undefined}
+              maxLength={128}
+              placeholder={mode === "signup" ? "At least 12 characters" : "Password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="w-full rounded-xl border border-navy/10 bg-secondary/40 px-11 py-3.5 text-sm outline-none focus:border-gold focus:ring-4 focus:ring-gold/10 transition-all"
