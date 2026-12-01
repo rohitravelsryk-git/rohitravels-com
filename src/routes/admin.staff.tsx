@@ -186,11 +186,11 @@ function StaffAccessPage() {
                 <input
                   type="text"
                   required
-                  minLength={4}
+                  minLength={12} maxLength={128}
                   value={form.password}
                   onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
                   className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-navy outline-none focus:border-gold"
-                  placeholder="Minimum 4 characters"
+                  placeholder="Minimum 12 characters"
                 />
               </div>
             </div>
@@ -295,7 +295,7 @@ function StaffAccessPage() {
                         value={editForm[s.id].password}
                         onChange={(e) => setEditForm((p) => ({ ...p, [s.id]: { ...p[s.id], password: e.target.value } }))}
                         className="w-full max-w-xs rounded-lg border border-input bg-background px-3 py-2 text-sm text-navy outline-none focus:border-gold"
-                        placeholder="••••••"
+                        placeholder="Minimum 12 characters" minLength={12} maxLength={128}
                       />
                     </div>
                     <div className="flex items-center gap-3">
