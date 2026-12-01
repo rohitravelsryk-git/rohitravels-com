@@ -1212,255 +1212,239 @@ function AdminPanel({
         </div>
 
 
-        {/* Add fare — separate modal with clear labelled fields */}
-        {showAddRow && (
-          <div className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-navy/60 p-4 backdrop-blur-sm">
-            <div className="my-4 w-full max-w-5xl overflow-hidden rounded-2xl bg-card shadow-2xl ring-1 ring-border">
+        {/* Add fare — "Form + live preview" layout (design A) */}
+        {showAddRow && (() => {
+          const fieldLabel = "mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#78716C]";
+          const fieldHint = "ml-1 normal-case tracking-normal font-normal text-[#78716C]";
+          const box = "flex min-h-[44px] items-center gap-2 rounded-[10px] border border-[#E7E5E4] bg-white px-3 text-sm font-medium text-[#1C1917] focus-within:border-[#D97757] focus-within:ring-2 focus-within:ring-[#D97757]/20";
+          const card = "rounded-2xl border border-[#E7E5E4] bg-white px-5 py-[18px]";
+          const cardTitle = "mb-3.5 text-[13px] font-bold text-[#141413]";
+          const seatsNum = parseInt(draft.seats || "0", 10) || 0;
+          const previewAirline = draft.airline || "Airline";
+          const previewFlights = draft.flight_details_raw.trim().split(/\n+/).filter(Boolean);
+          const previewReturn = draft.is_return ? draft.return_details_raw.trim().split(/\n+/).filter(Boolean) : [];
+          const routeCodes = `${draft.origin_code || "—"} → ${draft.destination_code || "—"}${draft.is_return ? ` → ${draft.origin_code || "—"}` : ""}`;
+          return (
+          <div className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-[#141413]/60 p-4 backdrop-blur-sm">
+            <div className="my-4 flex w-full max-w-6xl flex-col overflow-hidden rounded-[20px] bg-[#FAF9F5] shadow-2xl">
 
-              <div className="flex items-center justify-between gap-4 bg-navy px-6 py-4 text-white">
+              {/* Header */}
+              <div className="flex items-center justify-between gap-4 bg-[#141413] px-6 py-5 text-[#FAF9F5] sm:px-8">
                 <div>
-                  <p className="font-sans text-xl font-black">Add New Group Fare</p>
-                  <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/60">Fill each field below — sector is generated automatically</p>
+                  <p className="text-xl font-bold">Add new group fare</p>
+                  <p className="mt-1 text-xs text-[#E7E5E4]/80">Sector is generated automatically from the route</p>
                 </div>
-                <button onClick={() => setShowAddRow(false)} className="rounded-full p-2 text-white/70 hover:bg-white/10 hover:text-white" aria-label="Close">
-                  <X className="h-4 w-4" />
+                <button onClick={() => setShowAddRow(false)} className="flex h-10 w-10 items-center justify-center rounded-full text-[#FAF9F5] hover:bg-white/10" aria-label="Close">
+                  <X className="h-5 w-5" />
                 </button>
               </div>
 
-              <div className="max-h-[78vh] overflow-y-auto bg-secondary/20 px-4 py-5 sm:px-7 sm:py-7">
-                <div className="grid grid-cols-1 gap-x-7 gap-y-6 md:grid-cols-2">
-                  <div className="md:col-span-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-gold/30 bg-white px-4 py-3 shadow-sm">
-                    <div><p className="text-sm font-black uppercase tracking-wider text-navy">01 · Official fare details</p><p className="mt-1 text-xs text-muted-foreground">These details describe the fare shown to customers. Complete every field marked <span className="font-black text-destructive">*</span>.</p></div>
-                    <span className="rounded-full bg-gold/10 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-navy">Customer-facing</span>
-                  </div>
-                  <Field label="Group Type">
-                    <select
-                      value={draft.group_type}
-                      onChange={(e) => {
-                        const nextType = e.target.value as "self" | "party";
-                        setDraft({
-                          ...draft,
-                          group_type: nextType,
-                          pnr: nextType === "party" ? "" : draft.pnr,
-                        });
-                      }}
-                      className={inputBase}
-                    >
-                      <option value="party">Party Group</option>
-                      <option value="self">Self Group</option>
-                    </select>
-                  </Field>
+              {/* Body: form + live preview */}
+              <div className="grid max-h-[74vh] grid-cols-1 gap-7 overflow-y-auto px-4 py-6 sm:px-8 lg:grid-cols-[1fr_340px]">
+                <div className="flex min-w-0 flex-col gap-4">
 
-                  <Field label="Airline *" hint="Required · Logo preview">
-                    <div className={`${shellBase} gap-3`}>
-                      <LogoPreview airline={airlineByName.get(draft.airline)} />
-                      <div className="min-w-0 flex-1"><SelectCell value={draft.airline} onChange={(v)=>setDraft({...draft, airline: v})} options={airlines.map((a)=>a.name)} keywords={airlineKeywords} placeholder="Choose airline…" /></div>
-                    </div>
-                  </Field>
-
-                  <Field label="Origin *" hint="Required · Departure city">
-                    <div className={shellBase}>
-                      {draft.origin_code && <span className={chipBase}>{draft.origin_code}</span>}
-                      <div className="min-w-0 flex-1"><SelectCell value={draft.origin} onChange={(v)=>setDraft(pickOrigin(draft, v))} options={locations.map((l)=>l.city)} keywords={locationKeywords} placeholder="Departure city…" /></div>
-                    </div>
-                  </Field>
-
-                  <Field label="Destination *" hint="Required · Arrival city">
-                    <div className={shellBase}>
-                      {draft.destination_code && <span className={chipBase}>{draft.destination_code}</span>}
-                      <div className="min-w-0 flex-1"><SelectCell value={draft.destination} onChange={(v)=>setDraft(pickDestination(draft, v))} options={locations.map((l)=>l.city)} keywords={locationKeywords} placeholder="Arrival city…" /></div>
-                    </div>
-                  </Field>
-
-                  <div className="md:col-span-2">
-                    <label className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-navy cursor-pointer">
-                      <input 
-                        type="checkbox" 
-                        checked={draft.is_return} 
-                        onChange={(e) => {
-                          const checked = e.target.checked;
-                          setDraft(prev => ({
-                            ...prev, 
-                            is_return: checked,
-                            category: categoryForReturnToggle(prev, checked)
-                          }));
-                        }}
-                        className="h-4 w-4 rounded border-navy/30 text-gold focus:ring-gold"
-                      />
-                      <span>Return Group Fare (Umrah)</span>
-                    </label>
-
-                  </div>
-
-                  <div className={draft.is_return ? "md:col-span-1" : "md:col-span-2"}>
-                    <Field label={draft.is_return ? "Departure Flight Details *" : "Flight Details *"} hint="Required · One flight per line">
-                      <div className="rounded-xl border border-border bg-background px-3 py-2">
-                        <MultiLineCell value={draft.flight_details_raw} onChange={(v)=>setDraft({...draft, flight_details_raw: v})} />
-                      </div>
-                    </Field>
-                  </div>
-
-                  {draft.is_return && (
-                    <div className="md:col-span-1">
-                      <Field label="Return Flight Details *" hint="Required · One flight per line">
-                        <div className="rounded-xl border border-border bg-background px-3 py-2">
-                          <MultiLineCell value={draft.return_details_raw} onChange={(v)=>setDraft({...draft, return_details_raw: v})} />
+                  {/* 1 · Route */}
+                  <div className={card}>
+                    <p className={cardTitle}>1 · Route</p>
+                    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                      <div>
+                        <span className={fieldLabel}>Group type</span>
+                        <div className="flex h-11 rounded-[10px] bg-[#F4EFEA] p-[3px]" role="radiogroup" aria-label="Group type">
+                          {(["party", "self"] as const).map((t) => (
+                            <button
+                              key={t}
+                              type="button"
+                              role="radio"
+                              aria-checked={draft.group_type === t}
+                              onClick={() => setDraft({ ...draft, group_type: t, pnr: t === "party" ? "" : draft.pnr })}
+                              className={`flex-1 rounded-lg text-[13px] font-semibold transition-colors ${draft.group_type === t ? "bg-[#141413] text-[#FAF9F5]" : "text-[#78716C] hover:text-[#141413]"}`}
+                            >
+                              {t === "party" ? "Party group" : "Self group"}
+                            </button>
+                          ))}
                         </div>
-                      </Field>
+                      </div>
+                      <div>
+                        <span className={fieldLabel}>Airline *</span>
+                        <div className={box}>
+                          <LogoPreview airline={airlineByName.get(draft.airline)} />
+                          <div className="min-w-0 flex-1"><SelectCell value={draft.airline} onChange={(v)=>setDraft({...draft, airline: v})} options={airlines.map((a)=>a.name)} keywords={airlineKeywords} placeholder="Choose airline…" /></div>
+                        </div>
+                      </div>
+                      <div>
+                        <span className={fieldLabel}>Origin *</span>
+                        <div className={box}>
+                          {draft.origin_code && <span className={chipBase}>{draft.origin_code}</span>}
+                          <div className="min-w-0 flex-1"><SelectCell value={draft.origin} onChange={(v)=>setDraft(pickOrigin(draft, v))} options={locations.map((l)=>l.city)} keywords={locationKeywords} placeholder="Departure city…" /></div>
+                        </div>
+                      </div>
+                      <div>
+                        <span className={fieldLabel}>Destination *</span>
+                        <div className={box}>
+                          {draft.destination_code && <span className={chipBase}>{draft.destination_code}</span>}
+                          <div className="min-w-0 flex-1"><SelectCell value={draft.destination} onChange={(v)=>setDraft(pickDestination(draft, v))} options={locations.map((l)=>l.city)} keywords={locationKeywords} placeholder="Arrival city…" /></div>
+                        </div>
+                      </div>
                     </div>
-                  )}
-
-                  <Field label="Baggage">
-                    <div className={shellBase}>
-                      <div className="min-w-0 flex-1"><SelectCell value={draft.baggage} onChange={(v)=>setDraft({...draft, baggage: v})} options={luggages.map((l)=>l.label)} placeholder="Choose luggage…" /></div>
-                    </div>
-                  </Field>
-
-                  <Field label="Fare *" hint="Required · Amount or FARE ON WHATSAPP">
-                    <div className={shellBase}><div className="min-w-0 flex-1"><Cell value={draft.price_text} onChange={(v)=>setDraft({...draft, price_text: v})} placeholder="e.g. 92,500" /></div></div>
-                  </Field>
-
-                  <Field label="Meal">
-                    <select value={draft.meal} onChange={(e)=>setDraft({...draft, meal: e.target.value})} className={inputBase}>
-                      <option value="">Select meal…</option><option value="Included">Included</option><option value="Not Included">Not Included</option>
-                    </select>
-                  </Field>
-
-                  <Field label="Seats Available *" hint="Required · Enter available seat count">
-                    <div className="flex items-stretch overflow-hidden rounded-xl border border-border bg-background">
-                      <button type="button" onClick={()=>setDraft({...draft, seats: String(Math.max(0, (parseInt(draft.seats || "0", 10) || 0) - 1))})} className="w-12 shrink-0 border-r border-border text-lg font-bold text-muted-foreground hover:bg-secondary">−</button>
-                      <input value={draft.seats} onChange={(e)=>setDraft({...draft, seats: e.target.value})} placeholder="0" className="min-w-0 flex-1 bg-transparent px-3 py-3 text-center text-base font-black text-navy outline-none" />
-                      <button type="button" onClick={()=>setDraft({...draft, seats: String((parseInt(draft.seats || "0", 10) || 0) + 1)})} className="w-12 shrink-0 border-l border-border text-lg font-bold text-muted-foreground hover:bg-secondary">+</button>
-                    </div>
-                  </Field>
-
-                  <Field label="Category" hint="Custom group label (e.g. UMRAH)">
-                    <div className={shellBase}>
-                      <div className="min-w-0 flex-1">
-                        <Cell 
-                          value={draft.category} 
-                          onChange={(v) => setDraft({ ...draft, category: v.toUpperCase() })} 
-                          placeholder="e.g. UMRAH, RAMADAN" 
-                          disabled={draft.is_return}
+                    <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex flex-wrap items-center gap-1.5 rounded-full bg-[#D97757]/15 px-3 py-[7px] text-xs font-semibold text-[#141413]">
+                        Sector · {routeCodes}
+                        {draft.origin && draft.destination && (
+                          <span dir="rtl" className="font-normal text-[#1C1917]/70">
+                            · {urduPair(draft.origin, draft.destination, locationByCity)}{draft.is_return ? ` ${urduLookup(draft.origin, locationByCity)}` : ""}
+                          </span>
+                        )}
+                      </span>
+                      <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#1C1917]">
+                        <input
+                          type="checkbox"
+                          checked={draft.is_return}
+                          onChange={(e) => {
+                            const checked = e.target.checked;
+                            setDraft(prev => ({ ...prev, is_return: checked, category: categoryForReturnToggle(prev, checked) }));
+                          }}
+                          className="h-4 w-4 rounded border-[#E7E5E4] accent-[#D97757]"
                         />
-                      </div>
-                    </div>
-                  </Field>
-
-
-                  <Field label="Sector" hint="Auto-translated from From / To">
-                    <div className="flex items-center justify-between gap-3 rounded-xl border border-success/30 bg-success-soft/70 px-4 py-3">
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-black tracking-wide text-navy">
-                          {draft.origin_code || "—"} 
-                          <span className="text-success mx-1">→</span> 
-                          {draft.destination_code || "—"}
-                          {draft.is_return && (
-                            <> <span className="text-success mx-1">→</span> {draft.origin_code || "—"} </>
-                          )}
-                        </p>
-                        <p dir="rtl" className="truncate text-xs font-semibold text-navy/70">
-                          {urduPair(draft.origin, draft.destination, locationByCity)} 
-                          {draft.is_return ? ` ${urduLookup(draft.origin, locationByCity)}` : ""}
-                        </p>
-                      </div>
-                      <span className="shrink-0 rounded-md bg-success/10 px-2 py-1 text-[10px] font-black uppercase tracking-widest text-success">Auto</span>
-                    </div>
-                  </Field>
-
-                  <div className="md:col-span-2 mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-white px-4 py-3 shadow-sm">
-                    <div><p className="text-sm font-black uppercase tracking-wider text-navy">02 · Publishing controls</p><p className="mt-1 text-xs text-muted-foreground">Optional rules that control how this fare appears on the website.</p></div>
-                    <span className="rounded-full bg-secondary px-3 py-1 text-[10px] font-black uppercase tracking-wider text-muted-foreground">Optional</span>
-                  </div>
-                  <div className="md:col-span-2 rounded-xl border border-border bg-white p-4">
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="checkbox"
-                        id="hide_fare_after_2h"
-                        checked={draft.hide_fare_after_2h}
-                        onChange={(e) => setDraft({ ...draft, hide_fare_after_2h: e.target.checked })}
-                        className="h-4 w-4 rounded border-gray-300 text-gold focus:ring-gold"
-                      />
-                      <label htmlFor="hide_fare_after_2h" className="text-xs font-bold uppercase tracking-widest text-navy cursor-pointer">
-                        Auto-hide Fare (Reset to "Fare On WhatsApp")
+                        Return group fare (Umrah)
                       </label>
                     </div>
-                    {draft.hide_fare_after_2h && (
-                      <div className="mt-3 flex items-center gap-3 pl-6">
-                        <span className="text-[10px] font-bold uppercase text-muted-foreground">After how many hours?</span>
-                        <select
-                          value={draft.auto_hide_hours}
-                          onChange={(e) => setDraft({ ...draft, auto_hide_hours: parseInt(e.target.value, 10) })}
-                          className="rounded border border-border bg-background px-2 py-1 text-xs font-bold text-navy outline-none focus:ring-1 focus:ring-gold"
-                        >
-                          {[1, 2, 4, 6, 12, 24, 48, 72].map(h => (
-                            <option key={h} value={h}>{h} {h === 1 ? 'Hour' : 'Hours'}</option>
-                          ))}
-                        </select>
-                      </div>
-                    )}
                   </div>
 
-                  {draft.group_type === "self" && (
-                    <>
-                    <div className="md:col-span-2 mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-navy/15 bg-navy/[0.03] px-4 py-3">
-                      <div><p className="text-sm font-black uppercase tracking-wider text-navy">03 · Internal office details</p><p className="mt-1 text-xs text-muted-foreground">Private supplier and booking references for your team; not customer-facing.</p></div>
-                      <span className="rounded-full bg-navy/10 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-navy">Internal</span>
-                    </div>
-                    <Field 
-                      label="PNR *" 
-                      hint="Required for Self Group"
-                    >
-                      <div className={shellBase}>
-                        <div className="min-w-0 flex-1">
-                          <Cell 
-                            value={draft.pnr} 
-                            onChange={(v) => setDraft({ ...draft, pnr: v.toUpperCase() })} 
-                            placeholder="PNR IS MANDATORY" 
-                          />
+                  {/* 2 · Flight & fare */}
+                  <div className={card}>
+                    <p className={cardTitle}>2 · Flight &amp; fare</p>
+                    <div className={`grid grid-cols-1 gap-3.5 ${draft.is_return ? "sm:grid-cols-2" : ""}`}>
+                      <div>
+                        <span className={fieldLabel}>{draft.is_return ? "Departure flights *" : "Flight details *"}<span className={fieldHint}>one flight per line</span></span>
+                        <div className="rounded-[10px] border border-[#E7E5E4] bg-white px-3 py-2 focus-within:border-[#D97757] focus-within:ring-2 focus-within:ring-[#D97757]/20">
+                          <MultiLineCell value={draft.flight_details_raw} onChange={(v)=>setDraft({...draft, flight_details_raw: v})} />
                         </div>
                       </div>
-                    </Field>
-                    </>
-                  )}
-
-                  {draft.group_type !== "self" && (
-                    <div className="md:col-span-2 mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-navy/15 bg-navy/[0.03] px-4 py-3">
-                      <div><p className="text-sm font-black uppercase tracking-wider text-navy">03 · Internal office details</p><p className="mt-1 text-xs text-muted-foreground">Private supplier details for your team; not customer-facing.</p></div>
-                      <span className="rounded-full bg-navy/10 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-navy">Internal</span>
+                      {draft.is_return && (
+                        <div>
+                          <span className={fieldLabel}>Return flights *<span className={fieldHint}>one flight per line</span></span>
+                          <div className="rounded-[10px] border border-[#E7E5E4] bg-white px-3 py-2 focus-within:border-[#D97757] focus-within:ring-2 focus-within:ring-[#D97757]/20">
+                            <MultiLineCell value={draft.return_details_raw} onChange={(v)=>setDraft({...draft, return_details_raw: v})} />
+                          </div>
+                        </div>
+                      )}
                     </div>
-                  )}
 
-                  <Field label="Vendor Fare" hint="Internal only">
-                    <div className={shellBase}><div className="min-w-0 flex-1"><Cell value={draft.vendor_fare} onChange={(v)=>setDraft({...draft, vendor_fare: v})} placeholder="e.g. 88,000" /></div></div>
-                  </Field>
+                    <div className="mt-3.5 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+                      <div>
+                        <span className={fieldLabel}>Baggage</span>
+                        <div className={box}><div className="min-w-0 flex-1"><SelectCell value={draft.baggage} onChange={(v)=>setDraft({...draft, baggage: v})} options={luggages.map((l)=>l.label)} placeholder="Choose luggage…" /></div></div>
+                      </div>
+                      <div>
+                        <span className={fieldLabel}>Meal</span>
+                        <select value={draft.meal} onChange={(e)=>setDraft({...draft, meal: e.target.value})} className="h-11 w-full rounded-[10px] border border-[#E7E5E4] bg-white px-3 text-sm font-medium text-[#1C1917] outline-none focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20">
+                          <option value="">Select meal…</option><option value="Included">Included</option><option value="Not Included">Not included</option>
+                        </select>
+                      </div>
+                      <div>
+                        <span className={fieldLabel}>Seats *</span>
+                        <div className="flex h-11 overflow-hidden rounded-[10px] border border-[#E7E5E4] bg-white">
+                          <button type="button" aria-label="Fewer seats" onClick={()=>setDraft({...draft, seats: String(Math.max(0, seatsNum - 1))})} className="w-11 shrink-0 bg-[#F4EFEA] text-lg text-[#1C1917] hover:bg-[#E7E5E4]">−</button>
+                          <input value={draft.seats} onChange={(e)=>setDraft({...draft, seats: e.target.value})} placeholder="0" inputMode="numeric" className="min-w-0 flex-1 bg-transparent text-center text-sm font-bold text-[#141413] outline-none" />
+                          <button type="button" aria-label="More seats" onClick={()=>setDraft({...draft, seats: String(seatsNum + 1)})} className="w-11 shrink-0 bg-[#F4EFEA] text-lg text-[#1C1917] hover:bg-[#E7E5E4]">+</button>
+                        </div>
+                      </div>
+                    </div>
 
-                  <Field label="Vendor" hint="Supplier name or code">
-                    <div className={shellBase}><div className="min-w-0 flex-1"><Cell value={draft.vendor_name} onChange={(v)=>setDraft({...draft, vendor_name: v})} placeholder="Vendor name" /></div></div>
-                  </Field>
+                    <div className="mt-3.5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                      <div>
+                        <span className={fieldLabel}>Fare *</span>
+                        <div className={box}><div className="min-w-0 flex-1"><Cell value={draft.price_text} onChange={(v)=>setDraft({...draft, price_text: v})} placeholder="e.g. 92,500 or FARE ON WHATSAPP" /></div></div>
+                      </div>
+                      <div>
+                        <span className={fieldLabel}>Category</span>
+                        <div className={box}><div className="min-w-0 flex-1"><Cell value={draft.category} onChange={(v) => setDraft({ ...draft, category: v.toUpperCase() })} placeholder="e.g. UMRAH" disabled={draft.is_return} /></div></div>
+                      </div>
+                    </div>
+                  </div>
 
+                  {/* 3 · Office & publishing (internal) */}
+                  <div className={card}>
+                    <div className="mb-3.5 flex items-center justify-between gap-2">
+                      <p className="text-[13px] font-bold text-[#141413]">3 · Office &amp; publishing</p>
+                      <span className="rounded-full bg-[#F4EFEA] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#78716C]">Internal · not shown to customers</span>
+                    </div>
+                    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                      {draft.group_type === "self" && (
+                        <div className="sm:col-span-2">
+                          <span className={fieldLabel}>PNR *<span className={fieldHint}>required for Self group</span></span>
+                          <div className={box}><div className="min-w-0 flex-1"><Cell value={draft.pnr} onChange={(v) => setDraft({ ...draft, pnr: v.toUpperCase() })} placeholder="PNR IS MANDATORY" /></div></div>
+                        </div>
+                      )}
+                      <div>
+                        <span className={fieldLabel}>Vendor fare</span>
+                        <div className={box}><div className="min-w-0 flex-1"><Cell value={draft.vendor_fare} onChange={(v)=>setDraft({...draft, vendor_fare: v})} placeholder="e.g. 88,000" /></div></div>
+                      </div>
+                      <div>
+                        <span className={fieldLabel}>Vendor</span>
+                        <div className={box}><div className="min-w-0 flex-1"><Cell value={draft.vendor_name} onChange={(v)=>setDraft({...draft, vendor_name: v})} placeholder="Vendor name" /></div></div>
+                      </div>
+                      <div className="sm:col-span-2 flex flex-wrap items-center gap-3">
+                        <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#1C1917]">
+                          <input type="checkbox" checked={draft.hide_fare_after_2h} onChange={(e) => setDraft({ ...draft, hide_fare_after_2h: e.target.checked })} className="h-4 w-4 rounded border-[#E7E5E4] accent-[#D97757]" />
+                          Auto-hide fare (switch to "Fare on WhatsApp")
+                        </label>
+                        {draft.hide_fare_after_2h && (
+                          <select value={draft.auto_hide_hours} onChange={(e) => setDraft({ ...draft, auto_hide_hours: parseInt(e.target.value, 10) })} className="h-9 rounded-lg border border-[#E7E5E4] bg-white px-2 text-xs font-semibold text-[#1C1917] outline-none focus:border-[#D97757]">
+                            {[1, 2, 4, 6, 12, 24, 48, 72].map(h => (<option key={h} value={h}>after {h} {h === 1 ? "hour" : "hours"}</option>))}
+                          </select>
+                        )}
+                      </div>
+                    </div>
+                  </div>
                 </div>
+
+                {/* Live preview */}
+                <aside className="self-start rounded-[18px] bg-[#141413] p-[22px] text-[#FAF9F5] lg:sticky lg:top-0">
+                  <p className="text-[11px] tracking-[0.08em] text-[#E7E5E4]/70">WHAT CUSTOMERS SEE</p>
+                  <div className="mt-3.5 flex items-center gap-2">
+                    {draft.category && <span className="rounded-full bg-[#D97757] px-2 py-0.5 text-[10px] font-bold tracking-wider text-white">{draft.category}</span>}
+                    <span className="rounded-full border border-white/20 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-[#E7E5E4]">{draft.group_type === "self" ? "SELF GROUP" : "PARTY GROUP"}</span>
+                  </div>
+                  <p className="mb-1 mt-2.5 break-words text-[22px] font-bold leading-tight">
+                    {(draft.origin || "Origin").toUpperCase()} → {(draft.destination || "Destination").toUpperCase()}
+                  </p>
+                  <p className="text-xs text-[#E7E5E4]/70">{routeCodes} · {previewAirline} · Group fare</p>
+                  <div className="my-[18px] rounded-xl bg-[#1C1917] p-3.5 font-mono text-[13px] leading-[1.7]">
+                    {previewFlights.length ? previewFlights.map((l, i) => <div key={i} className="break-words">{l.toUpperCase()}</div>) : <div className="text-[#E7E5E4]/50">Flight details appear here</div>}
+                    {previewReturn.length > 0 && (
+                      <>
+                        <div className="mt-1 text-[10px] tracking-widest text-[#D97757]">RETURN</div>
+                        {previewReturn.map((l, i) => <div key={`r${i}`} className="break-words">{l.toUpperCase()}</div>)}
+                      </>
+                    )}
+                    <div className="mt-1 font-sans text-[#E7E5E4]/80">
+                      {[draft.baggage, draft.seats ? `${draft.seats} seats` : "", draft.meal ? `Meal ${draft.meal.toLowerCase()}` : ""].filter(Boolean).join(" · ") || "Baggage · seats"}
+                    </div>
+                  </div>
+                  <div className="rounded-full bg-[#D97757] p-3 text-center text-[13px] font-bold">
+                    BOOK NOW · {(draft.price_text || "FARE ON WHATSAPP").toUpperCase()}
+                  </div>
+                </aside>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-card px-6 py-4">
-                <button
-                  onClick={() => setShowSettings(true)}
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/40 px-5 py-2 text-xs font-bold uppercase tracking-widest text-navy hover:bg-secondary"
-                >
+              {/* Footer */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E7E5E4] bg-white px-6 py-4 sm:px-8">
+                <button onClick={() => setShowSettings(true)} className="inline-flex h-11 items-center gap-2 rounded-full border border-[#E7E5E4] bg-white px-5 text-[13px] font-bold uppercase tracking-[0.04em] text-[#141413] hover:bg-[#F4EFEA]">
                   <Settings className="h-3.5 w-3.5" /> Manage lists
                 </button>
-                <div className="flex items-center gap-3">
-                <button onClick={() => setShowAddRow(false)} className="rounded-full border border-border bg-card px-5 py-2 text-xs font-bold uppercase tracking-widest">Cancel</button>
-                <button onClick={addRow} disabled={busy} className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-2 text-xs font-black uppercase tracking-widest text-gold-foreground hover:opacity-95 disabled:opacity-40">
-
-                  <Check className="h-4 w-4" /> {busy ? "Saving…" : "Save Fare"}
-                </button>
+                <div className="flex items-center gap-2.5">
+                  <button onClick={() => setShowAddRow(false)} className="h-11 rounded-full border border-[#E7E5E4] bg-white px-5 text-[13px] font-bold uppercase tracking-[0.04em] text-[#141413] hover:bg-[#F4EFEA]">Cancel</button>
+                  <button onClick={addRow} disabled={busy} className="inline-flex h-11 items-center gap-2 rounded-full bg-[#D97757] px-6 text-[13px] font-bold uppercase tracking-[0.04em] text-white hover:bg-[#c66748] disabled:opacity-50">
+                    <Check className="h-4 w-4" /> {busy ? "Saving…" : "Save fare"}
+                  </button>
                 </div>
               </div>
 
             </div>
           </div>
-        )}
+          );
+        })()}
 
 
         {(() => {
