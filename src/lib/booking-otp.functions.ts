@@ -114,10 +114,8 @@ export const createVerifiedBooking = createServerFn({ method: "POST" })
         passenger_names: data.passenger_names,
         contact_phone: data.contact_phone,
         fare_on_demand: "",
-        attachments: data.attachments,
-        payment_status: "unpaid",
-        ticket_status: "submitted",
-        status: "submitted",
+        // Status, payment/ticket state and document arrays are database defaults.
+        // The authenticated client is not granted write access to those columns.
       } as never)
       .select("id")
       .single();
