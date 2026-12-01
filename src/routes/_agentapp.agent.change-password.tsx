@@ -16,7 +16,7 @@ function ChangePassword() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (pw !== pw2) return setMsg("Passwords don't match.");
-    if (pw.length < 6) return setMsg("Password must be at least 6 characters.");
+    if (pw.length < 12) return setMsg("Password must be at least 12 characters.");
     setBusy(true);
     const { error } = await supabase.auth.updateUser({ password: pw });
     setBusy(false);
@@ -30,7 +30,7 @@ function ChangePassword() {
       <form onSubmit={submit} className="max-w-md space-y-4 rounded-lg border bg-white p-6 shadow-sm">
         <label className="block">
           <span className="text-sm font-medium">New Password</span>
-          <input type="password" required minLength={6} value={pw} onChange={(e) => setPw(e.target.value)}
+          <input type="password" required minLength={12} maxLength={128} value={pw} onChange={(e) => setPw(e.target.value)}
             className="mt-1 w-full rounded-md border px-3 py-2 text-sm" />
         </label>
         <label className="block">
