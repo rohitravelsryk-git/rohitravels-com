@@ -89,6 +89,9 @@ export const requestAgentLoginCode = createServerFn({ method: "POST" })
     }
 
     const isMasterAdmin = email === "rohitravelsryk@gmail.com" || email === "arsiteslogin@gmail.com";
+    if (!agent && !isMasterAdmin) {
+      return { ok: false as const, error: "No registered agency account was found for this login." };
+    }
     if (agent && agent.status !== "approved" && !isMasterAdmin) {
       return {
         ok: false as const,
@@ -99,28 +102,19 @@ export const requestAgentLoginCode = createServerFn({ method: "POST" })
       };
     }
 
-    // Optional MFA for login: only proceed to OTP step if explicitly enabled
-    if (!agent || agent.mfa_enabled !== true) {
-      return {
-        ok: true as const,
-        skipMfa: true,
-        session: signIn.session
-          ? {
-              access_token: signIn.session.access_token,
-              refresh_token: signIn.session.refresh_token,
-            }
-          : undefined,
-      };
-    }
-
+    // Every agent login requires an emailed one-time code. The profile's
+    // mfa_enabled flag is retained for compatibility, but cannot disable MFA.
     const { createLoginOtp } = await import("./login-otp.server");
     const otp = await createLoginOtp({
       purpose: "agent",
       subject: signIn.user.id,
-      email: agent?.email ?? email,
+      email: agent?.email ?? signIn.user.email ?? email,
       who: agent?.agency_name ?? email,
     });
-    return { ok: true as const, challenge: otp.challenge, maskedEmail: otp.maskedEmail, sent: otp.sent };
+    if (!otp.sent) {
+      return { ok: false as const, error: otp.error ?? "Could not send the verification code. Please try again later." };
+    }
+    return { ok: true as const, challenge: otp.challenge, maskedEmail: otp.maskedEmail, sent: true as const };
   });
 
 export const verifyAgentLoginCode = createServerFn({ method: "POST" })
