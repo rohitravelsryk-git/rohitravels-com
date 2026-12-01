@@ -1473,7 +1473,7 @@ export const listAgentsAdmin = createServerFn({ method: "GET" }).handler(async (
 const agentCreateInput = z.object({
   agency_name: z.string().min(1),
   email: z.string().email(),
-  password: z.string().min(6),
+  password: z.string().min(12).max(128),
   contact_person: z.string().min(1),
   city: z.string().min(1),
   country_code: z.string().min(1),
@@ -1522,7 +1522,7 @@ const agentUpdateInput = z.object({
   cell_number: z.string().min(1),
   office_address: z.string().min(1),
   status: z.enum(["pending", "approved", "rejected"]),
-  new_password: z.string().min(6).optional().nullable(),
+  new_password: z.string().min(12).max(128).optional().nullable(),
 });
 
 export const updateAgentAdmin = createServerFn({ method: "POST" })
@@ -1576,7 +1576,7 @@ export const listStaffUsers = createServerFn({ method: "GET" }).handler(async ()
 
 export const createStaffUser = createServerFn({ method: "POST" })
   .validator((d: { username: string; password: string; allowed_tabs: string[] }) =>
-    z.object({ username: z.string().min(1), password: z.string().min(4), allowed_tabs: z.array(z.string()) }).parse(d),
+    z.object({ username: z.string().min(1), password: z.string().min(12).max(128), allowed_tabs: z.array(z.string()) }).parse(d),
   )
   .handler(async ({ data }) => {
     await requireAdmin();
@@ -1596,7 +1596,7 @@ export const updateStaffUser = createServerFn({ method: "POST" })
     z.object({
       id: z.string().uuid(),
       username: z.string().min(1).optional(),
-      password: z.string().min(4).optional(),
+      password: z.string().min(12).max(128).optional(),
       allowed_tabs: z.array(z.string()).optional(),
       active: z.boolean().optional(),
     }).parse(d),
