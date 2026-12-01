@@ -84,6 +84,8 @@ type SavedItem = {
   title: string;
   text: string;
   image?: string;
+  video?: string;
+  videoExt?: "mp4" | "webm";
   serviceId?: string;
   serviceTitle?: string;
   channel?: "status" | "broadcast" | "community";
@@ -986,6 +988,9 @@ function SavedList() {
   const [serviceId, setServiceId] = useState("all");
   const [selectedId, setSelectedId] = useState<string | null>(loadSaved()[0]?.id ?? null);
   const [campaignTitle, setCampaignTitle] = useState("");
+  const [selectedServiceId, setSelectedServiceId] = useState("group-air-tickets");
+  const [draftText, setDraftText] = useState("");
+  const [saveMessage, setSaveMessage] = useState<string | null>(null);
   const [serviceItems, setServiceItems] = useState<MarketingService[]>(loadServices());
   const [editingServiceId, setEditingServiceId] = useState<string | null>(null);
   const [editingServiceTitle, setEditingServiceTitle] = useState("");
@@ -1078,14 +1083,18 @@ function SavedList() {
   useEffect(() => {
     if (!selected) return;
     setCampaignTitle(selected.title || "");
+    setSelectedServiceId(selected.serviceId || "group-air-tickets");
+    setDraftText((selected.channel === "broadcast" ? selected.broadcast : selected.channel === "community" ? selected.community : selected.status) || selected.text || "");
     setLanguage(selected.language || "mixed");
     setTone(selected.tone || "urgent");
     setShareFare(Boolean(selected.shareFare));
     setInstructions(selected.instructions || "");
     setTextMode(selected.channel || "status");
     setImage(selected.image || null);
-    setVideo(null);
+    setVideo(selected.video || null);
+    setVideoExt(selected.videoExt || "mp4");
     setError(null);
+    setSaveMessage(null);
   }, [selectedId]);
 
   function currentFare(): Fare | null {
@@ -1104,31 +1113,45 @@ function SavedList() {
   const currentText = selected
     ? (textMode === "status" ? (selected.status || selected.text) : textMode === "broadcast" ? (selected.broadcast || selected.text) : (selected.community || selected.text))
     : "";
-  const liveText = generated
+  const liveText = draftText || (generated
     ? (textMode === "status" ? generated.status : textMode === "broadcast" ? generated.broadcast : generated.community)
-    : currentText;
+    : currentText);
 
   async function saveSelectedChanges() {
     if (!selected) return;
-    const next = items.map((x) => x.id === selected.id ? {
-      ...x,
-      title: campaignTitle.trim() || x.title,
-      serviceId: x.serviceId || "group-air-tickets",
-      serviceTitle: x.serviceTitle || "Group Air Tickets",
-      language,
-      tone,
-      shareFare,
-      instructions,
-      channel: textMode,
-      status: generated?.status || x.status || x.text,
-      broadcast: generated?.broadcast || x.broadcast || x.text,
-      community: generated?.community || x.community || x.text,
-      hashtags: generated?.hashtags || x.hashtags,
-      imagePrompt: generated?.imagePrompt || x.imagePrompt,
-      text: liveText,
-    } : x);
-    setItems(next);
-    window.localStorage.setItem(SAVED_KEY, JSON.stringify(next));
+    setError(null);
+    setSaveMessage(null);
+    try {
+      const service = services.find((s) => s.id === selectedServiceId);
+      const savedImage = image?.startsWith("blob:") ? await dataUrlFromObjectUrl(image) : image || selected.image;
+      const savedVideo = video?.startsWith("blob:") ? await dataUrlFromObjectUrl(video) : video || selected.video;
+      const updatedItem: SavedItem = {
+        ...selected,
+        title: campaignTitle.trim() || selected.title,
+        serviceId: selectedServiceId,
+        serviceTitle: service?.title || selectedServiceId,
+        language,
+        tone,
+        shareFare,
+        instructions,
+        channel: textMode,
+        status: textMode === "status" ? draftText : (generated?.status || selected.status || selected.text),
+        broadcast: textMode === "broadcast" ? draftText : (generated?.broadcast || selected.broadcast || selected.text),
+        community: textMode === "community" ? draftText : (generated?.community || selected.community || selected.text),
+        hashtags: generated?.hashtags || selected.hashtags,
+        imagePrompt: generated?.imagePrompt || selected.imagePrompt,
+        text: draftText || liveText,
+        image: savedImage || selected.image,
+        video: savedVideo || selected.video,
+        videoExt: videoExt || selected.videoExt,
+      };
+      const next = items.map((x) => x.id === selected.id ? updatedItem : x);
+      window.localStorage.setItem(SAVED_KEY, JSON.stringify(next));
+      setItems(next);
+      setSaveMessage("Changes saved successfully on this browser.");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not save campaign changes. Browser storage may be full.");
+    }
   }
 
   async function generateFreeImage() {
@@ -1300,10 +1323,7 @@ function SavedList() {
             <button type="button" onClick={removeSelected} className="inline-flex items-center gap-1.5 rounded-lg border border-destructive/20 px-2.5 py-1.5 text-[10px] font-black uppercase text-destructive"><Trash2 className="h-3.5 w-3.5" /> Delete</button>
           </div>
           <label className="block"><span className="mb-1 block text-[9px] font-black uppercase text-muted-foreground">Campaign Name</span><input value={campaignTitle} onChange={(e) => setCampaignTitle(e.target.value)} className={field} placeholder="Campaign name" /></label>
-          <label className="block"><span className="mb-1 block text-[9px] font-black uppercase text-muted-foreground">Service</span><select value={selected.serviceId || "group-air-tickets"} onChange={(e) => {
-            const svc = services.find((s) => s.id === e.target.value);
-            setItems((prev) => prev.map((x) => x.id === selected.id ? { ...x, serviceId: e.target.value, serviceTitle: svc?.title || e.target.value } : x));
-          }} className={field}>{services.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}</select></label>
+          <label className="block"><span className="mb-1 block text-[9px] font-black uppercase text-muted-foreground">Service</span><select value={selectedServiceId} onChange={(e) => setSelectedServiceId(e.target.value)} className={field}>{services.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}</select></label>
           <div className="grid grid-cols-2 gap-2">
             <label><span className="mb-1 block text-[9px] font-black uppercase text-muted-foreground">Tone</span><select value={tone} onChange={(e) => setTone(e.target.value as typeof tone)} className={field}><option value="urgent">Urgent</option><option value="viral">Viral</option><option value="premium">Premium</option><option value="friendly">Friendly</option></select></label>
             <label><span className="mb-1 block text-[9px] font-black uppercase text-muted-foreground">Language</span><select value={language} onChange={(e) => setLanguage(e.target.value as typeof language)} className={field}><option value="mixed">Urdu + English</option><option value="english">English</option><option value="urdu">Urdu</option><option value="roman-urdu">Roman Urdu</option></select></label>
@@ -1316,11 +1336,12 @@ function SavedList() {
           <div className="grid grid-cols-3 gap-1 rounded-lg bg-secondary p-1">
             {(["status","broadcast","community"] as const).map((m) => <button key={m} type="button" onClick={() => setTextMode(m)} className={"rounded-md px-2 py-2 text-[10px] font-black uppercase " + (textMode === m ? "bg-navy text-white" : "text-navy hover:bg-white")}>{m}</button>)}
           </div>
-          <pre className="max-h-[34vh] overflow-y-auto whitespace-pre-wrap rounded-xl bg-secondary/30 p-4 font-sans text-[12px] leading-relaxed text-navy">{liveText || "No saved text."}</pre>
+          <label className="block"><span className="mb-1 block text-[9px] font-black uppercase text-muted-foreground">Editable campaign text · {textMode}</span><textarea value={draftText || liveText} onChange={(e) => setDraftText(e.target.value)} className="min-h-[220px] w-full rounded-xl border border-navy/10 bg-secondary/20 p-4 font-sans text-[12px] leading-relaxed text-navy outline-none focus:border-gold" placeholder="Edit the WhatsApp campaign text here..." /></label>
           <div className="grid grid-cols-2 gap-2">
             <CopyBtn text={liveText} label="Copy Text" />
             <button type="button" onClick={() => openWhatsApp(liveText)} className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-3 py-2 text-[10px] font-black uppercase text-white"><MessageCircle className="h-4 w-4" /> WhatsApp Status</button>
           </div>
+          {saveMessage && <p className="rounded-lg bg-green-50 px-3 py-2 text-[10px] font-bold text-green-800">{saveMessage}</p>}
           <div className="grid grid-cols-2 gap-2">
             <button type="button" onClick={() => void saveSelectedChanges()} className="inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-3 py-2 text-[10px] font-black uppercase text-white"><Save className="h-4 w-4" /> Save Settings</button>
             <button type="button" onClick={() => void generateFreeMedia()} disabled={busy} className="inline-flex items-center justify-center gap-2 rounded-lg border border-navy/15 px-3 py-2 text-[10px] font-black uppercase text-navy disabled:opacity-50">{busy ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />} Regenerate Free Pack</button>
