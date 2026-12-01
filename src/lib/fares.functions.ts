@@ -475,7 +475,7 @@ export const changeAdminPassword = createServerFn({ method: "POST" })
     if (currentHash) ok = (await verifyStoredPassword(data.currentPassword, currentHash)).ok;
     else {
       const envPw = typeof process !== "undefined" ? process.env.SITE_PASSWORD : undefined;
-      ok = Boolean(envPw && passwordMatches(data.currentPassword, envPw));
+      ok = Boolean(envPw && (await passwordMatches(data.currentPassword, envPw)));
     }
     if (!ok) return { ok: false as const, error: "Current password is incorrect" };
     const { error } = await supabaseAdmin
