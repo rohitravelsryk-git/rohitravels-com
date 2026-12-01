@@ -153,6 +153,9 @@ function ContactUsPage() {
           attachments,
         },
       });
+      if (res.ok !== true) {
+        throw new Error(res.error ?? "Too many inquiries. Please wait and try again.");
+      }
       const qNum = res.seq ? String(res.seq).padStart(2, "0") : "—";
 
       const adminMsg =
