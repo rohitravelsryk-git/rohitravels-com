@@ -17,6 +17,10 @@ export const requestAgentLoginCode = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => {
     const email = data.email.trim().toLowerCase();
+    const { consumeRateLimit, rateLimitedResponse } = await import("./rate-limit.server");
+    if (!(await consumeRateLimit({ scope: "agent-login", identity: email, limit: 8, windowSeconds: 15 * 60 }))) {
+      return rateLimitedResponse();
+    }
 
     // Verify the password with a throwaway, non-persisting Supabase client.
     // The URL and publishable key are not secrets (see client.ts), so they
