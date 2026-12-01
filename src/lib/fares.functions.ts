@@ -379,7 +379,10 @@ export const resendLoginCode = createServerFn({ method: "POST" })
       email: row.email,
       who: data.mode === "admin" ? "the site administrator" : `staff user "${row.subject}"`,
     });
-    return { ok: true as const, challenge: otp.challenge, maskedEmail: otp.maskedEmail, sent: otp.sent };
+    if (!otp.sent || !otp.challenge) {
+      return { ok: false as const, error: otp.error ?? "Could not send a new verification code." };
+    }
+    return { ok: true as const, challenge: otp.challenge, maskedEmail: otp.maskedEmail, sent: true as const };
   });
 
 /**
