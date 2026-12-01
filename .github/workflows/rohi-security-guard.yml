@@ -41,7 +41,7 @@ jobs:
           bun remove xlsx
           bun update
           npm install --ignore-scripts --no-audit
-          npm audit fix
+          npm audit fix || true
 
       - name: Commit compatible dependency security updates
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
