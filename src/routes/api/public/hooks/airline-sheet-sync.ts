@@ -24,7 +24,6 @@ export const Route = createFileRoute("/api/public/hooks/airline-sheet-sync")({
 const MAX_CATCH_UP_LOOPS = 3;
 
 async function handle(request: Request) {
-  const url = new URL(request.url);
   // Secrets in query strings leak into access logs, browser history and referrers.
   // Accept the shared secret only in a dedicated header and compare in constant time.
   const provided = request.headers.get("x-sync-token") ?? "";
