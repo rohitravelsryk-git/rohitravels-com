@@ -6,10 +6,15 @@ Supabase project: `zxcenmkxxshnlawnwans`
 
 ## Implemented
 
-- Enabled and verified RLS on all 40 public tables.
-- Kept 16 server-managed tables deny-by-default: anon and authenticated have no SELECT, INSERT, or UPDATE grants; the server's service role is the only application access path.
+- Enabled and verified RLS on all 41 public tables (41/41 enabled).
+- Kept server-managed tables deny-by-default: anon and authenticated have no SELECT, INSERT, or UPDATE grants where no client policy is required; the server service role is the only application access path.
 - Added a self-only SELECT policy for `user_roles` and changed `has_role()` to SECURITY INVOKER. Anonymous execution is revoked.
-- Added an atomic, database-backed rate limiter for agent registration, admin/staff/agent password login, OTP delivery and verification, admin password checks, password reset, and destructive reset password checks. Bucket identifiers are HMACed with a server-only secret.
+- Added an atomic, database-backed rate limiter for agent registration, admin/staff/agent password login, OTP delivery and verification, public enquiries, agent booking creation, admin password checks, password reset, and destructive reset password checks. Bucket identifiers are HMACed with a server-only secret.
+- Restricted direct agent table writes: agents can update only contact profile columns; agents cannot directly insert bookings, alter booking/payment/ticket states, or change agency approval state. Booking creation goes through a server-verified grant.
+- Added a database trigger that prevents an agent from attaching another agent's private storage paths to their own booking.
+- Moved public fare reads to a separate RLS-protected projection table. The base fares table is not readable by anon/authenticated roles; vendor costs, vendor names, and PNR are omitted from the public projection.
+- Created private `booking-attachments` and `query-attachments` buckets with per-agent ownership policies or server-only access, file-size caps, and MIME restrictions.
+- Revoked direct public/authenticated INSERT access to the PII-bearing `queries` table; public enquiries now pass through the rate-limited server endpoint.
 - Required email OTP verification for admin, staff, and all B2B agent logins. OTP hashes are HMACed with the server-only session secret.
 - Increased new agent and admin password changes/resets to a 12-character minimum and added input length bounds to agent registration.
 - Hardened agent approval links: 24-hour expiry, signature verification, single-use pending-state transition, GET-only confirmation display, POST-only state change, escaped HTML output.
@@ -30,4 +35,4 @@ Supabase project: `zxcenmkxxshnlawnwans`
 
 ## Operational note
 
-The 16 RLS-enabled/no-policy tables are intentional server-only tables, not a recommendation to add broad authenticated policies. Their anon/authenticated table grants were verified as false. Do not create public policies for financial, credential, backup, rate-limit, or airline-ledger data.
+The RLS-enabled/no-policy tables are intentional server-only tables, not a recommendation to add broad authenticated policies. Their anon/authenticated table grants were verified as false. Do not create public policies for financial, credential, backup, rate-limit, or airline-ledger data. The public fare projection is a separate RLS-protected table kept in sync by a private-schema trigger; do not grant public access to the base `fares` table.
