@@ -127,20 +127,35 @@ export const verifyAgentLoginCode = createServerFn({ method: "POST" })
     if (!res.ok) return { ok: false as const, error: res.error };
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    let tokenHash: string | undefined;
-    try {
-      const linkRes = await supabaseAdmin.auth.admin.generateLink({
-        type: "magiclink",
-        email: res.email,
-      });
-      if (linkRes.data?.properties?.hashed_token) {
-        tokenHash = linkRes.data.properties.hashed_token;
-      }
-    } catch {
-      // Fallback in case generateLink is not allowed
+    const linkRes = await supabaseAdmin.auth.admin.generateLink({
+      type: "magiclink",
+      email: res.email,
+    });
+    const tokenHash = linkRes.data?.properties?.hashed_token;
+    if (linkRes.error || !tokenHash) {
+      return { ok: false as const, error: "A verified session could not be created. Please try again." };
     }
 
-    return { ok: true as const, tokenHash };
+    // Consume the magic link on the server, then allowlist only this OTP-approved
+    // Supabase session. A direct password-grant session is not on the allowlist.
+    const { data: verified, error: verifyError } = await supabaseAdmin.auth.verifyOtp({
+      token_hash: tokenHash,
+      type: "magiclink",
+    });
+    const session = verified.session;
+    if (verifyError || !session?.access_token || !session.refresh_token) {
+      return { ok: false as const, error: "A verified session could not be created. Please try again." };
+    }
+
+    const { registerAgentMfaSession } = await import("./agent-mfa.server");
+    await registerAgentMfaSession(session.access_token, res.subject);
+    return {
+      ok: true as const,
+      session: {
+        access_token: session.access_token,
+        refresh_token: session.refresh_token,
+      },
+    };
   });
 
 export const resendAgentLoginCode = createServerFn({ method: "POST" })
