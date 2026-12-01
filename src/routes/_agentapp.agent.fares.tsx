@@ -363,17 +363,17 @@ function FaresPage() {
                       <thead className="bg-navy text-navy-foreground">
                         <tr className="divide-x divide-white/10">
                           {[
-                            { label: "AIRLINE", w: 7 },
-                            { label: "FROM", w: 9 },
-                            { label: "TO", w: 9 },
-                            { label: "FLIGHT DETAILS", w: 16 },
-                            { label: "BAGGAGE", w: 8 },
-                            { label: "MEAL", w: 7 },
-                            { label: "SEATS", w: 9 },
-                            ...(showSector ? [{ label: "SECTOR", w: 9 }] : []),
-                            { label: "FARE", w: 11 },
-                            ...(showGetFare ? [{ label: "GET FARE", w: 9 }] : []),
-                            { label: "ACTION", w: 11 },
+                            { label: "AIRLINE", w: 6 },
+                            { label: "FROM", w: 7 },
+                            { label: "TO", w: 7 },
+                            { label: "FLIGHT DETAILS", w: 25 },
+                            { label: "BAGGAGE", w: 7 },
+                            { label: "MEAL", w: 6 },
+                            { label: "SEATS", w: 6 },
+                            ...(showSector ? [{ label: "SECTOR", w: 8 }] : []),
+                            { label: "FARE", w: 10 },
+                            ...(showGetFare ? [{ label: "GET FARE", w: 8 }] : []),
+                            { label: "ACTION", w: 10 },
                           ].map((h, i) => (
                             <th
                               key={i}
@@ -534,13 +534,15 @@ function fixFlightDetailYear(details: string): string {
 }
 
 function FlightDetailsBlock({ isReturn, details }: { isReturn: boolean; details: string; dense?: boolean }) {
-  const cls = "font-sans tabular-nums text-[12.5px] font-bold leading-relaxed uppercase whitespace-pre-line";
+  const cls = dense
+    ? "font-sans tabular-nums text-[11px] font-bold leading-tight uppercase whitespace-pre"
+    : "font-sans tabular-nums text-[12.5px] font-bold leading-relaxed uppercase whitespace-pre-line";
   if (isReturn) {
     const [dep, ret] = (details || "").split("--- RETURN ---").map((s) => s.trim());
     return (
       <div className={`flex flex-col items-center text-center ${cls}`}>
-        <div className="whitespace-pre-line">{fixFlightDetailYear(dep)}</div>
-        <div className="mt-1 whitespace-pre-line">{fixFlightDetailYear(ret)}</div>
+        <div className={dense ? "whitespace-pre" : "whitespace-pre-line"}>{fixFlightDetailYear(dep)}</div>
+        <div className={dense ? "mt-1 whitespace-pre" : "mt-1 whitespace-pre-line"}>{fixFlightDetailYear(ret)}</div>
       </div>
     );
   }
