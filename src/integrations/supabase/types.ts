@@ -1583,7 +1583,34 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      public_fares: {
+        Row: {
+          id: string
+          origin: string
+          origin_code: string
+          destination: string
+          destination_code: string
+          airline: string
+          flight_date: string
+          flight_number: string | null
+          depart_time: string | null
+          arrive_time: string | null
+          baggage: string | null
+          category: string
+          price_text: string
+          is_featured: boolean
+          sort_order: number
+          flight_details: string | null
+          meal: string | null
+          seats: string | null
+          group_type: string
+          hide_fare_after_2h: boolean | null
+          auto_hide_hours: number | null
+          created_at: string
+          updated_at: string
+        }
+        Relationships: []
+      }
     }
     Functions: {
       admin_reset_dataset: { Args: { _target: string }; Returns: Json }
