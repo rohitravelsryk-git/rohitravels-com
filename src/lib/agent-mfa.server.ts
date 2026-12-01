@@ -32,7 +32,7 @@ export async function registerAgentMfaSession(accessToken: string, expectedUserI
   await supabaseAdmin
     .from("agent_mfa_sessions")
     .delete()
-    .lt("expires_at", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString());
+    .lt("expires_at", new Date().toISOString());
 
   return claims.session_id;
 }
