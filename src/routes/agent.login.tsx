@@ -63,7 +63,6 @@ function LoginPage() {
   const [passwordFocused, setPasswordFocused] = useState(false);
   const [resetEmail, setResetEmail] = useState("");
   const [resetEmailFocused, setResetEmailFocused] = useState(false);
-  const [rememberMe, setRememberMe] = useState(true);
   const [showPw, setShowPw] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -74,14 +73,13 @@ function LoginPage() {
   const [note, setNote] = useState<string | null>(null);
   const [showForgotModal, setShowForgotModal] = useState(false);
 
+  // Never restore an agent email after sign-out. Start with a clean login form.
   useEffect(() => {
+    setEmail("");
     try {
-      const savedEmail = localStorage.getItem("rohi_agent_login_email");
-      if (savedEmail) {
-        setEmail(savedEmail);
-      }
+      localStorage.removeItem("rohi_agent_login_email");
     } catch {
-      // ignore
+      // Storage may be unavailable in private browsing; the form still starts blank.
     }
   }, []);
 
@@ -120,16 +118,6 @@ function LoginPage() {
     const trimmedEmail = email.trim().toLowerCase();
 
     try {
-      if (rememberMe) {
-        try {
-          localStorage.setItem("rohi_agent_login_email", trimmedEmail);
-        } catch {}
-      } else {
-        try {
-          localStorage.removeItem("rohi_agent_login_email");
-        } catch {}
-      }
-
       const res = await requestCode({ data: { email: trimmedEmail, password } });
       if (!res.ok) {
         setErr(cleanAuthErrorMessage(res.error, "Unable to sign in. Please verify your email and password."));
@@ -244,7 +232,7 @@ function LoginPage() {
               className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-600 hover:text-white transition-all shadow-xs"
               title="Join Rohi Travels WhatsApp Community for live fare alerts"
             >
-              <Users className="h-3.5 w-3.5 text-emerald-600" />
+              <MessageCircle className="h-4 w-4 rounded-full bg-[#25D366] p-0.5 text-white" />
               <span className="hidden sm:inline">WhatsApp Community</span>
               <span className="sm:hidden">WhatsApp</span>
             </a>
@@ -505,7 +493,7 @@ function LoginPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-emerald-700 hover:text-emerald-800 font-medium"
               >
-                <Users className="h-4 w-4" />
+                <MessageCircle className="h-5 w-5 rounded-full bg-[#25D366] p-0.5 text-white" />
                 <span>Join B2B WhatsApp Community</span>
               </a>
 
@@ -634,7 +622,7 @@ function LoginPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-emerald-900/60 border border-emerald-700/60 text-emerald-200 hover:bg-emerald-800 text-xs font-medium transition-colors"
                 >
-                  <Users className="h-3.5 w-3.5 text-emerald-400" />
+                  <MessageCircle className="h-4 w-4 rounded-full bg-[#25D366] p-0.5 text-white" />
                   <span>Join WhatsApp Community</span>
                 </a>
               </div>
