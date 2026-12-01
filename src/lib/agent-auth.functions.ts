@@ -9,14 +9,14 @@ import {
 } from "./agent-admin-helpers";
 
 const registerSchema = z.object({
-  agency_name: z.string().min(1),
-  email: z.string().email(),
-  password: z.string().min(6),
-  contact_person: z.string().min(1),
-  city: z.string().min(1),
-  country_code: z.string().min(1),
-  cell_number: z.string().min(1),
-  office_address: z.string().min(1),
+  agency_name: z.string().trim().min(1).max(160),
+  email: z.string().email().max(254),
+  password: z.string().min(12).max(128),
+  contact_person: z.string().trim().min(1).max(120),
+  city: z.string().trim().min(1).max(100),
+  country_code: z.string().trim().min(1).max(8),
+  cell_number: z.string().trim().min(1).max(40),
+  office_address: z.string().trim().min(1).max(500),
 });
 
 export const registerAgent = createServerFn({ method: "POST" })
