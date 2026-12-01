@@ -161,6 +161,41 @@ export const updateAgentAdmin = createServerFn({ method: "POST" })
     return { ok: true as const };
   });
 
+export const setAgentPasswordAdmin = createServerFn({ method: "POST" })
+  .validator((d: unknown) =>
+    z.object({
+      user_id: z.string().uuid(),
+      password: z.string().min(12, "Password must be at least 12 characters").max(128),
+    }).parse(d),
+  )
+  .handler(async ({ data }) => {
+    await requireUnlocked();
+    const { consumeRateLimit } = await import("./rate-limit.server");
+    if (!(await consumeRateLimit({
+      scope: "admin-agent-password-reset",
+      identity: data.user_id,
+      limit: 5,
+      windowSeconds: 15 * 60,
+    }))) {
+      throw new Error("Too many password changes for this agent. Please wait 15 minutes and try again.");
+    }
+
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: agent, error: lookupError } = await supabaseAdmin
+      .from("agents")
+      .select("user_id")
+      .eq("user_id", data.user_id)
+      .maybeSingle();
+    if (lookupError) throw new Error(lookupError.message);
+    if (!agent) throw new Error("Agent account not found.");
+
+    const { error } = await supabaseAdmin.auth.admin.updateUserById(data.user_id, {
+      password: data.password,
+    });
+    if (error) throw new Error(error.message);
+    return { ok: true as const };
+  });
+
 export const deleteAgentAdmin = createServerFn({ method: "POST" })
   .validator((d: { user_id: string }) => z.object({ user_id: z.string().uuid() }).parse(d))
   .handler(async ({ data }) => {
