@@ -22,10 +22,14 @@ const registerSchema = z.object({
 export const registerAgent = createServerFn({ method: "POST" })
   .validator((data) => registerSchema.parse(data))
   .handler(async ({ data }) => {
+    const { consumeRateLimit, rateLimitedResponse } = await import("./rate-limit.server");
+    const email = data.email.trim().toLowerCase();
+    if (!(await consumeRateLimit({ scope: "agent-register", identity: email, limit: 5, windowSeconds: 3600 }))) {
+      return rateLimitedResponse();
+    }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     const agencyName = data.agency_name.trim();
-    const email = data.email.trim().toLowerCase();
 
     // Uniqueness: no two agencies with the same name or the same email.
     const { data: dupes } = await supabaseAdmin
@@ -95,8 +99,8 @@ export const registerAgent = createServerFn({ method: "POST" })
         .eq("id", true)
         .maybeSingle();
       const adminEmail = creds?.recovery_email ?? "rohitravelsryk@gmail.com";
-      const approveLink = `${base}/api/public/agent-approve?token=${signApprovalToken(userId, "approved")}`;
-      const rejectLink = `${base}/api/public/agent-approve?token=${signApprovalToken(userId, "rejected")}`;
+      const approveLink = `${base}/api/public/agent-approve?token=${await signApprovalToken(userId, "approved")}`;
+      const rejectLink = `${base}/api/public/agent-approve?token=${await signApprovalToken(userId, "rejected")}`;
       await sendMail(
         adminEmail,
         `New agency registration: ${agencyName} (${userCode})`,
