@@ -391,12 +391,15 @@ function Panel({ onConfirmDelete }: { onConfirmDelete: (id: string, type: "self"
       return;
     }
     if (kind === "xlsx") {
-      const XLSX = await import("xlsx");
-      const ws = XLSX.utils.aoa_to_sheet([...infoRows, ...rows]);
-      ws["!cols"] = rows[0].map((_, i) => ({ wch: i === 0 ? 7 : i === 2 || i === 3 ? 18 : 16 }));
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, "Passengers");
-      const out = XLSX.write(wb, { bookType: "xlsx", type: "array" });
+      const ExcelJS = (await import("exceljs")).default;
+      const workbook = new ExcelJS.Workbook();
+      const sheet = workbook.addWorksheet("Passengers");
+      const exportRows = [...infoRows, ...rows];
+      sheet.addRows(exportRows);
+      (rows[0] ?? []).forEach((_, index) => {
+        sheet.getColumn(index + 1).width = index === 0 ? 7 : index === 2 || index === 3 ? 18 : 16;
+      });
+      const out = await workbook.xlsx.writeBuffer();
       downloadBlob(new Blob([out], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), `${fileName}.xlsx`);
       return;
     }
