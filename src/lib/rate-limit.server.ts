@@ -3,7 +3,7 @@
  * Uses an atomic Supabase RPC so limits are shared across server instances.
  * Bucket identifiers are hashed before storage; raw IPs/emails are never persisted.
  */
-import { createHash } from "node:crypto";
+import { createHmac } from "node:crypto";
 import { getRequest } from "@tanstack/react-start/server";
 
 export async function consumeRateLimit(opts: {
@@ -22,7 +22,14 @@ export async function consumeRateLimit(opts: {
     "unknown";
   const identity = opts.identity.trim().toLowerCase().slice(0, 320);
   const source = [opts.scope, identity, opts.includeIp === false ? "" : ip].join("|");
-  const bucketKey = createHash("sha256").update(source).digest("hex");
+  const pepper = typeof process !== "undefined"
+    ? process.env.ROHI_SESSION_SECRET || process.env.SESSION_SECRET
+    : undefined;
+  if (!pepper) {
+    console.error("[security] rate limiter secret is not configured");
+    return false;
+  }
+  const bucketKey = createHmac("sha256", pepper).update(`rohi-rate-limit-v1:${source}`).digest("hex");
 
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const db = supabaseAdmin as unknown as import("@supabase/supabase-js").SupabaseClient;
