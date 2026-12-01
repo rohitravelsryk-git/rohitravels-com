@@ -133,8 +133,17 @@ function AgentLayout() {
     } catch {
       // Supabase sign-out still revokes refresh credentials if the grant cleanup fails.
     }
-    await supabase.auth.signOut();
-    navigate({ to: "/agent/login" });
+    try {
+      await supabase.auth.signOut();
+    } finally {
+      // Remove any legacy remembered-email value so the signed-out login form is blank.
+      try {
+        localStorage.removeItem("rohi_agent_login_email");
+      } catch {
+        // Ignore unavailable browser storage.
+      }
+      navigate({ to: "/agent/login" });
+    }
   }
 
   if (loading) {
