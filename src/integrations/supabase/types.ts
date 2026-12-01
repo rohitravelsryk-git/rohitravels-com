@@ -1660,7 +1660,9 @@ export type Database = {
         Relationships: []
       }
     }
-    Views: {\n      [_ in never]: never\n    }
+    Views: {
+      [_ in never]: never
+    }
     Functions: {
       admin_reset_dataset: { Args: { _target: string }; Returns: Json }
       agent_admin_fields_unchanged: {
