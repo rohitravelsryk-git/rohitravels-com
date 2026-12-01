@@ -20,20 +20,13 @@ export const Route = createFileRoute("/admin")({
     try {
       s = await checkAdminUnlocked();
     } catch (err) {
+      // Fail closed: browser storage is not an authentication factor and must
+      // never grant a visual admin role when the signed server session is unavailable.
       console.warn("checkAdminUnlocked error in beforeLoad:", err);
-      if (typeof window !== "undefined" && window.sessionStorage.getItem("rohi_admin_unlocked") === "true") {
-        return { portalRole: "admin", staffTabs: [], staffUsername: null };
-      }
-    }
-
-    if (s.unlocked && typeof window !== "undefined") {
-      try {
-        window.sessionStorage.setItem("rohi_admin_unlocked", "true");
-      } catch {}
     }
 
     const role: PortalRole = !s.unlocked
-      ? ((typeof window !== "undefined" && window.sessionStorage.getItem("rohi_admin_unlocked") === "true") ? "admin" : "guest")
+      ? "guest"
       : s.staffUsername ? "staff" : "admin";
     const staffTabs = s.staffTabs ?? [];
 
