@@ -17,7 +17,7 @@ export default defineTool({
       { auth: { persistSession: false, autoRefreshToken: false } },
     );
     const { data, error } = await supabase
-      .from("fares")
+      .from("public_fares")
       .select(
         "id,origin,origin_code,destination,destination_code,airline,flight_date,flight_details,baggage,category,price_text,is_featured,updated_at",
       )
