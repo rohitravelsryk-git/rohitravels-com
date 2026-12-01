@@ -84,8 +84,6 @@ type SavedItem = {
   title: string;
   text: string;
   image?: string;
-  video?: string;
-  videoExt?: "mp4" | "webm";
   serviceId?: string;
   serviceTitle?: string;
   channel?: "status" | "broadcast" | "community";
@@ -1091,8 +1089,8 @@ function SavedList() {
     setInstructions(selected.instructions || "");
     setTextMode(selected.channel || "status");
     setImage(selected.image || null);
-    setVideo(selected.video || null);
-    setVideoExt(selected.videoExt || "mp4");
+    setVideo(null);
+    setVideoExt("mp4");
     setError(null);
     setSaveMessage(null);
   }, [selectedId]);
@@ -1124,7 +1122,6 @@ function SavedList() {
     try {
       const service = services.find((s) => s.id === selectedServiceId);
       const savedImage = image?.startsWith("blob:") ? await dataUrlFromObjectUrl(image) : image || selected.image;
-      const savedVideo = video?.startsWith("blob:") ? await dataUrlFromObjectUrl(video) : video || selected.video;
       const updatedItem: SavedItem = {
         ...selected,
         title: campaignTitle.trim() || selected.title,
@@ -1142,8 +1139,6 @@ function SavedList() {
         imagePrompt: generated?.imagePrompt || selected.imagePrompt,
         text: draftText || liveText,
         image: savedImage || selected.image,
-        video: savedVideo || selected.video,
-        videoExt: videoExt || selected.videoExt,
       };
       const next = items.map((x) => x.id === selected.id ? updatedItem : x);
       window.localStorage.setItem(SAVED_KEY, JSON.stringify(next));
@@ -1334,7 +1329,7 @@ function SavedList() {
             <textarea value={instructions} onChange={(e) => setInstructions(e.target.value)} className="h-36 w-full rounded-xl border border-navy/10 bg-secondary/20 p-3 font-mono text-[10px] text-navy outline-none focus:border-gold" />
           </div>
           <div className="grid grid-cols-3 gap-1 rounded-lg bg-secondary p-1">
-            {(["status","broadcast","community"] as const).map((m) => <button key={m} type="button" onClick={() => setTextMode(m)} className={"rounded-md px-2 py-2 text-[10px] font-black uppercase " + (textMode === m ? "bg-navy text-white" : "text-navy hover:bg-white")}>{m}</button>)}
+            {(["status","broadcast","community"] as const).map((m) => <button key={m} type="button" onClick={() => { setTextMode(m); setDraftText(m === "status" ? (selected.status || selected.text) : m === "broadcast" ? (selected.broadcast || selected.text) : (selected.community || selected.text)); }} className={"rounded-md px-2 py-2 text-[10px] font-black uppercase " + (textMode === m ? "bg-navy text-white" : "text-navy hover:bg-white")}>{m}</button>)}
           </div>
           <label className="block"><span className="mb-1 block text-[9px] font-black uppercase text-muted-foreground">Editable campaign text · {textMode}</span><textarea value={draftText || liveText} onChange={(e) => setDraftText(e.target.value)} className="min-h-[220px] w-full rounded-xl border border-navy/10 bg-secondary/20 p-4 font-sans text-[12px] leading-relaxed text-navy outline-none focus:border-gold" placeholder="Edit the WhatsApp campaign text here..." /></label>
           <div className="grid grid-cols-2 gap-2">
