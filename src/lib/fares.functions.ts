@@ -303,7 +303,7 @@ export const adminUnlock = createServerFn({ method: "POST" })
           .eq("id", true);
       }
     }
-    if (!ok) return { ok: false as const };
+    if (!ok) return { ok: false as const, error: "Incorrect password" };
 
     // Password success alone never unlocks the panel. Require a one-time code
     // sent to the recovery address before creating the signed admin session.
@@ -334,7 +334,7 @@ export const staffUnlock = createServerFn({ method: "POST" })
       .select("id, username, password_hash, allowed_tabs, active")
       .eq("username", data.username.trim())
       .maybeSingle();
-    if (error || !row || !row.active) return { ok: false as const };
+    if (error || !row || !row.active) return { ok: false as const, error: "Invalid staff credentials or account inactive" };
     const staffCheck = await verifyStoredPassword(data.password, row.password_hash ?? "");
     if (!staffCheck.ok) return { ok: false as const };
     if (staffCheck.needsRehash) {
