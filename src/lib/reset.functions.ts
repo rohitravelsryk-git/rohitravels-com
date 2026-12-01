@@ -110,7 +110,10 @@ export const requestResetCode = createServerFn({ method: "POST" })
       email,
       who: `a data reset of "${RESET_LABEL[data.target]}"`,
     });
-    return { ok: true as const, challenge: otp.challenge, maskedEmail: otp.maskedEmail, sent: otp.sent };
+    if (!otp.sent || !otp.challenge) {
+      return { ok: false as const, error: otp.error ?? "Could not send the reset code." };
+    }
+    return { ok: true as const, challenge: otp.challenge, maskedEmail: otp.maskedEmail, sent: true as const };
   });
 
 /** Performs the reset after verifying the admin password OR an emailed code. */
@@ -127,6 +130,12 @@ export const performReset = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => {
     await requireAdmin();
+    if (data.password) {
+      const { consumeRateLimit } = await import("./rate-limit.server");
+      if (!(await consumeRateLimit({ scope: "admin-dataset-reset-password", identity: data.target, limit: 5, windowSeconds: 15 * 60 }))) {
+        return { ok: false as const, error: "Too many reset attempts. Please wait and try again." };
+      }
+    }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     let verified = false;
