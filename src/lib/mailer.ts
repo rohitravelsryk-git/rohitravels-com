@@ -64,11 +64,24 @@ export async function sendAppMail(opts: {
       await send(VISIBLE_DOMAIN, idempotencyKey);
       return { sent: true };
     } catch (first) {
+      // Suppression is recipient-level; changing the sender domain cannot clear it.
+      if (first instanceof EmailAPIError && first.code === "recipient_suppressed") {
+        return {
+          sent: false,
+          error: "This email address is blocked by the email provider. Please contact Rohi support to have the recipient suppression reviewed.",
+        };
+      }
       if (!(first instanceof EmailAPIError)) throw first;
       await send(SENDER_DOMAIN, `${idempotencyKey}-verified`);
       return { sent: true };
     }
   } catch (e) {
+    if (e instanceof EmailAPIError && e.code === "recipient_suppressed") {
+      return {
+        sent: false,
+        error: "This email address is blocked by the email provider. Please contact Rohi support to have the recipient suppression reviewed.",
+      };
+    }
     return { sent: false, error: e instanceof Error ? e.message : String(e) };
   }
 }
