@@ -34,7 +34,7 @@ export const listMarketingCampaigns = createServerFn({ method: "GET" }).handler(
   return (data ?? []).map((row) => ({
     ...(row.payload as Record<string, unknown>),
     id: row.id,
-    createdAt: (row.payload as Record<string, unknown>)?.createdAt || row.created_at,
+    createdAt: typeof (row.payload as Record<string, unknown>)?.createdAt === "string" ? (row.payload as Record<string, unknown>).createdAt as string : row.created_at,
   })) as MarketingCampaignRecord[];
 });
 
