@@ -1321,108 +1321,189 @@ function SavedList() {
     }
   }
 
-  const field = "w-full rounded-xl border border-navy/10 bg-white px-3 py-2.5 text-sm text-navy outline-none focus:border-gold";
+  const [query, setQuery] = useState("");
+  const q = query.trim().toLowerCase();
+  const visible = q ? filtered.filter((x) => (x.title + " " + (x.serviceTitle || "") + " " + (x.text || "")).toLowerCase().includes(q)) : filtered;
+  const lineCount = draftText ? draftText.split("\n").length : 0;
+  const field = "w-full rounded-[10px] border border-[#E7E5E4] bg-white px-3 py-2.5 text-sm text-[#1C1917] outline-none focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20";
+  const lbl = "mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.08em] text-[#78716C]";
+  const panel = "overflow-hidden rounded-[20px] border border-[#E7E5E4] bg-[#FAF9F5] shadow-[0_12px_40px_-28px_rgba(20,20,19,0.45)]";
+  const ghostBtn = "inline-flex items-center justify-center gap-2 rounded-full border border-[#E7E5E4] bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-[#141413] transition-colors hover:border-[#D97757] hover:text-[#D97757] disabled:opacity-50";
+  const darkBtn = "inline-flex items-center justify-center gap-2 rounded-full bg-[#141413] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-[#FAF9F5] transition-colors hover:bg-[#1C1917] disabled:opacity-50";
+  const accentBtn = "inline-flex items-center justify-center gap-2 rounded-full bg-[#D97757] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-white transition-colors hover:bg-[#c66748] disabled:opacity-50";
+  const Rule = ({ ok, children }: { ok: boolean; children: React.ReactNode }) => (
+    <span className={"inline-flex items-center gap-1.5 text-[11px] font-semibold " + (ok ? "text-[#1C1917]" : "text-[#D97757]")}>
+      <CheckCircle2 className={"h-3.5 w-3.5 " + (ok ? "text-emerald-600" : "text-[#D97757]")} /> {children}
+    </span>
+  );
   return (
     <div className="space-y-4">
-      <header className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-blue-100 bg-gradient-to-r from-white via-blue-50 to-white px-5 py-4 shadow-sm sm:px-6">
-        <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-700 text-white shadow-md"><Megaphone className="h-5 w-5" /></span>
-          <div><h1 className="text-lg font-black tracking-tight text-navy sm:text-xl">Saved Campaigns</h1><p className="mt-0.5 text-xs text-navy/60">Select a campaign, edit its WhatsApp Status, and download its media</p></div>
+      {/* Header */}
+      <header className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#E7E5E4] bg-[#FAF9F5] px-5 py-4 sm:px-6">
+        <div className="flex items-center gap-3.5">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#D97757] text-white shadow-sm"><Megaphone className="h-6 w-6" /></span>
+          <div>
+            <h1 className="text-xl font-bold tracking-tight text-[#141413] sm:text-2xl">Saved Campaigns</h1>
+            <p className="mt-0.5 text-xs text-[#78716C] sm:text-sm">Pick any saved campaign, edit its WhatsApp Status and download its image or video, anytime.</p>
+          </div>
         </div>
-        <span className="rounded-full border border-blue-100 bg-white px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-blue-700">{items.length} campaigns saved</span>
+        <div className="flex items-center gap-2">
+          <span className="rounded-full border border-[#E7E5E4] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#1C1917]"><span className="font-bold text-[#D97757]">{items.length}</span> saved</span>
+          {selected && <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[11px] font-semibold text-emerald-800"><CheckCircle2 className="h-3.5 w-3.5" /> 1 selected</span>}
+        </div>
       </header>
       {!selected && error && <p role="alert" className="rounded-xl border border-destructive/20 bg-destructive/5 px-4 py-3 text-xs text-destructive">{error}</p>}
-      <div className="grid items-start gap-4 xl:grid-cols-[minmax(260px,0.95fr)_minmax(360px,1.25fr)_minmax(300px,1fr)]">
-      <section className="flex max-h-[82vh] min-h-[520px] flex-col overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-[0_10px_35px_-24px_rgba(30,64,175,0.45)]">
-        <div className="border-b border-blue-100 bg-gradient-to-r from-blue-700 to-blue-600 p-4 text-white">
-          <div className="flex items-center justify-between"><h2 className="text-sm font-black uppercase tracking-widest">Services</h2><span className="text-[10px] font-bold text-white/60">{items.length} saved</span></div>
-          <p className="mt-1 text-[10px] text-white/60">All services + saved campaigns</p>
-        </div>
-        <div className="border-b border-blue-100 bg-slate-50/70 p-3">
-          <div className="mb-2 flex items-center justify-between rounded-lg bg-secondary/40 px-3 py-2">
-            <div><div className="text-[10px] font-black uppercase tracking-widest text-navy">Services</div><div className="text-[9px] text-muted-foreground">All services + saved campaigns</div></div>
-            <button type="button" onClick={addService} className="inline-flex items-center gap-1 rounded-lg bg-navy px-2.5 py-1.5 text-[9px] font-black uppercase text-white"><Plus className="h-3 w-3" /> Add</button>
-          </div>
-          <button type="button" onClick={() => { setServiceId("all"); if (!selectedId && items[0]) setSelectedId(items[0].id); }} className={"mb-1 flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-black " + (serviceId === "all" ? "bg-gold/15 text-navy" : "hover:bg-secondary")}>
-            <span>All Campaigns</span><span>{items.length} saved</span>
-          </button>
-          {services.map((s) => {
-            const count = items.filter((x) => x.serviceId === s.id).length;
-            return editingServiceId === s.id ? (
-              <div key={s.id} className="mb-2 rounded-xl border border-gold/40 bg-gold/5 p-2">
-                <input value={editingServiceTitle} onChange={(e) => setEditingServiceTitle(e.target.value)} className="mb-1 w-full rounded-lg border border-navy/10 bg-white px-2 py-1.5 text-[10px] font-bold outline-none" />
-                <input value={editingServiceDescription} onChange={(e) => setEditingServiceDescription(e.target.value)} className="mb-2 w-full rounded-lg border border-navy/10 bg-white px-2 py-1.5 text-[9px] outline-none" />
-                <div className="flex gap-1"><button type="button" onClick={saveServiceEdit} className="flex-1 rounded-md bg-navy px-2 py-1.5 text-[9px] font-black uppercase text-white">Save</button><button type="button" onClick={() => setEditingServiceId(null)} className="rounded-md border px-2 py-1.5 text-[9px] font-black uppercase">Cancel</button></div>
-              </div>
-            ) : (
-              <div key={s.id} className={"mb-1 flex items-center gap-1 rounded-lg px-2 py-1.5 " + (serviceId === s.id ? "bg-gold/15" : "hover:bg-secondary")}>
-                <button type="button" onClick={() => openService(s.id)} className="min-w-0 flex-1 text-left">
-                  <span className="block truncate text-xs font-black text-navy">{s.title}</span>
-                  <span className="block truncate text-[9px] text-muted-foreground">{count} saved · {s.description}</span>
-                </button>
-                <button type="button" title="Edit service" onClick={() => startEditService(s)} className="rounded-md p-1.5 text-navy/55 hover:bg-white hover:text-navy"><Wand2 className="h-3.5 w-3.5" /></button>
-                <button type="button" title="Delete service" onClick={() => deleteService(s)} className="rounded-md p-1.5 text-destructive/70 hover:bg-destructive/10 hover:text-destructive"><Trash2 className="h-3.5 w-3.5" /></button>
-              </div>
-            );
-          })}
-        </div>
-        <div className="flex-1 overflow-y-auto bg-gradient-to-b from-slate-50/70 to-white p-3">
-          {filtered.map((item) => (
-            <label key={item.id} className={"mb-2.5 flex w-full cursor-pointer items-start gap-3 rounded-2xl border p-3.5 text-left transition-all " + (item.id === selectedId ? "border-blue-400 bg-blue-50 shadow-sm ring-2 ring-blue-100" : "border-slate-100 bg-white hover:border-blue-200 hover:shadow-sm")}>
-              <input type="checkbox" checked={item.id === selectedId} onChange={() => setSelectedId((current) => current === item.id ? null : item.id)} aria-label={"Select " + item.title} className="mt-0.5 h-4 w-4 shrink-0 accent-blue-700" />
-              <span className="min-w-0 flex-1"><span className="flex items-center justify-between gap-2"><span className="truncate text-[11px] font-black text-navy">{item.title}</span><span className="shrink-0 text-[9px] text-muted-foreground">{fmtDate(item.fareSnapshot?.flight_date || "")}</span></span>
-              <span className="mt-1 block text-[9px] font-semibold text-muted-foreground">{item.serviceTitle || "Marketing Campaign"} · {formatDateShort(item.createdAt)}</span>
-              <span className="mt-1 line-clamp-2 block whitespace-pre-wrap text-[10px] text-navy/70">{item.text}</span></span>
-            </label>
-          ))}
-          {filtered.length === 0 && <p className="p-6 text-center text-xs text-muted-foreground">{!storageReady ? "Loading campaigns from the website…" : "No saved campaigns in this service."}</p>}
-        </div>
-      </section>
 
-      <section className="space-y-4 rounded-3xl border border-blue-100 bg-white p-4 shadow-[0_10px_35px_-24px_rgba(30,64,175,0.45)] sm:p-5">
-        {serviceId !== "all" && !selected ? (
-          <div className="space-y-4">
-            <div className="flex items-center justify-between border-b border-navy/10 pb-3">
-              <div>
-                <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">WhatsApp Status</p>
-                <h2 className="mt-1 text-base font-black text-navy">{services.find((s) => s.id === serviceId)?.title}</h2>
-              </div>
-              <CopyBtn text={serviceStatusText(services.find((s) => s.id === serviceId) || { id: "", title: "", description: "" })} label="Copy Status" />
+      <div className="grid items-start gap-4 xl:grid-cols-[minmax(280px,0.95fr)_minmax(380px,1.3fr)_minmax(300px,1fr)]">
+
+        {/* ── Library: services + campaigns ── */}
+        <section className={panel + " flex max-h-[84vh] min-h-[540px] flex-col"}>
+          <div className="space-y-3 border-b border-[#E7E5E4] bg-white p-4">
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#78716C]" />
+              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search campaigns…" aria-label="Search campaigns" className={field + " pl-9"} />
             </div>
-            <pre className="whitespace-pre-wrap rounded-xl bg-secondary/30 p-4 font-sans text-[13px] leading-relaxed text-navy">{serviceStatusText(services.find((s) => s.id === serviceId) || { id: "", title: "", description: "" })}</pre>
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#78716C]">Services</span>
+              <button type="button" onClick={addService} className="inline-flex items-center gap-1 rounded-full bg-[#141413] px-2.5 py-1 text-[10px] font-bold uppercase text-[#FAF9F5] hover:bg-[#1C1917]"><Plus className="h-3 w-3" /> Add</button>
+            </div>
+            <div className="flex max-h-32 flex-wrap gap-1.5 overflow-y-auto">
+              <button type="button" onClick={() => { setServiceId("all"); if (!selectedId && items[0]) setSelectedId(items[0].id); }} className={"rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors " + (serviceId === "all" ? "bg-[#141413] text-[#FAF9F5]" : "bg-[#F4EFEA] text-[#1C1917] hover:bg-[#E7E5E4]")}>
+                All · {items.length}
+              </button>
+              {services.map((s) => {
+                const count = items.filter((x) => x.serviceId === s.id).length;
+                const on = serviceId === s.id;
+                return (
+                  <span key={s.id} className={"group inline-flex items-center rounded-full text-[11px] font-semibold transition-colors " + (on ? "bg-[#141413] text-[#FAF9F5]" : "bg-[#F4EFEA] text-[#1C1917] hover:bg-[#E7E5E4]")}>
+                    <button type="button" onClick={() => openService(s.id)} title={s.description} className="max-w-[150px] truncate py-1.5 pl-3 pr-1">{s.title} · {count}</button>
+                    <button type="button" title="Edit service" onClick={() => startEditService(s)} className="rounded-full p-1 opacity-60 hover:opacity-100"><Pencil className="h-3 w-3" /></button>
+                    <button type="button" title="Delete service" onClick={() => deleteService(s)} className="mr-1 rounded-full p-1 opacity-60 hover:text-[#D97757] hover:opacity-100"><Trash2 className="h-3 w-3" /></button>
+                  </span>
+                );
+              })}
+            </div>
+            {editingServiceId && (
+              <div className="space-y-1.5 rounded-xl border border-[#D97757]/40 bg-[#FAF9F5] p-2.5">
+                <input value={editingServiceTitle} onChange={(e) => setEditingServiceTitle(e.target.value)} placeholder="Service name" className={field + " py-1.5 text-xs font-semibold"} />
+                <input value={editingServiceDescription} onChange={(e) => setEditingServiceDescription(e.target.value)} placeholder="Description" className={field + " py-1.5 text-xs"} />
+                <div className="flex gap-1.5"><button type="button" onClick={saveServiceEdit} className={darkBtn + " flex-1 py-1.5"}>Save</button><button type="button" onClick={() => setEditingServiceId(null)} className={ghostBtn + " py-1.5"}>Cancel</button></div>
+              </div>
+            )}
           </div>
-        ) : selected ? <>
-          <div className="flex items-start justify-between gap-3 border-b border-navy/10 pb-3">
-            <div><p className="text-[9px] font-black uppercase tracking-widest text-blue-600">Edit Campaign</p><h2 className="mt-1 text-base font-black text-navy">{selected.title}</h2></div>
-            <button type="button" onClick={removeSelected} className="inline-flex items-center gap-1.5 rounded-lg border border-destructive/20 px-2.5 py-1.5 text-[10px] font-black uppercase text-destructive"><Trash2 className="h-3.5 w-3.5" /> Delete</button>
-          </div>
-          <label className="block"><span className="mb-1 block text-[9px] font-black uppercase text-muted-foreground">Campaign Name</span><input value={campaignTitle} onChange={(e) => setCampaignTitle(e.target.value)} className={field} placeholder="Campaign name" /></label>
-          <label className="block"><span className="mb-1 block text-[9px] font-black uppercase text-muted-foreground">Service</span><select value={selectedServiceId} onChange={(e) => setSelectedServiceId(e.target.value)} className={field}>{services.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}</select></label>
-          <div className="grid grid-cols-2 gap-2">
-            <label><span className="mb-1 block text-[9px] font-black uppercase text-muted-foreground">Tone</span><select value={tone} onChange={(e) => setTone(e.target.value as typeof tone)} className={field}><option value="urgent">Urgent</option><option value="viral">Viral</option><option value="premium">Premium</option><option value="friendly">Friendly</option></select></label>
-            <label><span className="mb-1 block text-[9px] font-black uppercase text-muted-foreground">Language</span><select value={language} onChange={(e) => setLanguage(e.target.value as typeof language)} className={field}><option value="mixed">Urdu + English</option><option value="english">English</option><option value="urdu">Urdu</option><option value="roman-urdu">Roman Urdu</option></select></label>
-          </div>
-          <label className="flex items-center gap-2 rounded-xl border border-navy/10 bg-secondary/20 px-3 py-2.5"><input type="checkbox" checked={shareFare} onChange={(e) => setShareFare(e.target.checked)} className="h-4 w-4 accent-navy" /><span><span className="block text-[9px] font-black uppercase text-navy">Enable fare sharing</span><span className="block text-[8px] text-muted-foreground">{shareFare ? "Fare may be included." : "OFF — fare is never shared."}</span></span></label>
-          <label className="block"><span className="mb-1 flex items-center justify-between gap-2 text-[9px] font-black uppercase text-muted-foreground"><span>WhatsApp Status Text · max 10 lines / 700 characters</span><span className="tabular-nums">{draftText.length}/700 · {draftText.split("\n").length}/10 lines</span></span><textarea value={draftText} maxLength={700} rows={10} onChange={(e) => setDraftText(limitWhatsAppStatus(e.target.value))} className="min-h-[220px] w-full resize-y rounded-xl border border-navy/10 bg-secondary/20 p-4 font-sans text-[12px] leading-relaxed text-navy outline-none focus:border-gold" placeholder="Edit your campaign status here. Keep it within 10 lines and 700 characters..." /></label>
-          <div className="grid grid-cols-2 gap-2">
-            <CopyBtn text={liveText} label="Copy Text" />
-            <button type="button" onClick={() => openWhatsApp(liveText)} className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-3 py-2 text-[10px] font-black uppercase text-white"><MessageCircle className="h-4 w-4" /> WhatsApp Status</button>
-          </div>
-          {saveMessage && <p className="rounded-lg bg-green-50 px-3 py-2 text-[10px] font-bold text-green-800">{saveMessage}</p>}
-          <div className="grid grid-cols-2 gap-2">
-            <button type="button" onClick={() => void saveSelectedChanges()} className="inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-3 py-2 text-[10px] font-black uppercase text-white"><Save className="h-4 w-4" /> Save Settings</button>
-            <button type="button" onClick={() => void generateFreeMedia()} disabled={busy} className="inline-flex items-center justify-center gap-2 rounded-lg border border-navy/15 px-3 py-2 text-[10px] font-black uppercase text-navy disabled:opacity-50">{busy ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />} Regenerate Free Pack</button>
-          </div>
-          {error && <p className="rounded-lg bg-destructive/10 p-2 text-[10px] text-destructive">{error}</p>}
-        </> : <div className="flex min-h-[520px] items-center justify-center text-center text-sm text-muted-foreground"><div><Bookmark className="mx-auto h-10 w-10 text-navy/20" /><p className="mt-2">Select a saved campaign from the Services column.</p></div></div>}
-      </section>
 
-      <section className="space-y-4 rounded-3xl border border-blue-100 bg-white p-4 shadow-[0_10px_35px_-24px_rgba(30,64,175,0.45)] sm:p-5">
-        <div className="flex items-center justify-between gap-2"><div><p className="text-[9px] font-black uppercase tracking-widest text-blue-600">Live Preview</p><h2 className="text-sm font-black text-navy">Campaign Image & Video</h2></div>{selected && <div className="flex gap-1"><button type="button" disabled={busy} onClick={() => void generateFreeImage()} className="inline-flex items-center gap-1 rounded-lg border border-navy/10 px-2 py-1.5 text-[9px] font-black uppercase text-navy disabled:opacity-50"><RefreshCw className="h-3 w-3" /> Rebuild Image</button><button type="button" disabled={busy} onClick={() => void generateFreeReel()} className="inline-flex items-center gap-1 rounded-lg border border-navy/10 px-2 py-1.5 text-[9px] font-black uppercase text-navy disabled:opacity-50"><Film className="h-3 w-3" /> Rebuild Reel</button></div>}</div>
-        {image ? <img src={image} alt="Saved campaign poster" className="max-h-[430px] w-full rounded-xl border border-navy/10 object-contain bg-secondary/20" /> : <div className="flex min-h-[220px] items-center justify-center rounded-xl border border-dashed border-navy/15 bg-secondary/20 text-xs text-muted-foreground">Building free image locally…</div>}
-        {image && <button type="button" onClick={() => download(image, "rohi-" + slugify(selected?.title || "saved-campaign") + ".png")} className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-navy/10 px-3 py-2 text-[10px] font-black uppercase text-navy"><Download className="h-4 w-4" /> Download Image</button>}
-        {video ? <><video src={video} controls playsInline className="max-h-[460px] w-full rounded-xl bg-black object-contain" /><button type="button" onClick={() => download(video, "rohi-" + slugify(selected?.title || "saved-campaign") + "." + videoExt)} className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-navy/10 px-3 py-2 text-[10px] font-black uppercase text-navy"><Download className="h-4 w-4" /> Download Reel / Video</button></> : <div className="flex min-h-[180px] items-center justify-center rounded-xl border border-dashed border-navy/15 bg-secondary/20 text-xs text-muted-foreground">Building free reel/video locally…</div>}
-      </section>
+          <div className="flex-1 space-y-2 overflow-y-auto p-3">
+            {visible.map((item) => {
+              const on = item.id === selectedId;
+              return (
+                <button type="button" key={item.id} onClick={() => setSelectedId((cur) => cur === item.id ? null : item.id)} aria-pressed={on}
+                  className={"flex w-full items-center gap-3 rounded-2xl border p-2.5 text-left transition-all " + (on ? "border-[#D97757] bg-white shadow-sm ring-2 ring-[#D97757]/20" : "border-[#E7E5E4] bg-white/70 hover:border-[#D97757]/50 hover:bg-white")}>
+                  <span className={"flex h-5 w-5 shrink-0 items-center justify-center rounded-md border " + (on ? "border-[#D97757] bg-[#D97757] text-white" : "border-[#E7E5E4] bg-white")}>{on && <Check className="h-3.5 w-3.5" />}</span>
+                  {item.image
+                    ? <img src={item.image} alt="" className="h-14 w-16 shrink-0 rounded-xl object-cover" />
+                    : <span className="flex h-14 w-16 shrink-0 items-center justify-center rounded-xl bg-[#141413] text-[#D97757]"><Plane className="h-6 w-6 -rotate-12" /></span>}
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-bold text-[#141413]">{item.title}</span>
+                    <span className="mt-0.5 block truncate text-[11px] text-[#78716C]">{item.serviceTitle || "Marketing campaign"}</span>
+                    <span className="block text-[11px] text-[#78716C]">Created {formatDateShort(item.createdAt)}{item.fareSnapshot?.flight_date ? " · Flight " + fmtDate(item.fareSnapshot.flight_date) : ""}</span>
+                  </span>
+                  <span className={"shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold " + (on ? "bg-emerald-50 text-emerald-700" : "bg-[#F4EFEA] text-[#78716C]")}>{on ? "Active" : "Saved"}</span>
+                </button>
+              );
+            })}
+            {visible.length === 0 && <p className="p-6 text-center text-xs text-[#78716C]">{!storageReady ? "Loading campaigns from the website…" : q ? "No campaigns match your search." : "No saved campaigns in this service yet."}</p>}
+          </div>
+        </section>
+
+        {/* ── Editor ── */}
+        <section className={panel}>
+          <div className="flex items-center justify-between gap-3 bg-[#141413] px-5 py-3.5 text-[#FAF9F5]">
+            <span className="inline-flex items-center gap-2 text-sm font-bold"><Pencil className="h-4 w-4 text-[#D97757]" /> {selected ? "Edit campaign" : serviceId !== "all" ? "Service status" : "Edit campaign"}</span>
+            {selected && <span className="text-xs font-semibold tabular-nums text-[#E7E5E4]">{lineCount} / 10 lines · <span className={draftText.length >= 700 ? "text-[#D97757]" : "text-emerald-400"}>{draftText.length}</span> / 700</span>}
+          </div>
+          <div className="space-y-4 p-4 sm:p-5">
+            {serviceId !== "all" && !selected ? (
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div><p className={lbl + " mb-0"}>WhatsApp Status</p><h2 className="text-base font-bold text-[#141413]">{services.find((s) => s.id === serviceId)?.title}</h2></div>
+                  <CopyBtn text={serviceStatusText(services.find((s) => s.id === serviceId) || { id: "", title: "", description: "" })} label="Copy Status" />
+                </div>
+                <pre className="whitespace-pre-wrap rounded-xl border border-[#E7E5E4] bg-white p-4 font-sans text-[13px] leading-relaxed text-[#1C1917]">{serviceStatusText(services.find((s) => s.id === serviceId) || { id: "", title: "", description: "" })}</pre>
+                <p className="text-xs text-[#78716C]">Pick a campaign on the left to edit it.</p>
+              </div>
+            ) : selected ? <>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label className="block"><span className={lbl}>Campaign name</span><input value={campaignTitle} onChange={(e) => setCampaignTitle(e.target.value)} className={field} placeholder="Campaign name" /></label>
+                <label className="block"><span className={lbl}>Service</span><select value={selectedServiceId} onChange={(e) => setSelectedServiceId(e.target.value)} className={field}>{services.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}</select></label>
+                <label className="block"><span className={lbl}>Tone</span><select value={tone} onChange={(e) => setTone(e.target.value as typeof tone)} className={field}><option value="urgent">Urgent</option><option value="viral">Viral</option><option value="premium">Premium</option><option value="friendly">Friendly</option></select></label>
+                <label className="block"><span className={lbl}>Language</span><select value={language} onChange={(e) => setLanguage(e.target.value as typeof language)} className={field}><option value="mixed">Urdu + English</option><option value="english">English</option><option value="urdu">Urdu</option><option value="roman-urdu">Roman Urdu</option></select></label>
+              </div>
+
+              <div>
+                <span className={lbl}>WhatsApp Status text</span>
+                <textarea value={draftText} maxLength={700} rows={9} onChange={(e) => setDraftText(limitWhatsAppStatus(e.target.value))} className="min-h-[220px] w-full resize-y rounded-xl border border-[#E7E5E4] bg-white p-4 font-sans text-[14px] leading-relaxed text-[#1C1917] outline-none focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20" placeholder="Write your WhatsApp Status — up to 10 lines and 700 characters." />
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                  <Rule ok={lineCount <= 10}>Max 10 lines</Rule>
+                  <Rule ok={draftText.length <= 700}>Max 700 characters</Rule>
+                  <Rule ok={true}>No auto footer</Rule>
+                </div>
+              </div>
+
+              <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-[#E7E5E4] bg-white px-3 py-2.5">
+                <input type="checkbox" checked={shareFare} onChange={(e) => setShareFare(e.target.checked)} className="h-4 w-4 accent-[#D97757]" />
+                <span><span className="block text-xs font-semibold text-[#141413]">Share fare in the campaign</span><span className="block text-[11px] text-[#78716C]">{shareFare ? "Fare may be included." : "Off: the fare is never shown."}</span></span>
+              </label>
+
+              <div className="grid grid-cols-2 gap-2">
+                <CopyBtn text={liveText} label="Copy Text" />
+                <button type="button" onClick={() => openWhatsApp(liveText)} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-3 py-2.5 text-[11px] font-bold uppercase text-white hover:opacity-95"><MessageCircle className="h-4 w-4" /> Post to WhatsApp</button>
+              </div>
+
+              {saveMessage && <p className="rounded-lg bg-emerald-50 px-3 py-2 text-[11px] font-semibold text-emerald-800">{saveMessage}</p>}
+              {error && <p role="alert" className="rounded-lg bg-destructive/10 p-2 text-[11px] text-destructive">{error}</p>}
+
+              <div className="flex flex-wrap items-center gap-2 border-t border-[#E7E5E4] pt-4">
+                <button type="button" onClick={() => setDraftText("")} className={ghostBtn}><RefreshCw className="h-4 w-4" /> Clear</button>
+                <button type="button" onClick={removeSelected} className={ghostBtn + " hover:!border-destructive hover:!text-destructive"}><Trash2 className="h-4 w-4" /> Delete</button>
+                <div className="ml-auto flex flex-wrap gap-2">
+                  <button type="button" onClick={() => void saveSelectedChanges()} className={darkBtn}><Save className="h-4 w-4" /> Save</button>
+                  <button type="button" onClick={() => void generateFreeMedia()} disabled={busy} className={accentBtn}>{busy ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />} Generate media</button>
+                </div>
+              </div>
+            </> : (
+              <div className="flex min-h-[440px] items-center justify-center text-center">
+                <div><span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F4EFEA] text-[#D97757]"><Bookmark className="h-7 w-7" /></span><p className="mt-3 text-sm font-semibold text-[#141413]">Choose a saved campaign</p><p className="mt-1 text-xs text-[#78716C]">Pick one from the list to edit and download it.</p></div>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* ── Live preview + downloads ── */}
+        <section className={panel + " xl:sticky xl:top-4"}>
+          <div className="flex items-center justify-between gap-2 border-b border-[#E7E5E4] bg-white px-4 py-3.5">
+            <span className="inline-flex items-center gap-2 text-sm font-bold text-[#141413]"><ImageIcon className="h-4 w-4 text-[#D97757]" /> Live preview</span>
+            {selected && <div className="flex gap-1">
+              <button type="button" disabled={busy} onClick={() => void generateFreeImage()} title="Rebuild image" className="rounded-full border border-[#E7E5E4] p-1.5 text-[#1C1917] hover:border-[#D97757] hover:text-[#D97757] disabled:opacity-50"><RefreshCw className="h-3.5 w-3.5" /></button>
+              <button type="button" disabled={busy} onClick={() => void generateFreeReel()} title="Rebuild video" className="rounded-full border border-[#E7E5E4] p-1.5 text-[#1C1917] hover:border-[#D97757] hover:text-[#D97757] disabled:opacity-50"><Film className="h-3.5 w-3.5" /></button>
+            </div>}
+          </div>
+          <div className="space-y-3 p-4">
+            {!selected ? (
+              <div className="flex min-h-[300px] items-center justify-center rounded-2xl border border-dashed border-[#E7E5E4] bg-white text-xs text-[#78716C]">The image and video preview appear here</div>
+            ) : <>
+              {image
+                ? <img src={image} alt="Campaign poster preview" className="max-h-[440px] w-full rounded-2xl border border-[#E7E5E4] bg-white object-contain" />
+                : <div className="flex min-h-[260px] items-center justify-center rounded-2xl border border-dashed border-[#E7E5E4] bg-white text-xs text-[#78716C]"><RefreshCw className="mr-2 h-4 w-4 animate-spin text-[#D97757]" /> Building image…</div>}
+              {video
+                ? <video src={video} controls playsInline className="max-h-[420px] w-full rounded-2xl bg-[#141413] object-contain" />
+                : <div className="flex min-h-[120px] items-center justify-center rounded-2xl border border-dashed border-[#E7E5E4] bg-white text-xs text-[#78716C]"><Film className="mr-2 h-4 w-4 text-[#D97757]" /> Building video…</div>}
+              <div className="grid grid-cols-2 gap-2">
+                <button type="button" disabled={!image} onClick={() => image && download(image, "rohi-" + slugify(selected?.title || "saved-campaign") + ".png")} className={darkBtn}><Download className="h-4 w-4" /> Image</button>
+                <button type="button" disabled={!video} onClick={() => video && download(video, "rohi-" + slugify(selected?.title || "saved-campaign") + "." + videoExt)} className={accentBtn}><Film className="h-4 w-4" /> Video</button>
+              </div>
+            </>}
+          </div>
+        </section>
       </div>
     </div>
   );
