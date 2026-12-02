@@ -1187,8 +1187,8 @@ function SavedList() {
     if (!selected) return;
     setBusy(true); setError(null);
     try {
-      const fare = currentFare();
-      const blob = fare ? await buildFreePoster(fare, shareFare) : await buildFreeTextPoster(campaignTitle || selected.title, draftText || selected.status || selected.text);
+      const campaignText = limitWhatsAppStatus(draftText || selected.status || selected.text || "");
+      const blob = await buildFreeTextPoster(campaignTitle || selected.title, campaignText);
       setImage(URL.createObjectURL(blob));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not generate the free image.");
@@ -1199,26 +1199,19 @@ function SavedList() {
     if (!selected) return;
     setBusy(true); setError(null);
     try {
-      const fare = currentFare();
+      const campaignText = limitWhatsAppStatus(draftText || selected.status || selected.text || "");
       let imageUrl = image;
       if (!imageUrl) {
-        const blob = fare ? await buildFreePoster(fare, shareFare) : await buildFreeTextPoster(campaignTitle || selected.title, draftText || selected.status || selected.text);
+        const blob = await buildFreeTextPoster(campaignTitle || selected.title, campaignText);
         imageUrl = URL.createObjectURL(blob);
         setImage(imageUrl);
       }
-      const campaignText = draftText || selected.status || selected.text || "";
       const reel = await buildReel({
         images: [imageUrl],
-        headline: fare ? (fare.origin_code || fare.origin) + " → " + (fare.destination_code || fare.destination) : selected.title,
-        route: fare ? (fare.origin || fare.origin_code) + " → " + (fare.destination || fare.destination_code) : selected.title,
-        airline: fare?.airline || selected.serviceTitle || "ROHI INTERNATIONAL TRAVELS",
-        flightDetails: fare ? flightLinesFor(fare) : campaignText.split(String.fromCharCode(10)),
-        baggage: fare?.baggage || undefined,
-        fare: fare && shareFare && fare.price_text && !/whatsapp/i.test(fare.price_text) ? formatFareAmount(fare.price_text) : undefined,
-        seats: fare?.seats ? String(fare.seats) : undefined,
-        cta: "WhatsApp ROHI for booking & assistance",
+        headline: campaignTitle || selected.title,
         seconds: 12,
         music: true,
+        cleanArtworkOnly: true,
       });
       setVideoExt(reel.ext);
       setVideo(URL.createObjectURL(reel.blob));
@@ -1227,28 +1220,20 @@ function SavedList() {
     } finally { setBusy(false); }
   }
 
-  async function generateFreeMedia(savedShareFare?: boolean) {
-    const effectiveShareFare = savedShareFare ?? shareFare;
+  async function generateFreeMedia(_savedShareFare?: boolean, textOverride?: string) {
     if (!selected) return;
     setBusy(true); setError(null); setImage(null); setVideo(null);
     try {
-      const fare = currentFare();
-      const campaignText = selected.status || selected.text || "";
-      const blob = fare ? await buildFreePoster(fare, effectiveShareFare) : await buildFreeTextPoster(selected.title, campaignText);
+      const campaignText = limitWhatsAppStatus(textOverride ?? selected.status ?? selected.text ?? "");
+      const blob = await buildFreeTextPoster(selected.title, campaignText);
       const imageUrl = URL.createObjectURL(blob);
       setImage(imageUrl);
       const reel = await buildReel({
         images: [imageUrl],
-        headline: fare ? (fare.origin_code || fare.origin) + " → " + (fare.destination_code || fare.destination) : selected.title,
-        route: fare ? (fare.origin || fare.origin_code) + " → " + (fare.destination || fare.destination_code) : selected.title,
-        airline: fare?.airline || selected.serviceTitle || "ROHI INTERNATIONAL TRAVELS",
-        flightDetails: fare ? flightLinesFor(fare) : campaignText.split(String.fromCharCode(10)),
-        baggage: fare?.baggage || undefined,
-        fare: fare && effectiveShareFare && fare.price_text && !/whatsapp/i.test(fare.price_text) ? formatFareAmount(fare.price_text) : undefined,
-        seats: fare?.seats ? String(fare.seats) : undefined,
-        cta: "WhatsApp ROHI for booking & assistance",
+        headline: selected.title,
         seconds: 12,
         music: true,
+        cleanArtworkOnly: true,
       });
       setVideoExt(reel.ext);
       setVideo(URL.createObjectURL(reel.blob));
@@ -1270,7 +1255,7 @@ function SavedList() {
     setShareFare(savedShareFare);
     setImage(null);
     setVideo(null);
-    if (selected.fareSnapshot) void generateFreeMedia(savedShareFare);
+    void generateFreeMedia(savedShareFare, selected.status || selected.text || "");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedId]);
 
