@@ -1224,7 +1224,7 @@ function SavedList() {
     if (!selected) return;
     setBusy(true); setError(null); setImage(null); setVideo(null);
     try {
-      const campaignText = limitWhatsAppStatus(textOverride ?? selected.status ?? selected.text ?? "");
+      const campaignText = limitWhatsAppStatus(textOverride ?? draftText ?? selected.status ?? selected.text ?? "");
       const blob = await buildFreeTextPoster(selected.title, campaignText);
       const imageUrl = URL.createObjectURL(blob);
       setImage(imageUrl);
