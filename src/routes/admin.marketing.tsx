@@ -25,6 +25,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { AirlineLogo, urduName, destinationImage, DESTINATION_FALLBACK } from "@/routes/index";
 import { airlineBrand } from "@/lib/airline-brand";
 import { formatDateShort, formatDateTimeShort } from "@/lib/date-format";
+import { listMarketingCampaigns, upsertMarketingCampaigns, deleteMarketingCampaign } from "@/lib/marketing-campaigns.functions";
 
 const faresQuery = queryOptions({ queryKey: ["fares-admin"], queryFn: () => listFaresAdmin(), staleTime: 0, refetchInterval: 30000, refetchIntervalInBackground: false });
 
@@ -925,11 +926,12 @@ function GroupFaresStudio({ fares }: { fares: Fare[] }) {
     const existing = loadSaved();
     const next = [snapshot, ...existing.filter((x) => x.id !== snapshot.id)].slice(0, 50);
     try {
+      await upsertMarketingCampaigns({ data: { campaigns: [snapshot] } });
       window.localStorage.setItem(SAVED_KEY, JSON.stringify(next));
-      setLastGeneratedAt("Saved " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
-    } catch {
-      window.localStorage.setItem(SAVED_KEY, JSON.stringify(next.map((x) => ({ ...x, image: undefined }))));
-      setLastGeneratedAt("Saved campaign data");
+      setLastGeneratedAt("Saved to website " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
+    } catch (e) {
+      try { window.localStorage.setItem(SAVED_KEY, JSON.stringify(next.map((x) => ({ ...x, image: undefined })))); } catch { /* cloud save error is shown below */ }
+      setError(e instanceof Error ? "Cloud save failed: " + e.message : "Cloud save failed. Please try again.");
     }
   }
 
@@ -1043,9 +1045,10 @@ function limitWhatsAppStatus(value: string): string {
 }
 
 function SavedList() {
-  const [items, setItems] = useState<SavedItem[]>(loadSaved());
+  const [items, setItems] = useState<SavedItem[]>([]);
+  const [storageReady, setStorageReady] = useState(false);
   const [serviceId, setServiceId] = useState("all");
-  const [selectedId, setSelectedId] = useState<string | null>(loadSaved()[0]?.id ?? null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [campaignTitle, setCampaignTitle] = useState("");
   const [selectedServiceId, setSelectedServiceId] = useState("group-air-tickets");
   const [draftText, setDraftText] = useState("");
@@ -1064,9 +1067,39 @@ function SavedList() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const next = loadSaved();
-    setItems(next);
-  }, [selectedId]);
+    let cancelled = false;
+    async function hydrateCampaigns() {
+      const localItems = loadSaved();
+      try {
+        const cloudItems = await listMarketingCampaigns() as SavedItem[];
+        const cloudIds = new Set(cloudItems.map((item) => item.id));
+        const localOnly = localItems.filter((item) => !cloudIds.has(item.id));
+        if (localOnly.length) await upsertMarketingCampaigns({ data: { campaigns: localOnly } });
+        const mergedById = new Map<string, SavedItem>();
+        cloudItems.forEach((item) => mergedById.set(item.id, item));
+        localOnly.forEach((item) => mergedById.set(item.id, item));
+        const merged = [...mergedById.values()].sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+        if (cancelled) return;
+        setItems(merged);
+        setSelectedId(merged[0]?.id ?? null);
+        window.localStorage.setItem(SAVED_KEY, JSON.stringify(merged));
+        setStorageReady(true);
+      } catch (e) {
+        if (cancelled) return;
+        setItems(localItems);
+        setSelectedId(localItems[0]?.id ?? null);
+        setError(e instanceof Error ? "Could not load campaigns from the website: " + e.message : "Could not load cloud campaigns.");
+        setStorageReady(true);
+      }
+    }
+    void hydrateCampaigns();
+    return () => { cancelled = true; };
+  }, []);
+
+  useEffect(() => {
+    if (!storageReady) return;
+    try { window.localStorage.setItem(SAVED_KEY, JSON.stringify(items)); } catch { /* browser cache is optional */ }
+  }, [items, storageReady]);
 
   const selected = items.find((x) => x.id === selectedId) ?? null;
   const services = serviceItems;
@@ -1188,9 +1221,10 @@ function SavedList() {
         image: savedImage || selected.image,
       };
       const next = items.map((x) => x.id === selected.id ? updatedItem : x);
+      await upsertMarketingCampaigns({ data: { campaigns: [updatedItem] } });
       window.localStorage.setItem(SAVED_KEY, JSON.stringify(next));
       setItems(next);
-      setSaveMessage("Changes saved successfully on this browser.");
+      setSaveMessage("Changes saved to the website and available across devices.");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not save campaign changes. Browser storage may be full.");
     }
@@ -1273,13 +1307,18 @@ function SavedList() {
   }, [selectedId]);
 
 
-  function removeSelected() {
+  async function removeSelected() {
     if (!selected) return;
-    if (!confirm("Delete this saved campaign?")) return;
-    const next = items.filter((x) => x.id !== selected.id);
-    setItems(next);
-    window.localStorage.setItem(SAVED_KEY, JSON.stringify(next));
-    setSelectedId(next[0]?.id ?? null);
+    if (!confirm("Delete this saved campaign from the website?")) return;
+    try {
+      await deleteMarketingCampaign({ data: { id: selected.id } });
+      const next = items.filter((x) => x.id !== selected.id);
+      setItems(next);
+      window.localStorage.setItem(SAVED_KEY, JSON.stringify(next));
+      setSelectedId(next[0]?.id ?? null);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not delete this campaign.");
+    }
   }
 
   const field = "w-full rounded-xl border border-navy/10 bg-white px-3 py-2.5 text-sm text-navy outline-none focus:border-gold";
