@@ -981,7 +981,6 @@ function SavedList() {
   useEffect(() => {
     const next = loadSaved();
     setItems(next);
-    if (!selectedId && next[0]) setSelectedId(next[0].id);
   }, [selectedId]);
 
   const selected = items.find((x) => x.id === selectedId) ?? null;
@@ -1085,8 +1084,9 @@ function SavedList() {
     try {
       const service = services.find((s) => s.id === selectedServiceId);
       const savedImage = image?.startsWith("blob:") ? await dataUrlFromObjectUrl(image) : image || selected.image;
+      const { instructions: _legacyInstructions, ...campaignWithoutInstructions } = selected;
       const updatedItem: SavedItem = {
-        ...selected,
+        ...campaignWithoutInstructions,
         title: campaignTitle.trim() || selected.title,
         serviceId: selectedServiceId,
         serviceTitle: service?.title || selectedServiceId,
@@ -1252,7 +1252,7 @@ function SavedList() {
         <div className="flex-1 overflow-y-auto p-2">
           {filtered.map((item) => (
             <label key={item.id} className={"mb-2 flex w-full cursor-pointer items-start gap-2 rounded-xl border p-3 text-left " + (item.id === selectedId ? "border-gold bg-gold/10" : "border-transparent bg-secondary/30 hover:border-navy/10")}>
-              <input type="checkbox" checked={item.id === selectedId} onChange={() => setSelectedId(item.id)} aria-label={"Select " + item.title} className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--accent)]" />
+              <input type="checkbox" checked={item.id === selectedId} onChange={() => setSelectedId((current) => current === item.id ? null : item.id)} aria-label={"Select " + item.title} className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--accent)]" />
               <span className="min-w-0 flex-1"><span className="flex items-center justify-between gap-2"><span className="truncate text-[11px] font-black text-navy">{item.title}</span><span className="shrink-0 text-[9px] text-muted-foreground">{fmtDate(item.fareSnapshot?.flight_date || "")}</span></span>
               <span className="mt-1 block text-[9px] font-semibold text-muted-foreground">{item.serviceTitle || "Marketing Campaign"} · {formatDateShort(item.createdAt)}</span>
               <span className="mt-1 line-clamp-2 block whitespace-pre-wrap text-[10px] text-navy/70">{item.text}</span></span>
@@ -1286,7 +1286,7 @@ function SavedList() {
             <label><span className="mb-1 block text-[9px] font-black uppercase text-muted-foreground">Language</span><select value={language} onChange={(e) => setLanguage(e.target.value as typeof language)} className={field}><option value="mixed">Urdu + English</option><option value="english">English</option><option value="urdu">Urdu</option><option value="roman-urdu">Roman Urdu</option></select></label>
           </div>
           <label className="flex items-center gap-2 rounded-xl border border-navy/10 bg-secondary/20 px-3 py-2.5"><input type="checkbox" checked={shareFare} onChange={(e) => setShareFare(e.target.checked)} className="h-4 w-4 accent-navy" /><span><span className="block text-[9px] font-black uppercase text-navy">Enable fare sharing</span><span className="block text-[8px] text-muted-foreground">{shareFare ? "Fare may be included." : "OFF — fare is never shared."}</span></span></label>
-          <label className="block"><span className="mb-1 flex items-center justify-between gap-2 text-[9px] font-black uppercase text-muted-foreground"><span>WhatsApp Status Text · max 10 lines / 700 characters</span><span className="tabular-nums">{draftText.length}/700 · {draftText.split("\\n").length}/10 lines</span></span><textarea value={draftText} maxLength={700} rows={10} onChange={(e) => setDraftText(limitWhatsAppStatus(e.target.value))} className="min-h-[220px] w-full resize-y rounded-xl border border-navy/10 bg-secondary/20 p-4 font-sans text-[12px] leading-relaxed text-navy outline-none focus:border-gold" placeholder="Edit your campaign status here. Keep it within 10 lines and 700 characters..." /></label>
+          <label className="block"><span className="mb-1 flex items-center justify-between gap-2 text-[9px] font-black uppercase text-muted-foreground"><span>WhatsApp Status Text · max 10 lines / 700 characters</span><span className="tabular-nums">{draftText.length}/700 · {draftText.split("\n").length}/10 lines</span></span><textarea value={draftText} maxLength={700} rows={10} onChange={(e) => setDraftText(limitWhatsAppStatus(e.target.value))} className="min-h-[220px] w-full resize-y rounded-xl border border-navy/10 bg-secondary/20 p-4 font-sans text-[12px] leading-relaxed text-navy outline-none focus:border-gold" placeholder="Edit your campaign status here. Keep it within 10 lines and 700 characters..." /></label>
           <div className="grid grid-cols-2 gap-2">
             <CopyBtn text={liveText} label="Copy Text" />
             <button type="button" onClick={() => openWhatsApp(liveText)} className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-3 py-2 text-[10px] font-black uppercase text-white"><MessageCircle className="h-4 w-4" /> WhatsApp Status</button>
@@ -1303,8 +1303,8 @@ function SavedList() {
       <section className="space-y-4 rounded-2xl border border-navy/10 bg-white p-4 shadow-sm">
         <div className="flex items-center justify-between gap-2"><div><p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Saved campaign media</p><h2 className="text-sm font-black text-navy">Free Image + Reel / Video</h2></div>{selected && <div className="flex gap-1"><button type="button" disabled={busy} onClick={() => void generateFreeImage()} className="inline-flex items-center gap-1 rounded-lg border border-navy/10 px-2 py-1.5 text-[9px] font-black uppercase text-navy disabled:opacity-50"><RefreshCw className="h-3 w-3" /> Rebuild Image</button><button type="button" disabled={busy} onClick={() => void generateFreeReel()} className="inline-flex items-center gap-1 rounded-lg border border-navy/10 px-2 py-1.5 text-[9px] font-black uppercase text-navy disabled:opacity-50"><Film className="h-3 w-3" /> Rebuild Reel</button></div>}</div>
         {image ? <img src={image} alt="Saved campaign poster" className="max-h-[430px] w-full rounded-xl border border-navy/10 object-contain bg-secondary/20" /> : <div className="flex min-h-[220px] items-center justify-center rounded-xl border border-dashed border-navy/15 bg-secondary/20 text-xs text-muted-foreground">Building free image locally…</div>}
-        {image && <button type="button" onClick={() => download(image, "rohi-saved-campaign.png")} className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-navy/10 px-3 py-2 text-[10px] font-black uppercase text-navy"><Download className="h-4 w-4" /> Download Image</button>}
-        {video ? <><video src={video} controls playsInline className="max-h-[460px] w-full rounded-xl bg-black object-contain" /><button type="button" onClick={() => download(video, "rohi-saved-campaign." + videoExt)} className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-navy/10 px-3 py-2 text-[10px] font-black uppercase text-navy"><Download className="h-4 w-4" /> Download Reel / Video</button></> : <div className="flex min-h-[180px] items-center justify-center rounded-xl border border-dashed border-navy/15 bg-secondary/20 text-xs text-muted-foreground">Building free reel/video locally…</div>}
+        {image && <button type="button" onClick={() => download(image, "rohi-" + slugify(selected?.title || "saved-campaign") + ".png")} className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-navy/10 px-3 py-2 text-[10px] font-black uppercase text-navy"><Download className="h-4 w-4" /> Download Image</button>}
+        {video ? <><video src={video} controls playsInline className="max-h-[460px] w-full rounded-xl bg-black object-contain" /><button type="button" onClick={() => download(video, "rohi-" + slugify(selected?.title || "saved-campaign") + "." + videoExt)} className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-navy/10 px-3 py-2 text-[10px] font-black uppercase text-navy"><Download className="h-4 w-4" /> Download Reel / Video</button></> : <div className="flex min-h-[180px] items-center justify-center rounded-xl border border-dashed border-navy/15 bg-secondary/20 text-xs text-muted-foreground">Building free reel/video locally…</div>}
       </section>
     </div>
   );
