@@ -1156,22 +1156,22 @@ function SavedList() {
     setBusy(true); setError(null);
     try {
       const fare = currentFare();
-      if (!fare) throw new Error("This saved campaign has no fare snapshot. Edit/re-save it from Marketing Studio.");
       let imageUrl = image;
       if (!imageUrl) {
-        const blob = await buildFreePoster(fare, shareFare);
+        const blob = fare ? await buildFreePoster(fare, shareFare) : await buildFreeTextPoster(campaignTitle || selected.title, draftText || selected.status || selected.text);
         imageUrl = URL.createObjectURL(blob);
         setImage(imageUrl);
       }
+      const campaignText = draftText || selected.status || selected.text || "";
       const reel = await buildReel({
         images: [imageUrl],
-        headline: (fare.origin_code || fare.origin) + " → " + (fare.destination_code || fare.destination),
-        route: (fare.origin || fare.origin_code) + " → " + (fare.destination || fare.destination_code),
-        airline: fare.airline || "GROUP FARE",
-        flightDetails: flightLinesFor(fare),
-        baggage: fare.baggage || undefined,
-        fare: shareFare && fare.price_text && !/whatsapp/i.test(fare.price_text) ? formatFareAmount(fare.price_text) : undefined,
-        seats: fare.seats ? String(fare.seats) : undefined,
+        headline: fare ? (fare.origin_code || fare.origin) + " → " + (fare.destination_code || fare.destination) : selected.title,
+        route: fare ? (fare.origin || fare.origin_code) + " → " + (fare.destination || fare.destination_code) : selected.title,
+        airline: fare?.airline || selected.serviceTitle || "ROHI INTERNATIONAL TRAVELS",
+        flightDetails: fare ? flightLinesFor(fare) : campaignText.split(String.fromCharCode(10)),
+        baggage: fare?.baggage || undefined,
+        fare: fare && shareFare && fare.price_text && !/whatsapp/i.test(fare.price_text) ? formatFareAmount(fare.price_text) : undefined,
+        seats: fare?.seats ? String(fare.seats) : undefined,
         cta: "WhatsApp ROHI for booking & assistance",
         seconds: 12,
         music: true,
