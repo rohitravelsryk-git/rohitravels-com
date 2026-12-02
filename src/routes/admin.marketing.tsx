@@ -1284,13 +1284,21 @@ function SavedList() {
 
   const field = "w-full rounded-xl border border-navy/10 bg-white px-3 py-2.5 text-sm text-navy outline-none focus:border-gold";
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(250px,0.8fr)_minmax(360px,1.2fr)_minmax(320px,1fr)]">
-      <section className="flex max-h-[78vh] flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-sm">
-        <div className="border-b border-navy/10 bg-navy p-4 text-white">
+    <div className="space-y-4">
+      <header className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-blue-100 bg-gradient-to-r from-white via-blue-50 to-white px-5 py-4 shadow-sm sm:px-6">
+        <div className="flex items-center gap-3">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-700 text-white shadow-md"><Megaphone className="h-5 w-5" /></span>
+          <div><h1 className="text-lg font-black tracking-tight text-navy sm:text-xl">Saved Campaigns</h1><p className="mt-0.5 text-xs text-navy/60">Select a campaign, edit its WhatsApp Status, and download its media</p></div>
+        </div>
+        <span className="rounded-full border border-blue-100 bg-white px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-blue-700">{items.length} campaigns saved</span>
+      </header>
+      <div className="grid items-start gap-4 xl:grid-cols-[minmax(260px,0.95fr)_minmax(360px,1.25fr)_minmax(300px,1fr)]">
+      <section className="flex max-h-[82vh] min-h-[520px] flex-col overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-[0_10px_35px_-24px_rgba(30,64,175,0.45)]">
+        <div className="border-b border-blue-100 bg-gradient-to-r from-blue-700 to-blue-600 p-4 text-white">
           <div className="flex items-center justify-between"><h2 className="text-sm font-black uppercase tracking-widest">Services</h2><span className="text-[10px] font-bold text-white/60">{items.length} saved</span></div>
           <p className="mt-1 text-[10px] text-white/60">All services + saved campaigns</p>
         </div>
-        <div className="border-b border-navy/10 p-2">
+        <div className="border-b border-blue-100 bg-slate-50/70 p-3">
           <div className="mb-2 flex items-center justify-between rounded-lg bg-secondary/40 px-3 py-2">
             <div><div className="text-[10px] font-black uppercase tracking-widest text-navy">Services</div><div className="text-[9px] text-muted-foreground">All services + saved campaigns</div></div>
             <button type="button" onClick={addService} className="inline-flex items-center gap-1 rounded-lg bg-navy px-2.5 py-1.5 text-[9px] font-black uppercase text-white"><Plus className="h-3 w-3" /> Add</button>
@@ -1318,10 +1326,10 @@ function SavedList() {
             );
           })}
         </div>
-        <div className="flex-1 overflow-y-auto p-2">
+        <div className="flex-1 overflow-y-auto bg-gradient-to-b from-slate-50/70 to-white p-3">
           {filtered.map((item) => (
-            <label key={item.id} className={"mb-2 flex w-full cursor-pointer items-start gap-2 rounded-xl border p-3 text-left " + (item.id === selectedId ? "border-gold bg-gold/10" : "border-transparent bg-secondary/30 hover:border-navy/10")}>
-              <input type="checkbox" checked={item.id === selectedId} onChange={() => setSelectedId((current) => current === item.id ? null : item.id)} aria-label={"Select " + item.title} className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--accent)]" />
+            <label key={item.id} className={"mb-2.5 flex w-full cursor-pointer items-start gap-3 rounded-2xl border p-3.5 text-left transition-all " + (item.id === selectedId ? "border-blue-400 bg-blue-50 shadow-sm ring-2 ring-blue-100" : "border-slate-100 bg-white hover:border-blue-200 hover:shadow-sm")}>
+              <input type="checkbox" checked={item.id === selectedId} onChange={() => setSelectedId((current) => current === item.id ? null : item.id)} aria-label={"Select " + item.title} className="mt-0.5 h-4 w-4 shrink-0 accent-blue-700" />
               <span className="min-w-0 flex-1"><span className="flex items-center justify-between gap-2"><span className="truncate text-[11px] font-black text-navy">{item.title}</span><span className="shrink-0 text-[9px] text-muted-foreground">{fmtDate(item.fareSnapshot?.flight_date || "")}</span></span>
               <span className="mt-1 block text-[9px] font-semibold text-muted-foreground">{item.serviceTitle || "Marketing Campaign"} · {formatDateShort(item.createdAt)}</span>
               <span className="mt-1 line-clamp-2 block whitespace-pre-wrap text-[10px] text-navy/70">{item.text}</span></span>
@@ -1331,7 +1339,7 @@ function SavedList() {
         </div>
       </section>
 
-      <section className="space-y-4 rounded-2xl border border-navy/10 bg-white p-4 shadow-sm">
+      <section className="space-y-4 rounded-3xl border border-blue-100 bg-white p-4 shadow-[0_10px_35px_-24px_rgba(30,64,175,0.45)] sm:p-5">
         {serviceId !== "all" && !selected ? (
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-navy/10 pb-3">
@@ -1345,7 +1353,7 @@ function SavedList() {
           </div>
         ) : selected ? <>
           <div className="flex items-start justify-between gap-3 border-b border-navy/10 pb-3">
-            <div><p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">{selected.serviceTitle || "Marketing Campaign"}</p><h2 className="mt-1 text-base font-black text-navy">{selected.title}</h2></div>
+            <div><p className="text-[9px] font-black uppercase tracking-widest text-blue-600">Edit Campaign</p><h2 className="mt-1 text-base font-black text-navy">{selected.title}</h2></div>
             <button type="button" onClick={removeSelected} className="inline-flex items-center gap-1.5 rounded-lg border border-destructive/20 px-2.5 py-1.5 text-[10px] font-black uppercase text-destructive"><Trash2 className="h-3.5 w-3.5" /> Delete</button>
           </div>
           <label className="block"><span className="mb-1 block text-[9px] font-black uppercase text-muted-foreground">Campaign Name</span><input value={campaignTitle} onChange={(e) => setCampaignTitle(e.target.value)} className={field} placeholder="Campaign name" /></label>
@@ -1369,12 +1377,13 @@ function SavedList() {
         </> : <div className="flex min-h-[520px] items-center justify-center text-center text-sm text-muted-foreground"><div><Bookmark className="mx-auto h-10 w-10 text-navy/20" /><p className="mt-2">Select a saved campaign from the Services column.</p></div></div>}
       </section>
 
-      <section className="space-y-4 rounded-2xl border border-navy/10 bg-white p-4 shadow-sm">
-        <div className="flex items-center justify-between gap-2"><div><p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Saved campaign media</p><h2 className="text-sm font-black text-navy">Free Image + Reel / Video</h2></div>{selected && <div className="flex gap-1"><button type="button" disabled={busy} onClick={() => void generateFreeImage()} className="inline-flex items-center gap-1 rounded-lg border border-navy/10 px-2 py-1.5 text-[9px] font-black uppercase text-navy disabled:opacity-50"><RefreshCw className="h-3 w-3" /> Rebuild Image</button><button type="button" disabled={busy} onClick={() => void generateFreeReel()} className="inline-flex items-center gap-1 rounded-lg border border-navy/10 px-2 py-1.5 text-[9px] font-black uppercase text-navy disabled:opacity-50"><Film className="h-3 w-3" /> Rebuild Reel</button></div>}</div>
+      <section className="space-y-4 rounded-3xl border border-blue-100 bg-white p-4 shadow-[0_10px_35px_-24px_rgba(30,64,175,0.45)] sm:p-5">
+        <div className="flex items-center justify-between gap-2"><div><p className="text-[9px] font-black uppercase tracking-widest text-blue-600">Live Preview</p><h2 className="text-sm font-black text-navy">Campaign Image & Video</h2></div>{selected && <div className="flex gap-1"><button type="button" disabled={busy} onClick={() => void generateFreeImage()} className="inline-flex items-center gap-1 rounded-lg border border-navy/10 px-2 py-1.5 text-[9px] font-black uppercase text-navy disabled:opacity-50"><RefreshCw className="h-3 w-3" /> Rebuild Image</button><button type="button" disabled={busy} onClick={() => void generateFreeReel()} className="inline-flex items-center gap-1 rounded-lg border border-navy/10 px-2 py-1.5 text-[9px] font-black uppercase text-navy disabled:opacity-50"><Film className="h-3 w-3" /> Rebuild Reel</button></div>}</div>
         {image ? <img src={image} alt="Saved campaign poster" className="max-h-[430px] w-full rounded-xl border border-navy/10 object-contain bg-secondary/20" /> : <div className="flex min-h-[220px] items-center justify-center rounded-xl border border-dashed border-navy/15 bg-secondary/20 text-xs text-muted-foreground">Building free image locally…</div>}
         {image && <button type="button" onClick={() => download(image, "rohi-" + slugify(selected?.title || "saved-campaign") + ".png")} className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-navy/10 px-3 py-2 text-[10px] font-black uppercase text-navy"><Download className="h-4 w-4" /> Download Image</button>}
         {video ? <><video src={video} controls playsInline className="max-h-[460px] w-full rounded-xl bg-black object-contain" /><button type="button" onClick={() => download(video, "rohi-" + slugify(selected?.title || "saved-campaign") + "." + videoExt)} className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-navy/10 px-3 py-2 text-[10px] font-black uppercase text-navy"><Download className="h-4 w-4" /> Download Reel / Video</button></> : <div className="flex min-h-[180px] items-center justify-center rounded-xl border border-dashed border-navy/15 bg-secondary/20 text-xs text-muted-foreground">Building free reel/video locally…</div>}
       </section>
+      </div>
     </div>
   );
 }
