@@ -1331,6 +1331,7 @@ function SavedList() {
         </div>
         <span className="rounded-full border border-blue-100 bg-white px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-blue-700">{items.length} campaigns saved</span>
       </header>
+      {!selected && error && <p role="alert" className="rounded-xl border border-destructive/20 bg-destructive/5 px-4 py-3 text-xs text-destructive">{error}</p>}
       <div className="grid items-start gap-4 xl:grid-cols-[minmax(260px,0.95fr)_minmax(360px,1.25fr)_minmax(300px,1fr)]">
       <section className="flex max-h-[82vh] min-h-[520px] flex-col overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-[0_10px_35px_-24px_rgba(30,64,175,0.45)]">
         <div className="border-b border-blue-100 bg-gradient-to-r from-blue-700 to-blue-600 p-4 text-white">
@@ -1374,7 +1375,7 @@ function SavedList() {
               <span className="mt-1 line-clamp-2 block whitespace-pre-wrap text-[10px] text-navy/70">{item.text}</span></span>
             </label>
           ))}
-          {filtered.length === 0 && <p className="p-6 text-center text-xs text-muted-foreground">No saved campaigns in this service.</p>}
+          {filtered.length === 0 && <p className="p-6 text-center text-xs text-muted-foreground">{!storageReady ? "Loading campaigns from the website…" : "No saved campaigns in this service."}</p>}
         </div>
       </section>
 
