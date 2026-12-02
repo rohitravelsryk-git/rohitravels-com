@@ -90,7 +90,6 @@ type SavedItem = {
   language?: "english" | "urdu" | "roman-urdu" | "mixed";
   tone?: "viral" | "premium" | "urgent" | "friendly";
   shareFare?: boolean;
-  instructions?: string;
   status?: string;
   broadcast?: string;
   community?: string;
@@ -815,7 +814,6 @@ function GroupFaresStudio({ fares }: { fares: Fare[] }) {
       language,
       tone,
       shareFare,
-      instructions: instructions || defaultInstructions(fare),
       status: generated.status,
       broadcast: generated.broadcast,
       community: generated.community,
