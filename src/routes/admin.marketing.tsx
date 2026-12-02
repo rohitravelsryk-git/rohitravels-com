@@ -953,6 +953,10 @@ function TextCard({ icon: Icon, title, text }: { icon: React.ComponentType<{ cla
   );
 }
 
+function limitWhatsAppStatus(value: string): string {
+  return value.slice(0, 700).split("\n").slice(0, 10).join("\n");
+}
+
 function SavedList() {
   const [items, setItems] = useState<SavedItem[]>(loadSaved());
   const [serviceId, setServiceId] = useState("all");
@@ -968,8 +972,6 @@ function SavedList() {
   const [language, setLanguage] = useState<"english" | "urdu" | "roman-urdu" | "mixed">("mixed");
   const [tone, setTone] = useState<"viral" | "premium" | "urgent" | "friendly">("urgent");
   const [shareFare, setShareFare] = useState(false);
-  const [instructions, setInstructions] = useState("");
-  const [textMode, setTextMode] = useState<"status" | "broadcast" | "community">("status");
   const [image, setImage] = useState<string | null>(null);
   const [video, setVideo] = useState<string | null>(null);
   const [videoExt, setVideoExt] = useState<"mp4" | "webm">("mp4");
@@ -1050,12 +1052,10 @@ function SavedList() {
     if (!selected) return;
     setCampaignTitle(selected.title || "");
     setSelectedServiceId(selected.serviceId || "group-air-tickets");
-    setDraftText((selected.channel === "broadcast" ? selected.broadcast : selected.channel === "community" ? selected.community : selected.status) ?? selected.text ?? "");
+    setDraftText(limitWhatsAppStatus(selected.status ?? selected.text ?? ""));
     setLanguage(selected.language || "mixed");
     setTone(selected.tone || "urgent");
     setShareFare(Boolean(selected.shareFare));
-    setInstructions(selected.instructions || "");
-    setTextMode(selected.channel || "status");
     setImage(selected.image || null);
     setVideo(null);
     setVideoExt("mp4");
@@ -1076,9 +1076,6 @@ function SavedList() {
   }
 
   const generated = freeCopy();
-  const currentText = selected
-    ? (textMode === "status" ? (selected.status || selected.text) : textMode === "broadcast" ? (selected.broadcast || selected.text) : (selected.community || selected.text))
-    : "";
   const liveText = draftText;
 
   async function saveSelectedChanges() {
@@ -1096,11 +1093,10 @@ function SavedList() {
         language,
         tone,
         shareFare,
-        instructions,
-        channel: textMode,
-        status: textMode === "status" ? draftText : (selected.status ?? selected.text ?? ""),
-        broadcast: textMode === "broadcast" ? draftText : (selected.broadcast ?? selected.text ?? ""),
-        community: textMode === "community" ? draftText : (selected.community ?? selected.text ?? ""),
+        channel: "status",
+        status: draftText,
+        broadcast: undefined,
+        community: undefined,
         hashtags: generated?.hashtags || selected.hashtags,
         imagePrompt: generated?.imagePrompt || selected.imagePrompt,
         text: draftText,
@@ -1201,7 +1197,6 @@ function SavedList() {
     setTone(selected.tone || "urgent");
     const savedShareFare = Boolean(selected.shareFare);
     setShareFare(savedShareFare);
-    setInstructions(selected.instructions || "");
     setImage(null);
     setVideo(null);
     if (selected.fareSnapshot) void generateFreeMedia(savedShareFare);
@@ -1256,11 +1251,12 @@ function SavedList() {
         </div>
         <div className="flex-1 overflow-y-auto p-2">
           {filtered.map((item) => (
-            <button key={item.id} type="button" onClick={() => setSelectedId(item.id)} className={"mb-2 w-full rounded-xl border p-3 text-left " + (item.id === selectedId ? "border-gold bg-gold/10" : "border-transparent bg-secondary/30 hover:border-navy/10")}>
-              <div className="flex items-center justify-between gap-2"><span className="truncate text-[11px] font-black text-navy">{item.title}</span><span className="shrink-0 text-[9px] text-muted-foreground">{fmtDate(item.fareSnapshot?.flight_date || "")}</span></div>
-              <div className="mt-1 text-[9px] font-semibold text-muted-foreground">{item.serviceTitle || "Marketing Campaign"} · {formatDateShort(item.createdAt)}</div>
-              <div className="mt-1 line-clamp-2 whitespace-pre-wrap text-[10px] text-navy/70">{item.text}</div>
-            </button>
+            <label key={item.id} className={"mb-2 flex w-full cursor-pointer items-start gap-2 rounded-xl border p-3 text-left " + (item.id === selectedId ? "border-gold bg-gold/10" : "border-transparent bg-secondary/30 hover:border-navy/10")}>
+              <input type="checkbox" checked={item.id === selectedId} onChange={() => setSelectedId(item.id)} aria-label={"Select " + item.title} className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--accent)]" />
+              <span className="min-w-0 flex-1"><span className="flex items-center justify-between gap-2"><span className="truncate text-[11px] font-black text-navy">{item.title}</span><span className="shrink-0 text-[9px] text-muted-foreground">{fmtDate(item.fareSnapshot?.flight_date || "")}</span></span>
+              <span className="mt-1 block text-[9px] font-semibold text-muted-foreground">{item.serviceTitle || "Marketing Campaign"} · {formatDateShort(item.createdAt)}</span>
+              <span className="mt-1 line-clamp-2 block whitespace-pre-wrap text-[10px] text-navy/70">{item.text}</span></span>
+            </label>
           ))}
           {filtered.length === 0 && <p className="p-6 text-center text-xs text-muted-foreground">No saved campaigns in this service.</p>}
         </div>
@@ -1290,14 +1286,7 @@ function SavedList() {
             <label><span className="mb-1 block text-[9px] font-black uppercase text-muted-foreground">Language</span><select value={language} onChange={(e) => setLanguage(e.target.value as typeof language)} className={field}><option value="mixed">Urdu + English</option><option value="english">English</option><option value="urdu">Urdu</option><option value="roman-urdu">Roman Urdu</option></select></label>
           </div>
           <label className="flex items-center gap-2 rounded-xl border border-navy/10 bg-secondary/20 px-3 py-2.5"><input type="checkbox" checked={shareFare} onChange={(e) => setShareFare(e.target.checked)} className="h-4 w-4 accent-navy" /><span><span className="block text-[9px] font-black uppercase text-navy">Enable fare sharing</span><span className="block text-[8px] text-muted-foreground">{shareFare ? "Fare may be included." : "OFF — fare is never shared."}</span></span></label>
-          <div>
-            <label className="mb-1 block text-[9px] font-black uppercase text-muted-foreground">Instructions</label>
-            <textarea value={instructions} onChange={(e) => setInstructions(e.target.value)} className="h-36 w-full rounded-xl border border-navy/10 bg-secondary/20 p-3 font-mono text-[10px] text-navy outline-none focus:border-gold" />
-          </div>
-          <div className="grid grid-cols-3 gap-1 rounded-lg bg-secondary p-1">
-            {(["status","broadcast","community"] as const).map((m) => <button key={m} type="button" onClick={() => { setTextMode(m); setDraftText(m === "status" ? (selected.status ?? selected.text ?? "") : m === "broadcast" ? (selected.broadcast ?? selected.text ?? "") : (selected.community ?? selected.text ?? "")); }} className={"rounded-md px-2 py-2 text-[10px] font-black uppercase " + (textMode === m ? "bg-navy text-white" : "text-navy hover:bg-white")}>{m}</button>)}
-          </div>
-          <label className="block"><span className="mb-1 block text-[9px] font-black uppercase text-muted-foreground">Editable campaign text · {textMode}</span><textarea value={draftText || liveText} onChange={(e) => setDraftText(e.target.value)} className="min-h-[220px] w-full rounded-xl border border-navy/10 bg-secondary/20 p-4 font-sans text-[12px] leading-relaxed text-navy outline-none focus:border-gold" placeholder="Edit the WhatsApp campaign text here..." /></label>
+          <label className="block"><span className="mb-1 flex items-center justify-between gap-2 text-[9px] font-black uppercase text-muted-foreground"><span>WhatsApp Status Text · max 10 lines / 700 characters</span><span className="tabular-nums">{draftText.length}/700 · {draftText.split("\\n").length}/10 lines</span></span><textarea value={draftText} maxLength={700} rows={10} onChange={(e) => setDraftText(limitWhatsAppStatus(e.target.value))} className="min-h-[220px] w-full resize-y rounded-xl border border-navy/10 bg-secondary/20 p-4 font-sans text-[12px] leading-relaxed text-navy outline-none focus:border-gold" placeholder="Edit your campaign status here. Keep it within 10 lines and 700 characters..." /></label>
           <div className="grid grid-cols-2 gap-2">
             <CopyBtn text={liveText} label="Copy Text" />
             <button type="button" onClick={() => openWhatsApp(liveText)} className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-3 py-2 text-[10px] font-black uppercase text-white"><MessageCircle className="h-4 w-4" /> WhatsApp Status</button>
