@@ -464,6 +464,36 @@ async function buildFreePoster(f: Fare, shareFare: boolean): Promise<Blob> {
   });
 }
 
+
+async function buildFreeTextPoster(title: string, text: string): Promise<Blob> {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080; canvas.height = 1350;
+  const ctx = canvas.getContext("2d", { alpha: false });
+  if (!ctx) throw new Error("Canvas is not supported in this browser.");
+  const bg = ctx.createLinearGradient(0, 0, 1080, 1350);
+  bg.addColorStop(0, "#061A3A"); bg.addColorStop(1, "#0B2A55");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.fillStyle = "#E9C46A"; ctx.font = "900 30px Arial,sans-serif";
+  ctx.fillText("ROHI INTERNATIONAL TRAVELS", 64, 82);
+  posterRoundRect(ctx, 48, 125, 984, 1120, 32);
+  ctx.fillStyle = "rgba(255,255,255,.08)"; ctx.fill();
+  ctx.strokeStyle = "rgba(233,196,106,.45)"; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = "#E9C46A"; ctx.font = "900 42px Arial,sans-serif";
+  let y = 220;
+  for (const line of posterWrap(ctx, title.toUpperCase(), 880, 2)) { ctx.fillText(line, 92, y); y += 58; }
+  ctx.strokeStyle = "rgba(233,196,106,.45)"; ctx.beginPath(); ctx.moveTo(92, y + 12); ctx.lineTo(988, y + 12); ctx.stroke();
+  y += 82; ctx.fillStyle = "#FFFFFF"; ctx.font = "700 34px Arial,sans-serif";
+  for (const rawLine of text.slice(0, 700).split(String.fromCharCode(10)).slice(0, 10)) {
+    for (const line of (posterWrap(ctx, rawLine, 880, 2).length ? posterWrap(ctx, rawLine, 880, 2) : [""])) {
+      if (y > 1120) break;
+      ctx.fillText(line, 92, y); y += 58;
+    }
+  }
+  return await new Promise<Blob>((resolve, reject) => {
+    canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("Could not export free campaign image.")), "image/png", 1);
+  });
+}
+
 function countryBadge(city: string): string {
   const c = city.trim().toUpperCase();
   const pk = ["PK","KHI","LHE","ISB","PEW","MUX","LYP","SKT","UET","KARACHI","LAHORE","ISLAMABAD","PESHAWAR","MULTAN","FAISALABAD","SIALKOT","QUETTA"];
@@ -1114,8 +1144,7 @@ function SavedList() {
     setBusy(true); setError(null);
     try {
       const fare = currentFare();
-      if (!fare) throw new Error("This saved campaign has no fare snapshot. Edit/re-save it from Marketing Studio.");
-      const blob = await buildFreePoster(fare, shareFare);
+      const blob = fare ? await buildFreePoster(fare, shareFare) : await buildFreeTextPoster(campaignTitle || selected.title, draftText || selected.status || selected.text);
       setImage(URL.createObjectURL(blob));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not generate the free image.");
@@ -1160,19 +1189,19 @@ function SavedList() {
     setBusy(true); setError(null); setImage(null); setVideo(null);
     try {
       const fare = currentFare();
-      if (!fare) throw new Error("This saved campaign has no fare snapshot. Edit/re-save it from Marketing Studio.");
-      const blob = await buildFreePoster(fare, effectiveShareFare);
+      const campaignText = selected.status || selected.text || "";
+      const blob = fare ? await buildFreePoster(fare, effectiveShareFare) : await buildFreeTextPoster(selected.title, campaignText);
       const imageUrl = URL.createObjectURL(blob);
       setImage(imageUrl);
       const reel = await buildReel({
         images: [imageUrl],
-        headline: (fare.origin_code || fare.origin) + " → " + (fare.destination_code || fare.destination),
-        route: (fare.origin || fare.origin_code) + " → " + (fare.destination || fare.destination_code),
-        airline: fare.airline || "GROUP FARE",
-        flightDetails: flightLinesFor(fare),
-        baggage: fare.baggage || undefined,
-        fare: effectiveShareFare && fare.price_text && !/whatsapp/i.test(fare.price_text) ? formatFareAmount(fare.price_text) : undefined,
-        seats: fare.seats ? String(fare.seats) : undefined,
+        headline: fare ? (fare.origin_code || fare.origin) + " → " + (fare.destination_code || fare.destination) : selected.title,
+        route: fare ? (fare.origin || fare.origin_code) + " → " + (fare.destination || fare.destination_code) : selected.title,
+        airline: fare?.airline || selected.serviceTitle || "ROHI INTERNATIONAL TRAVELS",
+        flightDetails: fare ? flightLinesFor(fare) : campaignText.split(String.fromCharCode(10)),
+        baggage: fare?.baggage || undefined,
+        fare: fare && effectiveShareFare && fare.price_text && !/whatsapp/i.test(fare.price_text) ? formatFareAmount(fare.price_text) : undefined,
+        seats: fare?.seats ? String(fare.seats) : undefined,
         cta: "WhatsApp ROHI for booking & assistance",
         seconds: 12,
         music: true,
