@@ -467,27 +467,71 @@ async function buildFreePoster(f: Fare, shareFare: boolean): Promise<Blob> {
 
 async function buildFreeTextPoster(title: string, text: string): Promise<Blob> {
   const canvas = document.createElement("canvas");
-  canvas.width = 1080; canvas.height = 1350;
+  canvas.width = 1080;
+  canvas.height = 1350;
   const ctx = canvas.getContext("2d", { alpha: false });
   if (!ctx) throw new Error("Canvas is not supported in this browser.");
   const bg = ctx.createLinearGradient(0, 0, 1080, 1350);
-  bg.addColorStop(0, "#061A3A"); bg.addColorStop(1, "#0B2A55");
-  ctx.fillStyle = bg; ctx.fillRect(0, 0, 1080, 1350);
-  ctx.fillStyle = "#E9C46A"; ctx.font = "900 30px Arial,sans-serif";
+  bg.addColorStop(0, "#061A3A");
+  bg.addColorStop(1, "#0B2A55");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, 1080, 1350);
+  ctx.fillStyle = "#E9C46A";
+  ctx.font = "900 30px Arial,sans-serif";
   ctx.fillText("ROHI INTERNATIONAL TRAVELS", 64, 82);
   posterRoundRect(ctx, 48, 125, 984, 1120, 32);
-  ctx.fillStyle = "rgba(255,255,255,.08)"; ctx.fill();
-  ctx.strokeStyle = "rgba(233,196,106,.45)"; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = "#E9C46A"; ctx.font = "900 42px Arial,sans-serif";
+  ctx.fillStyle = "rgba(255,255,255,.08)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(233,196,106,.45)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = "#E9C46A";
+  ctx.font = "900 42px Arial,sans-serif";
+  const titleLines = posterWrap(ctx, title.toUpperCase(), 880, 2);
   let y = 220;
-  for (const line of posterWrap(ctx, title.toUpperCase(), 880, 2)) { ctx.fillText(line, 92, y); y += 58; }
-  ctx.strokeStyle = "rgba(233,196,106,.45)"; ctx.beginPath(); ctx.moveTo(92, y + 12); ctx.lineTo(988, y + 12); ctx.stroke();
-  y += 82; ctx.fillStyle = "#FFFFFF"; ctx.font = "700 34px Arial,sans-serif";
-  for (const rawLine of text.slice(0, 700).split(String.fromCharCode(10)).slice(0, 10)) {
-    for (const line of (posterWrap(ctx, rawLine, 880, 2).length ? posterWrap(ctx, rawLine, 880, 2) : [""])) {
-      if (y > 1120) break;
-      ctx.fillText(line, 92, y); y += 58;
+  for (const line of titleLines) {
+    ctx.fillText(line, 92, y);
+    y += 58;
+  }
+  ctx.strokeStyle = "rgba(233,196,106,.45)";
+  ctx.beginPath();
+  ctx.moveTo(92, y + 12);
+  ctx.lineTo(988, y + 12);
+  ctx.stroke();
+
+  const sourceLines = text.slice(0, 700).split(String.fromCharCode(10)).slice(0, 10);
+  const wrapAtSize = (size: number) => {
+    ctx.font = "700 " + size + "px Arial,sans-serif";
+    const result: string[] = [];
+    for (const sourceLine of sourceLines) {
+      const words = sourceLine.split(/\s+/).filter(Boolean);
+      if (!words.length) { result.push(""); continue; }
+      let line = "";
+      for (const word of words) {
+        const candidate = line ? line + " " + word : word;
+        if (line && ctx.measureText(candidate).width > 880) {
+          result.push(line);
+          line = word;
+        } else line = candidate;
+      }
+      if (line) result.push(line);
     }
+    return result;
+  };
+  let bodySize = 30;
+  let bodyLines = wrapAtSize(bodySize);
+  while (bodySize > 20 && bodyLines.length * (bodySize + 13) > 850) {
+    bodySize -= 1;
+    bodyLines = wrapAtSize(bodySize);
+  }
+  ctx.font = "700 " + bodySize + "px Arial,sans-serif";
+  ctx.fillStyle = "#FFFFFF";
+  y += 82;
+  const lineHeight = bodySize + 13;
+  for (const line of bodyLines) {
+    if (y + lineHeight > 1190) break;
+    if (line) ctx.fillText(line, 92, y);
+    y += lineHeight;
   }
   return await new Promise<Blob>((resolve, reject) => {
     canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("Could not export free campaign image.")), "image/png", 1);
