@@ -14,6 +14,7 @@ export type ReelOptions = {
   width?: number;
   height?: number;
   music?: boolean;
+  cleanArtworkOnly?: boolean;
 };
 
 export type ReelResult = { blob: Blob; ext: "mp4" | "webm"; mime: string };
@@ -248,6 +249,23 @@ export async function buildReel(opts: ReelOptions): Promise<ReelResult> {
 
       ctx.fillStyle = "#061a3a";
       ctx.fillRect(0, 0, width, height);
+
+      // Selected-campaign mode keeps the supplied status artwork untouched:
+      // no generated CTA, phone number, offer labels, or extra instructions.
+      if (opts.cleanArtworkOnly) {
+        ctx.save();
+        ctx.fillStyle = "#061a3a";
+        ctx.fillRect(0, 0, width, height);
+        ctx.globalAlpha = 0.22;
+        ctx.filter = "blur(26px)";
+        drawCover(ctx, frame, width, height, 1.08);
+        ctx.restore();
+        ctx.save();
+        drawContain(ctx, frame, 0, 0, width, height);
+        ctx.restore();
+        requestAnimationFrame(tick);
+        return;
+      }
 
       // Blurred/zoomed backdrop prevents black bars while the actual source stays fully visible.
       ctx.save();
