@@ -310,231 +310,26 @@ function posterFitFont(ctx: CanvasRenderingContext2D, text: string, maxWidth: nu
   return size;
 }
 
-/**
- * FREE poster: browser-native Canvas only.
- * No html-to-image, no external image service, no AI call, and no cross-origin assets.
- * This makes the image generation deterministic and much more reliable on Chrome/Edge.
- */
-async function buildFreePoster(f: Fare, shareFare: boolean): Promise<Blob> {
-  const width = 1080;
-  const height = 1350;
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext("2d", { alpha: false });
-  if (!ctx) throw new Error("Canvas is not supported in this browser.");
 
-  const route = ((f.origin || f.origin_code) + " → " + (f.destination || f.destination_code)).toUpperCase();
-  const airline = (f.airline || "GROUP FARE").toUpperCase();
-  const details = flightLinesFor(f).map((x) => x.toUpperCase()).filter(Boolean).slice(0, 3);
-  const baggage = (f.baggage || "AS LISTED").toUpperCase();
-  const fareLine = shareFare && f.price_text && !/whatsapp/i.test(f.price_text)
-    ? formatFareAmount(f.price_text).toUpperCase()
-    : "ON WHATSAPP";
 
-  // Premium navy base with a subtle gold radial glow.
-  const bg = ctx.createLinearGradient(0, 0, width, height);
-  bg.addColorStop(0, "#061A3A");
-  bg.addColorStop(0.55, "#0B2A55");
-  bg.addColorStop(1, "#031126");
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, width, height);
 
-  const glow = ctx.createRadialGradient(width * 0.82, height * 0.14, 20, width * 0.82, height * 0.14, 520);
-  glow.addColorStop(0, "rgba(233,196,106,.30)");
-  glow.addColorStop(1, "rgba(233,196,106,0)");
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, width, height);
-
-  // Decorative travel/orbit lines.
-  ctx.save();
-  ctx.strokeStyle = "rgba(233,196,106,.18)";
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.arc(width * 0.82, height * 0.18, 250, Math.PI * 0.1, Math.PI * 1.35);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(width * 0.82, height * 0.18, 330, Math.PI * 0.18, Math.PI * 1.18);
-  ctx.stroke();
-  ctx.restore();
-
-  const margin = 64;
-  ctx.fillStyle = "#E9C46A";
-  ctx.font = "900 34px Arial,sans-serif";
-  ctx.fillText("ROHI INTERNATIONAL TRAVELS", margin, 76);
-  ctx.fillStyle = "rgba(255,255,255,.62)";
-  ctx.font = "700 18px Arial,sans-serif";
-  ctx.fillText("GROUP FARE  •  LIVE TRAVEL OFFER", margin, 106);
-
-  // Hero route card.
-  posterRoundRect(ctx, margin, 140, width - margin * 2, 250, 34);
-  ctx.fillStyle = "rgba(255,255,255,.075)";
-  ctx.fill();
-  ctx.strokeStyle = "rgba(233,196,106,.28)";
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  ctx.fillStyle = "#E9C46A";
-  ctx.font = "900 18px Arial,sans-serif";
-  ctx.fillText("FLIGHT ROUTE", margin + 30, 178);
-
-  const routeSize = posterFitFont(ctx, route, width - margin * 2 - 60, 72, 42);
-  ctx.font = "900 " + routeSize + "px Arial,sans-serif";
-  ctx.fillStyle = "#FFFFFF";
-  const routeLines = posterWrap(ctx, route, width - margin * 2 - 60, 2);
-  let routeY = 250;
-  for (const line of routeLines) {
-    ctx.fillText(line, margin + 30, routeY);
-    routeY += routeSize * 1.08;
-  }
-
-  ctx.fillStyle = "rgba(255,255,255,.72)";
-  ctx.font = "800 24px Arial,sans-serif";
-  ctx.fillText(airline, margin + 30, 355);
-
-  // Flight details block.
-  const detailY = 425;
-  posterRoundRect(ctx, margin, detailY, width - margin * 2, 360, 30);
-  ctx.fillStyle = "#FFFFFF";
-  ctx.fill();
-
-  ctx.fillStyle = "#061A3A";
-  ctx.font = "900 24px Arial,sans-serif";
-  ctx.fillText("FLIGHT DETAILS", margin + 30, detailY + 42);
-
-  let y = detailY + 88;
-  ctx.font = "800 25px Arial,sans-serif";
-  for (const line of details) {
-    posterRoundRect(ctx, margin + 30, y - 28, width - margin * 2 - 60, 58, 16);
-    ctx.fillStyle = "#F4F6F9";
-    ctx.fill();
-    ctx.fillStyle = "#061A3A";
-    const lines = posterWrap(ctx, line, width - margin * 2 - 100, 1);
-    ctx.fillText(lines[0] || line, margin + 50, y + 10);
-    y += 70;
-  }
-
-  // Baggage + fare chips.
-  const chipY = detailY + 282;
-  const chipW = (width - margin * 2 - 90) / 2;
-  posterRoundRect(ctx, margin + 30, chipY, chipW, 58, 18);
-  ctx.fillStyle = "#E9C46A";
-  ctx.fill();
-  ctx.fillStyle = "#061A3A";
-  ctx.font = "900 20px Arial,sans-serif";
-  ctx.fillText("BAGGAGE  " + baggage, margin + 50, chipY + 37);
-
-  posterRoundRect(ctx, margin + 60 + chipW, chipY, chipW, 58, 18);
-  ctx.fillStyle = "#061A3A";
-  ctx.fill();
-  ctx.strokeStyle = "rgba(233,196,106,.65)";
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  ctx.fillStyle = "#E9C46A";
-  ctx.font = "900 20px Arial,sans-serif";
-  ctx.fillText("FARE  " + fareLine, margin + 80 + chipW, chipY + 37);
-
-  // Strong CTA area.
-  const ctaY = 825;
-  posterRoundRect(ctx, margin, ctaY, width - margin * 2, 350, 34);
-  ctx.fillStyle = "rgba(255,255,255,.055)";
-  ctx.fill();
-  ctx.strokeStyle = "rgba(255,255,255,.10)";
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  ctx.fillStyle = "#E9C46A";
-  ctx.font = "900 22px Arial,sans-serif";
-  
-
-  ctx.fillStyle = "#FFFFFF";
-  ctx.font = "900 44px Arial,sans-serif";
-  
-  ctx.font = "800 28px Arial,sans-serif";
-  ctx.fillStyle = "rgba(255,255,255,.78)";
-  
-
-  return await new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob((blob) => {
-      if (blob) resolve(blob);
-      else reject(new Error("Browser could not export the free poster image."));
-    }, "image/png", 1);
+/** Fare generator poster: same Full HD (1080×1920) premium design as Saved Campaigns. */
+function buildFarePosterHD(f: Fare, shareFare: boolean): Promise<Blob> {
+  const lines = [...flightLinesFor(f)];
+  if (f.baggage) lines.push("Baggage: " + f.baggage);
+  if (f.seats) lines.push("Seats available: " + f.seats);
+  if (shareFare && f.price_text && !/whatsapp/i.test(f.price_text)) lines.push("Fare: " + formatFareAmount(f.price_text));
+  lines.push("WhatsApp ROHI for booking & assistance");
+  return buildCampaignPoster({
+    title: ((f.origin || f.origin_code) + " to " + (f.destination || f.destination_code)) || "Group Fare",
+    text: lines.join("\n"),
+    fare: f,
+    phone: AGENCY_PHONE,
+    website: "rohitravels.com",
+    address: AGENCY_ADDRESS,
   });
 }
 
-
-async function buildFreeTextPoster(title: string, text: string): Promise<Blob> {
-  const canvas = document.createElement("canvas");
-  canvas.width = 1080;
-  canvas.height = 1350;
-  const ctx = canvas.getContext("2d", { alpha: false });
-  if (!ctx) throw new Error("Canvas is not supported in this browser.");
-  const bg = ctx.createLinearGradient(0, 0, 1080, 1350);
-  bg.addColorStop(0, "#061A3A");
-  bg.addColorStop(1, "#0B2A55");
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, 1080, 1350);
-  ctx.fillStyle = "#E9C46A";
-  ctx.font = "900 30px Arial,sans-serif";
-  ctx.fillText("ROHI INTERNATIONAL TRAVELS", 64, 82);
-  posterRoundRect(ctx, 48, 125, 984, 1120, 32);
-  ctx.fillStyle = "rgba(255,255,255,.08)";
-  ctx.fill();
-  ctx.strokeStyle = "rgba(233,196,106,.45)";
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  ctx.fillStyle = "#E9C46A";
-  ctx.font = "900 42px Arial,sans-serif";
-  const titleLines = posterWrap(ctx, title.toUpperCase(), 880, 2);
-  let y = 220;
-  for (const line of titleLines) {
-    ctx.fillText(line, 92, y);
-    y += 58;
-  }
-  ctx.strokeStyle = "rgba(233,196,106,.45)";
-  ctx.beginPath();
-  ctx.moveTo(92, y + 12);
-  ctx.lineTo(988, y + 12);
-  ctx.stroke();
-
-  const sourceLines = text.slice(0, 700).split(String.fromCharCode(10)).slice(0, 10);
-  const wrapAtSize = (size: number) => {
-    ctx.font = "700 " + size + "px Arial,sans-serif";
-    const result: string[] = [];
-    for (const sourceLine of sourceLines) {
-      const words = sourceLine.split(/\s+/).filter(Boolean);
-      if (!words.length) { result.push(""); continue; }
-      let line = "";
-      for (const word of words) {
-        const candidate = line ? line + " " + word : word;
-        if (line && ctx.measureText(candidate).width > 880) {
-          result.push(line);
-          line = word;
-        } else line = candidate;
-      }
-      if (line) result.push(line);
-    }
-    return result;
-  };
-  let bodySize = 30;
-  let bodyLines = wrapAtSize(bodySize);
-  while (bodySize > 20 && bodyLines.length * (bodySize + 13) > 850) {
-    bodySize -= 1;
-    bodyLines = wrapAtSize(bodySize);
-  }
-  ctx.font = "700 " + bodySize + "px Arial,sans-serif";
-  ctx.fillStyle = "#FFFFFF";
-  y += 82;
-  const lineHeight = bodySize + 13;
-  for (const line of bodyLines) {
-    if (y + lineHeight > 1190) break;
-    if (line) ctx.fillText(line, 92, y);
-    y += lineHeight;
-  }
-  return await new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("Could not export free campaign image.")), "image/png", 1);
-  });
-}
 
 function countryBadge(city: string): string {
   const c = city.trim().toUpperCase();
@@ -803,7 +598,7 @@ function GroupFaresStudio({ fares }: { fares: Fare[] }) {
     // does not consume AI image/copy credits.
     setError(null); setBusy("auto"); setImage(null); setVideo(null);
     try {
-      const poster = await buildFreePoster(f, shareFare);
+      const poster = await buildFarePosterHD(f, shareFare);
       if (!poster) throw new Error("Could not build the free local image. Try again.");
       const posterUrl = URL.createObjectURL(poster);
       setImage(posterUrl);
@@ -861,7 +656,7 @@ function GroupFaresStudio({ fares }: { fares: Fare[] }) {
     if (!fare) return;
     setError(null); setBusy("image");
     try {
-      const poster = await buildFreePoster(fare, shareFare);
+      const poster = await buildFarePosterHD(fare, shareFare);
       setImage(URL.createObjectURL(poster));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not rebuild the free image.");
@@ -1376,7 +1171,7 @@ function SavedList() {
                 <button type="button" disabled={!image} onClick={() => image && download(image, "rohi-" + slugify(selected?.title || "saved-campaign") + ".png")} className={darkBtn + " flex-1"}><Download className="h-4 w-4" /> Download image</button>
                 <button type="button" disabled={busy} onClick={() => void generateFreeImage()} title="Rebuild image" aria-label="Rebuild image" className={ghostBtn + " px-3"}><RefreshCw className="h-4 w-4" /></button>
               </div>
-              <p className="text-center text-[10px] text-[#78716C]">1080 × 1350 · Instagram, Facebook &amp; WhatsApp</p>
+              <p className="text-center text-[10px] text-[#78716C]">1080 × 1920 Full HD · WhatsApp Status, Instagram &amp; Facebook</p>
             </> : <>
               {video
                 ? <video src={video} controls playsInline className="mx-auto aspect-[9/16] max-h-[520px] rounded-2xl bg-[#141413] object-contain" />
@@ -1385,7 +1180,7 @@ function SavedList() {
                 <button type="button" disabled={!video} onClick={() => video && download(video, "rohi-" + slugify(selected?.title || "saved-campaign") + "." + videoExt)} className={accentBtn + " flex-1"}><Download className="h-4 w-4" /> Download video</button>
                 <button type="button" disabled={busy} onClick={() => void generateFreeReel()} title="Rebuild video" aria-label="Rebuild video" className={ghostBtn + " px-3"}><RefreshCw className="h-4 w-4" /></button>
               </div>
-              <p className="text-center text-[10px] text-[#78716C]">1080 × 1920 · 10s reel for Status, Reels &amp; Shorts</p>
+              <p className="text-center text-[10px] text-[#78716C]">1080 × 1920 Full HD · 10s reel for Status, Reels &amp; Shorts</p>
             </>}
           </div>
         </section>
