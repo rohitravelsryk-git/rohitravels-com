@@ -1152,8 +1152,38 @@ function SavedList() {
 
   function openService(id: string) {
     setServiceId(id);
-    // Selecting a service opens its WhatsApp Status content in column 2.
-    setSelectedId(null);
+    // Open the newest campaign saved in this service so its image and video load right away.
+    const first = items.find((x) => x.serviceId === id);
+    setSelectedId(first?.id ?? null);
+  }
+
+  async function createServiceCampaign(service: MarketingService) {
+    setError(null);
+    setSaveMessage(null);
+    const statusText = limitWhatsAppStatus(serviceStatusText(service));
+    const item: SavedItem = {
+      id: "svc-" + service.id + "-" + Date.now().toString(36),
+      createdAt: new Date().toISOString(),
+      title: service.title,
+      text: statusText,
+      status: statusText,
+      serviceId: service.id,
+      serviceTitle: service.title,
+      channel: "status",
+      language: "mixed",
+      tone: "urgent",
+      shareFare: false,
+    };
+    try {
+      await upsertMarketingCampaigns({ data: { campaigns: [item] } });
+      const next = [item, ...items];
+      setItems(next);
+      try { window.localStorage.setItem(SAVED_KEY, JSON.stringify(next)); } catch { /* browser cache is optional */ }
+      setSelectedId(item.id);
+      setSaveMessage("Campaign saved to the website. Edit the text, then press Save.");
+    } catch (e) {
+      setError(e instanceof Error ? "Could not save campaign: " + e.message : "Could not save campaign.");
+    }
   }
 
   function serviceStatusText(service: MarketingService): string {
@@ -1396,7 +1426,7 @@ function SavedList() {
             {visible.map((item) => {
               const on = item.id === selectedId;
               return (
-                <button type="button" key={item.id} onClick={() => setSelectedId((cur) => cur === item.id ? null : item.id)} aria-pressed={on}
+                <button type="button" key={item.id} onClick={() => setSelectedId(item.id)} aria-pressed={on}
                   className={"flex w-full items-center gap-3 rounded-2xl border p-2.5 text-left transition-all " + (on ? "border-[#D97757] bg-white shadow-sm ring-2 ring-[#D97757]/20" : "border-[#E7E5E4] bg-white/70 hover:border-[#D97757]/50 hover:bg-white")}>
                   <span className={"flex h-5 w-5 shrink-0 items-center justify-center rounded-md border " + (on ? "border-[#D97757] bg-[#D97757] text-white" : "border-[#E7E5E4] bg-white")}>{on && <Check className="h-3.5 w-3.5" />}</span>
                   {item.image
@@ -1429,7 +1459,12 @@ function SavedList() {
                   <CopyBtn text={serviceStatusText(services.find((s) => s.id === serviceId) || { id: "", title: "", description: "" })} label="Copy Status" />
                 </div>
                 <pre className="whitespace-pre-wrap rounded-xl border border-[#E7E5E4] bg-white p-4 font-sans text-[13px] leading-relaxed text-[#1C1917]">{serviceStatusText(services.find((s) => s.id === serviceId) || { id: "", title: "", description: "" })}</pre>
-                <p className="text-xs text-[#78716C]">Pick a campaign on the left to edit it.</p>
+                <div className="rounded-xl border border-dashed border-[#D97757]/50 bg-white p-3">
+                  <p className="text-xs font-semibold text-[#141413]">No campaign saved in this service yet.</p>
+                  <p className="mt-0.5 text-[11px] text-[#78716C]">A service is only a folder. Save a campaign into it to get its image and video, or move an existing campaign here with the Service dropdown and press Save.</p>
+                  <button type="button" onClick={() => { const svc = services.find((s) => s.id === serviceId); if (svc) void createServiceCampaign(svc); }} className={accentBtn + " mt-2.5"}><Save className="h-4 w-4" /> Save as campaign &amp; build media</button>
+                </div>
+                {error && <p role="alert" className="rounded-lg bg-destructive/10 p-2 text-[11px] text-destructive">{error}</p>}
               </div>
             ) : selected ? <>
               <div className="grid gap-3 sm:grid-cols-2">
@@ -1489,7 +1524,7 @@ function SavedList() {
           </div>
           <div className="space-y-3 p-4">
             {!selected ? (
-              <div className="flex min-h-[300px] items-center justify-center rounded-2xl border border-dashed border-[#E7E5E4] bg-white text-xs text-[#78716C]">The image and video preview appear here</div>
+              <div className="flex min-h-[300px] items-center justify-center rounded-2xl border border-dashed border-[#E7E5E4] bg-white px-6 text-center text-xs text-[#78716C]">{serviceId !== "all" && filtered.length === 0 ? "This service has no saved campaign yet. Save one to build its image and video." : "Pick a saved campaign to build its image and video."}</div>
             ) : <>
               {image
                 ? <img src={image} alt="Campaign poster preview" className="max-h-[440px] w-full rounded-2xl border border-[#E7E5E4] bg-white object-contain" />
