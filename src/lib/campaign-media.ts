@@ -620,7 +620,7 @@ function draw(ctx: CanvasRenderingContext2D, W: number, H: number, d: ReturnType
   ctx.fillStyle = "#FFFFFF";
   spacing(ctx, 3);
   ctx.font = "800 " + (L.portrait ? 28 : 24) + "px " + SANS;
-  ctx.fillText("BOOK ON WHATSAPP", left + 46, L.ctaY + L.ctaH / 2 + 10);
+  ctx.fillText("Book Now", left + 46, L.ctaY + L.ctaH / 2 + 10);
   spacing(ctx, 1);
   ctx.font = "800 " + (L.portrait ? 32 : 28) + "px " + SANS;
   ctx.textAlign = "center";
