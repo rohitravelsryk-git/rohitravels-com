@@ -100,7 +100,20 @@ type SavedItem = {
 
 function loadSaved(): SavedItem[] {
   if (typeof window === "undefined") return [];
-  try { return JSON.parse(window.localStorage.getItem(SAVED_KEY) ?? "[]") as SavedItem[]; } catch { return []; }
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem(SAVED_KEY) ?? "[]") as SavedItem[];
+    if (!Array.isArray(parsed)) return [];
+    const cleaned = parsed.map((item) => {
+      const { instructions: _legacyInstructions, ...campaign } = item as SavedItem & { instructions?: string };
+      return campaign as SavedItem;
+    });
+    if (JSON.stringify(cleaned) !== JSON.stringify(parsed)) {
+      window.localStorage.setItem(SAVED_KEY, JSON.stringify(cleaned));
+    }
+    return cleaned;
+  } catch {
+    return [];
+  }
 }
 
 function freeCopyForFare(
