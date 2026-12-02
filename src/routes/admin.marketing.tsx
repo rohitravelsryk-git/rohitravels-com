@@ -448,14 +448,14 @@ async function buildFreePoster(f: Fare, shareFare: boolean): Promise<Blob> {
 
   ctx.fillStyle = "#E9C46A";
   ctx.font = "900 22px Arial,sans-serif";
-  ctx.fillText("READY TO BOOK?", margin + 32, ctaY + 48);
+  
 
   ctx.fillStyle = "#FFFFFF";
   ctx.font = "900 44px Arial,sans-serif";
-  ctx.fillText("CONTACT YOUR TRAVEL AGENT", margin + 32, ctaY + 112);
+  
   ctx.font = "800 28px Arial,sans-serif";
   ctx.fillStyle = "rgba(255,255,255,.78)";
-  ctx.fillText("Booking assistance available", margin + 32, ctaY + 158);
+  
 
   return await new Promise<Blob>((resolve, reject) => {
     canvas.toBlob((blob) => {
@@ -1084,7 +1084,7 @@ function SavedList() {
     try {
       const service = services.find((s) => s.id === selectedServiceId);
       const savedImage = image?.startsWith("blob:") ? await dataUrlFromObjectUrl(image) : image || selected.image;
-      const { instructions: _legacyInstructions, ...campaignWithoutInstructions } = selected;
+      const campaignWithoutInstructions = Object.fromEntries(Object.entries(selected).filter(([key]) => key !== "instructions")) as SavedItem;
       const updatedItem: SavedItem = {
         ...campaignWithoutInstructions,
         title: campaignTitle.trim() || selected.title,
