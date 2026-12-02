@@ -79,7 +79,7 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
 }
 
 /** Louder original procedural travel bed. No external/copyrighted audio is used. */
-function buildMusic(seconds: number): { track: MediaStreamTrack; stop: () => void } | null {
+export function buildMusic(seconds: number): { track: MediaStreamTrack; stop: () => void } | null {
   try {
     const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AC) return null;
@@ -138,7 +138,7 @@ function buildMusic(seconds: number): { track: MediaStreamTrack; stop: () => voi
   }
 }
 
-function pickMime(withAudio: boolean): { mime: string; ext: "mp4" | "webm" } | null {
+export function pickMime(withAudio: boolean): { mime: string; ext: "mp4" | "webm" } | null {
   const candidates = withAudio
     ? [
         { mime: 'video/mp4;codecs="avc1.42E01E,mp4a.40.2"', ext: "mp4" as const },

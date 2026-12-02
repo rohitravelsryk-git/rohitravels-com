@@ -18,6 +18,7 @@ import { adminLogout, listFaresAdmin, type Fare } from "@/lib/fares.functions";
 import { generateMarketingCopy, generateMarketingImage, readImageText, type MarketingCopy } from "@/lib/marketing.functions";
 import { sendMarketingEmail, validateEmailStatus } from "@/lib/email-marketing.functions";
 import { buildReel } from "@/lib/marketing-reel";
+import { buildCampaignPoster, buildCampaignReel } from "@/lib/campaign-media";
 import { AdminHeaderExtras } from "@/components/AdminHeaderExtras";
 import { AdminTabs } from "@/components/AdminTabs";
 import { AdminNotifications } from "@/components/AdminNotifications";
@@ -1040,6 +1041,7 @@ function SavedList() {
   const [image, setImage] = useState<string | null>(null);
   const [video, setVideo] = useState<string | null>(null);
   const [videoExt, setVideoExt] = useState<"mp4" | "webm">("mp4");
+  const [previewTab, setPreviewTab] = useState<"image" | "video">("image");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -1171,40 +1173,38 @@ function SavedList() {
     }
   }
 
+  function mediaInput(textOverride?: string) {
+    const text = limitWhatsAppStatus(textOverride ?? (draftText || selected?.status || selected?.text || ""));
+    return {
+      title: (campaignTitle || selected?.title || "").trim() || "Rohi International Travels",
+      text,
+      fare: selected?.fareSnapshot ?? null,
+      phone: AGENCY_PHONE,
+      website: "rohitravels.com",
+      address: AGENCY_ADDRESS,
+    };
+  }
+
   async function generateFreeImage() {
     if (!selected) return;
     setBusy(true); setError(null);
     try {
-      const campaignText = limitWhatsAppStatus(draftText || selected.status || selected.text || "");
-      const blob = await buildFreeTextPoster(campaignTitle || selected.title, campaignText);
+      const blob = await buildCampaignPoster(mediaInput());
       setImage(URL.createObjectURL(blob));
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not generate the free image.");
+      setError(e instanceof Error ? e.message : "Could not build the image.");
     } finally { setBusy(false); }
   }
 
   async function generateFreeReel() {
     if (!selected) return;
-    setBusy(true); setError(null);
+    setBusy(true); setError(null); setVideo(null);
     try {
-      const campaignText = limitWhatsAppStatus(draftText || selected.status || selected.text || "");
-      let imageUrl = image;
-      if (!imageUrl) {
-        const blob = await buildFreeTextPoster(campaignTitle || selected.title, campaignText);
-        imageUrl = URL.createObjectURL(blob);
-        setImage(imageUrl);
-      }
-      const reel = await buildReel({
-        images: [imageUrl],
-        headline: campaignTitle || selected.title,
-        seconds: 12,
-        music: true,
-        cleanArtworkOnly: true,
-      });
+      const reel = await buildCampaignReel({ ...mediaInput(), seconds: 10, music: true });
       setVideoExt(reel.ext);
       setVideo(URL.createObjectURL(reel.blob));
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not generate the free reel/video.");
+      setError(e instanceof Error ? e.message : "Could not build the video.");
     } finally { setBusy(false); }
   }
 
@@ -1212,21 +1212,14 @@ function SavedList() {
     if (!selected) return;
     setBusy(true); setError(null); setImage(null); setVideo(null);
     try {
-      const campaignText = limitWhatsAppStatus(textOverride ?? draftText ?? selected.status ?? selected.text ?? "");
-      const blob = await buildFreeTextPoster(selected.title, campaignText);
-      const imageUrl = URL.createObjectURL(blob);
-      setImage(imageUrl);
-      const reel = await buildReel({
-        images: [imageUrl],
-        headline: selected.title,
-        seconds: 12,
-        music: true,
-        cleanArtworkOnly: true,
-      });
+      const input = textOverride !== undefined ? { ...mediaInput(textOverride), title: selected.title } : mediaInput();
+      const blob = await buildCampaignPoster(input);
+      setImage(URL.createObjectURL(blob));
+      const reel = await buildCampaignReel({ ...input, seconds: 10, music: true });
       setVideoExt(reel.ext);
       setVideo(URL.createObjectURL(reel.blob));
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not generate the free media.");
+      setError(e instanceof Error ? e.message : "Could not build the media.");
     } finally { setBusy(false); }
   }
 
@@ -1265,18 +1258,12 @@ function SavedList() {
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
   const visible = q ? filtered.filter((x) => (x.title + " " + (x.serviceTitle || "") + " " + (x.text || "")).toLowerCase().includes(q)) : filtered;
-  const lineCount = draftText ? draftText.split("\n").length : 0;
   const field = "w-full rounded-[10px] border border-[#E7E5E4] bg-white px-3 py-2.5 text-sm text-[#1C1917] outline-none focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20";
   const lbl = "mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.08em] text-[#78716C]";
   const panel = "overflow-hidden rounded-[20px] border border-[#E7E5E4] bg-[#FAF9F5] shadow-[0_12px_40px_-28px_rgba(20,20,19,0.45)]";
   const ghostBtn = "inline-flex items-center justify-center gap-2 rounded-full border border-[#E7E5E4] bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-[#141413] transition-colors hover:border-[#D97757] hover:text-[#D97757] disabled:opacity-50";
   const darkBtn = "inline-flex items-center justify-center gap-2 rounded-full bg-[#141413] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-[#FAF9F5] transition-colors hover:bg-[#1C1917] disabled:opacity-50";
   const accentBtn = "inline-flex items-center justify-center gap-2 rounded-full bg-[#D97757] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-white transition-colors hover:bg-[#c66748] disabled:opacity-50";
-  const Rule = ({ ok, children }: { ok: boolean; children: React.ReactNode }) => (
-    <span className={"inline-flex items-center gap-1.5 text-[11px] font-semibold " + (ok ? "text-[#1C1917]" : "text-[#D97757]")}>
-      <CheckCircle2 className={"h-3.5 w-3.5 " + (ok ? "text-emerald-600" : "text-[#D97757]")} /> {children}
-    </span>
-  );
   return (
     <div className="space-y-4">
       {/* Header */}
@@ -1333,52 +1320,35 @@ function SavedList() {
 
         {/* ── Editor ── */}
         <section className={panel}>
-          <div className="flex items-center justify-between gap-3 bg-[#141413] px-5 py-3.5 text-[#FAF9F5]">
-            <span className="inline-flex items-center gap-2 text-sm font-bold"><Pencil className="h-4 w-4 text-[#D97757]" /> {selected ? "Edit campaign" : "Campaign"}</span>
-            {selected && <span className="text-xs font-semibold tabular-nums text-[#E7E5E4]">{lineCount} / 10 lines · <span className={draftText.length >= 700 ? "text-[#D97757]" : "text-emerald-400"}>{draftText.length}</span> / 700</span>}
+          <div className="flex items-center justify-between gap-3 border-b border-[#E7E5E4] bg-white px-4 py-3">
+            <span className="inline-flex items-center gap-2 text-sm font-bold text-[#141413]"><Pencil className="h-4 w-4 text-[#D97757]" /> Edit campaign</span>
+            {selected && <span className="truncate text-[11px] text-[#78716C]">Created {formatDateShort(selected.createdAt)}</span>}
           </div>
-          <div className="space-y-4 p-4 sm:p-5">
-            {selected ? <>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <label className="block"><span className={lbl}>Campaign name</span><input value={campaignTitle} onChange={(e) => setCampaignTitle(e.target.value)} className={field} placeholder="Campaign name" /></label>
-                <label className="block"><span className={lbl}>Tone</span><select value={tone} onChange={(e) => setTone(e.target.value as typeof tone)} className={field}><option value="urgent">Urgent</option><option value="viral">Viral</option><option value="premium">Premium</option><option value="friendly">Friendly</option></select></label>
-                <label className="block"><span className={lbl}>Language</span><select value={language} onChange={(e) => setLanguage(e.target.value as typeof language)} className={field}><option value="mixed">Urdu + English</option><option value="english">English</option><option value="urdu">Urdu</option><option value="roman-urdu">Roman Urdu</option></select></label>
-              </div>
+          <div className="p-4">
+            {selected ? (
+              <div className="space-y-3">
+                <label className="block"><span className={lbl}>Campaign name</span><input value={campaignTitle} onChange={(e) => setCampaignTitle(e.target.value)} className={field + " font-semibold"} placeholder="Campaign name" /></label>
+                <label className="block">
+                  <span className={lbl}>WhatsApp Status</span>
+                  <textarea value={draftText} rows={8} onChange={(e) => setDraftText(limitWhatsAppStatus(e.target.value))} className="min-h-[200px] w-full resize-y rounded-xl border border-[#E7E5E4] bg-white px-3.5 py-3 font-sans text-[14px] leading-relaxed text-[#1C1917] outline-none focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20" placeholder="Write the campaign text. Each line becomes a point on the image and video." />
+                </label>
 
-              <div>
-                <span className={lbl}>WhatsApp Status text</span>
-                <textarea value={draftText} maxLength={700} rows={9} onChange={(e) => setDraftText(limitWhatsAppStatus(e.target.value))} className="min-h-[220px] w-full resize-y rounded-xl border border-[#E7E5E4] bg-white p-4 font-sans text-[14px] leading-relaxed text-[#1C1917] outline-none focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20" placeholder="Write your WhatsApp Status — up to 10 lines and 700 characters." />
-                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-                  <Rule ok={lineCount <= 10}>Max 10 lines</Rule>
-                  <Rule ok={draftText.length <= 700}>Max 700 characters</Rule>
-                  <Rule ok={true}>No auto footer</Rule>
+                {saveMessage && <p className="rounded-lg bg-emerald-50 px-3 py-2 text-[11px] font-semibold text-emerald-800">{saveMessage}</p>}
+                {error && <p role="alert" className="rounded-lg bg-destructive/10 p-2 text-[11px] text-destructive">{error}</p>}
+
+                <div className="flex flex-wrap items-center gap-2 border-t border-[#E7E5E4] pt-3">
+                  <CopyBtn text={liveText} label="Copy" />
+                  <button type="button" onClick={() => openWhatsApp(liveText)} title="Post to WhatsApp" className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#25D366] px-3.5 py-2.5 text-[11px] font-bold uppercase text-white hover:opacity-95"><MessageCircle className="h-4 w-4" /> WhatsApp</button>
+                  <button type="button" onClick={removeSelected} title="Delete campaign" aria-label="Delete campaign" className="inline-flex items-center justify-center rounded-full border border-[#E7E5E4] bg-white p-2.5 text-[#78716C] hover:border-destructive hover:text-destructive"><Trash2 className="h-4 w-4" /></button>
+                  <div className="ml-auto flex gap-2">
+                    <button type="button" onClick={() => void saveSelectedChanges()} className={darkBtn}><Save className="h-4 w-4" /> Save</button>
+                    <button type="button" onClick={() => void generateFreeMedia()} disabled={busy} className={accentBtn}>{busy ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />} Update media</button>
+                  </div>
                 </div>
               </div>
-
-              <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-[#E7E5E4] bg-white px-3 py-2.5">
-                <input type="checkbox" checked={shareFare} onChange={(e) => setShareFare(e.target.checked)} className="h-4 w-4 accent-[#D97757]" />
-                <span><span className="block text-xs font-semibold text-[#141413]">Share fare in the campaign</span><span className="block text-[11px] text-[#78716C]">{shareFare ? "Fare may be included." : "Off: the fare is never shown."}</span></span>
-              </label>
-
-              <div className="grid grid-cols-2 gap-2">
-                <CopyBtn text={liveText} label="Copy Text" />
-                <button type="button" onClick={() => openWhatsApp(liveText)} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-3 py-2.5 text-[11px] font-bold uppercase text-white hover:opacity-95"><MessageCircle className="h-4 w-4" /> Post to WhatsApp</button>
-              </div>
-
-              {saveMessage && <p className="rounded-lg bg-emerald-50 px-3 py-2 text-[11px] font-semibold text-emerald-800">{saveMessage}</p>}
-              {error && <p role="alert" className="rounded-lg bg-destructive/10 p-2 text-[11px] text-destructive">{error}</p>}
-
-              <div className="flex flex-wrap items-center gap-2 border-t border-[#E7E5E4] pt-4">
-                <button type="button" onClick={() => setDraftText("")} className={ghostBtn}><RefreshCw className="h-4 w-4" /> Clear</button>
-                <button type="button" onClick={removeSelected} className={ghostBtn + " hover:!border-destructive hover:!text-destructive"}><Trash2 className="h-4 w-4" /> Delete</button>
-                <div className="ml-auto flex flex-wrap gap-2">
-                  <button type="button" onClick={() => void saveSelectedChanges()} className={darkBtn}><Save className="h-4 w-4" /> Save</button>
-                  <button type="button" onClick={() => void generateFreeMedia()} disabled={busy} className={accentBtn}>{busy ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />} Generate media</button>
-                </div>
-              </div>
-            </> : (
-              <div className="flex min-h-[440px] items-center justify-center text-center">
-                <div><span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F4EFEA] text-[#D97757]"><Bookmark className="h-7 w-7" /></span><p className="mt-3 text-sm font-semibold text-[#141413]">Choose a saved campaign</p><p className="mt-1 text-xs text-[#78716C]">Pick one from the list to edit and download it.</p></div>
+            ) : (
+              <div className="flex min-h-[360px] items-center justify-center text-center">
+                <div><span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F4EFEA] text-[#D97757]"><Bookmark className="h-6 w-6" /></span><p className="mt-3 text-sm font-semibold text-[#141413]">Choose a saved campaign</p><p className="mt-1 text-xs text-[#78716C]">Pick one from the list, or press New campaign.</p></div>
               </div>
             )}
           </div>
@@ -1386,27 +1356,36 @@ function SavedList() {
 
         {/* ── Live preview + downloads ── */}
         <section className={panel + " xl:sticky xl:top-4"}>
-          <div className="flex items-center justify-between gap-2 border-b border-[#E7E5E4] bg-white px-4 py-3.5">
+          <div className="flex items-center justify-between gap-2 border-b border-[#E7E5E4] bg-white px-4 py-3">
             <span className="inline-flex items-center gap-2 text-sm font-bold text-[#141413]"><ImageIcon className="h-4 w-4 text-[#D97757]" /> Live preview</span>
-            {selected && <div className="flex gap-1">
-              <button type="button" disabled={busy} onClick={() => void generateFreeImage()} title="Rebuild image" className="rounded-full border border-[#E7E5E4] p-1.5 text-[#1C1917] hover:border-[#D97757] hover:text-[#D97757] disabled:opacity-50"><RefreshCw className="h-3.5 w-3.5" /></button>
-              <button type="button" disabled={busy} onClick={() => void generateFreeReel()} title="Rebuild video" className="rounded-full border border-[#E7E5E4] p-1.5 text-[#1C1917] hover:border-[#D97757] hover:text-[#D97757] disabled:opacity-50"><Film className="h-3.5 w-3.5" /></button>
-            </div>}
+            {selected && (
+              <div className="inline-flex rounded-full bg-[#F4EFEA] p-0.5 text-[11px] font-bold">
+                <button type="button" onClick={() => setPreviewTab("image")} className={"rounded-full px-3 py-1 " + (previewTab === "image" ? "bg-[#141413] text-[#FAF9F5]" : "text-[#1C1917]")}>Image</button>
+                <button type="button" onClick={() => setPreviewTab("video")} className={"rounded-full px-3 py-1 " + (previewTab === "video" ? "bg-[#141413] text-[#FAF9F5]" : "text-[#1C1917]")}>Video</button>
+              </div>
+            )}
           </div>
           <div className="space-y-3 p-4">
             {!selected ? (
-              <div className="flex min-h-[300px] items-center justify-center rounded-2xl border border-dashed border-[#E7E5E4] bg-white px-6 text-center text-xs text-[#78716C]">{items.length === 0 ? "No saved campaigns yet. Press New campaign to create one." : "Pick a saved campaign to build its image and video."}</div>
-            ) : <>
+              <div className="flex aspect-[4/5] items-center justify-center rounded-2xl border border-dashed border-[#E7E5E4] bg-white px-6 text-center text-xs text-[#78716C]">{items.length === 0 ? "No saved campaigns yet. Press New campaign to create one." : "Pick a saved campaign to see its image and video."}</div>
+            ) : previewTab === "image" ? <>
               {image
-                ? <img src={image} alt="Campaign poster preview" className="max-h-[440px] w-full rounded-2xl border border-[#E7E5E4] bg-white object-contain" />
-                : <div className="flex min-h-[260px] items-center justify-center rounded-2xl border border-dashed border-[#E7E5E4] bg-white text-xs text-[#78716C]"><RefreshCw className="mr-2 h-4 w-4 animate-spin text-[#D97757]" /> Building image…</div>}
-              {video
-                ? <video src={video} controls playsInline className="max-h-[420px] w-full rounded-2xl bg-[#141413] object-contain" />
-                : <div className="flex min-h-[120px] items-center justify-center rounded-2xl border border-dashed border-[#E7E5E4] bg-white text-xs text-[#78716C]"><Film className="mr-2 h-4 w-4 text-[#D97757]" /> Building video…</div>}
-              <div className="grid grid-cols-2 gap-2">
-                <button type="button" disabled={!image} onClick={() => image && download(image, "rohi-" + slugify(selected?.title || "saved-campaign") + ".png")} className={darkBtn}><Download className="h-4 w-4" /> Image</button>
-                <button type="button" disabled={!video} onClick={() => video && download(video, "rohi-" + slugify(selected?.title || "saved-campaign") + "." + videoExt)} className={accentBtn}><Film className="h-4 w-4" /> Video</button>
+                ? <img src={image} alt="Campaign image preview" className="aspect-[4/5] w-full rounded-2xl border border-[#E7E5E4] bg-white object-contain" />
+                : <div className="flex aspect-[4/5] items-center justify-center rounded-2xl border border-dashed border-[#E7E5E4] bg-white text-xs text-[#78716C]"><RefreshCw className="mr-2 h-4 w-4 animate-spin text-[#D97757]" /> Building image…</div>}
+              <div className="flex gap-2">
+                <button type="button" disabled={!image} onClick={() => image && download(image, "rohi-" + slugify(selected?.title || "saved-campaign") + ".png")} className={darkBtn + " flex-1"}><Download className="h-4 w-4" /> Download image</button>
+                <button type="button" disabled={busy} onClick={() => void generateFreeImage()} title="Rebuild image" aria-label="Rebuild image" className={ghostBtn + " px-3"}><RefreshCw className="h-4 w-4" /></button>
               </div>
+              <p className="text-center text-[10px] text-[#78716C]">1080 × 1350 · Instagram, Facebook &amp; WhatsApp</p>
+            </> : <>
+              {video
+                ? <video src={video} controls playsInline className="mx-auto aspect-[9/16] max-h-[520px] rounded-2xl bg-[#141413] object-contain" />
+                : <div className="mx-auto flex aspect-[9/16] max-h-[520px] items-center justify-center rounded-2xl border border-dashed border-[#E7E5E4] bg-white text-xs text-[#78716C]"><Film className="mr-2 h-4 w-4 animate-pulse text-[#D97757]" /> Building video…</div>}
+              <div className="flex gap-2">
+                <button type="button" disabled={!video} onClick={() => video && download(video, "rohi-" + slugify(selected?.title || "saved-campaign") + "." + videoExt)} className={accentBtn + " flex-1"}><Download className="h-4 w-4" /> Download video</button>
+                <button type="button" disabled={busy} onClick={() => void generateFreeReel()} title="Rebuild video" aria-label="Rebuild video" className={ghostBtn + " px-3"}><RefreshCw className="h-4 w-4" /></button>
+              </div>
+              <p className="text-center text-[10px] text-[#78716C]">1080 × 1920 · 10s reel for Status, Reels &amp; Shorts</p>
             </>}
           </div>
         </section>
