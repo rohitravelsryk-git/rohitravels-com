@@ -61,23 +61,6 @@ const AGENCY_ADDRESS = "Sardar Market, Shahi Road, Rahim Yar Khan";
 const WA_GROUP_URL = "https://chat.whatsapp.com/K295wuWsea1I5TP026UGqA";
 const SAVED_KEY = "rohi-marketing-saved-v1";
 
-type MarketingService = { id: string; title: string; description: string };
-const SERVICE_KEY = "rohi-marketing-services-v2";
-const DEFAULT_SERVICES: MarketingService[] = [
-  { id: "group-air-tickets", title: "Group Air Tickets", description: "Live group fares, airline schedules, baggage and limited-seat offers." },
-  { id: "umrah", title: "Umrah Packages", description: "Umrah flights, hotels, transport and complete travel assistance." },
-  { id: "visa", title: "Visa Assistance", description: "Professional visa assistance for popular destinations and travel purposes." },
-  { id: "hotel", title: "Hotel Booking", description: "Hotel reservations for business, family and pilgrimage travel." },
-  { id: "transport", title: "Airport & Ground Transport", description: "Airport transfers and reliable ground transportation." },
-  { id: "insurance", title: "Travel Insurance", description: "Travel protection and insurance support for international journeys." },
-];
-function loadServices(): MarketingService[] {
-  if (typeof window === "undefined") return DEFAULT_SERVICES;
-  try {
-    const value = JSON.parse(window.localStorage.getItem(SERVICE_KEY) || "null");
-    return Array.isArray(value) && value.length ? value : DEFAULT_SERVICES;
-  } catch { return DEFAULT_SERVICES; }
-}
 
 type SavedItem = {
   id: string;
@@ -1047,16 +1030,10 @@ function limitWhatsAppStatus(value: string): string {
 function SavedList() {
   const [items, setItems] = useState<SavedItem[]>([]);
   const [storageReady, setStorageReady] = useState(false);
-  const [serviceId, setServiceId] = useState("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [campaignTitle, setCampaignTitle] = useState("");
-  const [selectedServiceId, setSelectedServiceId] = useState("group-air-tickets");
   const [draftText, setDraftText] = useState("");
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
-  const [serviceItems, setServiceItems] = useState<MarketingService[]>(loadServices());
-  const [editingServiceId, setEditingServiceId] = useState<string | null>(null);
-  const [editingServiceTitle, setEditingServiceTitle] = useState("");
-  const [editingServiceDescription, setEditingServiceDescription] = useState("");
   const [language, setLanguage] = useState<"english" | "urdu" | "roman-urdu" | "mixed">("mixed");
   const [tone, setTone] = useState<"viral" | "premium" | "urgent" | "friendly">("urgent");
   const [shareFare, setShareFare] = useState(false);
@@ -1102,73 +1079,19 @@ function SavedList() {
   }, [items, storageReady]);
 
   const selected = items.find((x) => x.id === selectedId) ?? null;
-  const services = serviceItems;
-  const filtered = items.filter((x) => serviceId === "all" || x.serviceId === serviceId);
+  const filtered = items;
 
-  function persistServices(next: MarketingService[]) {
-    setServiceItems(next);
-    window.localStorage.setItem(SERVICE_KEY, JSON.stringify(next));
-  }
-  function startEditService(s: MarketingService) {
-    setEditingServiceId(s.id);
-    setEditingServiceTitle(s.title);
-    setEditingServiceDescription(s.description);
-  }
-  function saveServiceEdit() {
-    if (!editingServiceId || !editingServiceTitle.trim()) return;
-    const next = serviceItems.map((s) => s.id === editingServiceId ? { ...s, title: editingServiceTitle.trim(), description: editingServiceDescription.trim() || s.description } : s);
-    persistServices(next);
-    const edited = next.find((s) => s.id === editingServiceId);
-    if (edited) {
-      const updated = items.map((x) => x.serviceId === edited.id ? { ...x, serviceTitle: edited.title } : x);
-      setItems(updated);
-      window.localStorage.setItem(SAVED_KEY, JSON.stringify(updated));
-    }
-    setEditingServiceId(null);
-  }
-  function addService() {
-    const title = prompt("Service name:");
-    if (!title?.trim()) return;
-    const description = prompt("Service description:", "Create and manage campaigns for this service.") || "";
-    const id = title.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + Date.now().toString(36);
-    persistServices([...serviceItems, { id, title: title.trim(), description: description.trim() }]);
-    setServiceId(id);
-    setSelectedId(null);
-  }
-  function deleteService(s: MarketingService) {
-    const count = items.filter((x) => x.serviceId === s.id).length;
-    if (!confirm(count ? "Delete this service? Its saved campaigns will remain under All Campaigns but will no longer be assigned to this service." : "Delete this service?")) return;
-    persistServices(serviceItems.filter((x) => x.id !== s.id));
-    if (count) {
-      const next = items.map((x) => x.serviceId === s.id ? { ...x, serviceId: undefined, serviceTitle: undefined } : x);
-      setItems(next);
-      window.localStorage.setItem(SAVED_KEY, JSON.stringify(next));
-    }
-    if (serviceId === s.id) {
-      setServiceId("all");
-      setSelectedId(items[0]?.id ?? null);
-    }
-  }
-
-  function openService(id: string) {
-    setServiceId(id);
-    // Open the newest campaign saved in this service so its image and video load right away.
-    const first = items.find((x) => x.serviceId === id);
-    setSelectedId(first?.id ?? null);
-  }
-
-  async function createServiceCampaign(service: MarketingService) {
+  async function addCampaign() {
+    const name = prompt("Campaign name:");
+    if (!name?.trim()) return;
     setError(null);
     setSaveMessage(null);
-    const statusText = limitWhatsAppStatus(serviceStatusText(service));
     const item: SavedItem = {
-      id: "svc-" + service.id + "-" + Date.now().toString(36),
+      id: "cmp-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7),
       createdAt: new Date().toISOString(),
-      title: service.title,
-      text: statusText,
-      status: statusText,
-      serviceId: service.id,
-      serviceTitle: service.title,
+      title: name.trim(),
+      text: "",
+      status: "",
       channel: "status",
       language: "mixed",
       tone: "urgent",
@@ -1179,26 +1102,17 @@ function SavedList() {
       const next = [item, ...items];
       setItems(next);
       try { window.localStorage.setItem(SAVED_KEY, JSON.stringify(next)); } catch { /* browser cache is optional */ }
+      setQuery("");
       setSelectedId(item.id);
-      setSaveMessage("Campaign saved to the website. Edit the text, then press Save.");
+      setSaveMessage("Campaign created. Write its WhatsApp Status, then press Save.");
     } catch (e) {
-      setError(e instanceof Error ? "Could not save campaign: " + e.message : "Could not save campaign.");
+      setError(e instanceof Error ? "Could not create campaign: " + e.message : "Could not create campaign.");
     }
-  }
-
-  function serviceStatusText(service: MarketingService): string {
-    return [
-      `📢 *${service.title.toUpperCase()}*`,
-      "",
-      service.description.trim(),
-      // No automatic agency/contact footer.
-    ].join(String.fromCharCode(10));
   }
 
   useEffect(() => {
     if (!selected) return;
     setCampaignTitle(selected.title || "");
-    setSelectedServiceId(selected.serviceId || "group-air-tickets");
     setDraftText(limitWhatsAppStatus(selected.status ?? selected.text ?? ""));
     setLanguage(selected.language || "mixed");
     setTone(selected.tone || "urgent");
@@ -1230,14 +1144,11 @@ function SavedList() {
     setError(null);
     setSaveMessage(null);
     try {
-      const service = services.find((s) => s.id === selectedServiceId);
       const savedImage = image?.startsWith("blob:") ? await dataUrlFromObjectUrl(image) : image || selected.image;
       const campaignWithoutInstructions = Object.fromEntries(Object.entries(selected).filter(([key]) => key !== "instructions")) as SavedItem;
       const updatedItem: SavedItem = {
         ...campaignWithoutInstructions,
         title: campaignTitle.trim() || selected.title,
-        serviceId: selectedServiceId,
-        serviceTitle: service?.title || selectedServiceId,
         language,
         tone,
         shareFare,
@@ -1386,40 +1297,15 @@ function SavedList() {
 
       <div className="grid items-start gap-4 xl:grid-cols-[minmax(280px,0.95fr)_minmax(380px,1.3fr)_minmax(300px,1fr)]">
 
-        {/* ── Library: services + campaigns ── */}
+        {/* ── Library: saved campaigns ── */}
         <section className={panel + " flex max-h-[84vh] min-h-[540px] flex-col"}>
           <div className="space-y-3 border-b border-[#E7E5E4] bg-white p-4">
             <div className="relative">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#78716C]" />
               <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search campaigns…" aria-label="Search campaigns" className={field + " pl-9"} />
             </div>
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#78716C]">Services</span>
-              <button type="button" onClick={addService} className="inline-flex items-center gap-1 rounded-full bg-[#141413] px-2.5 py-1 text-[10px] font-bold uppercase text-[#FAF9F5] hover:bg-[#1C1917]"><Plus className="h-3 w-3" /> Add</button>
-            </div>
-            <div className="flex max-h-32 flex-wrap gap-1.5 overflow-y-auto">
-              <button type="button" onClick={() => { setServiceId("all"); if (!selectedId && items[0]) setSelectedId(items[0].id); }} className={"rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors " + (serviceId === "all" ? "bg-[#141413] text-[#FAF9F5]" : "bg-[#F4EFEA] text-[#1C1917] hover:bg-[#E7E5E4]")}>
-                All · {items.length}
-              </button>
-              {services.map((s) => {
-                const count = items.filter((x) => x.serviceId === s.id).length;
-                const on = serviceId === s.id;
-                return (
-                  <span key={s.id} className={"group inline-flex items-center rounded-full text-[11px] font-semibold transition-colors " + (on ? "bg-[#141413] text-[#FAF9F5]" : "bg-[#F4EFEA] text-[#1C1917] hover:bg-[#E7E5E4]")}>
-                    <button type="button" onClick={() => openService(s.id)} title={s.description} className="max-w-[150px] truncate py-1.5 pl-3 pr-1">{s.title} · {count}</button>
-                    <button type="button" title="Edit service" onClick={() => startEditService(s)} className="rounded-full p-1 opacity-60 hover:opacity-100"><Pencil className="h-3 w-3" /></button>
-                    <button type="button" title="Delete service" onClick={() => deleteService(s)} className="mr-1 rounded-full p-1 opacity-60 hover:text-[#D97757] hover:opacity-100"><Trash2 className="h-3 w-3" /></button>
-                  </span>
-                );
-              })}
-            </div>
-            {editingServiceId && (
-              <div className="space-y-1.5 rounded-xl border border-[#D97757]/40 bg-[#FAF9F5] p-2.5">
-                <input value={editingServiceTitle} onChange={(e) => setEditingServiceTitle(e.target.value)} placeholder="Service name" className={field + " py-1.5 text-xs font-semibold"} />
-                <input value={editingServiceDescription} onChange={(e) => setEditingServiceDescription(e.target.value)} placeholder="Description" className={field + " py-1.5 text-xs"} />
-                <div className="flex gap-1.5"><button type="button" onClick={saveServiceEdit} className={darkBtn + " flex-1 py-1.5"}>Save</button><button type="button" onClick={() => setEditingServiceId(null)} className={ghostBtn + " py-1.5"}>Cancel</button></div>
-              </div>
-            )}
+            <button type="button" onClick={() => void addCampaign()} className={accentBtn + " w-full"}><Plus className="h-4 w-4" /> New campaign</button>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#78716C]">Saved campaigns · {items.length}</p>
           </div>
 
           <div className="flex-1 space-y-2 overflow-y-auto p-3">
@@ -1434,42 +1320,27 @@ function SavedList() {
                     : <span className="flex h-14 w-16 shrink-0 items-center justify-center rounded-xl bg-[#141413] text-[#D97757]"><Plane className="h-6 w-6 -rotate-12" /></span>}
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-bold text-[#141413]">{item.title}</span>
-                    <span className="mt-0.5 block truncate text-[11px] text-[#78716C]">{item.serviceTitle || "Marketing campaign"}</span>
+                    <span className="mt-0.5 block truncate text-[11px] text-[#78716C]">{item.fareSnapshot?.origin_code && item.fareSnapshot?.destination_code ? item.fareSnapshot.origin_code + " → " + item.fareSnapshot.destination_code : "WhatsApp Status campaign"}</span>
                     <span className="block text-[11px] text-[#78716C]">Created {formatDateShort(item.createdAt)}{item.fareSnapshot?.flight_date ? " · Flight " + fmtDate(item.fareSnapshot.flight_date) : ""}</span>
                   </span>
                   <span className={"shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold " + (on ? "bg-emerald-50 text-emerald-700" : "bg-[#F4EFEA] text-[#78716C]")}>{on ? "Active" : "Saved"}</span>
                 </button>
               );
             })}
-            {visible.length === 0 && <p className="p-6 text-center text-xs text-[#78716C]">{!storageReady ? "Loading campaigns from the website…" : q ? "No campaigns match your search." : "No saved campaigns in this service yet."}</p>}
+            {visible.length === 0 && <p className="p-6 text-center text-xs text-[#78716C]">{!storageReady ? "Loading campaigns from the website…" : q ? "No campaigns match your search." : "No saved campaigns yet. Press New campaign to create one."}</p>}
           </div>
         </section>
 
         {/* ── Editor ── */}
         <section className={panel}>
           <div className="flex items-center justify-between gap-3 bg-[#141413] px-5 py-3.5 text-[#FAF9F5]">
-            <span className="inline-flex items-center gap-2 text-sm font-bold"><Pencil className="h-4 w-4 text-[#D97757]" /> {selected ? "Edit campaign" : serviceId !== "all" ? "Service status" : "Edit campaign"}</span>
+            <span className="inline-flex items-center gap-2 text-sm font-bold"><Pencil className="h-4 w-4 text-[#D97757]" /> {selected ? "Edit campaign" : "Campaign"}</span>
             {selected && <span className="text-xs font-semibold tabular-nums text-[#E7E5E4]">{lineCount} / 10 lines · <span className={draftText.length >= 700 ? "text-[#D97757]" : "text-emerald-400"}>{draftText.length}</span> / 700</span>}
           </div>
           <div className="space-y-4 p-4 sm:p-5">
-            {serviceId !== "all" && !selected ? (
-              <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <div><p className={lbl + " mb-0"}>WhatsApp Status</p><h2 className="text-base font-bold text-[#141413]">{services.find((s) => s.id === serviceId)?.title}</h2></div>
-                  <CopyBtn text={serviceStatusText(services.find((s) => s.id === serviceId) || { id: "", title: "", description: "" })} label="Copy Status" />
-                </div>
-                <pre className="whitespace-pre-wrap rounded-xl border border-[#E7E5E4] bg-white p-4 font-sans text-[13px] leading-relaxed text-[#1C1917]">{serviceStatusText(services.find((s) => s.id === serviceId) || { id: "", title: "", description: "" })}</pre>
-                <div className="rounded-xl border border-dashed border-[#D97757]/50 bg-white p-3">
-                  <p className="text-xs font-semibold text-[#141413]">No campaign saved in this service yet.</p>
-                  <p className="mt-0.5 text-[11px] text-[#78716C]">A service is only a folder. Save a campaign into it to get its image and video, or move an existing campaign here with the Service dropdown and press Save.</p>
-                  <button type="button" onClick={() => { const svc = services.find((s) => s.id === serviceId); if (svc) void createServiceCampaign(svc); }} className={accentBtn + " mt-2.5"}><Save className="h-4 w-4" /> Save as campaign &amp; build media</button>
-                </div>
-                {error && <p role="alert" className="rounded-lg bg-destructive/10 p-2 text-[11px] text-destructive">{error}</p>}
-              </div>
-            ) : selected ? <>
+            {selected ? <>
               <div className="grid gap-3 sm:grid-cols-2">
                 <label className="block"><span className={lbl}>Campaign name</span><input value={campaignTitle} onChange={(e) => setCampaignTitle(e.target.value)} className={field} placeholder="Campaign name" /></label>
-                <label className="block"><span className={lbl}>Service</span><select value={selectedServiceId} onChange={(e) => setSelectedServiceId(e.target.value)} className={field}>{services.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}</select></label>
                 <label className="block"><span className={lbl}>Tone</span><select value={tone} onChange={(e) => setTone(e.target.value as typeof tone)} className={field}><option value="urgent">Urgent</option><option value="viral">Viral</option><option value="premium">Premium</option><option value="friendly">Friendly</option></select></label>
                 <label className="block"><span className={lbl}>Language</span><select value={language} onChange={(e) => setLanguage(e.target.value as typeof language)} className={field}><option value="mixed">Urdu + English</option><option value="english">English</option><option value="urdu">Urdu</option><option value="roman-urdu">Roman Urdu</option></select></label>
               </div>
@@ -1524,7 +1395,7 @@ function SavedList() {
           </div>
           <div className="space-y-3 p-4">
             {!selected ? (
-              <div className="flex min-h-[300px] items-center justify-center rounded-2xl border border-dashed border-[#E7E5E4] bg-white px-6 text-center text-xs text-[#78716C]">{serviceId !== "all" && filtered.length === 0 ? "This service has no saved campaign yet. Save one to build its image and video." : "Pick a saved campaign to build its image and video."}</div>
+              <div className="flex min-h-[300px] items-center justify-center rounded-2xl border border-dashed border-[#E7E5E4] bg-white px-6 text-center text-xs text-[#78716C]">{items.length === 0 ? "No saved campaigns yet. Press New campaign to create one." : "Pick a saved campaign to build its image and video."}</div>
             ) : <>
               {image
                 ? <img src={image} alt="Campaign poster preview" className="max-h-[440px] w-full rounded-2xl border border-[#E7E5E4] bg-white object-contain" />
