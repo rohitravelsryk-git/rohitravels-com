@@ -490,7 +490,7 @@ function draw(ctx: CanvasRenderingContext2D, W: number, H: number, d: ReturnType
   spacing(ctx, 2.5);
   ctx.globalAlpha = 0.82;
   ctx.font = "600 " + (L.portrait ? 20 : 18) + "px " + SANS;
-  ctx.fillText("GROUP TICKETS  ·  UMRAH  ·  VISA  ·  HOTELS", markX + markR + 24, markY + 32);
+  ctx.fillText("YOUR'S TRUST SINCE 1991", markX + markR + 24, markY + 32);
   ctx.globalAlpha = 1;
   spacing(ctx, 0);
   // Flight path across the free right side of the header.
@@ -645,7 +645,7 @@ function draw(ctx: CanvasRenderingContext2D, W: number, H: number, d: ReturnType
   ctx.fillStyle = "#FFFFFF";
   spacing(ctx, 2);
   ctx.font = "800 " + (L.portrait ? 28 : 24) + "px " + SANS;
-  ctx.fillText(d.website.toUpperCase(), 64, fy);
+  ctx.fillText("www." + d.website.toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/+$/, ""), 64, fy);
   ctx.fillStyle = "rgba(250,249,245,0.72)";
   spacing(ctx, 0.5);
   ctx.font = "500 " + (L.portrait ? 21 : 19) + "px " + SANS;
