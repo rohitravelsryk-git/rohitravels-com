@@ -493,7 +493,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
             </button>
           </div>
         )}
-        <div className="mt-5 grid gap-4 grid-cols-1">
+        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((f, i) => (
             <div key={f.id} className="animate-premium-fade-up" style={{ animationDelay: `${Math.min(i, 6) * 45}ms` }}>
               <FareCard f={f} commission={commission} />
@@ -797,152 +797,120 @@ Fare: *${displayPrice}*`;
     } catch {}
   };
 
+  const soldOut = (() => {
+    const match = String(f.seats || "").match(/(\d+)\s+out\s+of\s+(\d+)/i);
+    return !!match && parseInt(match[1], 10) === 0 && f.group_type === "self";
+  })();
+  const isNumericPrice = /\d/.test(displayPrice);
+
   return (
-    <article className="group relative overflow-hidden rounded-2xl bg-card shadow-[var(--shadow-card)] ring-1 ring-border transition-all duration-[var(--duration-base)] ease-[var(--ease-premium)] hover:-translate-y-1 hover:shadow-[var(--shadow-lg)] hover:ring-gold/60">
-      <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_minmax(220px,0.7fr)]">
-        {/* LEFT: Route + airline */}
-        <div className="relative p-4 md:p-5">
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 md:gap-3">
-            <div className="min-w-0">
-              <h4 className="flex flex-wrap items-center gap-x-1 gap-y-0.5 font-sans text-base font-black leading-[1.05] tracking-tight text-navy sm:text-lg md:gap-x-1.5 md:text-xl">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-card shadow-[var(--shadow-card)] ring-1 ring-border transition-all duration-[var(--duration-base)] ease-[var(--ease-premium)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-lg)] hover:ring-gold/60">
+      {/* Header: route + Urdu + airline */}
+      <div className="flex items-start justify-between gap-3 px-4 pt-4">
+        <div className="min-w-0">
+          <h4 className="flex flex-wrap items-center gap-x-1 font-sans text-base font-black leading-tight tracking-tight text-navy">
+            <span className="whitespace-nowrap">{f.origin.toUpperCase()}</span>
+            <span className="text-navy/70">→</span>
+            <span className="whitespace-nowrap">{f.destination.toUpperCase()}</span>
+            {isReturn && (
+              <>
+                <span className="text-navy/70">→</span>
                 <span className="whitespace-nowrap">{f.origin.toUpperCase()}</span>
-                <span className="text-navy/80">→</span>
-                <span className="whitespace-nowrap">{f.destination.toUpperCase()}</span>
-                {isReturn && (
-                  <>
-                    <span className="text-navy/80">→</span>
-                    <span className="whitespace-nowrap">{f.origin.toUpperCase()}</span>
-                  </>
-                )}
-              </h4>
-              <Text variant="small" className="mt-1 text-[9px] font-bold tracking-[0.12em] text-muted-foreground sm:text-[10px] md:tracking-[0.16em] leading-[normal]">
-                {f.origin_code} <span className="mx-0.5">→</span> {f.destination_code}{isReturn ? <><span className="mx-0.5">→</span> {f.origin_code}</> : null}
-              </Text>
-            </div>
-            <div className="font-urdu flex min-w-0 flex-col items-center justify-center self-center" lang="ur" dir="rtl">
-              <div className="flex items-center justify-center gap-1 px-1 py-0.5 align-middle">
-                <span className="inline-flex max-w-[7rem] items-center justify-center whitespace-normal text-center text-[18px] leading-tight !text-black md:max-w-[10rem] md:text-[24px]">
-                  {urduName(f.origin, f.origin_code)} {urduName(f.destination, f.destination_code)} {isReturn ? urduName(f.origin, f.origin_code) : ""}
-                </span>
-                <span className="text-gold text-[10px] font-bold">{isReturn ? "(عمرہ)" : ""}</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-5 flex items-center gap-3">
-            <span className="h-px flex-1 bg-border" />
-            <Plane className="h-4 w-4 animate-fly-up text-gold" />
-            <span className="h-px flex-1 bg-border" />
-          </div>
-          <Text variant="small" className={`mt-2 text-center text-[10px] font-bold tracking-[0.35em] ${isDirect ? "text-success" : "text-gold"}`}>
-            {isDirect ? "DIRECT FLIGHT" : "CONNECTING FLIGHT"}
-          </Text>
-
-          <div className="mt-3 flex items-center justify-center min-h-[52px] px-3 py-1.5 rounded-xl bg-white border border-border/70 shadow-xs">
-            <AirlineLogo name={f.airline} height={42} className="max-h-10 w-auto" />
-          </div>
-        </div>
-
-
-        {/* MIDDLE: Schedule + copy */}
-        <div className="relative border-t border-dashed border-border p-6 md:border-l md:border-t-0 md:p-7">
-          <span className="pointer-events-none absolute -left-2 top-0 hidden h-4 w-4 -translate-y-1/2 rounded-full bg-background ring-1 ring-border md:block" />
-          <span className="pointer-events-none absolute -left-2 bottom-0 hidden h-4 w-4 translate-y-1/2 rounded-full bg-background ring-1 ring-border md:block" />
-
-
-          <div className="flex items-start justify-between gap-3">
-            <div className="inline-flex items-center gap-2 px-2 py-1 text-[11px] font-bold tracking-[0.25em] !text-black">
-              <Clock className="h-3.5 w-3.5 text-gold" /> FLIGHT SCHEDULE
-            </div>
-            <button
-              onClick={onCopy}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1.5 text-[10px] font-bold tracking-widest text-navy transition hover:bg-secondary"
-              title="Copy fare details"
-            >
-              <CopyIcon className="h-3 w-3" /> {copied ? "COPIED" : "COPY"}
-            </button>
-          </div>
-
-          <div className="mt-3 space-y-1 font-sans tabular-nums text-[13px] font-medium tracking-tight text-navy">
-            {scheduleLines.length > 0 ? (
-              scheduleLines.map((line, i) => {
-                const parts = line.split(/\s+/);
-                const isDay = /^\d{1,2}$/.test(parts[0] ?? "");
-                const dateTok = isDay ? `${parts[0]} ${parts[1] ?? ""}`.trim() : parts[0] ?? "";
-                const rest = (isDay ? parts.slice(2) : parts.slice(1)).join(" ");
-                return (
-                  <Text variant="body" key={i} className="flex items-center gap-2 text-[inherit] leading-[inherit] text-navy">
-                    <span>{dateTok}</span>
-                    <span>{rest}</span>
-                  </Text>
-                );
-              })
-            ) : (
-              <Text variant="body" className="text-muted-foreground text-[inherit] leading-[normal]">—</Text>
+              </>
             )}
-          </div>
-
-          {f.baggage && (
-            <span className="mt-3 flex items-center gap-1.5 font-sans tabular-nums text-sm font-bold text-navy">
-              <Luggage className="h-3.5 w-3.5 text-gold" /> {f.baggage}
+          </h4>
+          <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <span className="text-[10px] font-bold tracking-[0.14em] text-muted-foreground">
+              {f.origin_code} → {f.destination_code}{isReturn ? ` → ${f.origin_code}` : ""}
             </span>
-          )}
-
-          {f.flight_number && (
-            <Text variant="small" className="mt-3 font-sans tabular-nums text-[11px] tracking-widest text-muted-foreground leading-[normal]">
-              FLIGHT <span className="font-bold text-navy">{f.flight_number}</span>
-            </Text>
-          )}
+            <span className={`text-[9px] font-bold tracking-[0.18em] ${isDirect ? "text-success" : "text-gold"}`}>
+              {isDirect ? "DIRECT" : "CONNECTING"}
+            </span>
+          </div>
+          <div className="font-urdu mt-1 text-[15px] leading-snug !text-black" lang="ur" dir="rtl">
+            {urduName(f.origin, f.origin_code)} {urduName(f.destination, f.destination_code)} {isReturn ? urduName(f.origin, f.origin_code) : ""}
+            {isReturn && <span className="ms-1 text-[10px] font-bold text-gold">(عمرہ)</span>}
+          </div>
         </div>
+        <div className="flex h-10 w-24 shrink-0 items-center justify-center rounded-lg border border-border/70 bg-white px-2 shadow-xs">
+          <AirlineLogo name={f.airline} height={28} className="max-h-7 w-auto" />
+        </div>
+      </div>
 
-
-        {/* RIGHT: Navy CTA panel */}
-        <div className="relative overflow-hidden bg-navy p-6 text-navy-foreground">
-          <div className="pointer-events-none absolute inset-0 bg-plane-lines opacity-60" />
-          <div className="relative flex h-full flex-col items-center justify-center gap-3 text-center">
-            <div className="flex flex-col items-center gap-2">
-              <Text variant="small" className="text-[10px] font-bold tracking-[0.4em] text-gold uppercase leading-[normal]">GROUP FARE</Text>
-              {(() => {
-                const currentSeats = String(f.seats || "");
-                const match = currentSeats.match(/(\d+)\s+out\s+of\s+(\d+)/i);
-                if (match && parseInt(match[1], 10) === 0 && f.group_type === "self") {
-                  return (
-                    <span className="inline-flex items-center gap-1 rounded bg-gold px-2 py-0.5 text-[10px] font-black uppercase tracking-widest text-navy shadow-sm ring-1 ring-gold/30">
-                      Sold
-                    </span>
-                  );
-                }
-                return null;
-              })()}
-            </div>
-            {(() => {
-              const displayPrice = applyCommission(f.price_text, commission);
-              const isNumeric = /\d/.test(displayPrice);
+      {/* Schedule */}
+      <div className="mt-3 flex-1 border-t border-dashed border-border px-4 py-3">
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-[0.2em] !text-black">
+            <Clock className="h-3 w-3 text-gold" /> SCHEDULE
+          </span>
+          <button
+            onClick={onCopy}
+            className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2 py-1 text-[9px] font-bold tracking-widest text-navy transition hover:bg-secondary"
+            title="Copy fare details"
+          >
+            <CopyIcon className="h-3 w-3" /> {copied ? "COPIED" : "COPY"}
+          </button>
+        </div>
+        <div className="mt-2 space-y-0.5 font-sans tabular-nums text-[12px] font-medium tracking-tight text-navy">
+          {scheduleLines.length > 0 ? (
+            scheduleLines.map((line, i) => {
+              const parts = line.split(/\s+/);
+              const isDay = /^\d{1,2}$/.test(parts[0] ?? "");
+              const dateTok = isDay ? `${parts[0]} ${parts[1] ?? ""}`.trim() : parts[0] ?? "";
+              const rest = (isDay ? parts.slice(2) : parts.slice(1)).join(" ");
               return (
-                <div
-                  className={`w-full rounded-lg bg-white/5 px-3 py-2.5 font-black tracking-wide text-gold ring-1 ring-white/15 whitespace-nowrap overflow-hidden text-ellipsis ${
-                    isNumeric ? "text-xl md:text-2xl" : "text-sm md:text-base tracking-widest"
-                  }`}
-                  title={displayPrice}
-                >
-                  {formatFare(displayPrice)}
+                <div key={i} className="flex items-baseline gap-2">
+                  <span className="w-12 shrink-0 font-bold">{dateTok}</span>
+                  <span className="min-w-0 truncate" title={rest}>{rest}</span>
                 </div>
               );
-            })()}
-            <button
-              type="button"
-              onClick={() => {
-                openWhatsApp(buildBookNowText({ ...f, price_text: displayPrice }, scheduleLines));
-              }}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gold px-5 py-3 text-sm font-black tracking-wide text-gold-foreground shadow-lg transition hover:brightness-95"
-            >
-              <MessageCircle className="h-4 w-4" /> BOOK NOW
-            </button>
+            })
+          ) : (
+            <span className="text-muted-foreground">—</span>
+          )}
+        </div>
+        {(f.baggage || f.flight_number) && (
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] tabular-nums">
+            {f.baggage && (
+              <span className="inline-flex items-center gap-1 font-bold text-navy">
+                <Luggage className="h-3 w-3 text-gold" /> {f.baggage}
+              </span>
+            )}
+            {f.flight_number && (
+              <span className="tracking-widest text-muted-foreground">
+                FLT <span className="font-bold text-navy">{f.flight_number}</span>
+              </span>
+            )}
+          </div>
+        )}
+      </div>
 
-
-            <Text variant="small" className="text-[10px] text-white/60 leading-[normal]">Instant WhatsApp booking</Text>
+      {/* Footer: price + book */}
+      <div className="flex items-center gap-3 bg-navy px-4 py-3 text-navy-foreground">
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-1.5">
+            <span className="text-[9px] font-bold tracking-[0.3em] text-gold">GROUP FARE</span>
+            {soldOut && (
+              <span className="rounded bg-gold px-1.5 py-px text-[9px] font-black uppercase tracking-widest text-navy">Sold</span>
+            )}
+          </div>
+          <div
+            className={`truncate font-black text-gold ${isNumericPrice ? "text-lg" : "text-xs tracking-widest"}`}
+            title={displayPrice}
+          >
+            {formatFare(displayPrice)}
           </div>
         </div>
+        <button
+          type="button"
+          onClick={() => {
+            openWhatsApp(buildBookNowText({ ...f, price_text: displayPrice }, scheduleLines));
+          }}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-gold px-3.5 py-2 text-xs font-black tracking-wide text-gold-foreground shadow transition hover:brightness-95"
+          title="Instant WhatsApp booking"
+        >
+          <MessageCircle className="h-3.5 w-3.5" /> BOOK NOW
+        </button>
       </div>
     </article>
   );
