@@ -588,54 +588,84 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
   );
 }
 
-const MONTH_ABBRS = new Set(["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]);
+const MONTH_LIST = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+const MONTH_ABBRS = new Set(MONTH_LIST);
 
-function isConnecting(f: Fare) {
-  const scheduleLines = cleanFlightLines(f);
-  // Match IATA sectors like "KHI MCT" in the schedule lines — strip each
-  // line's leading date token first, and exclude month abbreviations
-  // (SEP, OCT...) from the match, so neither is ever mistaken for an
-  // airport code.
-  const segments = scheduleLines.map(line => {
-    const dateMatch = line.match(/^(\d{1,2}\s*[A-Za-z]{3})/);
-    const rest = dateMatch ? line.slice(dateMatch[1].length) : line;
-    const m = rest.match(/\b([A-Z]{3})\s*[-\/→\s]\s*([A-Z]{3})\b/);
-    if (!m || MONTH_ABBRS.has(m[1]) || MONTH_ABBRS.has(m[2])) return null;
-    return `${m[1]} ${m[2]}`;
-  }).filter(Boolean);
+type ParsedLeg = { day: number | null; month: number | null; from: string; to: string };
 
-  // Multiple dates on the SAME route (e.g. three direct KHI→JED departures)
-  // must not be mistaken for a connecting itinerary — dedupe the distinct
-  // route pairs before deciding. Only a genuine multi-leg chain (KHI→MCT,
-  // then MCT→MED) has more than one unique pair.
-  const uniqueSegments = new Set(segments);
-  return uniqueSegments.size > 1 || (f.flight_details?.includes("--- RETURN ---") ?? false);
+/** Parses a schedule line such as "06 DEC KHI MCT 2340 0030" (also
+ * "06DECKHI-MCT") into its date and sector. Month abbreviations are never
+ * read as airport codes. */
+function parseLeg(line: string): ParsedLeg | null {
+  const up = line.toUpperCase().trim();
+  const dm = up.match(/^(\d{1,2})\s*([A-Z]{3})/);
+  let day: number | null = null;
+  let month: number | null = null;
+  let rest = up;
+  if (dm && MONTH_ABBRS.has(dm[2])) {
+    day = parseInt(dm[1], 10);
+    month = MONTH_LIST.indexOf(dm[2]);
+    rest = up.slice(dm[0].length);
+  }
+  const m = rest.match(/([A-Z]{3})\s*[-\/→\s]\s*([A-Z]{3})(?![A-Z])/);
+  if (!m || MONTH_ABBRS.has(m[1]) || MONTH_ABBRS.has(m[2])) return null;
+  return { day, month, from: m[1], to: m[2] };
 }
 
-/** Classifies a fare's routing as DIRECT, CONNECTING, or MIXED by checking
- * each scheduled date's own line for how many distinct airport codes it
- * touches (2 codes = direct that day, 3+ = a stopover that day), rather
- * than judging the whole fare from just its first date. Month abbreviations
- * (SEP, OCT, ...) are excluded from the code count so a plain dated direct
- * line isn't miscounted as a 3-code stopover. */
+/** Days from leg a's date to leg b's date (handles Dec → Jan). null when
+ * either leg carries no date. */
+function dayGap(a: ParsedLeg, b: ParsedLeg): number | null {
+  if (a.day == null || a.month == null || b.day == null || b.month == null) return null;
+  const t1 = Date.UTC(2001, a.month, a.day);
+  let t2 = Date.UTC(2001, b.month, b.day);
+  if (t2 < t1) t2 = Date.UTC(2002, b.month, b.day);
+  return Math.round((t2 - t1) / 86400000);
+}
+
+/** Marks which schedule lines are part of a connecting chain. Two lines form
+ * a connection only when the stopover repeats (first leg's arrival = next
+ * leg's departure, e.g. KHI MCT then MCT JED) AND the next leg flies the
+ * same day, the next day, or carries no date of its own. Separate dates on
+ * the same route (06 DEC KHI JED, 13 DEC KHI JED) are direct departures, and
+ * a return leg days later is not a stopover. */
+function connectingLineFlags(lines: string[]): boolean[] {
+  const legs = lines.map(parseLeg);
+  const flags = lines.map(() => false);
+  for (let i = 0; i + 1 < legs.length; i++) {
+    const a = legs[i];
+    const b = legs[i + 1];
+    if (!a || !b) continue;
+    if (a.to !== b.from || a.from === a.to || b.from === b.to) continue;
+    const gap = dayGap(a, b);
+    if (b.day == null || (gap != null && gap >= 0 && gap <= 1)) {
+      flags[i] = true;
+      flags[i + 1] = true;
+    }
+  }
+  return flags;
+}
+
+function isConnecting(f: Fare) {
+  return classifyRoute(f) !== "DIRECT";
+}
+
+/** Classifies a fare's routing as DIRECT, CONNECTING, or MIXED. A line is
+ * connecting when it is part of a stopover chain (see connectingLineFlags)
+ * or names 3+ airports itself (e.g. "KHI MCT JED"); everything else is a
+ * direct departure. */
 function classifyRoute(f: Fare): "DIRECT" | "CONNECTING" | "MIXED" {
   const scheduleLines = cleanFlightLines(f);
-  if (!scheduleLines.length) return isConnecting(f) ? "CONNECTING" : "DIRECT";
+  if (!scheduleLines.length) return "DIRECT";
+  const chain = connectingLineFlags(scheduleLines);
   let anyDirect = false;
   let anyConnecting = false;
-  for (const line of scheduleLines) {
-    // Strip the leading date token first, and also exclude month
-    // abbreviations from the remaining matches — "SEP", "OCT", "MAY" etc.
-    // are 3-letter month abbreviations that would otherwise get
-    // miscounted as a third "airport code" and wrongly flag a direct
-    // flight as connecting.
+  scheduleLines.forEach((line, i) => {
     const dateMatch = line.match(/^(\d{1,2}\s*[A-Za-z]{3})/);
     const rest = dateMatch ? line.slice(dateMatch[1].length) : line;
-    const codes = new Set((rest.match(/\b[A-Z]{3}\b/g) || []).filter((c) => !/^\d/.test(c) && !MONTH_ABBRS.has(c)));
-    if (codes.size >= 3) anyConnecting = true;
+    const codes = new Set((rest.toUpperCase().match(/[A-Z]{3}(?![A-Z])/g) || []).filter((c) => !MONTH_ABBRS.has(c)));
+    if (chain[i] || codes.size >= 3) anyConnecting = true;
     else anyDirect = true;
-  }
-  if (f.flight_details?.includes("--- RETURN ---")) anyConnecting = true;
+  });
   if (anyDirect && anyConnecting) return "MIXED";
   return anyConnecting ? "CONNECTING" : "DIRECT";
 }
@@ -765,7 +795,7 @@ function FareCard({ f, commission = 0 }: { f: Fare; commission?: number }) {
   }).filter(Boolean);
 
   const isReturn = f.flight_details?.includes("--- RETURN ---");
-  const isDirect = segments.length <= 1 && !isReturn;
+  const isDirect = classifyRoute(f) === "DIRECT";
 
   const firstLeg = scheduleLines[0];
   const lastLeg = scheduleLines[scheduleLines.length - 1];
