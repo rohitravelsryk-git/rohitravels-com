@@ -81,13 +81,19 @@ export async function getAgentCaller(): Promise<{ userId: string; email: string;
   }
   const { data: agent } = await supabaseAdmin
     .from("agents")
-    .select("status")
+    .select("status, email")
     .eq("user_id", data.user.id)
     .maybeSingle();
+  const verifiedEmail = (data.user.email ?? "").trim().toLowerCase();
+  const profileEmail = (agent?.email ?? "").trim().toLowerCase();
+  // A session is not an agent identity unless Supabase confirms the email and
+  // the existing profile is already bound to this exact auth user ID.
+  if (!data.user.email_confirmed_at || !verifiedEmail || verifiedEmail !== profileEmail) return null;
+  if (!agent) return null;
   return {
     userId: data.user.id,
-    email: (data.user.email ?? "").toLowerCase(),
-    approved: agent?.status === "approved",
+    email: verifiedEmail,
+    approved: agent.status === "approved",
   };
 }
 
