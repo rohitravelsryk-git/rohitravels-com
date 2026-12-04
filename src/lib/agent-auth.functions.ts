@@ -96,6 +96,17 @@ export const registerAgent = createServerFn({ method: "POST" })
     };
     const base = SITE_URL.replace(/\/$/, "");
 
+    const verificationMail = await sendMail(
+      email,
+      "Verify your Rohi Travels B2B agent email",
+      agentWelcomeEmail(details, base, verificationLink),
+    );
+    if (!verificationMail.sent) {
+      await supabaseAdmin.from("agents").delete().eq("user_id", userId);
+      await supabaseAdmin.auth.admin.deleteUser(userId);
+      throw new Error("Could not send the email verification link. Please try again later.");
+    }
+
     // Notify admin with one-click approve/reject links + newsletter receipt to registrant.
     try {
       const { data: creds } = await supabaseAdmin
