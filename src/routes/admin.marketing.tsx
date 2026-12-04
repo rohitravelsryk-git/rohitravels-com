@@ -803,6 +803,8 @@ function GroupFaresStudio({ fares, onOpenSaved }: { fares: Fare[]; onOpenSaved: 
       {error && <div className="mx-4 mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-semibold text-red-700">{error}</div>}
     </div>
   );
+}
+
 function TextCard({ icon: Icon, title, text }: { icon: React.ComponentType<{ className?: string }>; title: string; text: string }) {
   return (
     <section className="flex flex-col rounded-2xl border border-navy/10 bg-white p-4 shadow-sm">
