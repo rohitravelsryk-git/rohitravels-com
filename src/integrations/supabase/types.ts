@@ -1680,7 +1680,6 @@ export type Database = {
         }
         Relationships: []
       }
-    }
       marketing_campaigns: {
         Row: {
           created_at: string
@@ -1702,6 +1701,7 @@ export type Database = {
         }
         Relationships: []
       }
+    }
     Views: {
       [_ in never]: never
     }
