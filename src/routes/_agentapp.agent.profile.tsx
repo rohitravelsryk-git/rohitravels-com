@@ -36,73 +36,21 @@ function ProfilePage() {
         if (agentRes.error) console.error("Profile fetch error:", agentRes.error);
         
         if (agentRes.data) {
-          console.log("Found agent profile by UID:", agentRes.data.agency_name);
           setAgent(agentRes.data);
-        } else if (
-          roleRes.data || 
-          session.user.email === 'rohitravelsryk@gmail.com' ||
-          session.user.email === 'arsiteslogin@gmail.com'
-        ) {
-          console.log("User is admin (or master admin), showing admin profile view");
-          // Try to find the specific agent record for arsiteslogin to get accurate data if it exists
-          let profileData: any = {
+        } else if (roleRes.data) {
+          setAgent({
             user_id: uid,
             agency_name: "Rohi International (Admin)",
-            contact_person: "Abdul Razzaq",
+            contact_person: "Administrator",
             email: session.user.email ?? "",
-            city: "Rahim Yar Khan",
-            country: "Pakistan",
-            country_code: "+92",
-            cell_number: "03056622988",
-            office_address: "Sardar Market Shahi Road Rahim Yar Khan",
+            city: "",
+            country: "",
+            country_code: "",
+            cell_number: "",
+            office_address: "",
             status: "approved",
-            mfa_enabled: false
-          };
-
-          // If this is the specific email used for the agent record, try to use its data
-          const { data: adminAgent } = await supabase
-            .from("agents")
-            .select("*")
-            .eq("email", session.user.email ?? "")
-            .maybeSingle();
-          
-          if (adminAgent) {
-            profileData = { ...adminAgent };
-          }
-
-          setAgent(profileData);
-        } else {
-          console.warn("No agent row by UID, trying email fallback for user:", session.user.email);
-          // FALLBACK: Sometimes auth.users.id changes or isn't synced, check by email
-          const { data: agentByEmail, error: emailErr } = await supabase
-            .from("agents")
-            .select("*")
-            .eq("email", session.user.email ?? "")
-            .maybeSingle();
-
-          if (agentByEmail) {
-            console.log("Found agent by email fallback:", agentByEmail.agency_name);
-            setAgent(agentByEmail);
-          } else {
-            console.error("Agent not found by UID or Email. Fallback error:", emailErr);
-            // Final hardcoded fallback for known admin emails to ensure access
-            const adminEmails = ['rohitravelsryk@gmail.com', 'arsiteslogin@gmail.com'];
-            if (adminEmails.includes(session.user.email!)) {
-              setAgent({
-                user_id: uid,
-                agency_name: "Rohi International (Admin)",
-                contact_person: "Abdul Razzaq",
-                email: session.user.email ?? "",
-                city: "Rahim Yar Khan",
-                country: "Pakistan",
-                country_code: "+92",
-                cell_number: "03056622988",
-                office_address: "Sardar Market Shahi Road Rahim Yar Khan",
-                status: "approved",
-                mfa_enabled: false
-              });
-            }
-          }
+            mfa_enabled: true,
+          });
         }
       } catch (err) {
         console.error("Unexpected error in profile loader:", err);
