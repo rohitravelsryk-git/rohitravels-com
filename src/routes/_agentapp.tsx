@@ -127,6 +127,18 @@ function AgentLayout() {
     );
   }
 
+  if (!agent && !isAdmin) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-secondary/40 px-4">
+        <div className="max-w-md rounded-2xl border border-border bg-card p-8 text-center shadow-lg">
+          <h1 className="text-xl font-semibold text-foreground">Agent access unavailable</h1>
+          <p className="mt-2 text-sm text-muted-foreground">This sign-in is not linked to an agent profile. Please contact the Rohi support desk.</p>
+          <button onClick={signOut} className="mt-6 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Sign out</button>
+        </div>
+      </div>
+    );
+  }
+
   if (agent && agent.status !== "approved" && !isAdmin) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-secondary/40 px-4 animate-premium-fade">
