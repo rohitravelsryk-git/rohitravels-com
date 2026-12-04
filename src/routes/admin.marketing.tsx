@@ -536,6 +536,7 @@ function MarketingPage() {
 
 function GroupFaresStudio({ fares }: { fares: Fare[] }) {
   const [q, setQ] = useState("");
+  const [campaignName, setCampaignName] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(fares.find((f) => !f.is_deleted)?.id ?? null);
   const [language, setLanguage] = useState<"english" | "urdu" | "roman-urdu" | "mixed">("mixed");
   const [tone, setTone] = useState<"viral" | "premium" | "urgent" | "friendly">("urgent");
@@ -649,6 +650,7 @@ function GroupFaresStudio({ fares }: { fares: Fare[] }) {
   // FREE AUTO BUILD: changing the selected fare rebuilds image + reel locally.
   // No AI/server generation is called, so this never consumes AI credits.
   useEffect(() => {
+    if (fare) setCampaignName((fare.origin || fare.origin_code) + " group fares · " + (fare.flight_date ? fmtDate(fare.flight_date) : "New campaign"));
     setCopy(null);
     setImage(null);
     setVideo(null);
@@ -688,7 +690,7 @@ function GroupFaresStudio({ fares }: { fares: Fare[] }) {
     const snapshot: SavedItem = {
       id: crypto.randomUUID(),
       createdAt: new Date().toISOString(),
-      title: ((fare.origin || fare.origin_code) + " → " + (fare.destination || fare.destination_code)).toUpperCase() + " · " + (fare.airline || "Group Fare"),
+      title: campaignName.trim() || (((fare.origin || fare.origin_code) + " → " + (fare.destination || fare.destination_code)).toUpperCase() + " · " + (fare.airline || "Group Fare")),
       text: generated.status,
       image: savedImage,
       serviceId: "group-air-tickets",
@@ -745,163 +747,62 @@ function GroupFaresStudio({ fares }: { fares: Fare[] }) {
   const fileBase = "rohi-group-fare-" + slugify((fare?.origin_code || "") + "-" + (fare?.destination_code || ""));
 
   return (
-    <div className="space-y-4">
-      <div className="grid gap-5 lg:grid-cols-[minmax(320px,390px)_minmax(0,1fr)] lg:items-start">
-        {/* Fare picker */}
-        <aside className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm lg:sticky lg:top-20">
-          <div className="space-y-3 border-b border-border p-4">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm font-bold text-navy">Live group fares</h2>
-              <span className="rounded-full bg-secondary px-2.5 py-1 text-[11px] font-semibold text-navy">{list.length === liveFares.length ? liveFares.length : list.length + " of " + liveFares.length}</span>
-            </div>
-            <label className="relative block">
-              <span className="sr-only">Search fares</span>
-              <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search route, airline or date" className={field + " pl-9"} />
-            </label>
-          </div>
-          <ul className="max-h-[60vh] space-y-1.5 overflow-y-auto p-2.5 lg:max-h-[calc(100vh-16rem)]">
-            {list.map((f) => {
-              const isActive = f.id === fare?.id;
-              return (
-                <li key={f.id}>
-                  <button
-                    type="button"
-                    aria-pressed={isActive}
-                    onClick={() => { setSelectedId(f.id); setCopy(null); setImage(null); setVideo(null); setError(null); }}
-                    className={"flex w-full items-center gap-3 rounded-xl border p-3 text-left transition " + (isActive ? "border-gold bg-gold/10" : "border-transparent hover:border-border hover:bg-secondary/60")}
-                  >
-                    <span className="flex h-10 w-12 shrink-0 items-center justify-center rounded-lg border border-border bg-white p-1"><AirlineLogo name={f.airline} height={26} /></span>
-                    <span className="min-w-0 flex-1">
-                      <span className="flex items-baseline justify-between gap-2">
-                        <span className="truncate text-sm font-bold text-navy">{f.origin_code} → {f.destination_code}</span>
-                        {f.seats ? <span className="shrink-0 text-[11px] font-semibold text-muted-foreground">{f.seats} seats</span> : null}
-                      </span>
-                      <span className="block truncate text-xs text-muted-foreground">{f.airline}{f.flight_date ? " · " + fmtDate(f.flight_date) : ""}</span>
-                      {(f.vendor_name || f.vendor_fare) ? <span className="block truncate text-[11px] text-muted-foreground/80">{[f.vendor_name, f.vendor_fare].filter(Boolean).join(" · ")}</span> : null}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-            {list.length === 0 && <li className="p-6 text-center text-xs text-muted-foreground">No live group fares match your search.</li>}
-          </ul>
-        </aside>
-
-        {/* Workspace */}
-        <section className="min-w-0 space-y-5">
-          {fare ? <>
-            <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div className="flex min-w-0 items-center gap-4">
-                  <span className="flex h-14 w-16 shrink-0 items-center justify-center rounded-xl border border-border bg-white p-1.5"><AirlineLogo name={fare.airline} height={34} /></span>
-                  <div className="min-w-0">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Selected fare</p>
-                    <h2 className="truncate text-2xl font-black text-navy">{fare.origin_code} → {fare.destination_code}</h2>
-                    <p className="truncate text-sm text-muted-foreground">{fare.origin || fare.origin_code} → {fare.destination || fare.destination_code} · {fare.airline}</p>
-                  </div>
-                </div>
-                <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-border bg-secondary/40 px-3.5 py-2.5">
-                  <input type="checkbox" checked={shareFare} onChange={(e) => setShareFare(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />
-                  <span>
-                    <span className="block text-xs font-bold text-navy">Enable fare sharing</span>
-                    <span className="block text-[11px] text-muted-foreground">{shareFare ? "Fare may be included in posts." : "Off — fare is never shared."}</span>
-                  </span>
-                </label>
-              </div>
-              <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                {flightLinesFor(fare).map((line, i) => <div key={line + i} className="rounded-lg bg-secondary/60 px-3 py-2 text-xs font-semibold text-navy">{line}</div>)}
-              </div>
-              <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1.5 text-xs">
-                <div className="flex gap-1.5"><dt className="font-bold text-muted-foreground">Baggage</dt><dd className="font-semibold text-navy">{fare.baggage || "As listed"}</dd></div>
-                <div className="flex gap-1.5"><dt className="font-bold text-muted-foreground">Fare</dt><dd className="font-semibold text-navy">{formatFareAmount(fare.price_text || "On WhatsApp")}</dd></div>
-                {fare.seats ? <div className="flex gap-1.5"><dt className="font-bold text-muted-foreground">Seats</dt><dd className="font-semibold text-navy">{fare.seats}</dd></div> : null}
-              </dl>
-            </div>
-
-            <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm">
-              <label className="min-w-[140px] flex-1 sm:flex-none sm:basis-40">
-                <span className={label}>Tone</span>
-                <select value={tone} onChange={(e) => setTone(e.target.value as typeof tone)} className={field}>
-                  <option value="urgent">Urgent</option><option value="viral">Viral</option><option value="premium">Premium</option><option value="friendly">Friendly</option>
-                </select>
-              </label>
-              <label className="min-w-[160px] flex-1 sm:flex-none sm:basis-48">
-                <span className={label}>Language</span>
-                <select value={language} onChange={(e) => setLanguage(e.target.value as typeof language)} className={field}>
-                  <option value="mixed">Urdu + English</option><option value="english">English</option><option value="urdu">Urdu</option><option value="roman-urdu">Roman Urdu</option>
-                </select>
-              </label>
-              <div className="flex w-full flex-wrap gap-2 sm:ml-auto sm:w-auto">
-                <button type="button" disabled={!!busy} onClick={() => { setInstructions(instructions || defaultInstructions(fare)); setInstructionsOpen(true); }} className={btnOutline}><Wand2 className="h-3.5 w-3.5" /> Instructions</button>
-                <button type="button" disabled={!!busy} onClick={() => void generateAll(fare)} className={btnPrimary}>{busy === "auto" ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />} {image || video ? "Regenerate pack" : "Generate pack"}</button>
-                <button type="button" disabled={!!busy} onClick={() => void saveCurrentCampaign()} className={btnAccent}><Bookmark className="h-3.5 w-3.5" /> Save campaign</button>
-              </div>
-              {lastGeneratedAt && <p className="w-full text-[11px] font-semibold text-muted-foreground" aria-live="polite">{lastGeneratedAt.startsWith("Saved") ? lastGeneratedAt : "Generated " + lastGeneratedAt}</p>}
-            </div>
-
-            <div className="grid gap-5 xl:grid-cols-2">
-              <div className={mediaCard}>
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-bold text-navy">Poster</h3>
-                  <button type="button" disabled={!!busy} onClick={() => void regenerateImage()} className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-secondary hover:text-navy disabled:opacity-50"><RefreshCw className={"h-3.5 w-3.5 " + (busy === "image" ? "animate-spin" : "")} /> Rebuild</button>
-                </div>
-                {image
-                  ? <img src={image} alt={(fare.origin || "") + " to " + (fare.destination || "") + " group fare"} className="max-h-[440px] w-full rounded-xl border border-border bg-secondary/20 object-contain" />
-                  : <div className="flex min-h-[260px] items-center justify-center rounded-xl border border-dashed border-border bg-secondary/20 p-6 text-center text-xs text-muted-foreground">{busy === "auto" ? "Building your poster…" : "Generate the pack to build the poster."}</div>}
-                {image && (
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <button type="button" onClick={() => download(image, fileBase + ".png")} className={btnOutline}><Download className="h-3.5 w-3.5" /> Download</button>
-                    <button type="button" disabled={shareState === "copied" || shareState === "shared"} onClick={async () => { setShareState(null); const result = await shareImageAndCaption(image, text); setShareState(result); setTimeout(() => setShareState(null), 2200); }} className={btnPrimary}><MessageCircle className="h-3.5 w-3.5" /> {shareState === "shared" ? "Shared" : shareState === "copied" ? "Image + caption copied" : shareState === "text-only" ? "Caption copied" : "Share image + caption"}</button>
-                  </div>
-                )}
-              </div>
-
-              <div className={mediaCard}>
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <h3 className="flex items-center gap-2 text-sm font-bold text-navy"><Film className="h-4 w-4 text-gold" /> Reel</h3>
-                  {video && <button type="button" onClick={() => download(video, fileBase + "." + videoExt)} className={btnOutline}><Download className="h-3.5 w-3.5" /> Download</button>}
-                </div>
-                {video
-                  ? <video src={video} controls playsInline className="max-h-[520px] w-full rounded-xl bg-black object-contain" />
-                  : <div className="flex min-h-[260px] items-center justify-center rounded-xl border border-dashed border-border bg-secondary/20 p-6 text-center text-xs text-muted-foreground">{busy === "auto" ? "Recording your reel…" : "Generate the pack to record the reel."}</div>}
-              </div>
-            </div>
-
-            <div className={mediaCard}>
-              <div className="mb-3 flex items-center justify-between gap-2">
-                <h3 className="text-sm font-bold text-navy">WhatsApp status</h3>
-                <CopyBtn text={text} label="Copy text" />
-              </div>
-              <pre className="whitespace-pre-wrap break-words rounded-xl bg-secondary/50 p-4 font-sans text-sm leading-relaxed text-navy">{text}</pre>
-            </div>
-          </> : (
-            <div className="flex min-h-[420px] items-center justify-center rounded-2xl border border-dashed border-border bg-card p-8 text-center">
-              <div><Plane className="mx-auto h-10 w-10 -rotate-45 text-navy/30" /><h3 className="mt-3 text-base font-bold text-navy">No live group fares</h3><p className="mt-1 text-sm text-muted-foreground">Add or activate a fare in the fare manager and it appears here.</p></div>
-            </div>
-          )}
-        </section>
+    <div className="overflow-hidden rounded-[22px] border border-[#e8e3d9] bg-[#faf9f6] text-[#171715]">
+      <div className="flex items-center justify-between gap-3 bg-[#151513] px-5 py-4 text-white sm:px-8">
+        <div><h2 className="text-xl font-black tracking-tight">Marketing Studio</h2><p className="text-xs text-white/65">Pick a fare, set the tone, post in one place</p></div>
+        <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("rohi-open-saved-campaigns"))} className="rounded-full bg-white/10 px-4 py-2 text-xs font-bold text-white hover:bg-white/15">Saved campaigns</button>
       </div>
-      {instructionsOpen && fare && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-navy/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-3xl rounded-2xl bg-white p-5 shadow-2xl">
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <div><p className="text-[9px] font-black uppercase tracking-[0.15em] text-muted-foreground">Free Instructions</p><h3 className="text-lg font-black text-navy">Customize free marketing instructions</h3></div>
-              <button type="button" onClick={() => setInstructionsOpen(false)} className="rounded-lg border border-navy/10 px-3 py-1.5 text-xs font-bold text-navy">Close</button>
+      <div className="grid gap-5 p-4 sm:p-6 xl:grid-cols-[minmax(250px,320px)_minmax(380px,1fr)_250px]">
+        <aside className="min-w-0">
+          <div className="mb-3 text-[10px] font-black uppercase tracking-[.12em] text-[#77736a]">1 · Choose a group fare</div>
+          <label className="mb-2 block"><span className="sr-only">Search route or airline</span><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search route or airline" className="w-full rounded-xl border border-[#ded8cb] bg-white px-3.5 py-3 text-sm outline-none focus:border-[#171715]" /></label>
+          <div className="max-h-[68vh] space-y-2 overflow-y-auto pr-1">
+            {list.map((f) => <button key={f.id} type="button" aria-pressed={f.id===fare?.id} onClick={() => { setSelectedId(f.id); setCopy(null); setImage(null); setVideo(null); setError(null); }} className={"w-full rounded-xl border bg-white px-3.5 py-3 text-left transition "+(f.id===fare?.id?"border-2 border-[#171715]":"border-[#e5dfd3] hover:border-[#aaa397]")}>
+              <span className="flex items-center justify-between gap-2"><strong className="truncate text-[13px]">{f.origin || f.origin_code} → {f.destination || f.destination_code}</strong>{f.seats ? <span className="shrink-0 text-[11px] text-[#716d64]">{f.seats} seats</span>:null}</span>
+              <span className="block text-xs text-[#716d64]">{f.airline}{f.flight_date ? " · "+fmtDate(f.flight_date):""}</span>
+            </button>)}
+            {!list.length && <p className="rounded-xl border border-dashed border-[#ded8cb] p-5 text-center text-xs text-[#716d64]">No live group fares match your search.</p>}
+          </div>
+        </aside>
+        <section className="min-w-0 rounded-2xl border border-[#e8e1d5] bg-white p-4 sm:p-5">
+          <div className="mb-5 text-sm font-bold">2 · Compose</div>
+          {fare ? <>
+            <label className="mb-3 block"><span className="mb-1.5 block text-[10px] font-black uppercase tracking-[.1em] text-[#77736a]">Campaign name</span><input value={campaignName} onChange={(e)=>setCampaignName(e.target.value)} className="w-full rounded-xl border border-[#d9d2c5] bg-white px-3.5 py-3 text-sm outline-none focus:border-[#171715]" /></label>
+            <div className="mb-3 grid gap-3 sm:grid-cols-2">
+              <label className="block"><span className="mb-1.5 block text-[10px] font-black uppercase tracking-[.1em] text-[#77736a]">Tone</span><select value={tone} onChange={(e)=>{setTone(e.target.value as typeof tone);setCopy(null);}} className="w-full rounded-xl border border-[#d9d2c5] bg-white px-3 py-3 text-sm"><option value="urgent">Urgent</option><option value="premium">Premium</option><option value="viral">Viral</option><option value="friendly">Friendly</option></select></label>
+              <label className="block"><span className="mb-1.5 block text-[10px] font-black uppercase tracking-[.1em] text-[#77736a]">Language</span><select value={language} onChange={(e)=>{setLanguage(e.target.value as typeof language);setCopy(null);}} className="w-full rounded-xl border border-[#d9d2c5] bg-white px-3 py-3 text-sm"><option value="mixed">Urdu + English</option><option value="english">English</option><option value="urdu">Urdu</option><option value="roman-urdu">Roman Urdu</option></select></label>
             </div>
-            <textarea value={instructions} onChange={(e) => setInstructions(e.target.value)} className="h-[360px] w-full rounded-xl border border-navy/15 bg-secondary/20 p-4 font-mono text-xs leading-relaxed text-navy outline-none focus:border-gold" />
-            <div className="mt-3 flex flex-wrap justify-end gap-2">
-              <button type="button" onClick={() => setInstructions(defaultInstructions(fare))} className="rounded-xl border border-navy/15 bg-white px-4 py-2 text-xs font-bold text-navy">Reset Default</button>
-              <button type="button" onClick={() => { setInstructionsOpen(false); void generateCopyOnly(); }} className="rounded-xl bg-navy px-4 py-2 text-xs font-black uppercase tracking-wide text-white">Save & Generate Free Copy</button>
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><label htmlFor="rohi-status-draft" className="text-[10px] font-black uppercase tracking-[.1em] text-[#77736a]">WhatsApp Status Text</label><span className="text-[10px] text-[#77736a]">{(text||"").split("\n").length}/10 lines · {(text||"").length}/700</span></div>
+            <textarea id="rohi-status-draft" value={text} onChange={(e)=>setCopy({...freeCopyForFare(fare,language,tone,shareFare),status:limitWhatsAppStatus(e.target.value)})} rows={7} maxLength={700} className="min-h-[170px] w-full resize-y rounded-xl border border-[#d9d2c5] bg-white px-3.5 py-3 text-sm leading-[1.65] outline-none focus:border-[#171715]" />
+            <label className="mt-3 flex items-center gap-2 text-xs text-[#5e5a52]"><input type="checkbox" checked={shareFare} onChange={(e)=>{setShareFare(e.target.checked);setCopy(null);}} className="h-4 w-4 accent-[#171715]" /> Include fare amount when available</label>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button type="button" onClick={()=>void copyText(text)} className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#d9d2c5] bg-white px-5 text-[11px] font-black uppercase tracking-wide">Copy text</button>
+              <button type="button" onClick={()=>openWhatsApp(text)} className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#20ce68] px-5 text-[11px] font-black uppercase tracking-wide text-[#071c10]">WhatsApp Status</button>
+              <button type="button" disabled={!!busy} onClick={()=>void saveCurrentCampaign()} className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#bd5b3d] px-5 text-[11px] font-black uppercase tracking-wide text-white disabled:opacity-50">Save campaign</button>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2 border-t border-[#eee9df] pt-3">
+              <button type="button" disabled={!!busy} onClick={()=>void generateAll(fare)} className="text-xs font-semibold text-[#625e55] underline underline-offset-4">{busy==="auto"?"Generating media…":"Generate poster & reel"}</button>
+              <button type="button" onClick={()=>{setInstructions(instructions||defaultInstructions(fare));setInstructionsOpen(true);}} className="text-xs font-semibold text-[#625e55] underline underline-offset-4">Advanced instructions</button>
+              {image ? <button type="button" onClick={()=>download(image,"rohi-group-fare-"+slugify(campaignName)+".png")} className="text-xs font-semibold text-[#625e55] underline underline-offset-4">Download poster</button>:null}
+              {video ? <button type="button" onClick={()=>download(video,"rohi-group-fare-"+slugify(campaignName)+"."+videoExt)} className="text-xs font-semibold text-[#625e55] underline underline-offset-4">Download reel</button>:null}
+            </div>
+          </> : <div className="flex min-h-64 items-center justify-center text-center text-sm text-[#716d64]">Select a live group fare to compose a campaign.</div>}
+        </section>
+        <aside className="mx-auto w-full max-w-[250px]">
+          <div className="rounded-[30px] border-[9px] border-[#151513] bg-[#151513] p-0">
+            <div className="min-h-[420px] rounded-[21px] bg-[#0b604e] p-4 text-white">
+              <div className="mb-4 text-[10px] font-black uppercase tracking-[.08em] text-white/70">WhatsApp Status Preview</div>
+              <div className="whitespace-pre-wrap break-words text-[13px] font-medium leading-[1.65]">{text || "Your WhatsApp Status preview will appear here."}</div>
             </div>
           </div>
-        </div>
-      )}
-      {error && <div className="rounded-xl border border-destructive/20 bg-destructive/5 px-4 py-3 text-xs font-semibold text-destructive">{error}</div>}
+          {image ? <div className="mt-3 rounded-xl border border-[#e8e1d5] bg-white p-2"><img src={image} alt="Generated campaign poster" className="max-h-48 w-full rounded-lg object-contain" /></div>:null}
+          {video ? <video src={video} controls playsInline className="mt-3 w-full rounded-xl bg-black" />:null}
+        </aside>
+      </div>
+      {instructionsOpen && fare && <div className="fixed inset-0 z-[100] flex items-center justify-center bg-navy/60 p-4 backdrop-blur-sm"><div className="w-full max-w-3xl rounded-2xl bg-white p-5 shadow-2xl"><div className="mb-3 flex items-center justify-between gap-3"><div><p className="text-[9px] font-black uppercase tracking-[.15em] text-muted-foreground">Advanced Instructions</p><h3 className="text-lg font-black text-navy">Customize marketing instructions</h3></div><button type="button" onClick={()=>setInstructionsOpen(false)} className="rounded-lg border border-navy/10 px-3 py-1.5 text-xs font-bold text-navy">Close</button></div><textarea value={instructions} onChange={(e)=>setInstructions(e.target.value)} className="h-[360px] w-full rounded-xl border border-navy/15 bg-secondary/20 p-4 font-mono text-xs leading-relaxed text-navy outline-none focus:border-gold" /><div className="mt-3 flex flex-wrap justify-end gap-2"><button type="button" onClick={()=>setInstructions(defaultInstructions(fare))} className="rounded-xl border border-navy/15 bg-white px-4 py-2 text-xs font-bold text-navy">Reset Default</button><button type="button" onClick={()=>{setInstructionsOpen(false);void generateCopyOnly();}} className="rounded-xl bg-navy px-4 py-2 text-xs font-black uppercase tracking-wide text-white">Save & Generate Free Copy</button></div></div></div>}
+      {error && <div className="mx-4 mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-semibold text-red-700">{error}</div>}
     </div>
   );
-}
-
 function TextCard({ icon: Icon, title, text }: { icon: React.ComponentType<{ className?: string }>; title: string; text: string }) {
   return (
     <section className="flex flex-col rounded-2xl border border-navy/10 bg-white p-4 shadow-sm">
