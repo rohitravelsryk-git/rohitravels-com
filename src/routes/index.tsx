@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Plane, Phone, MessageCircle, MapPin, Clock, Luggage, ShieldCheck, Headphones, Copy as CopyIcon, Printer, Facebook, Instagram, Mail, Users, Radio, Star, Zap, Bell, ArrowUpRight } from "lucide-react";
+import { Plane, Phone, MessageCircle, MapPin, Check, ShieldCheck, Headphones, Copy as CopyIcon, Printer, Facebook, Instagram, Mail, Users, Radio, Star, Zap, Bell, ArrowUpRight } from "lucide-react";
 import { listFares, listAirlines, listServices, getPsf, getAnnouncement, getBannerSettings, type Fare, supabase } from "@/lib/fares.functions";
 import { LatestUpdatesButton } from "@/components/LatestUpdatesButton";
 import { AnnouncementBanner } from "@/components/AnnouncementBanner";
@@ -493,7 +493,21 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
             </button>
           </div>
         )}
-        <div className="mt-5 grid gap-4 grid-cols-1">
+        {filtered.length > 0 && (
+          <div className="mt-5 hidden overflow-hidden rounded-t-2xl bg-navy text-navy-foreground lg:block">
+            <div className="grid lg:grid-cols-[88px_minmax(0,1.4fr)_minmax(0,1.6fr)_92px_minmax(0,1.05fr)_128px_156px] items-center gap-4 px-5 py-3 font-sans text-[10.5px] font-semibold uppercase tracking-[0.22em] text-white/85">
+              <span>Airline</span>
+              <span>Route</span>
+              <span>Flight Schedule</span>
+              <span className="text-center">Baggage</span>
+              <span className="text-center">Sector</span>
+              <span className="text-right">Fare</span>
+              <span className="text-center">Actions</span>
+            </div>
+            <div className="h-[3px] bg-gold" aria-hidden="true" />
+          </div>
+        )}
+        <div className={`grid grid-cols-1 gap-2.5 lg:gap-0 lg:overflow-hidden lg:rounded-b-2xl lg:shadow-[var(--shadow-card)] lg:ring-1 lg:ring-border ${filtered.length > 0 ? "mt-5 lg:mt-0" : "mt-5"}`}>
           {filtered.map((f, i) => (
             <div key={f.id} className="animate-premium-fade-up" style={{ animationDelay: `${Math.min(i, 6) * 45}ms` }}>
               <FareCard f={f} commission={commission} />
@@ -588,54 +602,84 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
   );
 }
 
-const MONTH_ABBRS = new Set(["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]);
+const MONTH_LIST = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+const MONTH_ABBRS = new Set(MONTH_LIST);
 
-function isConnecting(f: Fare) {
-  const scheduleLines = cleanFlightLines(f);
-  // Match IATA sectors like "KHI MCT" in the schedule lines — strip each
-  // line's leading date token first, and exclude month abbreviations
-  // (SEP, OCT...) from the match, so neither is ever mistaken for an
-  // airport code.
-  const segments = scheduleLines.map(line => {
-    const dateMatch = line.match(/^(\d{1,2}\s*[A-Za-z]{3})/);
-    const rest = dateMatch ? line.slice(dateMatch[1].length) : line;
-    const m = rest.match(/\b([A-Z]{3})\s*[-\/→\s]\s*([A-Z]{3})\b/);
-    if (!m || MONTH_ABBRS.has(m[1]) || MONTH_ABBRS.has(m[2])) return null;
-    return `${m[1]} ${m[2]}`;
-  }).filter(Boolean);
+type ParsedLeg = { day: number | null; month: number | null; from: string; to: string };
 
-  // Multiple dates on the SAME route (e.g. three direct KHI→JED departures)
-  // must not be mistaken for a connecting itinerary — dedupe the distinct
-  // route pairs before deciding. Only a genuine multi-leg chain (KHI→MCT,
-  // then MCT→MED) has more than one unique pair.
-  const uniqueSegments = new Set(segments);
-  return uniqueSegments.size > 1 || (f.flight_details?.includes("--- RETURN ---") ?? false);
+/** Parses a schedule line such as "06 DEC KHI MCT 2340 0030" (also
+ * "06DECKHI-MCT") into its date and sector. Month abbreviations are never
+ * read as airport codes. */
+function parseLeg(line: string): ParsedLeg | null {
+  const up = line.toUpperCase().trim();
+  const dm = up.match(/^(\d{1,2})\s*([A-Z]{3})/);
+  let day: number | null = null;
+  let month: number | null = null;
+  let rest = up;
+  if (dm && MONTH_ABBRS.has(dm[2])) {
+    day = parseInt(dm[1], 10);
+    month = MONTH_LIST.indexOf(dm[2]);
+    rest = up.slice(dm[0].length);
+  }
+  const m = rest.match(/([A-Z]{3})\s*[-\/→\s]\s*([A-Z]{3})(?![A-Z])/);
+  if (!m || MONTH_ABBRS.has(m[1]) || MONTH_ABBRS.has(m[2])) return null;
+  return { day, month, from: m[1], to: m[2] };
 }
 
-/** Classifies a fare's routing as DIRECT, CONNECTING, or MIXED by checking
- * each scheduled date's own line for how many distinct airport codes it
- * touches (2 codes = direct that day, 3+ = a stopover that day), rather
- * than judging the whole fare from just its first date. Month abbreviations
- * (SEP, OCT, ...) are excluded from the code count so a plain dated direct
- * line isn't miscounted as a 3-code stopover. */
+/** Days from leg a's date to leg b's date (handles Dec → Jan). null when
+ * either leg carries no date. */
+function dayGap(a: ParsedLeg, b: ParsedLeg): number | null {
+  if (a.day == null || a.month == null || b.day == null || b.month == null) return null;
+  const t1 = Date.UTC(2001, a.month, a.day);
+  let t2 = Date.UTC(2001, b.month, b.day);
+  if (t2 < t1) t2 = Date.UTC(2002, b.month, b.day);
+  return Math.round((t2 - t1) / 86400000);
+}
+
+/** Marks which schedule lines are part of a connecting chain. Two lines form
+ * a connection only when the stopover repeats (first leg's arrival = next
+ * leg's departure, e.g. KHI MCT then MCT JED) AND the next leg flies the
+ * same day, the next day, or carries no date of its own. Separate dates on
+ * the same route (06 DEC KHI JED, 13 DEC KHI JED) are direct departures, and
+ * a return leg days later is not a stopover. */
+function connectingLineFlags(lines: string[]): boolean[] {
+  const legs = lines.map(parseLeg);
+  const flags = lines.map(() => false);
+  for (let i = 0; i + 1 < legs.length; i++) {
+    const a = legs[i];
+    const b = legs[i + 1];
+    if (!a || !b) continue;
+    if (a.to !== b.from || a.from === a.to || b.from === b.to) continue;
+    const gap = dayGap(a, b);
+    if (b.day == null || (gap != null && gap >= 0 && gap <= 1)) {
+      flags[i] = true;
+      flags[i + 1] = true;
+    }
+  }
+  return flags;
+}
+
+function isConnecting(f: Fare) {
+  return classifyRoute(f) !== "DIRECT";
+}
+
+/** Classifies a fare's routing as DIRECT, CONNECTING, or MIXED. A line is
+ * connecting when it is part of a stopover chain (see connectingLineFlags)
+ * or names 3+ airports itself (e.g. "KHI MCT JED"); everything else is a
+ * direct departure. */
 function classifyRoute(f: Fare): "DIRECT" | "CONNECTING" | "MIXED" {
   const scheduleLines = cleanFlightLines(f);
-  if (!scheduleLines.length) return isConnecting(f) ? "CONNECTING" : "DIRECT";
+  if (!scheduleLines.length) return "DIRECT";
+  const chain = connectingLineFlags(scheduleLines);
   let anyDirect = false;
   let anyConnecting = false;
-  for (const line of scheduleLines) {
-    // Strip the leading date token first, and also exclude month
-    // abbreviations from the remaining matches — "SEP", "OCT", "MAY" etc.
-    // are 3-letter month abbreviations that would otherwise get
-    // miscounted as a third "airport code" and wrongly flag a direct
-    // flight as connecting.
+  scheduleLines.forEach((line, i) => {
     const dateMatch = line.match(/^(\d{1,2}\s*[A-Za-z]{3})/);
     const rest = dateMatch ? line.slice(dateMatch[1].length) : line;
-    const codes = new Set((rest.match(/\b[A-Z]{3}\b/g) || []).filter((c) => !/^\d/.test(c) && !MONTH_ABBRS.has(c)));
-    if (codes.size >= 3) anyConnecting = true;
+    const codes = new Set((rest.toUpperCase().match(/[A-Z]{3}(?![A-Z])/g) || []).filter((c) => !MONTH_ABBRS.has(c)));
+    if (chain[i] || codes.size >= 3) anyConnecting = true;
     else anyDirect = true;
-  }
-  if (f.flight_details?.includes("--- RETURN ---")) anyConnecting = true;
+  });
   if (anyDirect && anyConnecting) return "MIXED";
   return anyConnecting ? "CONNECTING" : "DIRECT";
 }
@@ -746,6 +790,24 @@ function buildBookNowText(f: Fare, scheduleLines: string[]) {
   ].filter(line => line !== undefined).join("\n");
 }
 
+/** "2340" -> "23:40"; leaves anything else untouched. */
+function hhmm(t?: string) {
+  if (!t) return "";
+  const d = t.padStart(4, "0");
+  return /^\d{4}$/.test(d) ? `${d.slice(0, 2)}:${d.slice(2)}` : t;
+}
+
+type LineInfo = { date: string; codes: string[]; times: string[] };
+
+function lineInfo(line: string): LineInfo {
+  const dateMatch = line.match(/^(\d{1,2}\s*[A-Za-z]{3})/);
+  const date = dateMatch && MONTH_ABBRS.has(dateMatch[1].replace(/[\d\s]/g, "").toUpperCase()) ? formatFlightDate(dateMatch[1]) : "";
+  const rest = date && dateMatch ? line.slice(dateMatch[1].length) : line;
+  const codes = (rest.toUpperCase().match(/[A-Z]{3}(?![A-Z])/g) || []).filter((c) => !MONTH_ABBRS.has(c));
+  const times = rest.match(/\b\d{3,4}\b/g) || [];
+  return { date, codes, times };
+}
+
 function FareCard({ f, commission = 0 }: { f: Fare; commission?: number }) {
   const [copied, setCopied] = useState(false);
   const scheduleLines = cleanFlightLines(f);
@@ -765,7 +827,7 @@ function FareCard({ f, commission = 0 }: { f: Fare; commission?: number }) {
   }).filter(Boolean);
 
   const isReturn = f.flight_details?.includes("--- RETURN ---");
-  const isDirect = segments.length <= 1 && !isReturn;
+  const isDirect = classifyRoute(f) === "DIRECT";
 
   const firstLeg = scheduleLines[0];
   const lastLeg = scheduleLines[scheduleLines.length - 1];
@@ -797,151 +859,133 @@ Fare: *${displayPrice}*`;
     } catch {}
   };
 
+  const soldOut = (() => {
+    const match = String(f.seats || "").match(/(\d+)\s+out\s+of\s+(\d+)/i);
+    return !!match && parseInt(match[1], 10) === 0 && f.group_type === "self";
+  })();
+  const isNumericPrice = /\d/.test(displayPrice);
+
+  const route = classifyRoute(f);
+  const typeLabel = route === "DIRECT" ? "Direct" : route === "CONNECTING" ? "Connecting" : "Direct / Connecting";
+  const typeClass = route === "DIRECT" ? "bg-success-soft text-success ring-success/20" : "bg-gold/10 text-gold ring-gold/25";
+  const priceShown = formatFare(displayPrice);
+  const priceMatch = isNumericPrice ? priceShown.match(/^([\d,]+)\s*([A-Z]{3})$/) : null;
+  const onBook = () => openWhatsApp(buildBookNowText({ ...f, price_text: displayPrice }, scheduleLines));
+
   return (
-    <article className="group relative overflow-hidden rounded-2xl bg-card shadow-[var(--shadow-card)] ring-1 ring-border transition-all duration-[var(--duration-base)] ease-[var(--ease-premium)] hover:-translate-y-1 hover:shadow-[var(--shadow-lg)] hover:ring-gold/60">
-      <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_minmax(220px,0.7fr)]">
-        {/* LEFT: Route + airline */}
-        <div className="relative p-4 md:p-5">
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 md:gap-3">
-            <div className="min-w-0">
-              <h4 className="flex flex-wrap items-center gap-x-1 gap-y-0.5 font-sans text-base font-black leading-[1.05] tracking-tight text-navy sm:text-lg md:gap-x-1.5 md:text-xl">
-                <span className="whitespace-nowrap">{f.origin.toUpperCase()}</span>
-                <span className="text-navy/80">→</span>
-                <span className="whitespace-nowrap">{f.destination.toUpperCase()}</span>
-                {isReturn && (
-                  <>
-                    <span className="text-navy/80">→</span>
-                    <span className="whitespace-nowrap">{f.origin.toUpperCase()}</span>
-                  </>
-                )}
-              </h4>
-              <Text variant="small" className="mt-1 text-[9px] font-bold tracking-[0.12em] text-muted-foreground sm:text-[10px] md:tracking-[0.16em] leading-[normal]">
-                {f.origin_code} <span className="mx-0.5">→</span> {f.destination_code}{isReturn ? <><span className="mx-0.5">→</span> {f.origin_code}</> : null}
-              </Text>
-            </div>
-            <div className="font-urdu flex min-w-0 flex-col items-center justify-center self-center" lang="ur" dir="rtl">
-              <div className="flex items-center justify-center gap-1 px-1 py-0.5 align-middle">
-                <span className="inline-flex max-w-[7rem] items-center justify-center whitespace-normal text-center text-[18px] leading-tight !text-black md:max-w-[10rem] md:text-[24px]">
-                  {urduName(f.origin, f.origin_code)} {urduName(f.destination, f.destination_code)} {isReturn ? urduName(f.origin, f.origin_code) : ""}
-                </span>
-                <span className="text-gold text-[10px] font-bold">{isReturn ? "(عمرہ)" : ""}</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-5 flex items-center gap-3">
-            <span className="h-px flex-1 bg-border" />
-            <Plane className="h-4 w-4 animate-fly-up text-gold" />
-            <span className="h-px flex-1 bg-border" />
-          </div>
-          <Text variant="small" className={`mt-2 text-center text-[10px] font-bold tracking-[0.35em] ${isDirect ? "text-success" : "text-gold"}`}>
-            {isDirect ? "DIRECT FLIGHT" : "CONNECTING FLIGHT"}
-          </Text>
-
-          <div className="mt-3 flex items-center justify-center min-h-[52px] px-3 py-1.5 rounded-xl bg-white border border-border/70 shadow-xs">
-            <AirlineLogo name={f.airline} height={42} className="max-h-10 w-auto" />
-          </div>
+    <article
+      className="group relative overflow-hidden rounded-2xl bg-card font-sans ring-1 ring-border transition-colors duration-[var(--duration-base)] hover:bg-[#FFFDF8] lg:rounded-none lg:ring-0 lg:border-b lg:border-border lg:last:border-b-0"
+      style={{ fontFeatureSettings: '"cv11", "ss01", "tnum"' }}
+    >
+      <span className="pointer-events-none absolute inset-y-0 left-0 w-[3px] bg-gold opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
+      <div className="grid grid-cols-[76px_minmax(0,1fr)] items-center gap-x-3 gap-y-2.5 px-4 py-3.5 lg:grid-cols-[88px_minmax(0,1.4fr)_minmax(0,1.6fr)_92px_minmax(0,1.05fr)_128px_156px] lg:gap-x-4 lg:px-5 lg:py-3">
+        {/* Airline */}
+        <div className="flex h-11 w-[76px] items-center justify-center rounded-xl border border-border/70 bg-white px-2 shadow-[0_1px_2px_rgba(20,20,19,0.05)] lg:w-[84px]">
+          <AirlineLogo name={f.airline} height={28} className="max-h-7 w-auto" />
         </div>
 
-
-        {/* MIDDLE: Schedule + copy */}
-        <div className="relative border-t border-dashed border-border p-6 md:border-l md:border-t-0 md:p-7">
-          <span className="pointer-events-none absolute -left-2 top-0 hidden h-4 w-4 -translate-y-1/2 rounded-full bg-background ring-1 ring-border md:block" />
-          <span className="pointer-events-none absolute -left-2 bottom-0 hidden h-4 w-4 translate-y-1/2 rounded-full bg-background ring-1 ring-border md:block" />
-
-
-          <div className="flex items-start justify-between gap-3">
-            <div className="inline-flex items-center gap-2 px-2 py-1 text-[11px] font-bold tracking-[0.25em] !text-black">
-              <Clock className="h-3.5 w-3.5 text-gold" /> FLIGHT SCHEDULE
-            </div>
-            <button
-              onClick={onCopy}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1.5 text-[10px] font-bold tracking-widest text-navy transition hover:bg-secondary"
-              title="Copy fare details"
-            >
-              <CopyIcon className="h-3 w-3" /> {copied ? "COPIED" : "COPY"}
-            </button>
-          </div>
-
-          <div className="mt-3 space-y-1 font-sans tabular-nums text-[13px] font-medium tracking-tight text-navy">
-            {scheduleLines.length > 0 ? (
-              scheduleLines.map((line, i) => {
-                const parts = line.split(/\s+/);
-                const isDay = /^\d{1,2}$/.test(parts[0] ?? "");
-                const dateTok = isDay ? `${parts[0]} ${parts[1] ?? ""}`.trim() : parts[0] ?? "";
-                const rest = (isDay ? parts.slice(2) : parts.slice(1)).join(" ");
-                return (
-                  <Text variant="body" key={i} className="flex items-center gap-2 text-[inherit] leading-[inherit] text-navy">
-                    <span>{dateTok}</span>
-                    <span>{rest}</span>
-                  </Text>
-                );
-              })
-            ) : (
-              <Text variant="body" className="text-muted-foreground text-[inherit] leading-[normal]">—</Text>
+        {/* Route + type */}
+        <div className="min-w-0">
+          <h4 className="flex flex-wrap items-center gap-x-1.5 text-[14px] font-extrabold uppercase leading-tight tracking-[0.01em] text-navy">
+            <span className="whitespace-nowrap">{f.origin}</span>
+            <span className="text-[12px] font-bold text-gold">→</span>
+            <span className="whitespace-nowrap">{f.destination}</span>
+            {isReturn && (
+              <>
+                <span className="text-[12px] font-bold text-gold">→</span>
+                <span className="whitespace-nowrap">{f.origin}</span>
+              </>
             )}
-          </div>
-
-          {f.baggage && (
-            <span className="mt-3 flex items-center gap-1.5 font-sans tabular-nums text-sm font-bold text-navy">
-              <Luggage className="h-3.5 w-3.5 text-gold" /> {f.baggage}
+          </h4>
+          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="text-[10.5px] font-semibold tracking-[0.16em] text-muted-foreground">
+              {f.origin_code} – {f.destination_code}{isReturn ? ` – ${f.origin_code}` : ""}
+              {f.flight_number ? ` · ${f.flight_number}` : ""}
             </span>
-          )}
-
-          {f.flight_number && (
-            <Text variant="small" className="mt-3 font-sans tabular-nums text-[11px] tracking-widest text-muted-foreground leading-[normal]">
-              FLIGHT <span className="font-bold text-navy">{f.flight_number}</span>
-            </Text>
-          )}
+            <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-[2px] text-[9.5px] font-bold uppercase tracking-[0.14em] ring-1 ring-inset ${typeClass}`}>
+              <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
+              {isReturn ? `Return · ${typeLabel}` : typeLabel}
+            </span>
+          </div>
         </div>
 
-
-        {/* RIGHT: Navy CTA panel */}
-        <div className="relative overflow-hidden bg-navy p-6 text-navy-foreground">
-          <div className="pointer-events-none absolute inset-0 bg-plane-lines opacity-60" />
-          <div className="relative flex h-full flex-col items-center justify-center gap-3 text-center">
-            <div className="flex flex-col items-center gap-2">
-              <Text variant="small" className="text-[10px] font-bold tracking-[0.4em] text-gold uppercase leading-[normal]">GROUP FARE</Text>
-              {(() => {
-                const currentSeats = String(f.seats || "");
-                const match = currentSeats.match(/(\d+)\s+out\s+of\s+(\d+)/i);
-                if (match && parseInt(match[1], 10) === 0 && f.group_type === "self") {
-                  return (
-                    <span className="inline-flex items-center gap-1 rounded bg-gold px-2 py-0.5 text-[10px] font-black uppercase tracking-widest text-navy shadow-sm ring-1 ring-gold/30">
-                      Sold
-                    </span>
-                  );
-                }
-                return null;
-              })()}
-            </div>
-            {(() => {
-              const displayPrice = applyCommission(f.price_text, commission);
-              const isNumeric = /\d/.test(displayPrice);
+        {/* Flight schedule: one line per leg */}
+        <div className="col-span-2 min-w-0 space-y-1 border-t border-dashed border-border pt-2.5 text-[12.5px] tabular-nums text-navy lg:col-span-1 lg:border-t-0 lg:pt-0">
+          {scheduleLines.length > 0 ? (
+            scheduleLines.map((line, i) => {
+              const inf = lineInfo(line);
+              if (inf.codes.length < 2 || inf.times.length < 2) {
+                return <div key={i} className="font-medium">{line}</div>;
+              }
               return (
-                <div
-                  className={`w-full rounded-lg bg-white/5 px-3 py-2.5 font-black tracking-wide text-gold ring-1 ring-white/15 whitespace-nowrap overflow-hidden text-ellipsis ${
-                    isNumeric ? "text-xl md:text-2xl" : "text-sm md:text-base tracking-widest"
-                  }`}
-                  title={displayPrice}
-                >
-                  {formatFare(displayPrice)}
+                <div key={i} className="grid grid-cols-[50px_auto_1fr] items-baseline gap-x-2.5">
+                  <span className="font-bold tracking-[0.02em]">{inf.date || "—"}</span>
+                  <span className="font-semibold tracking-[0.04em]">{inf.codes.join("–")}</span>
+                  <span className="font-medium text-muted-foreground">{hhmm(inf.times[0])} – {hhmm(inf.times[inf.times.length - 1])}</span>
                 </div>
               );
-            })()}
-            <button
-              type="button"
-              onClick={() => {
-                openWhatsApp(buildBookNowText({ ...f, price_text: displayPrice }, scheduleLines));
-              }}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gold px-5 py-3 text-sm font-black tracking-wide text-gold-foreground shadow-lg transition hover:brightness-95"
-            >
-              <MessageCircle className="h-4 w-4" /> BOOK NOW
-            </button>
+            })
+          ) : (
+            <span className="text-muted-foreground">—</span>
+          )}
+        </div>
 
+        {/* Baggage */}
+        <div className="flex items-center gap-2 text-[12.5px] font-bold tabular-nums text-navy lg:justify-center">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground lg:hidden">Baggage</span>
+          <span className="whitespace-nowrap">{f.baggage ? normalizeBaggageText(f.baggage) : "—"}</span>
+        </div>
 
-            <Text variant="small" className="text-[10px] text-white/60 leading-[normal]">Instant WhatsApp booking</Text>
+        {/* Sector (Urdu) */}
+        <div className="flex min-w-0 items-center justify-end lg:justify-center">
+          <span
+            className="font-urdu max-w-full overflow-hidden text-ellipsis text-[19px] leading-[2.1] !text-black lg:text-[20px]"
+            lang="ur"
+            dir="rtl"
+            title={`${f.origin} – ${f.destination}`}
+          >
+            {urduName(f.origin, f.origin_code)} {urduName(f.destination, f.destination_code)}{isReturn ? ` ${urduName(f.origin, f.origin_code)}` : ""}
+            {isReturn && <span className="ms-1 text-[11px] font-bold text-gold">(عمرہ)</span>}
+          </span>
+        </div>
+
+        {/* Fare */}
+        <div className="col-span-2 flex items-center justify-between gap-2 border-t border-border pt-2.5 lg:col-span-1 lg:flex-col lg:items-end lg:justify-center lg:gap-1 lg:border-t-0 lg:pt-0">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground lg:hidden">Group fare</span>
+          <div className="flex items-center gap-2 lg:flex-col lg:items-end lg:gap-1">
+            {priceMatch ? (
+              <div className="whitespace-nowrap text-right leading-none" title={displayPrice}>
+                <span className="text-[18px] font-extrabold tracking-[-0.01em] text-navy">{priceMatch[1]}</span>
+                <span className="ms-1 text-[10px] font-bold tracking-[0.14em] text-muted-foreground">{priceMatch[2]}</span>
+              </div>
+            ) : (
+              <div className="truncate text-[11px] font-bold uppercase tracking-[0.14em] text-navy" title={displayPrice}>{priceShown}</div>
+            )}
+            {soldOut && (
+              <span className="rounded-full bg-gold px-2 py-[2px] text-[9px] font-extrabold uppercase tracking-[0.16em] text-gold-foreground">Sold</span>
+            )}
           </div>
+        </div>
+
+        {/* Actions */}
+        <div className="col-span-2 flex items-center justify-end gap-2 lg:col-span-1 lg:justify-center">
+          <button
+            type="button"
+            onClick={onBook}
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gold px-4 py-2.5 text-[11.5px] font-bold uppercase tracking-[0.08em] text-gold-foreground shadow-[0_6px_14px_-6px_rgba(217,119,87,0.7)] transition hover:-translate-y-px hover:brightness-95 lg:flex-none lg:px-3.5 lg:py-2"
+            title="Instant WhatsApp booking"
+          >
+            <MessageCircle className="h-3.5 w-3.5" /> Book Now
+          </button>
+          <button
+            type="button"
+            onClick={onCopy}
+            aria-label={copied ? "Copied" : "Copy fare details"}
+            title={copied ? "Copied" : "Copy fare details"}
+            className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition lg:h-8 lg:w-8 ${copied ? "border-success/40 bg-success-soft text-success" : "border-border bg-white text-muted-foreground hover:border-navy/30 hover:text-navy"}`}
+          >
+            {copied ? <Check className="h-3.5 w-3.5" /> : <CopyIcon className="h-3.5 w-3.5" />}
+          </button>
         </div>
       </div>
     </article>
