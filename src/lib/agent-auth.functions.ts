@@ -46,7 +46,7 @@ export const registerAgent = createServerFn({ method: "POST" })
 
     // Create an unverified signup and send the one-time Supabase confirmation link.
     // Never auto-confirm an email supplied by an unauthenticated registration form.
-    const base = SITE_URL.replace(/\\/$/, "");
+    const base = SITE_URL.replace(/\/$/, "");
     const { data: signup, error: createErr } = await supabaseAdmin.auth.admin.generateLink({
       type: "signup",
       email,
