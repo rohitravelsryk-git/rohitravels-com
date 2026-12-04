@@ -1,9 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
-export type MarketingCampaignRecord = Record<string, unknown> & {
+import type { Json } from "@/integrations/supabase/types";
+
+export type MarketingCampaignRecord = Record<string, Json> & {
   id: string;
-  createdAt?: string;
+  createdAt: string;
 };
 
 async function requireMarketingAccess() {
@@ -31,11 +33,16 @@ export const listMarketingCampaigns = createServerFn({ method: "GET" }).handler(
     .select("id,payload,created_at")
     .order("created_at", { ascending: false });
   if (error) throw new Error("Could not load saved campaigns: " + error.message);
-  return (data ?? []).map((row) => ({
-    ...(row.payload as Record<string, unknown>),
-    id: row.id,
-    createdAt: typeof (row.payload as Record<string, unknown>)?.createdAt === "string" ? (row.payload as Record<string, unknown>).createdAt as string : row.created_at,
-  })) as MarketingCampaignRecord[];
+  return (data ?? []).map((row): MarketingCampaignRecord => {
+    const payload = row.payload && typeof row.payload === "object" && !Array.isArray(row.payload)
+      ? row.payload as Record<string, Json>
+      : {};
+    return {
+      ...payload,
+      id: row.id,
+      createdAt: typeof payload.createdAt === "string" ? payload.createdAt : row.created_at,
+    };
+  });
 });
 
 export const upsertMarketingCampaigns = createServerFn({ method: "POST" })
@@ -49,7 +56,7 @@ export const upsertMarketingCampaigns = createServerFn({ method: "POST" })
       const campaign = cleanCampaign(item);
       return {
         id: campaign.id as string,
-        payload: campaign,
+        payload: JSON.parse(JSON.stringify(campaign)) as Json,
         created_at: typeof campaign.createdAt === "string" ? campaign.createdAt : new Date().toISOString(),
         updated_at: new Date().toISOString(),
       };
