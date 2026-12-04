@@ -44,17 +44,22 @@ export const registerAgent = createServerFn({ method: "POST" })
       }
     }
 
-    const { data: created, error: createErr } = await supabaseAdmin.auth.admin.createUser({
+    // Create an unverified signup and send the one-time Supabase confirmation link.
+    // Never auto-confirm an email supplied by an unauthenticated registration form.
+    const base = SITE_URL.replace(/\\/$/, "");
+    const { data: signup, error: createErr } = await supabaseAdmin.auth.admin.generateLink({
+      type: "signup",
       email,
       password: data.password,
-      email_confirm: true,
-      user_metadata: { agency_name: agencyName },
+      data: { agency_name: agencyName },
+      options: { redirectTo: `${base}/agent/login` },
     });
-    if (createErr || !created.user) {
-      throw new Error(createErr?.message ?? "Failed to create account");
+    const verificationLink = signup?.properties?.action_link;
+    if (createErr || !signup?.user || !verificationLink) {
+      throw new Error(createErr?.message ?? "Could not create a verified signup link");
     }
 
-    const userId = created.user.id;
+    const userId = signup.user.id;
 
     // High-trust professional agency code, e.g. RIT-74291
     const { generateUniqueAgentCode } = await import("./agent-code");
@@ -107,14 +112,6 @@ export const registerAgent = createServerFn({ method: "POST" })
         newAgentAdminEmail(details, approveLink, rejectLink, `${base}/admin/agents`),
       );
     } catch { /* email failure must not block signup */ }
-
-    try {
-      await sendMail(
-        email,
-        `Welcome to Rohi Travels B2B — ${agencyName} (${userCode})`,
-        agentWelcomeEmail(details, base),
-      );
-    } catch { /* ignore */ }
 
     return { ok: true, user_code: userCode, agency_name: agencyName, email };
   });
