@@ -94,7 +94,6 @@ export const registerAgent = createServerFn({ method: "POST" })
       office_address: data.office_address,
       user_code: userCode,
     };
-    const base = SITE_URL.replace(/\/$/, "");
 
     const verificationMail = await sendMail(
       email,
