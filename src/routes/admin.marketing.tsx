@@ -34,7 +34,7 @@ export const Route = createFileRoute("/admin/marketing")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Marketing Studio — Rohi Admin" },
+      { title: "Marketing — Rohi Admin" },
       { name: "description", content: "Manage AI campaigns and email marketing for Rohi International Travels." },
     ],
   }),
@@ -454,6 +454,15 @@ function MarketingPage() {
   const logout = useServerFn(adminLogout);
   const { data: fares = [] } = useQuery(faresQuery);
   const [tab, setTab] = useState<"studio" | "saved" | "email" | "social">("studio");
+  const TABS = [
+    ["studio", "Group Fares", Sparkles, "Turn live group fares into ready-to-post images, reels and WhatsApp text."],
+    ["saved", "Saved Campaigns", Bookmark, "Open a saved campaign to edit its WhatsApp status and download its image or video."],
+    ["email", "Email Marketing", Megaphone, "Compose and send fare updates and promotions by email."],
+    ["social", "Social Media", Share2, "Connect your accounts and publish to every platform at once."],
+  ] as const;
+  const active = TABS.find((t) => t[0] === tab) ?? TABS[0];
+  const ActiveIcon = active[2];
+  const liveFareCount = fares.filter((f) => !f.is_deleted).length;
 
   async function onLogout() {
     try { await logout(); } catch {}
@@ -468,7 +477,7 @@ function MarketingPage() {
             <Plane className="h-5 w-5 -rotate-45 text-white" />
             <div>
               <p className="font-sans text-lg font-semibold">Admin Panel</p>
-              <p className="text-[11px] font-medium text-white/70">Marketing studio</p>
+              <p className="text-[11px] font-medium text-white/70">Marketing</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -482,30 +491,37 @@ function MarketingPage() {
         <AdminTabs />
       </header>
 
-      <div className="mx-auto max-w-[1400px] px-4 py-6 space-y-4">
+      <div className="mx-auto max-w-[1400px] px-4 pb-10">
         {/* AdminNotifications is now globally mounted in __root */}
-        <div className="mb-2">
-          <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-gold" />
-            <h1 className="font-sans text-2xl font-black text-navy">Marketing Studio</h1>
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-4 pt-6">
+          <div className="flex min-w-0 items-center gap-3.5">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-navy text-gold shadow-sm"><ActiveIcon className="h-6 w-6" /></span>
+            <div className="min-w-0">
+              <h1 className="font-sans text-2xl font-black tracking-tight text-navy sm:text-[28px]">{active[1]}</h1>
+              <p className="mt-0.5 text-sm text-muted-foreground">{active[3]}</p>
+            </div>
           </div>
-          <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
-            Create, automate, save, and send marketing campaigns from one place.
-          </p>
+          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-2 text-xs font-semibold text-navy shadow-sm">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+            {liveFareCount} live group {liveFareCount === 1 ? "fare" : "fares"}
+          </span>
         </div>
 
-        <div className="mb-5 flex flex-wrap gap-2">
-          {([
-            ["studio", "Marketing Studio", Sparkles],
-            ["saved", "Saved Campaigns", Bookmark],
-            ["email", "Email Marketing", Megaphone],
-            ["social", "Social Media", Share2],
-          ] as const).map(([id, label, Icon]) => (
-            <button key={id} onClick={() => setTab(id)} className={"inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-[11px] font-extrabold uppercase tracking-wide transition-all " + (tab === id ? "bg-navy text-white shadow-sm" : "border border-navy/15 bg-white text-navy hover:bg-navy hover:text-white")}>
-              <Icon className="h-3.5 w-3.5" /> {label}
-            </button>
-          ))}
-        </div>
+        <nav aria-label="Marketing sections" className="sticky top-0 z-30 -mx-4 mb-5 border-b border-border bg-background/90 px-4 backdrop-blur">
+          <div role="tablist" className="flex gap-1 overflow-x-auto [scrollbar-width:none]">
+            {TABS.map(([id, label, Icon]) => (
+              <button
+                key={id}
+                role="tab"
+                aria-selected={tab === id}
+                onClick={() => setTab(id)}
+                className={"relative inline-flex min-h-12 shrink-0 items-center gap-2 px-4 text-sm font-semibold transition-colors " + (tab === id ? "text-navy after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-[var(--accent)]" : "text-muted-foreground hover:text-navy")}
+              >
+                <Icon className="h-4 w-4" /> {label}
+              </button>
+            ))}
+          </div>
+        </nav>
 
         {tab === "studio" && <GroupFaresStudio fares={fares} />}
         {tab === "saved" && <SavedList />}
@@ -722,65 +738,150 @@ function GroupFaresStudio({ fares }: { fares: Fare[] }) {
   const field = "w-full rounded-xl border border-navy/10 bg-white px-3 py-2.5 text-sm text-navy outline-none focus:border-gold";
   const label = "mb-1.5 block text-[10px] font-black uppercase tracking-[0.14em] text-navy/55";
 
+  const btnPrimary = "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-navy px-4 text-xs font-bold uppercase tracking-wide text-white transition hover:opacity-90 disabled:opacity-50";
+  const btnOutline = "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 text-xs font-bold uppercase tracking-wide text-navy transition hover:bg-secondary disabled:opacity-50";
+  const btnAccent = "inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 text-xs font-bold uppercase tracking-wide text-white transition hover:bg-[var(--accent-hover)] disabled:opacity-50";
+  const mediaCard = "rounded-2xl border border-border bg-card p-4 shadow-sm";
+  const fileBase = "rohi-group-fare-" + slugify((fare?.origin_code || "") + "-" + (fare?.destination_code || ""));
+
   return (
     <div className="space-y-4">
-      <section className="overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-sm">
-        <div className="flex flex-col gap-4 border-b border-navy/10 bg-navy p-5 text-white lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <div className="flex items-center gap-2"><Megaphone className="h-5 w-5 text-gold" /><h2 className="text-lg font-black">Group Fares Available</h2></div>
-            <p className="mt-1 text-xs text-white/65">Select a live group fare. Free image + reel generation runs locally in your browser — no AI credits.</p>
+      <div className="grid gap-5 lg:grid-cols-[minmax(320px,390px)_minmax(0,1fr)] lg:items-start">
+        {/* Fare picker */}
+        <aside className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm lg:sticky lg:top-20">
+          <div className="space-y-3 border-b border-border p-4">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm font-bold text-navy">Live group fares</h2>
+              <span className="rounded-full bg-secondary px-2.5 py-1 text-[11px] font-semibold text-navy">{list.length === liveFares.length ? liveFares.length : list.length + " of " + liveFares.length}</span>
+            </div>
+            <label className="relative block">
+              <span className="sr-only">Search fares</span>
+              <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search route, airline or date" className={field + " pl-9"} />
+            </label>
           </div>
-          <div className="rounded-xl border border-white/15 bg-white/10 px-4 py-2 text-right"><div className="text-[9px] font-black uppercase tracking-[0.15em] text-white/55">Live Group Fares</div><div className="text-xl font-black">{liveFares.length}</div></div>
-        </div>
+          <ul className="max-h-[60vh] space-y-1.5 overflow-y-auto p-2.5 lg:max-h-[calc(100vh-16rem)]">
+            {list.map((f) => {
+              const isActive = f.id === fare?.id;
+              return (
+                <li key={f.id}>
+                  <button
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => { setSelectedId(f.id); setCopy(null); setImage(null); setVideo(null); setError(null); }}
+                    className={"flex w-full items-center gap-3 rounded-xl border p-3 text-left transition " + (isActive ? "border-gold bg-gold/10" : "border-transparent hover:border-border hover:bg-secondary/60")}
+                  >
+                    <span className="flex h-10 w-12 shrink-0 items-center justify-center rounded-lg border border-border bg-white p-1"><AirlineLogo name={f.airline} height={26} /></span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-baseline justify-between gap-2">
+                        <span className="truncate text-sm font-bold text-navy">{f.origin_code} → {f.destination_code}</span>
+                        {f.seats ? <span className="shrink-0 text-[11px] font-semibold text-muted-foreground">{f.seats} seats</span> : null}
+                      </span>
+                      <span className="block truncate text-xs text-muted-foreground">{f.airline}{f.flight_date ? " · " + fmtDate(f.flight_date) : ""}</span>
+                      {(f.vendor_name || f.vendor_fare) ? <span className="block truncate text-[11px] text-muted-foreground/80">{[f.vendor_name, f.vendor_fare].filter(Boolean).join(" · ")}</span> : null}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+            {list.length === 0 && <li className="p-6 text-center text-xs text-muted-foreground">No live group fares match your search.</li>}
+          </ul>
+        </aside>
 
-        <div className="grid gap-4 p-4 lg:grid-cols-[minmax(260px,0.85fr)_minmax(360px,1.15fr)]">
-          <section className="overflow-hidden rounded-xl border border-navy/10 bg-secondary/20">
-            <div className="border-b border-navy/10 p-3">
-              <div className="mb-2 flex items-center justify-between"><h3 className="text-xs font-black uppercase tracking-widest text-navy">Group fare</h3><span className="text-[10px] font-bold text-muted-foreground">{list.length} shown</span></div>
-              <div className="relative"><Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-muted-foreground" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search route, airline, date" className={field + " pl-9"} /></div>
-              <div className="mt-3 grid grid-cols-[minmax(0,1.45fr)_minmax(90px,0.8fr)_minmax(80px,0.75fr)_minmax(80px,0.75fr)] gap-2 px-2 text-[8px] font-black uppercase tracking-wider text-muted-foreground"><span>Flight Details</span><span>Baggage</span><span>V.FARE</span><span>VENDOR</span></div>
-            </div>
-            <div className="max-h-[540px] overflow-y-auto p-2">
-              {list.map((f) => {
-                const active = f.id === fare?.id;
-                return <button key={f.id} type="button" onClick={() => { setSelectedId(f.id); setCopy(null); setImage(null); setVideo(null); setError(null); }} className={"mb-2 flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-all " + (active ? "border-gold bg-gold/10 shadow-sm" : "border-transparent bg-white hover:border-navy/10 hover:shadow-sm")}>
-                  <span className="flex h-10 w-12 shrink-0 items-center justify-center rounded-lg border border-navy/10 bg-white p-1"><AirlineLogo name={f.airline} height={26} /></span>
-                  <span className="grid min-w-0 flex-1 grid-cols-[minmax(0,1.45fr)_minmax(90px,0.8fr)_minmax(80px,0.75fr)_minmax(80px,0.75fr)] items-center gap-2"><span className="min-w-0"><span className="block truncate text-[10px] font-normal text-navy/55">{f.origin_code} → {f.destination_code}</span><span className="block truncate text-[11px] font-black uppercase text-navy">{f.origin || f.origin_code} → {f.destination || f.destination_code}</span><span className="mt-0.5 block truncate text-[9px] font-semibold text-muted-foreground">{f.airline}</span><span className="block truncate text-[8px] text-muted-foreground">{flightLinesFor(f).join(" | ")}</span></span><span className="truncate text-[10px] font-bold text-navy">{f.baggage || "—"}</span><span className="truncate text-[10px] font-black text-navy">{f.vendor_fare || "—"}</span><span className="truncate text-[10px] font-bold text-navy">{f.vendor_name || "—"}</span></span>
-                </button>;
-              })}
-              {list.length === 0 && <p className="p-6 text-center text-xs text-muted-foreground">No live group fares match your search.</p>}
-            </div>
-          </section>
-
-          <section className="space-y-4">
-            {fare ? <>
-              <div className="rounded-xl border border-navy/10 bg-secondary/20 p-4">
-                <div className="mb-3 flex flex-wrap items-start justify-between gap-3"><div className="min-w-0"><p className="text-[9px] font-black uppercase tracking-[0.15em] text-muted-foreground">Selected group fare</p><p className="mt-1 text-[11px] font-normal text-navy/55">{fare.origin_code} → {fare.destination_code}</p><h3 className="mt-0.5 text-base font-black uppercase text-navy">{fare.origin || fare.origin_code} → {fare.destination || fare.destination_code}</h3><p className="mt-1 text-xs font-bold text-navy/65">{fare.airline}</p></div><div className="flex items-center gap-2"><CopyBtn text={text} label="Copy WhatsApp Status" /><label className="flex items-center gap-2 rounded-xl border border-navy/10 bg-white px-3 py-1.5 cursor-pointer"><input type="checkbox" checked={shareFare} onChange={(e) => setShareFare(e.target.checked)} className="h-4 w-4 accent-navy" /><span><span className="block text-[9px] font-black uppercase tracking-wide text-navy">Enable fare sharing</span><span className="block text-[8px] font-semibold text-muted-foreground">{shareFare ? "Fare/price may be included." : "OFF — fare is NEVER shared."}</span></span></label><span className="rounded-full bg-gold/15 px-3 py-1.5 text-[9px] font-black uppercase tracking-widest text-navy">Live</span></div></div>
-                <div className="space-y-3"><div><div className="grid gap-2 sm:grid-cols-2">{flightLinesFor(fare).map((line, i) => <div key={line + i} className="rounded-lg bg-white px-3 py-2 text-[11px] font-bold text-navy shadow-sm">{line}</div>)}</div></div><div className="rounded-lg border border-navy/10 bg-white px-3 py-2.5 text-[11px] font-black text-navy shadow-sm"><span className="text-muted-foreground">BAGGAGE:</span> {fare.baggage || "As listed"}</div><div className="rounded-lg border border-navy/10 bg-white px-3 py-2.5 text-[11px] font-black text-navy shadow-sm"><span className="text-muted-foreground">FARE:</span> {formatFareAmount(fare.price_text || "On WhatsApp")}</div></div>
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-2">
-                <label><span className={label}>Auto tone + language</span><div className="grid grid-cols-2 gap-2"><select value={tone} onChange={(e) => setTone(e.target.value as typeof tone)} className={field}><option value="urgent">Urgent</option><option value="viral">Viral</option><option value="premium">Premium</option><option value="friendly">Friendly</option></select><select value={language} onChange={(e) => setLanguage(e.target.value as typeof language)} className={field}><option value="mixed">Urdu + English</option><option value="english">English</option><option value="urdu">Urdu</option><option value="roman-urdu">Roman Urdu</option></select></div></label>
-                <div><span className={label}>Actions</span><div className="grid grid-cols-2 gap-2"><button type="button" disabled={!!busy} onClick={() => { setInstructions(instructions || defaultInstructions(fare)); setInstructionsOpen(true); }} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-navy/15 bg-white px-3 text-[10px] font-black uppercase tracking-wide text-navy disabled:opacity-50"><Wand2 className="h-4 w-4" /> Instructions</button><button type="button" disabled={!!busy} onClick={() => void generateAll(fare)} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-navy px-3 text-[10px] font-black uppercase tracking-wide text-white disabled:opacity-50">{busy === "auto" ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />} {image || video ? "Regenerate Free Pack" : "Generate Free Pack"}</button></div></div>
-              </div>
-
-              <div className="grid gap-4 xl:grid-cols-2">
-                <div className="rounded-xl border border-navy/10 bg-white p-4 shadow-sm">
-                  <div className="mb-3 flex items-center justify-between"><div><p className="text-[9px] font-black uppercase tracking-[0.15em] text-muted-foreground">Free Image</p><h3 className="mt-1 text-sm font-black text-navy">FREE local generation</h3></div><button type="button" disabled={!!busy} onClick={() => void regenerateImage()} className="inline-flex items-center gap-1.5 rounded-lg border border-navy/10 px-2.5 py-1.5 text-[10px] font-black uppercase text-navy disabled:opacity-50"><RefreshCw className={"h-3.5 w-3.5 " + (busy === "image" ? "animate-spin" : "")} /> Rebuild Free</button></div>
-                  {image ? <img src={image} alt={(fare.origin || "") + " to " + (fare.destination || "") + " group fare"} className="max-h-[440px] w-full rounded-xl border border-navy/10 object-contain bg-secondary/20" /> : <div className="flex min-h-[300px] items-center justify-center rounded-xl border border-dashed border-navy/15 bg-secondary/20 text-center text-xs text-muted-foreground">Press “Generate Free Pack” to build the image + reel locally.</div>}
-                  {image && <div className="mt-3 flex flex-wrap gap-2"><button type="button" onClick={() => download(image, "rohi-group-fare-" + slugify((fare.origin_code || "") + "-" + (fare.destination_code || "")) + ".png")} className="inline-flex items-center gap-1.5 rounded-lg border border-navy/10 px-3 py-2 text-[10px] font-black uppercase text-navy"><Download className="h-4 w-4" /> Download</button><button type="button" disabled={shareState === "copied" || shareState === "shared"} onClick={async () => { setShareState(null); const result = await shareImageAndCaption(image, text); setShareState(result); setTimeout(() => setShareState(null), 2200); }} className="inline-flex items-center gap-1.5 rounded-lg bg-[#25D366] px-3 py-2 text-[10px] font-black uppercase text-white disabled:opacity-60"><MessageCircle className="h-4 w-4" /> {shareState === "shared" ? "Shared" : shareState === "copied" ? "Image + Caption Copied" : shareState === "text-only" ? "Caption Copied" : "Share Image + Caption"}</button></div>}
+        {/* Workspace */}
+        <section className="min-w-0 space-y-5">
+          {fare ? <>
+            <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div className="flex min-w-0 items-center gap-4">
+                  <span className="flex h-14 w-16 shrink-0 items-center justify-center rounded-xl border border-border bg-white p-1.5"><AirlineLogo name={fare.airline} height={34} /></span>
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Selected fare</p>
+                    <h2 className="truncate text-2xl font-black text-navy">{fare.origin_code} → {fare.destination_code}</h2>
+                    <p className="truncate text-sm text-muted-foreground">{fare.origin || fare.origin_code} → {fare.destination || fare.destination_code} · {fare.airline}</p>
+                  </div>
                 </div>
-
-                <div className="rounded-xl border border-navy/10 bg-white p-4 shadow-sm">
-                  <div className="mb-3 flex items-center justify-between"><div className="flex items-center gap-2"><Film className="h-4 w-4 text-gold" /><div><p className="text-[9px] font-black uppercase tracking-[0.15em] text-muted-foreground">Free Reel / Video</p><h3 className="text-sm font-black text-navy">FREE local generation</h3></div></div>{video && <button type="button" onClick={() => download(video, "rohi-group-fare-" + slugify((fare.origin_code || "") + "-" + (fare.destination_code || "")) + "." + videoExt)} className="inline-flex items-center gap-1.5 rounded-lg border border-navy/10 px-3 py-2 text-[10px] font-black uppercase text-navy"><Download className="h-4 w-4" /> Download Video</button>}</div>
-                  {video ? <video src={video} controls playsInline className="max-h-[520px] w-full rounded-xl bg-black object-contain" /> : <div className="flex min-h-[300px] items-center justify-center rounded-xl border border-dashed border-navy/15 bg-secondary/20 text-center text-xs text-muted-foreground">Click “Regenerate Free Pack” to rebuild the free image + reel.</div>}
-                </div>
+                <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-border bg-secondary/40 px-3.5 py-2.5">
+                  <input type="checkbox" checked={shareFare} onChange={(e) => setShareFare(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />
+                  <span>
+                    <span className="block text-xs font-bold text-navy">Enable fare sharing</span>
+                    <span className="block text-[11px] text-muted-foreground">{shareFare ? "Fare may be included in posts." : "Off — fare is never shared."}</span>
+                  </span>
+                </label>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-secondary/40 px-4 py-3"><div><p className="text-[9px] font-black uppercase tracking-[0.15em] text-muted-foreground">Changes Daily Auto</p><p className="text-xs font-semibold text-navy">Live fare data is read from the admin fare list each time this studio opens.</p></div>{lastGeneratedAt && <span className="text-[10px] font-bold text-muted-foreground">Generated {lastGeneratedAt}</span>}</div>
-            </> : <div className="flex min-h-[520px] items-center justify-center rounded-xl border border-dashed border-navy/15 bg-secondary/20 p-8 text-center"><div><Plane className="mx-auto h-10 w-10 -rotate-45 text-navy/30" /><h3 className="mt-3 text-sm font-black text-navy">No live group fares available</h3><p className="mt-1 text-xs text-muted-foreground">Add or activate a fare in the admin fare manager and it will appear here automatically.</p></div></div>}
-          </section>
-        </div>
-      </section>
+              <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                {flightLinesFor(fare).map((line, i) => <div key={line + i} className="rounded-lg bg-secondary/60 px-3 py-2 text-xs font-semibold text-navy">{line}</div>)}
+              </div>
+              <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1.5 text-xs">
+                <div className="flex gap-1.5"><dt className="font-bold text-muted-foreground">Baggage</dt><dd className="font-semibold text-navy">{fare.baggage || "As listed"}</dd></div>
+                <div className="flex gap-1.5"><dt className="font-bold text-muted-foreground">Fare</dt><dd className="font-semibold text-navy">{formatFareAmount(fare.price_text || "On WhatsApp")}</dd></div>
+                {fare.seats ? <div className="flex gap-1.5"><dt className="font-bold text-muted-foreground">Seats</dt><dd className="font-semibold text-navy">{fare.seats}</dd></div> : null}
+              </dl>
+            </div>
+
+            <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm">
+              <label className="min-w-[140px] flex-1 sm:flex-none sm:basis-40">
+                <span className={label}>Tone</span>
+                <select value={tone} onChange={(e) => setTone(e.target.value as typeof tone)} className={field}>
+                  <option value="urgent">Urgent</option><option value="viral">Viral</option><option value="premium">Premium</option><option value="friendly">Friendly</option>
+                </select>
+              </label>
+              <label className="min-w-[160px] flex-1 sm:flex-none sm:basis-48">
+                <span className={label}>Language</span>
+                <select value={language} onChange={(e) => setLanguage(e.target.value as typeof language)} className={field}>
+                  <option value="mixed">Urdu + English</option><option value="english">English</option><option value="urdu">Urdu</option><option value="roman-urdu">Roman Urdu</option>
+                </select>
+              </label>
+              <div className="flex w-full flex-wrap gap-2 sm:ml-auto sm:w-auto">
+                <button type="button" disabled={!!busy} onClick={() => { setInstructions(instructions || defaultInstructions(fare)); setInstructionsOpen(true); }} className={btnOutline}><Wand2 className="h-3.5 w-3.5" /> Instructions</button>
+                <button type="button" disabled={!!busy} onClick={() => void generateAll(fare)} className={btnPrimary}>{busy === "auto" ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />} {image || video ? "Regenerate pack" : "Generate pack"}</button>
+                <button type="button" disabled={!!busy} onClick={() => void saveCurrentCampaign()} className={btnAccent}><Bookmark className="h-3.5 w-3.5" /> Save campaign</button>
+              </div>
+              {lastGeneratedAt && <p className="w-full text-[11px] font-semibold text-muted-foreground" aria-live="polite">{lastGeneratedAt.startsWith("Saved") ? lastGeneratedAt : "Generated " + lastGeneratedAt}</p>}
+            </div>
+
+            <div className="grid gap-5 xl:grid-cols-2">
+              <div className={mediaCard}>
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <h3 className="text-sm font-bold text-navy">Poster</h3>
+                  <button type="button" disabled={!!busy} onClick={() => void regenerateImage()} className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-secondary hover:text-navy disabled:opacity-50"><RefreshCw className={"h-3.5 w-3.5 " + (busy === "image" ? "animate-spin" : "")} /> Rebuild</button>
+                </div>
+                {image
+                  ? <img src={image} alt={(fare.origin || "") + " to " + (fare.destination || "") + " group fare"} className="max-h-[440px] w-full rounded-xl border border-border bg-secondary/20 object-contain" />
+                  : <div className="flex min-h-[260px] items-center justify-center rounded-xl border border-dashed border-border bg-secondary/20 p-6 text-center text-xs text-muted-foreground">{busy === "auto" ? "Building your poster…" : "Generate the pack to build the poster."}</div>}
+                {image && (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <button type="button" onClick={() => download(image, fileBase + ".png")} className={btnOutline}><Download className="h-3.5 w-3.5" /> Download</button>
+                    <button type="button" disabled={shareState === "copied" || shareState === "shared"} onClick={async () => { setShareState(null); const result = await shareImageAndCaption(image, text); setShareState(result); setTimeout(() => setShareState(null), 2200); }} className={btnPrimary}><MessageCircle className="h-3.5 w-3.5" /> {shareState === "shared" ? "Shared" : shareState === "copied" ? "Image + caption copied" : shareState === "text-only" ? "Caption copied" : "Share image + caption"}</button>
+                  </div>
+                )}
+              </div>
+
+              <div className={mediaCard}>
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <h3 className="flex items-center gap-2 text-sm font-bold text-navy"><Film className="h-4 w-4 text-gold" /> Reel</h3>
+                  {video && <button type="button" onClick={() => download(video, fileBase + "." + videoExt)} className={btnOutline}><Download className="h-3.5 w-3.5" /> Download</button>}
+                </div>
+                {video
+                  ? <video src={video} controls playsInline className="max-h-[520px] w-full rounded-xl bg-black object-contain" />
+                  : <div className="flex min-h-[260px] items-center justify-center rounded-xl border border-dashed border-border bg-secondary/20 p-6 text-center text-xs text-muted-foreground">{busy === "auto" ? "Recording your reel…" : "Generate the pack to record the reel."}</div>}
+              </div>
+            </div>
+
+            <div className={mediaCard}>
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <h3 className="text-sm font-bold text-navy">WhatsApp status</h3>
+                <CopyBtn text={text} label="Copy text" />
+              </div>
+              <pre className="whitespace-pre-wrap break-words rounded-xl bg-secondary/50 p-4 font-sans text-sm leading-relaxed text-navy">{text}</pre>
+            </div>
+          </> : (
+            <div className="flex min-h-[420px] items-center justify-center rounded-2xl border border-dashed border-border bg-card p-8 text-center">
+              <div><Plane className="mx-auto h-10 w-10 -rotate-45 text-navy/30" /><h3 className="mt-3 text-base font-bold text-navy">No live group fares</h3><p className="mt-1 text-sm text-muted-foreground">Add or activate a fare in the fare manager and it appears here.</p></div>
+            </div>
+          )}
+        </section>
+      </div>
       {instructionsOpen && fare && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-navy/60 p-4 backdrop-blur-sm">
           <div className="w-full max-w-3xl rounded-2xl bg-white p-5 shadow-2xl">
@@ -1061,15 +1162,7 @@ function SavedList() {
   const accentBtn = "inline-flex items-center justify-center gap-2 rounded-full bg-[#D97757] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-white transition-colors hover:bg-[#c66748] disabled:opacity-50";
   return (
     <div className="space-y-4">
-      {/* Header */}
-      <header className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#E7E5E4] bg-[#FAF9F5] px-5 py-4 sm:px-6">
-        <div className="flex items-center gap-3.5">
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#D97757] text-white shadow-sm"><Megaphone className="h-6 w-6" /></span>
-          <div>
-            <h1 className="text-xl font-bold tracking-tight text-[#141413] sm:text-2xl">Saved Campaigns</h1>
-            <p className="mt-0.5 text-xs text-[#78716C] sm:text-sm">Pick any saved campaign, edit its WhatsApp Status and download its image or video, anytime.</p>
-          </div>
-        </div>
+      <header className="flex flex-wrap items-center justify-end gap-2">
         <div className="flex items-center gap-2">
           <span className="rounded-full border border-[#E7E5E4] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#1C1917]"><span className="font-bold text-[#D97757]">{items.length}</span> saved</span>
           {selected && <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[11px] font-semibold text-emerald-800"><CheckCircle2 className="h-3.5 w-3.5" /> 1 selected</span>}
@@ -1339,11 +1432,11 @@ function SocialMediaTab({ fares }: { fares: Fare[] }) {
   const activeCount = accounts.filter((a) => a.is_active).length;
 
   return (
-    <div className="space-y-8">
+    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_380px] xl:items-start">
       {/* Connected platforms */}
-      <div>
+      <div className="xl:order-2 xl:sticky xl:top-20">
         <div className="flex items-center justify-between">
-          <h2 className="text-xs font-bold uppercase tracking-widest text-navy">Connected Platforms</h2>
+          <h2 className="text-sm font-bold text-navy">Connected platforms</h2>
           {!showAddForm && (
             <button
               onClick={() => { resetForm(); setShowAddForm(true); }}
@@ -1355,7 +1448,7 @@ function SocialMediaTab({ fares }: { fares: Fare[] }) {
         </div>
 
         {showAddForm && (
-          <div className="mt-4 rounded-xl border border-border bg-white p-5 shadow-sm">
+          <div className="mt-4 rounded-2xl border border-border bg-card p-5 shadow-sm">
             <div className="grid gap-4 md:grid-cols-2">
               <div>
                 <label className="mb-1 block text-xs font-bold uppercase tracking-widest text-navy/70">Platform</label>
@@ -1421,7 +1514,7 @@ function SocialMediaTab({ fares }: { fares: Fare[] }) {
             const meta = PLATFORM_META[a.platform];
             const Icon = meta.icon;
             return (
-              <div key={a.id} className="rounded-xl border border-border bg-white p-4 shadow-sm">
+              <div key={a.id} className="rounded-2xl border border-border bg-card p-4 shadow-sm">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-2.5">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: `${meta.color}1A`, color: meta.color }}>
@@ -1461,8 +1554,8 @@ function SocialMediaTab({ fares }: { fares: Fare[] }) {
       </div>
 
       {/* Composer */}
-      <div className="rounded-xl border border-border bg-white p-5 shadow-sm">
-        <h2 className="text-xs font-bold uppercase tracking-widest text-navy">Compose Post / Status Update</h2>
+      <div className="min-w-0 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6 xl:order-1">
+        <h2 className="text-sm font-bold text-navy">Compose post</h2>
 
         <div className="mt-3 flex flex-wrap gap-2">
           <button
@@ -1574,12 +1667,12 @@ function SocialMediaTab({ fares }: { fares: Fare[] }) {
       </div>
 
       {/* Post log */}
-      <div>
-        <h2 className="text-xs font-bold uppercase tracking-widest text-navy">Recent Posts</h2>
+      <div className="xl:order-3 xl:col-span-2">
+        <h2 className="text-sm font-bold text-navy">Recent posts</h2>
         {posts.length === 0 && <p className="mt-3 text-sm text-muted-foreground">No posts yet.</p>}
         <div className="mt-3 space-y-3">
           {posts.map((p) => (
-            <div key={p.id} className="rounded-xl border border-border bg-white p-4 shadow-sm">
+            <div key={p.id} className="rounded-2xl border border-border bg-card p-4 shadow-sm">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="whitespace-pre-wrap text-sm text-navy line-clamp-3">{p.content}</p>
@@ -1743,11 +1836,11 @@ function EmailNewsletter({ fares }: { fares: Fare[] }) {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_450px]">
+    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_420px]">
       <div className="space-y-5">
-        <section className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm">
+        <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-sm font-bold uppercase tracking-widest text-navy">Recipient List</h2>
+            <h2 className="text-sm font-bold text-navy">Recipient list</h2>
             <div className="flex gap-2">
               <button
                 onClick={async () => {
@@ -1819,8 +1912,8 @@ function EmailNewsletter({ fares }: { fares: Fare[] }) {
           </p>
         </section>
 
-        <section className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm">
-          <h2 className="mb-4 text-sm font-bold uppercase tracking-widest text-navy">Email Subject</h2>
+        <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+          <h2 className="mb-4 text-sm font-bold text-navy">Subject</h2>
           <input
             type="text"
             value={subject}
@@ -1829,8 +1922,8 @@ function EmailNewsletter({ fares }: { fares: Fare[] }) {
           />
         </section>
 
-        <section className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm">
-          <h2 className="mb-4 text-sm font-bold uppercase tracking-widest text-navy">Email Content (HTML)</h2>
+        <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+          <h2 className="mb-4 text-sm font-bold text-navy">Email content (HTML)</h2>
           <textarea
             value={content}
             onChange={(e) => setContent(e.target.value)}
@@ -1838,9 +1931,9 @@ function EmailNewsletter({ fares }: { fares: Fare[] }) {
           />
         </section>
 
-        <section className="rounded-2xl border border-navy/10 bg-white p-6 shadow-sm">
+        <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-sm font-bold uppercase tracking-widest text-navy">Attachments</h2>
+            <h2 className="text-sm font-bold text-navy">Attachments</h2>
             <button
               onClick={() => fileInputRef.current?.click()}
               className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase text-gold hover:underline"
@@ -1874,9 +1967,9 @@ function EmailNewsletter({ fares }: { fares: Fare[] }) {
       </div>
 
       <div className="space-y-5">
-        <section className="sticky top-6 rounded-2xl border border-navy/10 bg-white p-6 shadow-sm">
+        <section className="xl:sticky xl:top-20 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-sm font-bold uppercase tracking-widest text-navy">Live Preview</h2>
+            <h2 className="text-sm font-bold text-navy">Live preview</h2>
             <button
               onClick={() => setPreview(!preview)}
               className="text-[10px] font-black uppercase text-gold hover:underline"
