@@ -86,7 +86,8 @@ export const requestAgentLoginCode = createServerFn({ method: "POST" })
     }
     if (agent && (agent.email ?? "").trim().toLowerCase() !== email) {
       return { ok: false as const, error: "Your login email does not match the registered agency profile. Contact support." };
-    }    if (agent && agent.status !== "approved" && !isMasterAdmin) {
+    }
+    if (agent && agent.status !== "approved" && !isMasterAdmin) {
       return {
         ok: false as const,
         error:
