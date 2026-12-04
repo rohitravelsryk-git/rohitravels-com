@@ -65,9 +65,8 @@ export function agentWelcomeEmail(a: {
     category: "B2B AGENT PORTAL",
     title: "Verify your email to complete registration",
     intro: `Dear <strong>${escapeEmailHtml(a.contact_person)}</strong>, we received the registration for <strong>${escapeEmailHtml(a.agency_name)}</strong>. Confirm that you own this email address before signing in. Your agency application will remain pending KYC review.`,
-    body: emailRows([["Agency ID", a.user_code], ["Agency", a.agency_name], ["Contact Person", a.contact_person], ["Email", a.email], ["Phone", `${a.country_code} ${a.cell_number}`], ["City", a.city], ["Address", a.office_address]]),
+    body: emailRows([["Agency ID", a.user_code], ["Agency", a.agency_name], ["Contact Person", a.contact_person], ["Email", a.email], ["Phone", `${a.country_code} ${a.cell_number}`], ["City", a.city], ["Address", a.office_address]]) + `<p style="color:#78716C;font-size:12px;line-height:19px">After verification, sign in at ${escapeEmailHtml(`${siteUrl}/agent/login`)}. If you did not submit this registration, ignore this message.</p>`,
     action: { label: "Verify email address", url: verificationLink },
-    body: `<p style="color:#78716C;font-size:12px;line-height:19px">After verification, sign in at ${escapeEmailHtml(`${siteUrl}/agent/login`)}. If you did not submit this registration, ignore this message.</p>`,
   });
 }
 
