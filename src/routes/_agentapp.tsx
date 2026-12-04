@@ -72,35 +72,8 @@ function AgentLayout() {
       let finalAgent = a as AgentRow | null;
       let finalIsAdmin = !rolesErr && (roles ?? []).length > 0;
 
-      // Email fallback for agent record
-      if (!finalAgent && userEmail) {
-        const { data: agentByEmail, error: emailErr } = await supabase
-          .from("agents")
-          .select("*")
-          .eq("email", userEmail)
-          .maybeSingle();
-        if (emailErr) readErrors.push(emailErr.message);
-        if (agentByEmail) {
-          finalAgent = agentByEmail as AgentRow;
-        }
-      }
 
-      // Special hardcoded check for master admin email
-      if (userEmail === 'rohitravelsryk@gmail.com' || userEmail === 'arsiteslogin@gmail.com') {
-        finalIsAdmin = true;
-        if (!finalAgent) {
-          finalAgent = {
-            user_id: uid,
-            agency_name: "Rohi International (Admin)",
-            contact_person: "Abdul Razzaq",
-            email: userEmail,
-            city: "Rahim Yar Khan",
-            cell_number: "03056622988",
-            country_code: "+92",
-            status: "approved"
-          };
-        }
-      }
+
 
       setAgent(finalAgent);
       setIsAdmin(finalIsAdmin);
