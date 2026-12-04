@@ -64,35 +64,29 @@ export const requestAgentLoginCode = createServerFn({ method: "POST" })
     }
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    let { data: agent } = await supabaseAdmin
+    if (!signIn.user.email_confirmed_at || (signIn.user.email ?? "").trim().toLowerCase() !== email) {
+      return { ok: false as const, error: "Please verify your email address before signing in." };
+    }
+
+    const { data: agent } = await supabaseAdmin
       .from("agents")
       .select("user_id, agency_name, email, status, mfa_enabled")
       .eq("user_id", signIn.user.id)
       .maybeSingle();
 
-    if (!agent) {
-      const { data: agentByEmail } = await supabaseAdmin
-        .from("agents")
-        .select("user_id, agency_name, email, status, mfa_enabled")
-        .ilike("email", email)
-        .maybeSingle();
-
-      if (agentByEmail) {
-        agent = agentByEmail;
-        if (!agentByEmail.user_id || agentByEmail.user_id !== signIn.user.id) {
-          await supabaseAdmin
-            .from("agents")
-            .update({ user_id: signIn.user.id })
-            .eq("email", agentByEmail.email);
-        }
-      }
-    }
-
-    const isMasterAdmin = email === "rohitravelsryk@gmail.com" || email === "arsiteslogin@gmail.com";
+    const { data: adminRole } = await supabaseAdmin
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", signIn.user.id)
+      .eq("role", "admin")
+      .maybeSingle();
+    const isMasterAdmin = !!adminRole;
     if (!agent && !isMasterAdmin) {
       return { ok: false as const, error: "No registered agency account was found for this login." };
     }
-    if (agent && agent.status !== "approved" && !isMasterAdmin) {
+    if (agent && (agent.email ?? "").trim().toLowerCase() !== email) {
+      return { ok: false as const, error: "Your login email does not match the registered agency profile. Contact support." };
+    }    if (agent && agent.status !== "approved" && !isMasterAdmin) {
       return {
         ok: false as const,
         error:
@@ -213,29 +207,14 @@ export const syncAgentProfile = createServerFn({ method: "POST" })
       if (!caller || caller.userId !== data.userId || caller.email !== email) {
         return { ok: false as const, agent: null };
       }
-      let { data: agent } = await supabaseAdmin
+      if (!caller.approved) return { ok: false as const, agent: null };
+      const { data: agent } = await supabaseAdmin
         .from("agents")
         .select("user_id, agency_name, email, status, mfa_enabled")
         .eq("user_id", data.userId)
         .maybeSingle();
-
-      if (!agent) {
-        const { data: byEmail } = await supabaseAdmin
-          .from("agents")
-          .select("user_id, agency_name, email, status, mfa_enabled")
-          .ilike("email", email)
-          .maybeSingle();
-
-        if (byEmail) {
-          agent = byEmail;
-          if (byEmail.user_id !== data.userId) {
-            await supabaseAdmin
-              .from("agents")
-              .update({ user_id: data.userId })
-              .eq("email", byEmail.email);
-            agent.user_id = data.userId;
-          }
-        }
+      if (!agent || agent.email.trim().toLowerCase() !== email) {
+        return { ok: false as const, agent: null };
       }
 
       return { ok: true as const, agent };
@@ -276,9 +255,13 @@ export const setAgentLoginMfa = createServerFn({ method: "POST" })
     const token = getRequest()?.headers.get("authorization")?.replace(/^Bearer\\s+/i, "").trim();
     if (!token) return { ok: false as const, error: "Please sign in again." };
 
+    const { getAgentCaller } = await import("./panel-gate");
+    const caller = await getAgentCaller();
+    if (!caller?.approved) return { ok: false as const, error: "Approved, verified agent access is required." };
+
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: authData, error: authError } = await supabaseAdmin.auth.getUser(token);
-    if (authError || !authData.user) {
+    if (authError || !authData.user || authData.user.id !== caller.userId) {
       return { ok: false as const, error: "Please sign in again." };
     }
 
