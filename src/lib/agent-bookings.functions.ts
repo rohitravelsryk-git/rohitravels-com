@@ -120,13 +120,16 @@ async function sendBookingEmail(to: string, subject: string, html: string): Prom
 export const notifyBookingCreated = createServerFn({ method: "POST" })
   .validator((d: unknown) => z.object({ bookingId: z.string().uuid() }).parse(d))
   .handler(async ({ data }) => {
+    const { getAgentCaller } = await import("./panel-gate");
+    const caller = await getAgentCaller();
+    if (!caller?.approved) throw new Error("Approved agent access is required.");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: b } = await supabaseAdmin
       .from("agent_bookings")
       .select("*")
       .eq("id", data.bookingId)
       .maybeSingle();
-    if (!b) return { ok: false as const };
+    if (!b || (b as any).agent_user_id !== caller.userId) return { ok: false as const };
     const { data: agent } = await supabaseAdmin
       .from("agents")
       .select("agency_name, contact_person, email, cell_number, country_code")
