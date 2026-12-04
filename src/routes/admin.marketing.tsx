@@ -523,7 +523,7 @@ function MarketingPage() {
           </div>
         </nav>
 
-        {tab === "studio" && <GroupFaresStudio fares={fares} />}
+        {tab === "studio" && <GroupFaresStudio fares={fares} onOpenSaved={() => setTab("saved")} />}
         {tab === "saved" && <SavedList />}
         {tab === "email" && <EmailNewsletter fares={fares} />}
         {tab === "social" && <SocialMediaTab fares={fares} />}
@@ -534,7 +534,7 @@ function MarketingPage() {
 
 /* ---------------------------- FREE COPY / MEDIA STUDIO ---------------------------- */
 
-function GroupFaresStudio({ fares }: { fares: Fare[] }) {
+function GroupFaresStudio({ fares, onOpenSaved }: { fares: Fare[]; onOpenSaved: () => void }) {
   const [q, setQ] = useState("");
   const [campaignName, setCampaignName] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(fares.find((f) => !f.is_deleted)?.id ?? null);
@@ -750,7 +750,7 @@ function GroupFaresStudio({ fares }: { fares: Fare[] }) {
     <div className="overflow-hidden rounded-[22px] border border-[#e8e3d9] bg-[#faf9f6] text-[#171715]">
       <div className="flex items-center justify-between gap-3 bg-[#151513] px-5 py-4 text-white sm:px-8">
         <div><h2 className="text-xl font-black tracking-tight">Marketing Studio</h2><p className="text-xs text-white/65">Pick a fare, set the tone, post in one place</p></div>
-        <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("rohi-open-saved-campaigns"))} className="rounded-full bg-white/10 px-4 py-2 text-xs font-bold text-white hover:bg-white/15">Saved campaigns</button>
+        <button type="button" onClick={onOpenSaved} className="rounded-full bg-white/10 px-4 py-2 text-xs font-bold text-white hover:bg-white/15">Saved campaigns</button>
       </div>
       <div className="grid gap-5 p-4 sm:p-6 xl:grid-cols-[minmax(250px,320px)_minmax(380px,1fr)_250px]">
         <aside className="min-w-0">
