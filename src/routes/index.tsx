@@ -95,6 +95,93 @@ const WA_PHONE = "923056622988";
 const WA_LINK = `https://wa.me/${WA_PHONE}`;
 const CARD_STYLES = ["destination-ocean", "destination-coral", "destination-forest", "destination-sky", "destination-sunset"] as const;
 
+// Airline partners shown in the homepage ticker — local official logo assets only.
+const PARTNER_AIRLINES: { name: string; src: string }[] = [
+  { name: "PIA", src: "/airlines/pia.svg" },
+  { name: "Airblue", src: "/airlines/airblue.svg" },
+  { name: "Flydubai", src: "/airlines/flydubai.svg" },
+  { name: "SalamAir", src: "/airlines/salamair.png" },
+  { name: "Air Arabia", src: "/airlines/airarabia.svg" },
+  { name: "Fly Jinnah", src: "/airlines/flyjinnah.png" },
+  { name: "Jazeera Airways", src: "/airlines/jazeera.svg" },
+  { name: "Flynas", src: "/airlines/flynas.svg" },
+  { name: "AirSial", src: "/airlines/airsial.png" },
+  { name: "Serene Air", src: "/airlines/sereneair.svg" },
+  { name: "Flyadeal", src: "/airlines/flyadeal.svg" },
+  { name: "Saudia", src: "/airlines/saudia.svg" },
+];
+
+// Rohi Warm Clay gradients for the 3D trending cards (palette colours only).
+const TRENDING_STYLES = [
+  "linear-gradient(145deg, #D97757 0%, #B85C3E 100%)",
+  "linear-gradient(145deg, #2A2826 0%, #141413 100%)",
+  "linear-gradient(145deg, #C4683F 0%, #8A4128 100%)",
+  "linear-gradient(145deg, #78716C 0%, #1C1917 100%)",
+] as const;
+
+function fareAmount(text: string | null | undefined): number | null {
+  const m = (text ?? "").match(/(\d{1,3}(?:,\d{3})+|\d{3,})/);
+  if (!m) return null;
+  const n = parseInt(m[1].replace(/,/g, ""), 10);
+  return Number.isFinite(n) ? n : null;
+}
+
+function TrendingCard({ index, city, code, count, low, onSelect }: { index: number; city: string; code: string; count: number; low: number | null; onSelect: () => void }) {
+  const ref = useRef<HTMLButtonElement>(null);
+  const onMove = (e: { clientX: number; clientY: number; pointerType: string }) => {
+    const el = ref.current;
+    if (!el || e.pointerType !== "mouse") return;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 12}deg) translateZ(0)`;
+    el.style.setProperty("--gx", `${(x + 0.5) * 100}%`);
+    el.style.setProperty("--gy", `${(y + 0.5) * 100}%`);
+  };
+  const onLeave = () => {
+    if (ref.current) ref.current.style.transform = "";
+  };
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 28, rotateX: 12 }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ delay: Math.min(index, 7) * 0.07, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className="[transform-style:preserve-3d]"
+    >
+      <button
+        ref={ref}
+        type="button"
+        onClick={onSelect}
+        onPointerMove={onMove}
+        onPointerLeave={onLeave}
+        style={{ background: TRENDING_STYLES[index % TRENDING_STYLES.length] }}
+        className="group relative flex h-52 w-full flex-col justify-between overflow-hidden rounded-2xl p-5 text-left text-white shadow-[0_18px_40px_-18px_rgba(20,20,19,0.55)] transition-[transform,box-shadow] duration-300 ease-out [transform-style:preserve-3d] hover:shadow-[0_28px_50px_-20px_rgba(20,20,19,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97757] focus-visible:ring-offset-2"
+        aria-label={`See ${count} live ${count === 1 ? "fare" : "fares"} to ${city}`}
+      >
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ background: "radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgba(255,255,255,0.22), transparent 55%)" }} />
+        <span aria-hidden="true" className="pointer-events-none absolute -bottom-4 -right-1 select-none font-sans text-[88px] font-black leading-none tracking-tighter text-white/10 [transform:translateZ(30px)]">{code}</span>
+        <div className="relative [transform:translateZ(40px)]">
+          <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-white/70">Group fares to</span>
+          <div className="mt-1 font-sans text-2xl font-semibold leading-tight">{titleCase(city)}</div>
+          <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-medium text-white/90 backdrop-blur-sm">{count} live {count === 1 ? "fare" : "fares"}</span>
+        </div>
+        <div className="relative flex items-end justify-between gap-3 [transform:translateZ(50px)]">
+          {low != null ? (
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-white/70">From PKR</span>
+              <span className="font-sans text-[26px] font-bold tabular-nums leading-none">{low.toLocaleString("en-US")}</span>
+            </div>
+          ) : (
+            <span className="text-sm font-semibold text-white/85">Fare on WhatsApp</span>
+          )}
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:rotate-45 group-hover:bg-white group-hover:text-[#141413]"><ArrowUpRight className="h-5 w-5" /></span>
+        </div>
+      </button>
+    </motion.div>
+  );
+}
+
 export function openWhatsApp(text?: string) {
   const encoded = text ? `?text=${encodeURIComponent(text)}` : "";
   // wa.me: on mobile opens the WhatsApp app directly; on desktop shows the
@@ -393,59 +480,77 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
 
 
 
-      {/* Trending destinations — hidden entirely when there's no live inventory, so a
-          "0 fares available" card never leads the page's featured content. */}
-      {!faresUnavailable && fares.length > 0 && (
-      <section className="mx-auto mt-12 max-w-7xl px-4">
-        <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }}>
-          <Text variant="small" className="text-xs font-semibold uppercase text-accent leading-[normal]">Explore current routes</Text>
-          <Heading level={2} className="mt-1 font-sans text-3xl font-semibold text-foreground md:text-4xl tracking-normal">Trending Destinations</Heading>
-          <Text variant="small" className="mt-2 text-sm text-muted-foreground leading-[normal]">Choose a destination to see every available live fare.</Text>
-        </motion.div>
-        <div className="mt-6 flex flex-col gap-4 lg:flex-row">
-          <motion.div initial={{ opacity: 0, x: -18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="relative shrink-0 overflow-hidden rounded-lg bg-primary p-5 text-primary-foreground shadow-hero lg:w-64">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase text-primary-foreground/70"><span className="h-2 w-2 rounded-full bg-booking-green" /> Live inventory</span>
-            <Text variant="body" className="mt-5 font-sans text-5xl font-semibold leading-none text-inherit">{faresUnavailable ? "—" : fares.length}</Text>
-            <Text variant="small" className="mt-2 text-xs uppercase text-primary-foreground/70 leading-[normal]">Group fares available</Text>
-            <div className="mt-6 flex gap-6 border-t border-primary-foreground/15 pt-4">
-              <div><Text variant="body" className="text-2xl font-semibold text-inherit leading-[normal]">{new Set(fares.map((f) => f.airline)).size}</Text><Text variant="small" className="text-xs text-primary-foreground/60 leading-[normal]">Airlines</Text></div>
-              <div><Text variant="body" className="text-2xl font-semibold text-inherit leading-[normal]">{new Set(fares.map((f) => `${f.origin_code}-${f.destination_code}`)).size}</Text><Text variant="small" className="text-xs text-primary-foreground/60 leading-[normal]">Routes</Text></div>
+      {/* Airline partners — news-style ticker */}
+      <section aria-label="Airline partners" className="relative overflow-hidden bg-[#D97757]">
+        <div className="mx-auto flex max-w-7xl items-stretch">
+          <div className="relative z-10 flex shrink-0 items-center gap-2 bg-[#141413] px-4 py-3 text-[10.5px] font-bold uppercase tracking-[0.24em] text-white md:px-6">
+            <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D97757] opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#D97757]" /></span>
+            <span className="hidden sm:inline">Airline Partners</span><span className="sm:hidden">Partners</span>
+            <span aria-hidden="true" className="absolute -right-3 top-0 h-full w-6 skew-x-[-16deg] bg-[#141413]" />
+          </div>
+          <div className="group relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
+            <div className="flex w-max items-center gap-3 py-2.5 pl-6 animate-[marquee-x_40s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
+              {[...PARTNER_AIRLINES, ...PARTNER_AIRLINES].map((a, i) => (
+                <div key={`${a.name}-${i}`} aria-hidden={i >= PARTNER_AIRLINES.length} className="flex h-9 shrink-0 items-center gap-3">
+                  <span className="flex h-9 w-[104px] items-center justify-center rounded-lg bg-[#FAF9F5] px-3 shadow-sm ring-1 ring-black/5">
+                    <img src={a.src} alt={i < PARTNER_AIRLINES.length ? a.name : ""} loading="lazy" decoding="async" className="max-h-6 max-w-full object-contain" />
+                  </span>
+                  <span aria-hidden="true" className="text-xs text-white/70">✦</span>
+                </div>
+              ))}
             </div>
-          </motion.div>
-
-          <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {(() => {
-              const m = new Map<string, { city: string; code: string; count: number }>();
-              fares.forEach((f) => {
-                const key = f.destination_code || f.destination;
-                const prev = m.get(key);
-                if (prev) prev.count += 1;
-                else m.set(key, { city: f.destination, code: f.destination_code, count: 1 });
-              });
-              return Array.from(m.values()).sort((a, b) => b.count - a.count).map((d, i) => (
-                <motion.button
-                  key={d.code || d.city}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ delay: Math.min(i, 7) * 0.06, duration: 0.5 }}
-                  whileHover={{ y: -5 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => setActiveCat(d.city.toUpperCase())}
-                  className={`${CARD_STYLES[i % CARD_STYLES.length]} group relative min-h-40 overflow-hidden rounded-lg p-5 text-left text-primary-foreground shadow-md`}
-                >
-                  <span className="relative text-xs font-semibold uppercase text-primary-foreground/75">{d.code || "Destination"}</span>
-                  <div className="relative mt-10 flex items-end justify-between gap-3">
-                    <div><Text variant="body" className="font-sans text-2xl font-semibold text-inherit leading-[normal]">{d.city}</Text><Text variant="small" className="mt-1 text-xs text-primary-foreground/75 leading-[normal]">{d.count} live {d.count === 1 ? "fare" : "fares"}</Text></div>
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-foreground/15 transition-transform group-hover:rotate-45"><ArrowUpRight className="h-5 w-5" /></span>
-                  </div>
-                </motion.button>
-              ));
-            })()}
           </div>
         </div>
       </section>
-      )}
+
+      {/* Trending destinations — hidden entirely when there's no live inventory, so a
+          "0 fares available" card never leads the page's featured content. */}
+      {!faresUnavailable && fares.length > 0 && (() => {
+        const m = new Map<string, { city: string; code: string; count: number; low: number | null }>();
+        fares.forEach((f) => {
+          const key = f.destination_code || f.destination;
+          const n = fareAmount(applyCommission(f.price_text, commission));
+          const prev = m.get(key);
+          if (prev) {
+            prev.count += 1;
+            if (n != null && (prev.low == null || n < prev.low)) prev.low = n;
+          } else m.set(key, { city: f.destination, code: f.destination_code, count: 1, low: n });
+        });
+        const dests = Array.from(m.values()).sort((a, b) => b.count - a.count).slice(0, 8);
+        const airlineCount = new Set(fares.map((f) => f.airline)).size;
+        const routeCount = new Set(fares.map((f) => `${f.origin_code}-${f.destination_code}`)).size;
+        return (
+      <section className="mt-12 bg-[#F4EFEA] py-14">
+        <div className="mx-auto max-w-7xl px-4">
+          <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <Text variant="small" className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#D97757] leading-[normal]">Live group fares</Text>
+              <Heading level={2} className="mt-2 font-sans text-3xl font-semibold tracking-tight text-[#1C1917] md:text-4xl">Trending Destinations</Heading>
+            </div>
+            <Text variant="small" className="max-w-sm text-sm text-[#78716C] leading-relaxed md:text-right">
+              <span className="font-semibold text-[#1C1917]">{fares.length}</span> live fares · <span className="font-semibold text-[#1C1917]">{airlineCount}</span> airlines · <span className="font-semibold text-[#1C1917]">{routeCount}</span> routes. Tap a destination to see its fares.
+            </Text>
+          </motion.div>
+          <div className="mt-8 grid grid-cols-1 gap-5 [perspective:1200px] sm:grid-cols-2 lg:grid-cols-4">
+            {dests.map((d, i) => (
+              <TrendingCard
+                key={d.code || d.city}
+                index={i}
+                city={d.city}
+                code={d.code}
+                count={d.count}
+                low={d.low}
+                onSelect={() => {
+                  setActiveCat(d.city.toUpperCase());
+                  document.getElementById("live-fares")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+        );
+      })()}
 
       {/* Destination filter pills */}
       <section className="mx-auto mt-8 max-w-7xl px-4">
@@ -468,12 +573,23 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
 
       {/* Fare list */}
       <section id="live-fares" className="mx-auto mt-12 max-w-7xl px-4 pb-16 animate-premium-fade-up scroll-mt-24">
-        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <Heading level={2} className="font-sans text-2xl font-black text-navy tracking-normal">
-            {activeCat === "ALL" ? "ALL LIVE FARES" : activeCat}
-          </Heading>
-          <Text variant="small" className="text-xs font-semibold text-muted-foreground leading-[normal]">
-            {faresUnavailable ? "temporarily unavailable" : `${filtered.length} ${filtered.length === 1 ? "result" : "results"}`}
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <Text variant="small" className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.28em] text-[#D97757] leading-[normal]">
+              <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D97757] opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#D97757]" /></span>
+              Live now
+            </Text>
+            <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <Heading level={2} className="font-sans text-3xl font-semibold tracking-tight text-[#1C1917] md:text-4xl">
+                {activeCat === "ALL" ? "All Live Fares" : titleCase(activeCat)}
+              </Heading>
+              <span className="rounded-full bg-[#141413] px-2.5 py-1 text-[11px] font-semibold tabular-nums text-white">
+                {faresUnavailable ? "temporarily unavailable" : `${filtered.length} ${filtered.length === 1 ? "result" : "results"}`}
+              </span>
+            </div>
+          </div>
+          <Text variant="small" className="max-w-sm text-sm text-[#78716C] leading-relaxed md:text-right">
+            Every fare here is a real group seat block. Book Now opens WhatsApp with the details filled in.
           </Text>
         </div>
         {faresUnavailable && (
