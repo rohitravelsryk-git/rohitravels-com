@@ -1391,7 +1391,6 @@ function AdminPanel({
                       </div>
                     </div>
                   </div>
-                </div>
 
                   {draft.is_return && (
                     <div className={`${card} lg:col-span-2`}>
