@@ -1388,7 +1388,9 @@ function AdminPanel({
                         <span className={fieldLabel}>Vendor</span>
                         <div className={box}><div className="min-w-0 flex-1"><Cell value={draft.vendor_name} onChange={(v)=>setDraft({...draft, vendor_name: v})} placeholder="Vendor name" /></div></div>
                       </div>
-                      </div>
+                    </div>
+                  </div>
+                </div>
 
                 {/* Preview omitted in compact form to reduce scrolling. */}
                 <aside className="hidden">
