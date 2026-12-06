@@ -1243,7 +1243,7 @@ function AdminPanel({
               <div className="min-h-0 flex-1 overflow-y-auto px-3 py-3 sm:px-5">
                 <div className="grid min-w-0 grid-cols-1 gap-3 lg:grid-cols-2">
 
-                  {/* 1 · Route */}
+                  {/* 1 · Group Type/Airline */}
                   <div className={`${card} lg:col-span-2`}>
                      <p className={cardTitle}>1 · Route</p>
                     <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
@@ -1295,6 +1295,13 @@ function AdminPanel({
                           </span>
                         )}
                       </span>
+                    </div>
+                  </div>
+
+                  {/* 2 · Group Details */}
+                  <div className={card}>
+                    <p className={cardTitle}>2 · Group Details</p>
+                    <div className="mb-3.5 flex flex-wrap items-center gap-2">
                       <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#1C1917]">
                         <input
                           type="checkbox"
@@ -1308,11 +1315,6 @@ function AdminPanel({
                         Return group fare (Umrah)
                       </label>
                     </div>
-                  </div>
-
-                  {/* 2 · Flight & fare */}
-                  <div className={card}>
-                    <p className={cardTitle}>2 · Flight &amp; fare</p>
                     <div className={`grid grid-cols-1 gap-3.5 ${draft.is_return ? "sm:grid-cols-2" : ""}`}>
                       <div>
                         <span className={fieldLabel}>{draft.is_return ? "Departure flights *" : "Flight details *"}<span className={fieldHint}>one flight per line</span></span>
@@ -1366,14 +1368,13 @@ function AdminPanel({
                     </div>
                   </div>
 
-                  {/* 3 · Office & publishing (internal) */}
+                  {/* 3 · Confidential (internal) */}
                   <div className={card}>
                     <div className="mb-3.5 flex items-center justify-between gap-2">
-                      <p className="text-[13px] font-bold text-[#141413]">3 · Office &amp; publishing</p>
+                      <p className="text-[13px] font-bold text-[#141413]">3 · Confidential</p>
                       <span className="rounded-full bg-[#F4EFEA] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#78716C]">Internal · not shown to customers</span>
                     </div>
                     <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                      <div><span className={fieldLabel}>Category</span><div className={box}><div className="min-w-0 flex-1"><Cell value={draft.category} onChange={(v) => setDraft({ ...draft, category: v.toUpperCase() })} placeholder="e.g. UMRAH" disabled={draft.is_return} /></div></div></div>
                       {draft.group_type === "self" && (
                         <div className="sm:col-span-2">
                           <span className={fieldLabel}>PNR *<span className={fieldHint}>required for Self group</span></span>
@@ -1390,6 +1391,17 @@ function AdminPanel({
                       </div>
                     </div>
                   </div>
+                </div>
+
+                  {draft.is_return && (
+                    <div className={`${card} lg:col-span-2`}>
+                      <p className={cardTitle}>Category · Office &amp; Publishing</p>
+                      <div className="max-w-sm">
+                        <span className={fieldLabel}>Category</span>
+                        <div className={box}><div className="min-w-0 flex-1"><Cell value={draft.category} onChange={(v) => setDraft({ ...draft, category: v.toUpperCase() })} placeholder="e.g. UMRAH" /></div></div>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* Preview omitted in compact form to reduce scrolling. */}
