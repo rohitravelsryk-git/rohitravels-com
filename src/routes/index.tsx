@@ -496,15 +496,15 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
         const airlineCount = new Set(fares.map((f) => f.airline)).size;
         const routeCount = new Set(fares.map((f) => `${f.origin_code}-${f.destination_code}`)).size;
         return (
-      <section className="mt-12 bg-[#F4EFEA] py-14">
+      <section className="mt-12 bg-[#F7F7F7] py-14">
         <div className="mx-auto max-w-7xl px-4">
           <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <Text variant="small" className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#E2553C] leading-[normal]">Live group fares</Text>
-              <Heading level={2} className="mt-2 font-sans text-3xl font-semibold tracking-tight text-[#1C1917] md:text-4xl">Trending Destinations</Heading>
+              <Heading level={2} className="mt-2 font-sans text-3xl font-semibold tracking-tight text-[#000000] md:text-4xl">Trending Destinations</Heading>
             </div>
-            <Text variant="small" className="max-w-sm text-sm text-[#78716C] leading-relaxed md:text-right">
-              <span className="font-semibold text-[#1C1917]">{fares.length}</span> live fares · <span className="font-semibold text-[#1C1917]">{airlineCount}</span> airlines · <span className="font-semibold text-[#1C1917]">{routeCount}</span> routes. Tap a destination to see its fares.
+            <Text variant="small" className="max-w-sm text-sm text-[#777777] leading-relaxed md:text-right">
+              <span className="font-semibold text-[#000000]">{fares.length}</span> live fares · <span className="font-semibold text-[#000000]">{airlineCount}</span> airlines · <span className="font-semibold text-[#000000]">{routeCount}</span> routes. Tap a destination to see its fares.
             </Text>
           </motion.div>
           <div className="mt-8 grid grid-cols-1 gap-5 [perspective:1200px] sm:grid-cols-2 lg:grid-cols-4">
@@ -556,7 +556,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
               Live now
             </Text>
             <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <Heading level={2} className="font-sans text-3xl font-semibold tracking-tight text-[#1C1917] md:text-4xl">
+              <Heading level={2} className="font-sans text-3xl font-semibold tracking-tight text-[#000000] md:text-4xl">
                 {activeCat === "ALL" ? "All Live Fares" : titleCase(activeCat)}
               </Heading>
               <span className="rounded-full bg-[#000000] px-2.5 py-1 text-[11px] font-semibold tabular-nums text-white">
@@ -564,7 +564,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
               </span>
             </div>
           </div>
-          <Text variant="small" className="max-w-sm text-sm text-[#78716C] leading-relaxed md:text-right">
+          <Text variant="small" className="max-w-sm text-sm text-[#777777] leading-relaxed md:text-right">
             Every fare here is a real group seat block. Book Now opens WhatsApp with the details filled in.
           </Text>
         </div>

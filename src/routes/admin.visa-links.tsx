@@ -418,8 +418,8 @@ function AdminVisaLinksPage() {
       {/* Countries Directory Modal */}
       {showCountriesModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-xl rounded-2xl border border-[#E7E5E4] bg-[#FFFFFF] p-6 shadow-xl">
-            <div className="mb-4 flex items-center justify-between border-b border-[#E7E5E4] pb-3">
+          <div className="w-full max-w-xl rounded-2xl border border-[#E5E5E5] bg-[#FFFFFF] p-6 shadow-xl">
+            <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
               <div className="flex items-center gap-2">
                 <Globe2 className="h-5 w-5 text-[#E2553C]" />
                 <h3 className="text-base font-bold text-[#000000]">Manage Countries Directory</h3>
@@ -465,7 +465,7 @@ function AdminVisaLinksPage() {
               </button>
             </div>
 
-            <div className="max-h-72 divide-y divide-[#E7E5E4] overflow-y-auto rounded-xl border border-[#E7E5E4] bg-card">
+            <div className="max-h-72 divide-y divide-[#E5E5E5] overflow-y-auto rounded-xl border border-[#E5E5E5] bg-card">
               {countriesList.map((c: any) => (
                 <div key={c.id} className="flex items-center justify-between p-3 text-xs">
                   {editingCtryId === c.id ? (
@@ -501,9 +501,9 @@ function AdminVisaLinksPage() {
                   ) : (
                     <>
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-[#1C1917]">{c.name}</span>
+                        <span className="font-semibold text-[#000000]">{c.name}</span>
                         {c.code && (
-                          <span className="rounded bg-[#F4EFEA] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#78716C]">
+                          <span className="rounded bg-[#F7F7F7] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#777777]">
                             {c.code}
                           </span>
                         )}

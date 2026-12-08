@@ -1819,7 +1819,7 @@ function LedgerTable({
                       className={isNum ? "num" : ""}
                     >
                       {isBalance && isServiceOnly ? (
-                        <span style={{ color: "var(--foreground-muted, #78716C)" }}>-</span>
+                        <span style={{ color: "var(--foreground-muted, #777777)" }}>-</span>
                       ) : isBalance && isForeignAirline ? (
                         <div>
                           <div>{fmt(r.balance)}</div>
@@ -1976,7 +1976,7 @@ function AgentNameField({ value, search, options, onSearch, onSelect }: {
             style={{
               position: "absolute", right: 8, top: "50%", transform: "translateY(-50%)",
               border: "none", background: "transparent", cursor: "pointer",
-              color: "var(--muted-foreground, #78716C)", padding: 2, display: "flex", alignItems: "center",
+              color: "var(--muted-foreground, #777777)", padding: 2, display: "flex", alignItems: "center",
             }}
           >
             <X size={14} />
@@ -1990,7 +1990,7 @@ function AgentNameField({ value, search, options, onSearch, onSelect }: {
             // list pushes the fields below down instead of covering them —
             // Pax Name and the other fields stay visible while searching.
             maxHeight: 220, overflowY: "auto", marginTop: 4,
-            background: "var(--card, #FFFFFF)", border: "1px solid var(--border, #E7E5E4)",
+            background: "var(--card, #FFFFFF)", border: "1px solid var(--border, #E5E5E5)",
             borderRadius: 8, boxShadow: "0 12px 30px rgba(20,20,19,0.16)",
           }}
         >
@@ -2001,8 +2001,8 @@ function AgentNameField({ value, search, options, onSearch, onSelect }: {
               onMouseDown={(e) => { e.preventDefault(); onSelect(a); setOpen(false); }}
               style={{
                 display: "block", width: "100%", textAlign: "left", padding: "8px 10px",
-                fontSize: 13, border: "none", borderBottom: "1px solid var(--border, #E7E5E4)",
-                background: "transparent", cursor: "pointer", color: "var(--foreground, #1C1917)",
+                fontSize: 13, border: "none", borderBottom: "1px solid var(--border, #E5E5E5)",
+                background: "transparent", cursor: "pointer", color: "var(--foreground, #000000)",
               }}
             >
               {a}
@@ -2931,7 +2931,7 @@ function Dashboard({
                 {/other\s*service\s*providers/i.test(a.name) ? (
                   <div style={styles.balanceDataSection}>
                     <div style={styles.balanceCardBalanceLabel}>Statement &amp; Tickets</div>
-                    <div style={{ ...styles.balanceCardValueBig, fontSize: 13, color: "var(--foreground-muted, #78716C)" }} className="num">
+                    <div style={{ ...styles.balanceCardValueBig, fontSize: 13, color: "var(--foreground-muted, #777777)" }} className="num">
                       {a.count || 0} {(a.count === 1) ? "Ticket Entry" : "Ticket Entries"}
                     </div>
                     <div style={styles.balanceCardValueSub}>
@@ -3378,13 +3378,13 @@ const styles: Record<string, React.CSSProperties> = {
     border: "none",
     padding: 0,
     cursor: "pointer",
-    color: "var(--foreground, #1C1917)",
+    color: "var(--foreground, #000000)",
     transition: "transform .18s ease, filter .18s ease",
   },
   balanceCardBox: {
     width: "100%",
     background: "#FFFFFF",
-    border: "1px solid var(--border, #E7E5E4)",
+    border: "1px solid var(--border, #E5E5E5)",
     borderRadius: 14,
     padding: "16px 14px 18px",
     display: "flex",
@@ -3406,7 +3406,7 @@ const styles: Record<string, React.CSSProperties> = {
   balanceDivider: {
     width: "100%",
     height: 1,
-    background: "var(--border, #E7E5E4)",
+    background: "var(--border, #E5E5E5)",
     margin: "12px 0 10px",
   },
   balanceDataSection: {
@@ -3421,7 +3421,7 @@ const styles: Record<string, React.CSSProperties> = {
     fontWeight: 700,
     letterSpacing: "0.08em",
     textTransform: "uppercase" as const,
-    color: "var(--muted-foreground, #78716C)",
+    color: "var(--muted-foreground, #777777)",
   },
   balanceCardValueBig: {
     marginTop: 4,
@@ -3441,14 +3441,14 @@ const styles: Record<string, React.CSSProperties> = {
     marginTop: 3,
     fontSize: 12,
     fontWeight: 600,
-    color: "var(--muted-foreground, #78716C)",
+    color: "var(--muted-foreground, #777777)",
     fontVariantNumeric: "tabular-nums",
   },
   balanceAirlineNameBelow: {
     marginTop: 8,
     fontSize: 13,
     fontWeight: 700,
-    color: "var(--foreground, #1C1917)",
+    color: "var(--foreground, #000000)",
     textAlign: "center" as const,
     overflow: "hidden",
     textOverflow: "ellipsis",

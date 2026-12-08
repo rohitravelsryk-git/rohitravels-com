@@ -46,7 +46,7 @@ function ResetAgentPasswordPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#F4EFEA] px-5 py-12 text-[#1C1917]">
+    <main className="flex min-h-screen items-center justify-center bg-[#F7F7F7] px-5 py-12 text-[#000000]">
       <section className="w-full max-w-md overflow-hidden rounded-3xl border border-[#E7DED5] bg-[#FFFFFF] shadow-xl">
         <div className="h-1.5 bg-gradient-to-r from-[#B85C40] via-[#E2553C] to-[#E9B39B]" />
         <div className="p-7 sm:p-9">
