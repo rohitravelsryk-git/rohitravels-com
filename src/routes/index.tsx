@@ -456,25 +456,17 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
 
 
 
-      {/* Airline partners — news-style ticker */}
-      <section aria-label="Airline partners" className="relative overflow-hidden bg-[#E2553C]">
-        <div className="mx-auto flex max-w-7xl items-stretch">
-          <div className="relative z-10 flex shrink-0 items-center gap-2 bg-[#000000] px-4 py-3 text-[10.5px] font-bold uppercase tracking-[0.24em] text-white md:px-6">
-            <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E2553C] opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#E2553C]" /></span>
-            <span className="hidden sm:inline">Airline Partners</span><span className="sm:hidden">Partners</span>
-            <span aria-hidden="true" className="absolute -right-3 top-0 h-full w-6 skew-x-[-16deg] bg-[#000000]" />
-          </div>
-          <div className="group relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
-            <div className="flex w-max items-center gap-3 py-2.5 pl-6 animate-[marquee-x_40s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
-              {[...PARTNER_AIRLINES, ...PARTNER_AIRLINES].map((a, i) => (
-                <div key={`${a.name}-${i}`} aria-hidden={i >= PARTNER_AIRLINES.length} className="flex h-9 shrink-0 items-center gap-3">
-                  <span className="flex h-9 w-[104px] items-center justify-center rounded-lg bg-[#FFFFFF] px-3 shadow-sm ring-1 ring-black/5">
-                    <img src={a.src} alt={i < PARTNER_AIRLINES.length ? a.name : ""} loading="lazy" decoding="async" className="max-h-6 max-w-full object-contain" />
-                  </span>
-                  <span aria-hidden="true" className="text-xs text-white/70">✦</span>
-                </div>
-              ))}
-            </div>
+      {/* Airline logos — clean, unboxed ticker */}
+      <section aria-label="Airline logos" className="relative overflow-hidden bg-transparent py-2">
+        <div className="group relative mx-auto max-w-7xl overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
+          <div className="flex w-max items-center gap-5 py-3 animate-[marquee-x_40s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
+            {[...PARTNER_AIRLINES, ...PARTNER_AIRLINES].map((a, i) => (
+              <div key={`${a.name}-${i}`} aria-hidden={i >= PARTNER_AIRLINES.length} className="flex h-14 shrink-0 items-center">
+                <span className="flex h-14 w-[132px] items-center justify-center px-3">
+                  <img src={a.src} alt={i < PARTNER_AIRLINES.length ? a.name : ""} loading="lazy" decoding="async" className="max-h-10 max-w-full object-contain" />
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -503,8 +495,8 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
               <Text variant="small" className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#E2553C] leading-[normal]">Live group fares</Text>
               <Heading level={2} className="mt-2 font-sans text-3xl font-semibold tracking-tight text-[#000000] md:text-4xl">Trending Destinations</Heading>
             </div>
-            <Text variant="small" className="max-w-sm text-sm text-[#777777] leading-relaxed md:text-right">
-              <span className="font-semibold text-[#000000]">{fares.length}</span> live fares · <span className="font-semibold text-[#000000]">{airlineCount}</span> airlines · <span className="font-semibold text-[#000000]">{routeCount}</span> routes. Tap a destination to see its fares.
+            <Text variant="small" className="text-sm font-semibold text-[#000000] md:text-right">
+              {fares.length} live fares
             </Text>
           </motion.div>
           <div className="mt-8 grid grid-cols-1 gap-5 [perspective:1200px] sm:grid-cols-2 lg:grid-cols-4">
@@ -564,9 +556,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
               </span>
             </div>
           </div>
-          <Text variant="small" className="max-w-sm text-sm text-[#777777] leading-relaxed md:text-right">
-            Every fare here is a real group seat block. Book Now opens WhatsApp with the details filled in.
-          </Text>
+
         </div>
         {faresUnavailable && (
           <div
