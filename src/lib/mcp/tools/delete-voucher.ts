@@ -9,7 +9,7 @@ export default defineTool({
   inputSchema: { id: z.string().uuid() },
   annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
   handler: async ({ id }, ctx) => {
-    if (!isAdmin(ctx)) return unauthorized();
+    if (!(await isAdmin(ctx))) return unauthorized();
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("vouchers").delete().eq("id", id);
     if (error) return { content: [{ type: "text", text: error.message }], isError: true };

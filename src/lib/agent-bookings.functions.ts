@@ -606,10 +606,10 @@ export const listBookingsAdmin = createServerFn({ method: "GET" }).handler(async
 });
 
 export const countPendingBookings = createServerFn({ method: "GET" }).handler(async () => {
-  const { data: sess } = await useSession<GateSession>(sessionConfig());
-  // If it's a staff/admin session, we check unlocked. 
-  // If no session exists (unauthenticated caller), we return 0 rather than throwing 401.
-  if (!sess?.unlocked) return { pending: 0 };
+  // Bookings are an administrator-only section: staff and visitors get 0 rather than a 401.
+  const { getPanelCaller } = await import("./panel-gate");
+  const caller = await getPanelCaller().catch(() => null);
+  if (caller?.role !== "admin") return { pending: 0 };
   
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data, count, error } = await supabaseAdmin
@@ -629,8 +629,9 @@ export const countPendingBookings = createServerFn({ method: "GET" }).handler(as
 
 /** Bookings where the agent has uploaded a payment slip that admin has not verified yet. */
 export const countPaymentSlipsAwaiting = createServerFn({ method: "GET" }).handler(async () => {
-  const { data: sess } = await useSession<GateSession>(sessionConfig());
-  if (!sess?.unlocked) return { awaiting: 0, refs: [] as string[] };
+  const { getPanelCaller } = await import("./panel-gate");
+  const caller = await getPanelCaller().catch(() => null);
+  if (caller?.role !== "admin") return { awaiting: 0, refs: [] as string[] };
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data, error } = await supabaseAdmin
     .from("agent_bookings")
@@ -840,15 +841,19 @@ export const uploadBookingDoc = createServerFn({ method: "POST" })
     const bin = Uint8Array.from(atob(data.base64), (c) => c.charCodeAt(0));
     if (bin.byteLength > 10 * 1024 * 1024) throw new Error("File too large (max 10MB)");
 
+    const { detectUploadType } = await import("./file-signature");
+    const contentType = detectUploadType(bin);
+    if (!contentType) throw new Error("Only PDF, JPG, PNG or WEBP files are allowed");
+
     const folder = data.kind === "payment_slip" ? "payment-slips" : "documents";
     const safe = data.name.replace(/[^\w.\-]+/g, "_");
     const path = `${(row as any).agent_user_id}/${folder}/${data.id}/${Date.now()}_${safe}`;
     const { error: upErr } = await supabaseAdmin.storage
       .from("booking-attachments")
-      .upload(path, bin, { contentType: data.type, upsert: false });
+      .upload(path, bin, { contentType, upsert: false });
     if (upErr) throw new Error(upErr.message);
 
-    const file = { name: data.name, path, type: data.type, size: bin.byteLength, kind: data.kind, uploaded_at: new Date().toISOString() };
+    const file = { name: data.name, path, type: contentType, size: bin.byteLength, kind: data.kind, uploaded_at: new Date().toISOString() };
     let patch: Record<string, unknown>;
     if (data.kind === "payment_slip") {
       // Append: keep earlier slips so instalment payment proof is preserved.

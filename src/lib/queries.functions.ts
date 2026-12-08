@@ -78,6 +78,9 @@ export const submitQuery = createServerFn({ method: "POST" })
     for (const f of data.attachments ?? []) {
       const bytes = Buffer.from(f.base64, "base64");
       if (bytes.byteLength > MAX_FILE_BYTES) throw new Error(`${f.name} exceeds 8MB.`);
+      // Trust the file's own content, not the type the sender claimed.
+      const { detectUploadType } = await import("./file-signature");
+      if (detectUploadType(bytes) !== f.mime) throw new Error(`${f.name} is not a valid JPG, PNG or PDF file.`);
       const ext = f.mime === "application/pdf" ? "pdf" : f.mime === "image/png" ? "png" : "jpg";
       const path = `${new Date().toISOString().slice(0, 10)}/${crypto.randomUUID()}-${sanitizeFilename(f.name)}.${ext}`;
       const { error: upErr } = await supabaseAdmin.storage

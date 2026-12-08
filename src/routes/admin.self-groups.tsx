@@ -1,3 +1,4 @@
+import { neutralizeSpreadsheetCell } from "@/lib/file-signature";
 import { createFileRoute, Link, useRouter, useNavigate } from "@tanstack/react-router";
 import { useServerFn, createServerFn } from "@tanstack/react-start";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -384,7 +385,7 @@ function Panel({ onConfirmDelete }: { onConfirmDelete: (id: string, type: "self"
 
     if (kind === "csv") {
       const csv = [...infoRows, ...rows].map((r) => r.map((c) => {
-        const s = String(c ?? "");
+        const s = neutralizeSpreadsheetCell(c);
         return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
       }).join(",")).join("\n");
       downloadBlob(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" }), `${fileName}.csv`);

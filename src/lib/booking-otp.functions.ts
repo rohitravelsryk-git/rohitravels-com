@@ -102,6 +102,15 @@ export const createVerifiedBooking = createServerFn({ method: "POST" })
     const grant = verifyBookingGrant(data.grant, context.userId);
     if (!grant.ok) return { ok: false as const, error: grant.error };
 
+    // Approval is re-read on every booking so a withdrawn agency cannot keep booking on an old sign-in.
+    {
+      const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
+      const { data: agentRow } = await db.from("agents").select("status").eq("user_id", context.userId).maybeSingle();
+      if ((agentRow as { status?: string } | null)?.status !== "approved") {
+        return { ok: false as const, error: "Your agency account is not approved for bookings." };
+      }
+    }
+
     const { consumeRateLimit, rateLimitedResponse } = await import("./rate-limit.server");
     if (!(await consumeRateLimit({ scope: "agent-booking-create", identity: context.userId, limit: 5, windowSeconds: 15 * 60 }))) {
       return rateLimitedResponse();

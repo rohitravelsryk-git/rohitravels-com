@@ -18,7 +18,7 @@ export default defineTool({
   },
   annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
   handler: async (input, ctx) => {
-    if (!isAdmin(ctx)) return unauthorized();
+    if (!(await isAdmin(ctx))) return unauthorized();
     const row = {
       sr: input.sr ?? 0,
       agent_name: input.agent_name ?? "",

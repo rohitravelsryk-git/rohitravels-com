@@ -19,7 +19,7 @@ export default defineTool({
   },
   annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
   handler: async (input, ctx) => {
-    if (!isAdmin(ctx)) return unauthorized();
+    if (!(await isAdmin(ctx))) return unauthorized();
     const { id, ...rest } = input;
     const patch: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(rest)) if (v !== undefined) patch[k] = v;

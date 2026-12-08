@@ -16,8 +16,8 @@ export const getStickyNote = createServerFn({ method: "GET" })
 
     if (error || !data || data.length === 0) return null;
     const row = data[0];
-    // Only the admin panel sees drafts; everyone else sees the note only while it is switched on.
-    if (panel) return row;
+    // Only administrators and staff allowed the sticky-notes section see drafts; everyone else sees the note only while it is switched on.
+    if (panel && (panel.role === "admin" || panel.tabs.includes("sticky-notes"))) return row;
     return row.is_enabled ? row : null;
   });
 

@@ -30,6 +30,9 @@ export function resolveLegacyRedirect(pathname: string): string | null {
   // Server-function IDs are case-sensitive; lowercasing them corrupts every
   // data request and leaves otherwise valid pages empty or on an error screen.
   if (pathname.startsWith("/_") || pathname.startsWith("/api/") || pathname.includes(".")) return null;
+  // "//host" and backslash paths are read by browsers as another website, so
+  // they are never used as a redirect destination.
+  if (pathname.startsWith("//") || pathname.includes("\\")) return null;
 
   let target = pathname;
 

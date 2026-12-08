@@ -212,15 +212,19 @@ export const uploadTicketDoc = createServerFn({ method: "POST" })
     const bin = Uint8Array.from(atob(data.base64), (c) => c.charCodeAt(0));
     if (bin.byteLength > 10 * 1024 * 1024) throw new Error("File too large (max 10MB)");
 
+    const { detectUploadType } = await import("./file-signature");
+    const contentType = detectUploadType(bin);
+    if (!contentType) throw new Error("Only PDF, JPG, PNG or WEBP files are allowed");
+
     const safe = data.name.replace(/[^\w.\-]+/g, "_");
     const path = `group-tickets/${data.id}/${data.kind}/${Date.now()}_${safe}`;
     const { error: upErr } = await supabaseAdmin.storage
       .from("booking-attachments")
-      .upload(path, bin, { contentType: data.type, upsert: false });
+      .upload(path, bin, { contentType, upsert: false });
     if (upErr) throw new Error(upErr.message);
 
     const existing: TicketAttachment[] = Array.isArray(row.attachments) ? row.attachments : [];
-    const attachments = [...existing, { name: data.name, path, type: data.type, kind: data.kind }];
+    const attachments = [...existing, { name: data.name, path, type: contentType, kind: data.kind }];
     const { error } = await (supabaseAdmin as any)
       .from("group_tickets").update({ attachments }).eq("id", data.id);
     if (error) throw new Error(error.message);
@@ -466,9 +470,8 @@ export async function notifyUpdateNameStatus(supabaseAdmin: any, t: GroupTicket)
  * Sends email + optional WhatsApp webhook. Dedupes via unique(ticket_id, kind).
  */
 export const runTicketReminderScan = createServerFn({ method: "POST" }).handler(async () => {
-  // Any signed-in admin-panel user may trigger the (deduplicated) scan.
-  const { getPanelCaller } = await import("./panel-gate");
-  if (!(await getPanelCaller())) throw new Error("Unauthorized");
+  // Administrators, and staff who are allowed the tickets section, may trigger the (deduplicated) scan.
+  await requireUnlocked();
   return performTicketReminderScan();
 });
 

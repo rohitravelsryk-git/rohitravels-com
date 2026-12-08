@@ -1,18 +1,4 @@
 import { createServerFn, createServerOnlyFn } from "@tanstack/react-start";
-import { useSession } from "@tanstack/react-start/server";
-
-type GateSession = { unlocked?: boolean; staffUsername?: string | null };
-
-function sessionConfig() {
-  const password = typeof process !== "undefined" ? (process.env.ROHI_SESSION_SECRET || process.env.SESSION_SECRET) : undefined;
-  if (!password) throw new Error("ROHI_SESSION_SECRET is not configured");
-  return {
-    password,
-    name: "rohi-admin",
-    maxAge: 60 * 60 * 24 * 365,
-    cookie: { httpOnly: true, secure: true, sameSite: "lax" as const, path: "/" },
-  };
-}
 
 export type AdminNotificationKind = "booking" | "payment" | "registration" | "query" | "ticket";
 
@@ -58,30 +44,37 @@ export const collectAdminNotifications = createServerOnlyFn(
     // This runs from every public page too (the bell is mounted site-wide), so a
     // visitor without an admin session must get an empty feed rather than a 401
     // that React Query would retry on each poll.
-    try {
-      const { data: sess } = await useSession<GateSession>(sessionConfig());
-      if (!sess?.unlocked) return [];
-    } catch {
-      return [];
-    }
+    // Each alert is shown only to callers allowed its section: administrators
+    // see everything, staff only the sections in their allowed list.
+    const { getPanelCaller } = await import("./panel-gate");
+    const caller = await getPanelCaller().catch(() => null);
+    if (!caller) return [];
+    const isAdminCaller = caller.role === "admin";
+    const allows = (tab: string) => isAdminCaller || (caller.role === "staff" && caller.tabs.includes(tab));
+    const none = Promise.resolve({ data: [] as any[] });
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const out: AdminNotification[] = [];
 
     const [bookingsR, slipsR, queriesR, agentsR, remindersR] = await Promise.all([
-      supabaseAdmin
+      isAdminCaller
+        ? supabaseAdmin
         .from("agent_bookings")
         .select("id, booking_ref, seats, passenger_names, agent_user_id, created_at")
         .in("status", ["submitted", "pending"])
         .order("created_at", { ascending: false })
-        .limit(LIMIT),
-      supabaseAdmin
+        .limit(LIMIT)
+        : none,
+      isAdminCaller
+        ? supabaseAdmin
         .from("agent_bookings")
         .select("id, booking_ref, seats, payment_slips, payment_status, agent_user_id, updated_at")
         .in("payment_status", ["unpaid", "pending"])
         .order("updated_at", { ascending: false })
-        .limit(100),
-      supabaseAdmin
+        .limit(100)
+        : none,
+      allows("queries")
+        ? supabaseAdmin
         .from("queries")
         .select("id, seq, name, service, phone, created_at")
         .eq("status", "new")
@@ -89,19 +82,24 @@ export const collectAdminNotifications = createServerOnlyFn(
         // agent-type query would link to a page with no such row.
         .eq("user_type", "customer")
         .order("created_at", { ascending: false })
-        .limit(LIMIT),
-      supabaseAdmin
+        .limit(LIMIT)
+        : none,
+      isAdminCaller
+        ? supabaseAdmin
         .from("agents")
         .select("user_id, agency_name, city, contact_person, cell_number, status, created_at")
         .eq("status", "pending")
         .order("created_at", { ascending: false })
-        .limit(LIMIT),
-      supabaseAdmin
+        .limit(LIMIT)
+        : none,
+      allows("tickets")
+        ? supabaseAdmin
         .from("ticket_notifications")
         .select("id, ticket_id, title, body, created_at")
         .is("seen_at", null)
         .order("created_at", { ascending: false })
-        .limit(LIMIT),
+        .limit(LIMIT)
+        : none,
     ]);
 
     // Agency names resolve in one extra read; the toast is far less useful
