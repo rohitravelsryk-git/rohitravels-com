@@ -82,6 +82,10 @@ export function SiteFooter() {
                 <div className="min-w-0"><a href={`tel:${WA2_TEL}`} className="font-medium text-white transition hover:text-[#ff8b76]">{WA2_DISPLAY}</a><p className="mt-0.5 text-xs text-white/45">Additional contact</p></div>
               </li>
               <li className="flex items-start gap-3 text-sm text-white/70">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/5 text-white/75"><Phone className="h-4 w-4" /></span>
+                <a href={`tel:${LANDLINE_TEL}`} className="pt-1.5 font-medium text-white transition hover:text-[#ff8b76]">Landline {LANDLINE_DISPLAY}</a>
+              </li>
+              <li className="flex items-start gap-3 text-sm text-white/70">
                 <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/5 text-white/75"><Mail className="h-4 w-4" /></span>
                 <a href="mailto:rohitravels@gmail.com" className="break-all pt-1.5 font-medium text-white transition hover:text-[#ff8b76]">rohitravels@gmail.com</a>
               </li>
