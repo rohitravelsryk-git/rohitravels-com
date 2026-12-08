@@ -85,9 +85,9 @@
   --color-rose-50: #FCEDEC; --color-rose-100: #FCEDEC; --color-rose-200: #F4C7C1; --color-rose-300: #EFA69A;
   --color-rose-400: #E97863; --color-rose-500: #E2553C; --color-rose-600: #C94B35; --color-rose-700: #A83B2B;
   --color-rose-800: #873022; --color-rose-900: #6E251C; --color-rose-950: #4F1914;
-  --color-orange-50: #F7EAE4; --color-orange-100: #F7EAE4; --color-orange-200: #EDD0C3; --color-orange-300: #DFA891;
-  --color-orange-400: #D08267; --color-orange-500: #C2654A; --color-orange-600: #B45D40; --color-orange-700: #94492F;
-  --color-orange-800: #753924; --color-orange-900: #753924; --color-orange-950: #753924;
+  --color-orange-50: #FCEDEC; --color-orange-100: #FCEDEC; --color-orange-200: #F4C7C1; --color-orange-300: #EFA69A;
+  --color-orange-400: #E97863; --color-orange-500: #E2553C; --color-orange-600: #C94B35; --color-orange-700: #A83B2B;
+  --color-orange-800: #873022; --color-orange-900: #6E251C; --color-orange-950: #4F1914;
   --color-amber-50: #F3EBD9; --color-amber-100: #F3EBD9; --color-amber-200: #E6D5AE; --color-amber-300: #D4BB82;
   --color-amber-400: #C2A15F; --color-amber-500: #A9873F; --color-amber-600: #9A7B3F; --color-amber-700: #7C6232;
   --color-amber-800: #5E4A26; --color-amber-900: #5E4A26; --color-amber-950: #5E4A26;
@@ -131,12 +131,12 @@
   --color-pink-400: #E97863; --color-pink-500: #E2553C; --color-pink-600: #C94B35; --color-pink-700: #A83B2B;
   --color-pink-800: #873022; --color-pink-900: #6E251C; --color-pink-950: #4F1914;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
-  --radius-2xl: 24px;
-  --radius-3xl: 24px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
   --radius-full: 9999px;
 
   --color-background: var(--background);
@@ -200,7 +200,7 @@
   --font-serif: ui-serif, Georgia, serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-urdu: "Noto Nastaliq Urdu", serif;
-  --font-booking: ui-sans-serif, system-ui, sans-serif;
+  --font-booking: "Inter", Arial, ui-sans-serif, system-ui, sans-serif;
 
   --shadow-xs: 0 1px 2px rgb(20 20 19 / 0.06);
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.04);
@@ -208,7 +208,7 @@
   --shadow-lg: 0 12px 32px -4px rgb(0 0 0 / 0.08), 0 4px 8px -4px rgb(0 0 0 / 0.04);
   --shadow-hero: 0 30px 80px rgb(20 20 19 / 0.20);
   --shadow-card: 0 8px 24px rgb(20 20 19 / 0.10);
-  --shadow-preview-glow: 0 0 20px rgb(106 155 204 / 0.45);
+  --shadow-preview-glow: 0 0 0 transparent;
   --shadow-booking: 0 8px 24px rgb(20 20 19 / 0.14);
 
   --bg-hero-gradient: #000000;
@@ -251,9 +251,9 @@
   --rohi-text-inverse: #FFFFFF;
   --rohi-border: #E5E5E5;
   --rohi-border-strong: #D0D0D0;
-  --rohi-radius-sm: 8px;
-  --rohi-radius-md: 12px;
-  --rohi-radius-lg: 16px;
+  --rohi-radius-sm: 6px;
+  --rohi-radius-md: 8px;
+  --rohi-radius-lg: 12px;
   --rohi-shadow-sm: 0 1px 3px rgba(20, 20, 19, 0.05);
   --rohi-shadow-md: 0 4px 12px rgba(20, 20, 19, 0.08);
   --rohi-shadow-lg: 0 12px 32px rgba(20, 20, 19, 0.16);
