@@ -54,7 +54,8 @@ export function SiteFooter() {
           </a>
         </aside>
 
-        <div className="min-w-0">\n        <div className="grid grid-cols-2 gap-x-5 gap-y-8 px-5 py-6 sm:grid-cols-2 sm:px-5 lg:grid-cols-4 lg:gap-x-7 lg:px-[18px]">
+        <div className="min-w-0">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-8 px-5 py-6 sm:grid-cols-2 sm:px-5 lg:grid-cols-4 lg:gap-x-7 lg:px-[18px]">
           <div className="space-y-7">
             <LinkGroup title="Travel Solutions" links={[
               { label: "Umrah packages", href: "/#live-fares" },
@@ -87,7 +88,6 @@ export function SiteFooter() {
             { label: "TikTok", href: "https://www.tiktok.com/@rohitravelsryk", external: true },
           ]} />
         </div>
-      </div>
 
       <div className="grid grid-cols-2 gap-x-6 gap-y-8 border-b border-black px-5 py-6 sm:grid-cols-4 sm:px-5 lg:grid-cols-4 lg:gap-x-7 lg:py-7">
         <LinkGroup title="Industries" links={[
