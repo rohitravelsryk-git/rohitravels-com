@@ -21,11 +21,11 @@
   --rohi-brand-warning: #E2553C;
   --rohi-brand-danger: #E2553C;
   --rohi-text: #000000;
-  --rohi-text-muted: #000000;
-  --rohi-text-subtle: #000000;
+  --rohi-text-muted: var(--text-muted);
+  --rohi-text-subtle: var(--text-secondary);
   --rohi-text-inverse: #FFFFFF;
-  --rohi-border: #000000;
-  --rohi-border-strong: #000000;
+  --rohi-border: var(--border-default);
+  --rohi-border-strong: rgb(0 0 0 / 20%);
   --rohi-radius-sm: 6px;
   --rohi-radius-md: 10px;
   --rohi-radius-lg: 16px;
@@ -40,11 +40,11 @@
 
   --rohi-cream: #FFFFFF;
   --rohi-cream-soft: var(--bg-tertiary);
-  --rohi-cream-deep: #000000;
+  --rohi-cream-deep: var(--border-default);
   --rohi-onyx: #000000;
   --rohi-ink: #000000;
-  --rohi-ink-soft: #000000;
-  --rohi-muted: #000000;
+  --rohi-ink-soft: var(--text-secondary);
+  --rohi-muted: var(--text-muted);
   --rohi-rust: var(--accent);
   --rohi-rust-dark: var(--accent-hover);
   --rohi-rust-soft: var(--bg-accent-tint);
