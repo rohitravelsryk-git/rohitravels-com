@@ -1268,7 +1268,7 @@ export default function TicketCanvasStudio({
               size="sm"
               onClick={() => void applyAndClose()}
               disabled={!bytes || busy}
-              className="bg-[#D97757] font-bold text-white hover:bg-[#c25e45]"
+              className="bg-[#E2553C] font-bold text-white hover:bg-[#c25e45]"
               title="Apply edits directly to ticket"
             >
               <Check className="size-4" /> <span className="hidden sm:inline">Apply to Ticket</span>

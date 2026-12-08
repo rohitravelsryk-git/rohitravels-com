@@ -181,3 +181,20 @@ ACTION SEQUENCE: Save this document as DESIGN_SYSTEM.md at repo root → update 
 - ⬜ Full production build (`npm ci` + `vite build`) and `tsc --noEmit` not re-run from this session — token edits are value-only and esbuild JSX checks passed, but the live build result is unverified until the next deploy.
 - ⬜ CSP nonce/hash hardening, dependency audit, image/font performance pass, and route adoption of the primitives — same items as the earlier status section; none attempted in this pass.
 - ⬜ Visual QA of the neutral-gray shift across live pages (bg-primary, borders, and text tones changed sitewide by design).
+
+
+---
+
+## 2026-12-08 — Current Sabre-inspired Rohi visual direction
+
+This section supersedes the earlier warm-clay palette and visual treatment above. Sabre is a visual reference only; Rohi International Travels keeps its own name, logo, assets, routes and product identity.
+
+- Primary brand colors: Cinnabar red `#E2553C`, black `#000000`, and white `#FFFFFF`.
+- Supporting neutrals: `#F7F7F7`, `#F2F2F2`, `#E5E5E5`, `#777777`, and `#333333`.
+- Semantic states: green for success, amber for warnings, and red for errors only where status meaning requires them.
+- Typography: Inter, with Arial/system fallbacks; retain Noto Nastaliq Urdu for Urdu content.
+- Visual language: spacious enterprise layouts, compact readable data, clean white surfaces, subtle borders, restrained shadows, clear red active states and minimal motion.
+- Motion: common transitions in the 150–250ms range; avoid 3D tilt, parallax and decorative gradients; respect reduced-motion preferences.
+- Preserve all existing data, schemas, APIs, route paths, business logic, authentication, authorization, MFA, booking OTP and integrations. Changes in this refresh are visual only.
+- Use the Tailwind v4 CSS-native theme in `src/styles.css`; global late-loaded compatibility styling lives in `src/styles/brand-migration.css`. Keep new UI work token-based and reuse shared primitives.
+- Implementation remains subject to page-by-page visual review and successful CI/build verification; a Git commit alone does not establish deployment.

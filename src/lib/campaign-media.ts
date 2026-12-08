@@ -24,14 +24,14 @@ export type CampaignMediaInput = {
 };
 
 const C = {
-  clay: "#D97757",
+  clay: "#E2553C",
   clayDeep: "#C4633F",
-  ink: "#141413",
-  paper: "#FAF9F5",
-  linen: "#F4EFEA",
-  stone: "#1C1917",
-  muted: "#78716C",
-  hair: "#E7E5E4",
+  ink: "#000000",
+  paper: "#FFFFFF",
+  linen: "#F7F7F7",
+  stone: "#000000",
+  muted: "#777777",
+  hair: "#E5E5E5",
 };
 const SERIF = 'Georgia, "Times New Roman", serif';
 const SANS = 'Inter, "Segoe UI", "Helvetica Neue", Arial, sans-serif';
