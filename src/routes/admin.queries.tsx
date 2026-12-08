@@ -572,8 +572,8 @@ function AdminQueriesPage() {
       {/* Inquiry Services Management Dialog */}
       {showServicesModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-xl rounded-2xl border border-[#E7E5E4] bg-[#FFFFFF] p-6 shadow-xl">
-            <div className="mb-4 flex items-center justify-between border-b border-[#E7E5E4] pb-3">
+          <div className="w-full max-w-xl rounded-2xl border border-[#E5E5E5] bg-[#FFFFFF] p-6 shadow-xl">
+            <div className="mb-4 flex items-center justify-between border-b border-[#E5E5E5] pb-3">
               <div className="flex items-center gap-2">
                 <Layers className="h-5 w-5 text-[#E2553C]" />
                 <h3 className="text-base font-bold text-[#000000]">Manage Customer Inquiry Channels</h3>
@@ -611,7 +611,7 @@ function AdminQueriesPage() {
               </button>
             </div>
 
-            <div className="max-h-72 divide-y divide-[#E7E5E4] overflow-y-auto rounded-xl border border-[#E7E5E4] bg-card">
+            <div className="max-h-72 divide-y divide-[#E5E5E5] overflow-y-auto rounded-xl border border-[#E5E5E5] bg-card">
               {servicesList.map((svc: any) => (
                 <div key={svc.id} className="flex items-center justify-between p-3 text-xs">
                   {editingSvcId === svc.id ? (
@@ -641,7 +641,7 @@ function AdminQueriesPage() {
                     </div>
                   ) : (
                     <>
-                      <span className="font-semibold text-[#1C1917]">{svc.label}</span>
+                      <span className="font-semibold text-[#000000]">{svc.label}</span>
                       <div className="flex items-center gap-1.5">
                         <button
                           onClick={() => {

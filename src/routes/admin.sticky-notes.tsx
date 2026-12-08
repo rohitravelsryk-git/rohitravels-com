@@ -112,8 +112,8 @@ function AdminStickyNotes() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F4EFEA] animate-premium-fade">
-      <header className="border-b border-[#E7E5E4] bg-[#000000] text-white">
+    <div className="min-h-screen bg-[#F7F7F7] animate-premium-fade">
+      <header className="border-b border-[#E5E5E5] bg-[#000000] text-white">
         <div className="mx-auto flex max-w-[1600px] items-center justify-between px-4 py-4">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#E2553C]">
@@ -121,7 +121,7 @@ function AdminStickyNotes() {
             </div>
             <div>
               <p className="font-sans text-lg font-semibold">Admin Panel</p>
-              <p className="text-[11px] font-medium text-[#78716C]">Sticky Notes Manager</p>
+              <p className="text-[11px] font-medium text-[#777777]">Sticky Notes Manager</p>
             </div>
           </div>
           <div className="flex gap-2">
@@ -145,8 +145,8 @@ function AdminStickyNotes() {
             />
           </div>
           
-          <div className="flex items-center gap-4 rounded-2xl border border-[#E7E5E4] bg-[#FFFFFF] p-2 shadow-sm">
-            <span className="pl-4 text-[10px] font-black uppercase tracking-widest text-[#78716C]">Portal Status</span>
+          <div className="flex items-center gap-4 rounded-2xl border border-[#E5E5E5] bg-[#FFFFFF] p-2 shadow-sm">
+            <span className="pl-4 text-[10px] font-black uppercase tracking-widest text-[#777777]">Portal Status</span>
             <button
               onClick={() => setIsEnabled(!isEnabled)}
               className={`flex items-center gap-2 rounded-xl px-4 py-2 text-[10px] font-black uppercase tracking-widest transition ${isEnabled ? "bg-navy text-navy-foreground" : "bg-muted text-muted-foreground"}`}
@@ -157,27 +157,27 @@ function AdminStickyNotes() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E7E5E4] bg-[#FFFFFF] p-8 shadow-xl">
+        <div className="rounded-2xl border border-[#E5E5E5] bg-[#FFFFFF] p-8 shadow-xl">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <label className="text-[11px] font-black uppercase tracking-[0.2em] text-[#1C1917]">
+              <label className="text-[11px] font-black uppercase tracking-[0.2em] text-[#000000]">
                 Note Content
               </label>
-              <span className="text-[11px] font-semibold text-[#78716C] italic">
+              <span className="text-[11px] font-semibold text-[#777777] italic">
                 Supports multi-line text and credentials
               </span>
             </div>
             <textarea
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              className="h-64 w-full rounded-xl border border-[#E7E5E4] bg-white p-5 font-mono text-sm leading-relaxed text-[#1C1917] outline-none focus:border-[#E2553C] focus:ring-4 focus:ring-[#E2553C]/10"
+              className="h-64 w-full rounded-xl border border-[#E5E5E5] bg-white p-5 font-mono text-sm leading-relaxed text-[#000000] outline-none focus:border-[#E2553C] focus:ring-4 focus:ring-[#E2553C]/10"
               placeholder="Enter login IDs, passwords, and special instructions here..."
             />
             <div className="flex items-center justify-between pt-4">
-              <div className="flex items-center gap-4 text-xs font-semibold text-[#78716C]">
+              <div className="flex items-center gap-4 text-xs font-semibold text-[#777777]">
                 <div className="flex items-center gap-2">
                   <div className={`h-2 w-2 rounded-full ${isEnabled ? "bg-gold" : "bg-muted-foreground"}`} />
-                  <span className="text-[#1C1917]">{isEnabled ? "Live in Agent Portal" : "Hidden from Agents"}</span>
+                  <span className="text-[#000000]">{isEnabled ? "Live in Agent Portal" : "Hidden from Agents"}</span>
                 </div>
                 <span>Last updated: {note?.updated_at ? formatDateTimeShort(note.updated_at) : "Never"}</span>
               </div>
@@ -196,8 +196,8 @@ function AdminStickyNotes() {
         <div className="flex items-start gap-3 rounded-xl border border-[#E2553C]/30 bg-[#E2553C]/10 p-6">
           <Info className="mt-1 h-5 w-5 text-[#E2553C] shrink-0" />
           <div>
-            <h4 className="text-sm font-black uppercase tracking-widest text-[#1C1917]">Quick Usage Guide</h4>
-            <p className="mt-1 text-xs font-medium text-[#78716C] leading-relaxed">
+            <h4 className="text-sm font-black uppercase tracking-widest text-[#000000]">Quick Usage Guide</h4>
+            <p className="mt-1 text-xs font-medium text-[#777777] leading-relaxed">
               1. Use the toggle above to instantly show or hide this section in all B2B portals.<br />
               2. When enabled, this content appears in a dedicated Sticky Notes tab in all B2B agent portals.<br />
               3. Changes are synced in real-time. Use it for sharing high-priority airline updates or rotating passwords.

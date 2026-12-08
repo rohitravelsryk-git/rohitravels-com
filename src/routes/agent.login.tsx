@@ -196,9 +196,9 @@ function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#1C1917] flex flex-col font-sans selection:bg-[#E2553C] selection:text-white">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#000000] flex flex-col font-sans selection:bg-[#E2553C] selection:text-white">
       {/* Header — subsesastatickets.com style with Rohi Warm Clay branding */}
-      <header className="sticky top-0 z-30 w-full bg-white border-b border-[#E7E5E4] shadow-xs">
+      <header className="sticky top-0 z-30 w-full bg-white border-b border-[#E5E5E5] shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           {/* Left: Brand Logo & Navigation Links */}
           <div className="flex items-center gap-6 lg:gap-8">
@@ -210,14 +210,14 @@ function LoginPage() {
                 <span className="block font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#000000]">
                   Rohi <span className="text-[#E2553C]">Travels</span>
                 </span>
-                <span className="block text-[9px] font-bold uppercase tracking-[.24em] text-[#78716C]">
+                <span className="block text-[9px] font-bold uppercase tracking-[.24em] text-[#777777]">
                   B2B Agent Portal
                 </span>
               </div>
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#1C1917]">
+            <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#000000]">
               <Link to="/agent/fares" className="hover:text-[#E2553C] transition-colors">
                 Group Tickets
               </Link>
@@ -235,7 +235,7 @@ function LoginPage() {
             {/* Home Link */}
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-[#1C1917] hover:text-[#E2553C] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-[#000000] hover:text-[#E2553C] transition-colors"
               title="Return to Rohi Travels Homepage"
             >
               <Home className="h-4 w-4" />
@@ -258,15 +258,15 @@ function LoginPage() {
             {/* Hotline (Hidden on small mobile) */}
             <a
               href={HOTLINE_TEL}
-              className="hidden xl:inline-flex items-center gap-1.5 text-xs text-[#78716C] hover:text-[#1C1917] transition-colors"
+              className="hidden xl:inline-flex items-center gap-1.5 text-xs text-[#777777] hover:text-[#000000] transition-colors"
               title="Rohi Travels Helpline"
             >
               <Phone className="h-3.5 w-3.5 text-[#E2553C]" />
-              <span className="font-semibold text-[#1C1917]">{HOTLINE_PHONE}</span>
+              <span className="font-semibold text-[#000000]">{HOTLINE_PHONE}</span>
             </a>
 
             {/* Active Sign In Button */}
-            <span className="inline-flex items-center px-3.5 py-2 rounded-lg bg-[#FFFFFF] border border-[#E7E5E4] text-xs sm:text-sm font-semibold text-[#E2553C]">
+            <span className="inline-flex items-center px-3.5 py-2 rounded-lg bg-[#FFFFFF] border border-[#E5E5E5] text-xs sm:text-sm font-semibold text-[#E2553C]">
               Sign In
             </span>
 
@@ -295,7 +295,7 @@ function LoginPage() {
 
         <div className="relative z-10 w-full max-w-xl mx-auto">
           {/* Card Container — subsesastatickets style */}
-          <div className="bg-white rounded-lg shadow-[0px_10px_60px_0px_rgba(20,20,19,0.22)] border border-[#E7E5E4] px-6 py-8 sm:px-12 sm:py-12">
+          <div className="bg-white rounded-lg shadow-[0px_10px_60px_0px_rgba(20,20,19,0.22)] border border-[#E5E5E5] px-6 py-8 sm:px-12 sm:py-12">
             
             {/* Status & Error Alerts */}
             {note && (
@@ -314,10 +314,10 @@ function LoginPage() {
               <div>
                 {/* Form Title & Subtitle */}
                 <div className="mb-6 sm:mb-8">
-                  <h1 className="text-2xl sm:text-[28px] font-semibold text-[#1C1917] tracking-tight">
+                  <h1 className="text-2xl sm:text-[28px] font-semibold text-[#000000] tracking-tight">
                     Welcome back
                   </h1>
-                  <p className="mt-2 text-sm text-[#78716C]">
+                  <p className="mt-2 text-sm text-[#777777]">
                     Don't have an account yet?{" "}
                     {!psfData?.registrationHidden ? (
                       <Link to="/agent/register" className="text-[#E2553C] font-semibold hover:underline">
@@ -339,7 +339,7 @@ function LoginPage() {
                 <form onSubmit={submit} method="post" action="/agent/login" autoComplete="on" className="space-y-5">
                   {/* Email — plain labelled field so browsers can save and suggest it */}
                   <div className="space-y-1.5">
-                    <label htmlFor="agent-email" className="block text-sm font-medium text-[#1C1917]">
+                    <label htmlFor="agent-email" className="block text-sm font-medium text-[#000000]">
                       Email
                     </label>
                     <input
@@ -355,13 +355,13 @@ function LoginPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@agency.com"
-                      className="rohi-login-input block w-full h-12 rounded-md border border-[#E7E5E4] bg-white px-4 text-sm text-[#1C1917] placeholder:text-[#A8A29E] outline-none shadow-none appearance-none focus:border-[#E2553C] focus:ring-2 focus:ring-[#E2553C]/20"
+                      className="rohi-login-input block w-full h-12 rounded-md border border-[#E5E5E5] bg-white px-4 text-sm text-[#000000] placeholder:text-[#777777] outline-none shadow-none appearance-none focus:border-[#E2553C] focus:ring-2 focus:ring-[#E2553C]/20"
                     />
                   </div>
 
                   {/* Password */}
                   <div className="space-y-1.5">
-                    <label htmlFor="agent-password" className="block text-sm font-medium text-[#1C1917]">
+                    <label htmlFor="agent-password" className="block text-sm font-medium text-[#000000]">
                       Password
                     </label>
                     <div className="relative">
@@ -375,12 +375,12 @@ function LoginPage() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="Enter your password"
-                        className="rohi-login-input block w-full h-12 rounded-md border border-[#E7E5E4] bg-white pl-4 pr-12 text-sm text-[#1C1917] placeholder:text-[#A8A29E] outline-none shadow-none appearance-none focus:border-[#E2553C] focus:ring-2 focus:ring-[#E2553C]/20"
+                        className="rohi-login-input block w-full h-12 rounded-md border border-[#E5E5E5] bg-white pl-4 pr-12 text-sm text-[#000000] placeholder:text-[#777777] outline-none shadow-none appearance-none focus:border-[#E2553C] focus:ring-2 focus:ring-[#E2553C]/20"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPw((v) => !v)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#78716C] hover:text-[#1C1917] transition-colors p-1"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#777777] hover:text-[#000000] transition-colors p-1"
                         aria-label={showPw ? "Hide password" : "Show password"}
                       >
                         {showPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -408,7 +408,7 @@ function LoginPage() {
                         setShowForgotModal(true);
                         setErr(null);
                       }}
-                      className="text-sm text-[#1C1917] hover:text-[#E2553C] transition-colors font-normal cursor-pointer"
+                      className="text-sm text-[#000000] hover:text-[#E2553C] transition-colors font-normal cursor-pointer"
                     >
                       Forgot your password?
                     </button>
@@ -419,17 +419,17 @@ function LoginPage() {
               /* OTP Verification Step */
               <div>
                 <div className="mb-6">
-                  <h2 className="text-xl sm:text-2xl font-semibold text-[#1C1917]">
+                  <h2 className="text-xl sm:text-2xl font-semibold text-[#000000]">
                     Security Verification
                   </h2>
-                  <p className="mt-1 text-sm text-[#78716C]">
-                    Enter the 6-digit code sent to <span className="font-semibold text-[#1C1917]">{maskedEmail || "your email"}</span>.
+                  <p className="mt-1 text-sm text-[#777777]">
+                    Enter the 6-digit code sent to <span className="font-semibold text-[#000000]">{maskedEmail || "your email"}</span>.
                   </p>
                 </div>
 
                 <form onSubmit={submitCode} className="space-y-5">
-                  <div className="relative flex flex-col justify-center rounded-md border border-[#E7E5E4] bg-white transition-all focus-within:border-[#E2553C] focus-within:ring-2 focus-within:ring-[#E2553C]/20 min-h-[66px] px-4 py-2">
-                    <label htmlFor="agent-code" className="text-[11px] font-medium text-[#78716C]">
+                  <div className="relative flex flex-col justify-center rounded-md border border-[#E5E5E5] bg-white transition-all focus-within:border-[#E2553C] focus-within:ring-2 focus-within:ring-[#E2553C]/20 min-h-[66px] px-4 py-2">
+                    <label htmlFor="agent-code" className="text-[11px] font-medium text-[#777777]">
                       6-Digit Security Code
                     </label>
                     <input
@@ -442,7 +442,7 @@ function LoginPage() {
                       value={code}
                       onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
                       placeholder="••••••"
-                      className="w-full bg-transparent text-center font-mono text-2xl tracking-[.4em] text-[#1C1917] outline-none"
+                      className="w-full bg-transparent text-center font-mono text-2xl tracking-[.4em] text-[#000000] outline-none"
                     />
                   </div>
 
@@ -462,7 +462,7 @@ function LoginPage() {
                         setCode("");
                         setErr(null);
                       }}
-                      className="text-[#78716C] hover:text-[#1C1917] hover:underline"
+                      className="text-[#777777] hover:text-[#000000] hover:underline"
                     >
                       ← Back to password
                     </button>
@@ -496,7 +496,7 @@ function LoginPage() {
             )}
 
             {/* Quick WhatsApp Support Row */}
-            <div className="mt-8 pt-6 border-t border-[#E7E5E4] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#78716C]">
+            <div className="mt-8 pt-6 border-t border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#777777]">
               <a
                 href={WA_COMMUNITY_URL}
                 target="_blank"
@@ -524,16 +524,16 @@ function LoginPage() {
         {/* Forgot Password Modal — subsesastatickets.com style */}
         {showForgotModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
-            <div className="bg-white rounded-lg shadow-2xl max-w-md w-full overflow-hidden border border-[#E7E5E4]">
+            <div className="bg-white rounded-lg shadow-2xl max-w-md w-full overflow-hidden border border-[#E5E5E5]">
               {/* Modal Header */}
-              <div className="flex items-center justify-between px-6 py-5 border-b border-[#E7E5E4]">
-                <h3 className="text-lg font-semibold text-[#1C1917]">
+              <div className="flex items-center justify-between px-6 py-5 border-b border-[#E5E5E5]">
+                <h3 className="text-lg font-semibold text-[#000000]">
                   Write your email address.
                 </h3>
                 <button
                   type="button"
                   onClick={() => setShowForgotModal(false)}
-                  className="text-[#78716C] hover:text-[#1C1917] p-1 rounded-md transition-colors"
+                  className="text-[#777777] hover:text-[#000000] p-1 rounded-md transition-colors"
                   aria-label="Close"
                 >
                   <X className="h-5 w-5" />
@@ -543,7 +543,7 @@ function LoginPage() {
               {/* Modal Body */}
               <form onSubmit={sendPasswordReset} className="p-6 space-y-5">
                 <div className="space-y-1.5">
-                  <label htmlFor="reset-email" className="block text-sm font-medium text-[#1C1917]">
+                  <label htmlFor="reset-email" className="block text-sm font-medium text-[#000000]">
                     Email
                   </label>
                   <input
@@ -557,7 +557,7 @@ function LoginPage() {
                     value={resetEmail}
                     onChange={(e) => setResetEmail(e.target.value)}
                     placeholder="you@agency.com"
-                    className="rohi-login-input block w-full h-12 rounded-md border border-[#E7E5E4] bg-white px-4 text-sm text-[#1C1917] placeholder:text-[#A8A29E] outline-none shadow-none appearance-none focus:border-[#E2553C] focus:ring-2 focus:ring-[#E2553C]/20"
+                    className="rohi-login-input block w-full h-12 rounded-md border border-[#E5E5E5] bg-white px-4 text-sm text-[#000000] placeholder:text-[#777777] outline-none shadow-none appearance-none focus:border-[#E2553C] focus:ring-2 focus:ring-[#E2553C]/20"
                   />
                 </div>
 
@@ -588,7 +588,7 @@ function LoginPage() {
                   Rohi <span className="text-[#E2553C]">Travels</span>
                 </span>
               </div>
-              <p className="text-xs text-[#A8A29E] leading-relaxed">
+              <p className="text-xs text-[#777777] leading-relaxed">
                 Authorized consolidated B2B travel distributor. Exclusive airline group allocations, Umrah packages, and real-time confirmations.
               </p>
             </div>
@@ -596,7 +596,7 @@ function LoginPage() {
             {/* Col 2: Company */}
             <div>
               <h4 className="text-sm font-semibold text-white mb-4">Company</h4>
-              <ul className="space-y-2.5 text-xs text-[#A8A29E]">
+              <ul className="space-y-2.5 text-xs text-[#777777]">
                 <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
                 <li><Link to="/agent/login" className="hover:text-white transition-colors text-white font-medium">Sign In</Link></li>
                 {!psfData?.registrationHidden ? (
@@ -609,7 +609,7 @@ function LoginPage() {
             {/* Col 3: Services */}
             <div>
               <h4 className="text-sm font-semibold text-white mb-4">Services</h4>
-              <ul className="space-y-2.5 text-xs text-[#A8A29E]">
+              <ul className="space-y-2.5 text-xs text-[#777777]">
                 <li><a href="/#services" className="hover:text-white transition-colors">Umrah & Hajj Groups</a></li>
                 <li><Link to="/agent/fares" className="hover:text-white transition-colors">Gulf & Middle East Groups</Link></li>
                 <li><Link to="/agent/fares" className="hover:text-white transition-colors">Domestic Group Fares</Link></li>
@@ -620,7 +620,7 @@ function LoginPage() {
             {/* Col 4: Community & Desk */}
             <div>
               <h4 className="text-sm font-semibold text-white mb-4">Support & Community</h4>
-              <div className="space-y-3 text-xs text-[#A8A29E]">
+              <div className="space-y-3 text-xs text-[#777777]">
                 <p>Helpline: <a href={HOTLINE_TEL} className="text-white hover:text-[#E2553C] font-semibold">{HOTLINE_PHONE}</a></p>
                 <a
                   href={WA_COMMUNITY_URL}
@@ -636,7 +636,7 @@ function LoginPage() {
           </div>
 
           {/* Bottom Copyright */}
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#78716C]">
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#777777]">
             <p>© {new Date().getFullYear()} Rohi International Travels. All rights reserved.</p>
             <p className="text-[11px]">B2B Agent Portal · Authorized Partner Network</p>
           </div>

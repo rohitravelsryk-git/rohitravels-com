@@ -304,65 +304,65 @@ export function VendorsTable() {
     <div className="space-y-5">
       {/* Top Stat Cards in Rohi Warm Clay */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-3.5 shadow-sm">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#78716C]">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] p-3.5 shadow-sm">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#777777]">
             <span>Total Vendors</span>
             <Building2 className="h-4 w-4 text-[#E2553C]" />
           </div>
-          <p className="mt-1 text-2xl font-black tracking-tight text-[#1C1917]">{stats.total}</p>
-          <span className="text-[11px] text-[#78716C]">{stats.active} active suppliers</span>
+          <p className="mt-1 text-2xl font-black tracking-tight text-[#000000]">{stats.total}</p>
+          <span className="text-[11px] text-[#777777]">{stats.active} active suppliers</span>
         </div>
 
-        <div className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-3.5 shadow-sm">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#78716C]">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] p-3.5 shadow-sm">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#777777]">
             <span>Active Suppliers</span>
             <CheckCircle2 className="h-4 w-4 text-emerald-600" />
           </div>
           <p className="mt-1 text-2xl font-black tracking-tight text-emerald-700">{stats.active}</p>
-          <span className="text-[11px] text-[#78716C]">{stats.total - stats.active} inactive</span>
+          <span className="text-[11px] text-[#777777]">{stats.total - stats.active} inactive</span>
         </div>
 
-        <div className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-3.5 shadow-sm">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#78716C]">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] p-3.5 shadow-sm">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#777777]">
             <span>Total Opening</span>
-            <Wallet className="h-4 w-4 text-[#78716C]" />
+            <Wallet className="h-4 w-4 text-[#777777]" />
           </div>
-          <p className="mt-1 text-lg font-black tracking-tight text-[#1C1917] sm:text-xl">
+          <p className="mt-1 text-lg font-black tracking-tight text-[#000000] sm:text-xl">
             {formatPKR(stats.totalOpening)}
           </p>
-          <span className="text-[11px] text-[#78716C]">Initial ledger sum</span>
+          <span className="text-[11px] text-[#777777]">Initial ledger sum</span>
         </div>
 
-        <div className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-3.5 shadow-sm">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#78716C]">
+        <div className="rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] p-3.5 shadow-sm">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#777777]">
             <span>Current Balance</span>
             <Wallet className="h-4 w-4 text-[#E2553C]" />
           </div>
           <p className="mt-1 text-lg font-black tracking-tight text-[#E2553C] sm:text-xl">
             {formatPKR(stats.totalCurrent)}
           </p>
-          <span className="text-[11px] text-[#78716C]">Live outstanding balance</span>
+          <span className="text-[11px] text-[#777777]">Live outstanding balance</span>
         </div>
       </div>
 
       {/* Control Bar: Search, Category, Status, Actions */}
-      <div className="flex flex-col gap-3 rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-4 shadow-sm md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] p-4 shadow-sm md:flex-row md:items-center md:justify-between">
         <div className="flex flex-1 flex-wrap items-center gap-2.5">
           {/* Search */}
           <div className="relative min-w-[220px] flex-1 max-w-md">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#78716C]" />
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777777]" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search code, vendor, contact, phone, city…"
-              className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white pl-9 pr-3 text-xs font-medium text-[#1C1917] placeholder:text-[#78716C] focus:border-[#E2553C] focus:outline-none focus:ring-1 focus:ring-[#E2553C]"
+              className="h-9 w-full rounded-lg border border-[#E5E5E5] bg-white pl-9 pr-3 text-xs font-medium text-[#000000] placeholder:text-[#777777] focus:border-[#E2553C] focus:outline-none focus:ring-1 focus:ring-[#E2553C]"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[#78716C] hover:text-[#1C1917]"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[#777777] hover:text-[#000000]"
               >
                 ✕
               </button>
@@ -373,7 +373,7 @@ export function VendorsTable() {
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="h-9 rounded-lg border border-[#E7E5E4] bg-white px-2.5 text-xs font-medium text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+            className="h-9 rounded-lg border border-[#E5E5E5] bg-white px-2.5 text-xs font-medium text-[#000000] focus:border-[#E2553C] focus:outline-none"
           >
             {CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>
@@ -383,12 +383,12 @@ export function VendorsTable() {
           </select>
 
           {/* Status Filter Buttons */}
-          <div className="inline-flex rounded-lg border border-[#E7E5E4] bg-white p-0.5 text-xs">
+          <div className="inline-flex rounded-lg border border-[#E5E5E5] bg-white p-0.5 text-xs">
             <button
               type="button"
               onClick={() => setStatusFilter("all")}
               className={`rounded-md px-2.5 py-1 font-semibold transition-colors ${
-                statusFilter === "all" ? "bg-[#000000] text-white" : "text-[#78716C] hover:text-[#1C1917]"
+                statusFilter === "all" ? "bg-[#000000] text-white" : "text-[#777777] hover:text-[#000000]"
               }`}
             >
               All
@@ -397,7 +397,7 @@ export function VendorsTable() {
               type="button"
               onClick={() => setStatusFilter("active")}
               className={`rounded-md px-2.5 py-1 font-semibold transition-colors ${
-                statusFilter === "active" ? "bg-[#000000] text-white" : "text-[#78716C] hover:text-[#1C1917]"
+                statusFilter === "active" ? "bg-[#000000] text-white" : "text-[#777777] hover:text-[#000000]"
               }`}
             >
               Active
@@ -406,7 +406,7 @@ export function VendorsTable() {
               type="button"
               onClick={() => setStatusFilter("inactive")}
               className={`rounded-md px-2.5 py-1 font-semibold transition-colors ${
-                statusFilter === "inactive" ? "bg-[#000000] text-white" : "text-[#78716C] hover:text-[#1C1917]"
+                statusFilter === "inactive" ? "bg-[#000000] text-white" : "text-[#777777] hover:text-[#000000]"
               }`}
             >
               Inactive
@@ -430,7 +430,7 @@ export function VendorsTable() {
             onClick={handleManualSync}
             disabled={syncing}
             title="Instant Live Sync to Google Sheets Vendors tab"
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs font-semibold text-[#1C1917] transition-colors hover:bg-[#FFFFFF] disabled:opacity-50"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs font-semibold text-[#000000] transition-colors hover:bg-[#FFFFFF] disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 text-[#E2553C] ${syncing ? "animate-spin" : ""}`} />
             <span>{syncing ? "Syncing…" : "Sync Sheets"}</span>
@@ -441,21 +441,21 @@ export function VendorsTable() {
             target="_blank"
             rel="noopener noreferrer"
             title="Open Vendors Google Sheet"
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs font-semibold text-[#1C1917] transition-colors hover:bg-[#FFFFFF]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs font-semibold text-[#000000] transition-colors hover:bg-[#FFFFFF]"
           >
             <FileSpreadsheet className="h-3.5 w-3.5 text-emerald-600" />
             <span className="hidden sm:inline">Google Sheet</span>
-            <ExternalLink className="h-3 w-3 text-[#78716C]" />
+            <ExternalLink className="h-3 w-3 text-[#777777]" />
           </a>
         </div>
       </div>
 
       {/* Main Data Table */}
-      <div className="overflow-hidden rounded-xl border border-[#E7E5E4] bg-white shadow-sm">
+      <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[#E7E5E4] bg-[#000000] text-[11px] font-bold uppercase tracking-wider text-white">
+              <tr className="border-b border-[#E5E5E5] bg-[#000000] text-[11px] font-bold uppercase tracking-wider text-white">
                 <th className="px-3 py-3 text-center w-24">Code</th>
                 <th className="px-4 py-3">Vendor / Supplier</th>
                 <th className="px-3 py-3">Category</th>
@@ -469,10 +469,10 @@ export function VendorsTable() {
                 <th className="px-3 py-3 text-center w-24">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E7E5E4]">
+            <tbody className="divide-y divide-[#E5E5E5]">
               {isLoading ? (
                 <tr>
-                  <td colSpan={11} className="py-12 text-center text-[#78716C]">
+                  <td colSpan={11} className="py-12 text-center text-[#777777]">
                     <div className="inline-flex items-center gap-2">
                       <Loader2 className="h-4 w-4 animate-spin text-[#E2553C]" />
                       <span>Loading vendors catalog…</span>
@@ -481,10 +481,10 @@ export function VendorsTable() {
                 </tr>
               ) : filteredVendors.length === 0 ? (
                 <tr>
-                  <td colSpan={11} className="py-12 text-center text-[#78716C]">
+                  <td colSpan={11} className="py-12 text-center text-[#777777]">
                     <div className="mx-auto max-w-sm space-y-2">
-                      <Building2 className="mx-auto h-8 w-8 text-[#78716C]/60" />
-                      <p className="font-semibold text-[#1C1917]">No vendors found</p>
+                      <Building2 className="mx-auto h-8 w-8 text-[#777777]/60" />
+                      <p className="font-semibold text-[#000000]">No vendors found</p>
                       <p className="text-[11px]">
                         {search || selectedCategory !== "All" || statusFilter !== "all"
                           ? "Try adjusting your search query or category filter."
@@ -510,37 +510,37 @@ export function VendorsTable() {
                     >
                       {/* Code */}
                       <td className="px-3 py-3 text-center">
-                        <span className="inline-block rounded border border-[#E7E5E4] bg-[#F4EFEA] px-2 py-0.5 font-mono text-[10px] font-bold text-[#000000]">
+                        <span className="inline-block rounded border border-[#E5E5E5] bg-[#F7F7F7] px-2 py-0.5 font-mono text-[10px] font-bold text-[#000000]">
                           {vendor.vendor_code || "—"}
                         </span>
                       </td>
 
                       {/* Name */}
                       <td className="px-4 py-3">
-                        <div className="font-semibold text-[#1C1917]">{vendor.name}</div>
+                        <div className="font-semibold text-[#000000]">{vendor.name}</div>
                         {vendor.notes && (
-                          <div className="line-clamp-1 text-[10px] text-[#78716C]">{vendor.notes}</div>
+                          <div className="line-clamp-1 text-[10px] text-[#777777]">{vendor.notes}</div>
                         )}
                       </td>
 
                       {/* Category */}
                       <td className="px-3 py-3 whitespace-nowrap">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#FFFFFF] px-2 py-0.5 text-[10px] font-medium text-[#78716C] border border-[#E7E5E4]">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#FFFFFF] px-2 py-0.5 text-[10px] font-medium text-[#777777] border border-[#E5E5E5]">
                           <Tag className="h-2.5 w-2.5 text-[#E2553C]" />
                           {vendor.category || "Vendor"}
                         </span>
                       </td>
 
                       {/* Contact Person */}
-                      <td className="px-3 py-3 text-[#1C1917] whitespace-nowrap">
-                        {vendor.contact_person || <span className="text-[#78716C]">—</span>}
+                      <td className="px-3 py-3 text-[#000000] whitespace-nowrap">
+                        {vendor.contact_person || <span className="text-[#777777]">—</span>}
                       </td>
 
                       {/* Phone */}
                       <td className="px-3 py-3 whitespace-nowrap">
                         {vendor.phone ? (
                           <div className="flex items-center gap-1.5">
-                            <span className="font-mono text-[#1C1917]">{vendor.phone}</span>
+                            <span className="font-mono text-[#000000]">{vendor.phone}</span>
                             {whatsappPhone && (
                               <a
                                 href={`https://wa.me/${whatsappPhone}`}
@@ -554,7 +554,7 @@ export function VendorsTable() {
                             )}
                           </div>
                         ) : (
-                          <span className="text-[#78716C]">—</span>
+                          <span className="text-[#777777]">—</span>
                         )}
                       </td>
 
@@ -563,30 +563,30 @@ export function VendorsTable() {
                         {vendor.email ? (
                           <a
                             href={`mailto:${vendor.email}`}
-                            className="inline-flex items-center gap-1 text-[#1C1917] hover:text-[#E2553C]"
+                            className="inline-flex items-center gap-1 text-[#000000] hover:text-[#E2553C]"
                           >
-                            <Mail className="h-3 w-3 text-[#78716C]" />
+                            <Mail className="h-3 w-3 text-[#777777]" />
                             <span className="max-w-[150px] truncate">{vendor.email}</span>
                           </a>
                         ) : (
-                          <span className="text-[#78716C]">—</span>
+                          <span className="text-[#777777]">—</span>
                         )}
                       </td>
 
                       {/* City */}
-                      <td className="px-3 py-3 text-[#1C1917] whitespace-nowrap">
+                      <td className="px-3 py-3 text-[#000000] whitespace-nowrap">
                         {vendor.city ? (
                           <span className="inline-flex items-center gap-1">
-                            <MapPin className="h-3 w-3 text-[#78716C]" />
+                            <MapPin className="h-3 w-3 text-[#777777]" />
                             {vendor.city}
                           </span>
                         ) : (
-                          <span className="text-[#78716C]">—</span>
+                          <span className="text-[#777777]">—</span>
                         )}
                       </td>
 
                       {/* Opening Balance */}
-                      <td className="px-3 py-3 text-right font-mono font-medium text-[#1C1917] whitespace-nowrap">
+                      <td className="px-3 py-3 text-right font-mono font-medium text-[#000000] whitespace-nowrap">
                         {formatPKR(vendor.opening_balance)}
                       </td>
 
@@ -621,7 +621,7 @@ export function VendorsTable() {
                           <button
                             type="button"
                             onClick={() => openEditModal(vendor)}
-                            className="rounded p-1 text-[#78716C] hover:bg-[#F4EFEA] hover:text-[#1C1917]"
+                            className="rounded p-1 text-[#777777] hover:bg-[#F7F7F7] hover:text-[#000000]"
                             title="Edit Vendor"
                           >
                             <Pencil className="h-3.5 w-3.5" />
@@ -629,7 +629,7 @@ export function VendorsTable() {
                           <button
                             type="button"
                             onClick={() => setDeleteItem(vendor)}
-                            className="rounded p-1 text-[#78716C] hover:bg-red-50 hover:text-red-600"
+                            className="rounded p-1 text-[#777777] hover:bg-red-50 hover:text-red-600"
                             title="Delete Vendor"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -645,12 +645,12 @@ export function VendorsTable() {
         </div>
 
         {/* Footer info bar */}
-        <div className="flex items-center justify-between border-t border-[#E7E5E4] bg-[#FFFFFF] px-4 py-2.5 text-[11px] text-[#78716C]">
+        <div className="flex items-center justify-between border-t border-[#E5E5E5] bg-[#FFFFFF] px-4 py-2.5 text-[11px] text-[#777777]">
           <span>
-            Showing <strong className="text-[#1C1917]">{filteredVendors.length}</strong> of{" "}
-            <strong className="text-[#1C1917]">{vendors.length}</strong> total registered vendors
+            Showing <strong className="text-[#000000]">{filteredVendors.length}</strong> of{" "}
+            <strong className="text-[#000000]">{vendors.length}</strong> total registered vendors
           </span>
-          <span className="font-medium text-[#78716C]">
+          <span className="font-medium text-[#777777]">
             Mirrored to Google Sheets • Vendors workbook
           </span>
         </div>
@@ -659,8 +659,8 @@ export function VendorsTable() {
       {/* ADD VENDOR MODAL */}
       {addModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#E7E5E4] bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#E7E5E4] bg-[#E2553C] px-5 py-3.5 text-white">
+          <div className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#E5E5E5] bg-white shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] bg-[#E2553C] px-5 py-3.5 text-white">
               <div className="flex items-center gap-2">
                 <Building2 className="h-5 w-5" />
                 <h3 className="text-sm font-bold uppercase tracking-wider">Register New Vendor</h3>
@@ -677,26 +677,26 @@ export function VendorsTable() {
             <form onSubmit={handleSaveAdd} className="space-y-4 p-5 text-xs">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block font-bold text-[#1C1917]">
-                    Vendor Code <span className="text-[#78716C] font-normal">(Auto-suggested)</span>
+                  <label className="mb-1 block font-bold text-[#000000]">
+                    Vendor Code <span className="text-[#777777] font-normal">(Auto-suggested)</span>
                   </label>
                   <input
                     type="text"
                     value={formCode}
                     onChange={(e) => setFormCode(e.target.value)}
                     placeholder="e.g. VND-1003"
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-[#FFFFFF] px-3 font-mono text-xs font-bold text-[#1C1917] focus:border-[#E2553C] focus:bg-white focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E5E5E5] bg-[#FFFFFF] px-3 font-mono text-xs font-bold text-[#000000] focus:border-[#E2553C] focus:bg-white focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block font-bold text-[#1C1917]">
+                  <label className="mb-1 block font-bold text-[#000000]">
                     Category <span className="text-red-500">*</span>
                   </label>
                   <select
                     value={formCategory}
                     onChange={(e) => setFormCategory(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs text-[#000000] focus:border-[#E2553C] focus:outline-none"
                   >
                     <option value="Airline / GDS">Airline / GDS</option>
                     <option value="Visa / Portal">Visa / Portal</option>
@@ -711,7 +711,7 @@ export function VendorsTable() {
               </div>
 
               <div>
-                <label className="mb-1 block font-bold text-[#1C1917]">
+                <label className="mb-1 block font-bold text-[#000000]">
                   Vendor / Supplier Name <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -720,90 +720,90 @@ export function VendorsTable() {
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
                   placeholder="e.g. Air Sial Direct Portal / Madina Travels"
-                  className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs text-[#000000] focus:border-[#E2553C] focus:outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block font-bold text-[#1C1917]">Contact Person</label>
+                  <label className="mb-1 block font-bold text-[#000000]">Contact Person</label>
                   <input
                     type="text"
                     value={formContact}
                     onChange={(e) => setFormContact(e.target.value)}
                     placeholder="Full Name"
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs text-[#000000] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block font-bold text-[#1C1917]">Phone / WhatsApp</label>
+                  <label className="mb-1 block font-bold text-[#000000]">Phone / WhatsApp</label>
                   <input
                     type="text"
                     value={formPhone}
                     onChange={(e) => setFormPhone(e.target.value)}
                     placeholder="0300-1234567"
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs text-[#000000] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block font-bold text-[#1C1917]">Email Address</label>
+                  <label className="mb-1 block font-bold text-[#000000]">Email Address</label>
                   <input
                     type="email"
                     value={formEmail}
                     onChange={(e) => setFormEmail(e.target.value)}
                     placeholder="vendor@example.com"
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs text-[#000000] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block font-bold text-[#1C1917]">City / Location</label>
+                  <label className="mb-1 block font-bold text-[#000000]">City / Location</label>
                   <input
                     type="text"
                     value={formCity}
                     onChange={(e) => setFormCity(e.target.value)}
                     placeholder="e.g. Rahim Yar Khan / Lahore"
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs text-[#000000] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block font-bold text-[#1C1917]">Opening Balance (PKR)</label>
+                  <label className="mb-1 block font-bold text-[#000000]">Opening Balance (PKR)</label>
                   <input
                     type="number"
                     step="0.01"
                     value={formOpeningBalance}
                     onChange={(e) => setFormOpeningBalance(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 font-mono text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E5E5E5] bg-white px-3 font-mono text-xs text-[#000000] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block font-bold text-[#1C1917]">Current Balance (PKR)</label>
+                  <label className="mb-1 block font-bold text-[#000000]">Current Balance (PKR)</label>
                   <input
                     type="number"
                     step="0.01"
                     value={formCurrentBalance}
                     onChange={(e) => setFormCurrentBalance(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 font-mono text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E5E5E5] bg-white px-3 font-mono text-xs text-[#000000] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block font-bold text-[#1C1917]">Notes / Remarks</label>
+                <label className="mb-1 block font-bold text-[#000000]">Notes / Remarks</label>
                 <textarea
                   rows={2}
                   value={formNotes}
                   onChange={(e) => setFormNotes(e.target.value)}
                   placeholder="Optional portal login notes, address, or payment terms…"
-                  className="w-full rounded-lg border border-[#E7E5E4] bg-white p-2.5 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+                  className="w-full rounded-lg border border-[#E5E5E5] bg-white p-2.5 text-xs text-[#000000] focus:border-[#E2553C] focus:outline-none"
                 />
               </div>
 
@@ -813,18 +813,18 @@ export function VendorsTable() {
                   id="add-active"
                   checked={formIsActive}
                   onChange={(e) => setFormIsActive(e.target.checked)}
-                  className="h-4 w-4 rounded border-[#E7E5E4] text-[#E2553C] focus:ring-[#E2553C]"
+                  className="h-4 w-4 rounded border-[#E5E5E5] text-[#E2553C] focus:ring-[#E2553C]"
                 />
-                <label htmlFor="add-active" className="text-xs font-semibold text-[#1C1917]">
+                <label htmlFor="add-active" className="text-xs font-semibold text-[#000000]">
                   Active Supplier (Available in ticket & accounts forms)
                 </label>
               </div>
 
-              <div className="flex items-center justify-end gap-2 border-t border-[#E7E5E4] pt-4">
+              <div className="flex items-center justify-end gap-2 border-t border-[#E5E5E5] pt-4">
                 <button
                   type="button"
                   onClick={() => setAddModalOpen(false)}
-                  className="rounded-lg border border-[#E7E5E4] bg-white px-4 py-2 text-xs font-semibold text-[#78716C] hover:bg-[#FFFFFF]"
+                  className="rounded-lg border border-[#E5E5E5] bg-white px-4 py-2 text-xs font-semibold text-[#777777] hover:bg-[#FFFFFF]"
                 >
                   Cancel
                 </button>
@@ -845,8 +845,8 @@ export function VendorsTable() {
       {/* EDIT VENDOR MODAL */}
       {editItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#E7E5E4] bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#E7E5E4] bg-[#000000] px-5 py-3.5 text-white">
+          <div className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#E5E5E5] bg-white shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] bg-[#000000] px-5 py-3.5 text-white">
               <div className="flex items-center gap-2">
                 <Pencil className="h-4 w-4 text-[#E2553C]" />
                 <h3 className="text-sm font-bold uppercase tracking-wider">
@@ -865,21 +865,21 @@ export function VendorsTable() {
             <form onSubmit={handleSaveEdit} className="space-y-4 p-5 text-xs">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block font-bold text-[#1C1917]">Vendor Code</label>
+                  <label className="mb-1 block font-bold text-[#000000]">Vendor Code</label>
                   <input
                     type="text"
                     value={formCode}
                     onChange={(e) => setFormCode(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-[#FFFFFF] px-3 font-mono text-xs font-bold text-[#1C1917] focus:border-[#E2553C] focus:bg-white focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E5E5E5] bg-[#FFFFFF] px-3 font-mono text-xs font-bold text-[#000000] focus:border-[#E2553C] focus:bg-white focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block font-bold text-[#1C1917]">Category</label>
+                  <label className="mb-1 block font-bold text-[#000000]">Category</label>
                   <select
                     value={formCategory}
                     onChange={(e) => setFormCategory(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs text-[#000000] focus:border-[#E2553C] focus:outline-none"
                   >
                     <option value="Airline / GDS">Airline / GDS</option>
                     <option value="Visa / Portal">Visa / Portal</option>
@@ -894,7 +894,7 @@ export function VendorsTable() {
               </div>
 
               <div>
-                <label className="mb-1 block font-bold text-[#1C1917]">
+                <label className="mb-1 block font-bold text-[#000000]">
                   Vendor / Supplier Name <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -902,85 +902,85 @@ export function VendorsTable() {
                   required
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs text-[#000000] focus:border-[#E2553C] focus:outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block font-bold text-[#1C1917]">Contact Person</label>
+                  <label className="mb-1 block font-bold text-[#000000]">Contact Person</label>
                   <input
                     type="text"
                     value={formContact}
                     onChange={(e) => setFormContact(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs text-[#000000] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block font-bold text-[#1C1917]">Phone / WhatsApp</label>
+                  <label className="mb-1 block font-bold text-[#000000]">Phone / WhatsApp</label>
                   <input
                     type="text"
                     value={formPhone}
                     onChange={(e) => setFormPhone(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs text-[#000000] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block font-bold text-[#1C1917]">Email Address</label>
+                  <label className="mb-1 block font-bold text-[#000000]">Email Address</label>
                   <input
                     type="email"
                     value={formEmail}
                     onChange={(e) => setFormEmail(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs text-[#000000] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block font-bold text-[#1C1917]">City / Location</label>
+                  <label className="mb-1 block font-bold text-[#000000]">City / Location</label>
                   <input
                     type="text"
                     value={formCity}
                     onChange={(e) => setFormCity(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E5E5E5] bg-white px-3 text-xs text-[#000000] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block font-bold text-[#1C1917]">Opening Balance (PKR)</label>
+                  <label className="mb-1 block font-bold text-[#000000]">Opening Balance (PKR)</label>
                   <input
                     type="number"
                     step="0.01"
                     value={formOpeningBalance}
                     onChange={(e) => setFormOpeningBalance(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 font-mono text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E5E5E5] bg-white px-3 font-mono text-xs text-[#000000] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1 block font-bold text-[#1C1917]">Current Balance (PKR)</label>
+                  <label className="mb-1 block font-bold text-[#000000]">Current Balance (PKR)</label>
                   <input
                     type="number"
                     step="0.01"
                     value={formCurrentBalance}
                     onChange={(e) => setFormCurrentBalance(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 font-mono text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E5E5E5] bg-white px-3 font-mono text-xs text-[#000000] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block font-bold text-[#1C1917]">Notes / Remarks</label>
+                <label className="mb-1 block font-bold text-[#000000]">Notes / Remarks</label>
                 <textarea
                   rows={2}
                   value={formNotes}
                   onChange={(e) => setFormNotes(e.target.value)}
-                  className="w-full rounded-lg border border-[#E7E5E4] bg-white p-2.5 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+                  className="w-full rounded-lg border border-[#E5E5E5] bg-white p-2.5 text-xs text-[#000000] focus:border-[#E2553C] focus:outline-none"
                 />
               </div>
 
@@ -990,18 +990,18 @@ export function VendorsTable() {
                   id="edit-active"
                   checked={formIsActive}
                   onChange={(e) => setFormIsActive(e.target.checked)}
-                  className="h-4 w-4 rounded border-[#E7E5E4] text-[#E2553C] focus:ring-[#E2553C]"
+                  className="h-4 w-4 rounded border-[#E5E5E5] text-[#E2553C] focus:ring-[#E2553C]"
                 />
-                <label htmlFor="edit-active" className="text-xs font-semibold text-[#1C1917]">
+                <label htmlFor="edit-active" className="text-xs font-semibold text-[#000000]">
                   Active Supplier
                 </label>
               </div>
 
-              <div className="flex items-center justify-end gap-2 border-t border-[#E7E5E4] pt-4">
+              <div className="flex items-center justify-end gap-2 border-t border-[#E5E5E5] pt-4">
                 <button
                   type="button"
                   onClick={() => setEditItem(null)}
-                  className="rounded-lg border border-[#E7E5E4] bg-white px-4 py-2 text-xs font-semibold text-[#78716C] hover:bg-[#FFFFFF]"
+                  className="rounded-lg border border-[#E5E5E5] bg-white px-4 py-2 text-xs font-semibold text-[#777777] hover:bg-[#FFFFFF]"
                 >
                   Cancel
                 </button>
@@ -1022,16 +1022,16 @@ export function VendorsTable() {
       {/* DELETE CONFIRMATION MODAL */}
       {deleteItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-[#E7E5E4] bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-2xl">
             <div className="flex items-start gap-3">
               <div className="rounded-full bg-red-100 p-2 text-red-600">
                 <Trash2 className="h-5 w-5" />
               </div>
               <div className="flex-1">
-                <h3 className="text-sm font-bold text-[#1C1917]">Delete Vendor Record?</h3>
-                <p className="mt-1 text-xs text-[#78716C]">
+                <h3 className="text-sm font-bold text-[#000000]">Delete Vendor Record?</h3>
+                <p className="mt-1 text-xs text-[#777777]">
                   Are you sure you want to delete{" "}
-                  <strong className="text-[#1C1917]">{deleteItem.name}</strong> (
+                  <strong className="text-[#000000]">{deleteItem.name}</strong> (
                   <span className="font-mono">{deleteItem.vendor_code}</span>)? This will also
                   update the Google Sheet mirror.
                 </p>
@@ -1042,7 +1042,7 @@ export function VendorsTable() {
               <button
                 type="button"
                 onClick={() => setDeleteItem(null)}
-                className="rounded-lg border border-[#E7E5E4] bg-white px-4 py-2 text-xs font-semibold text-[#78716C] hover:bg-[#FFFFFF]"
+                className="rounded-lg border border-[#E5E5E5] bg-white px-4 py-2 text-xs font-semibold text-[#777777] hover:bg-[#FFFFFF]"
               >
                 Cancel
               </button>

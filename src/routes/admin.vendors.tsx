@@ -32,7 +32,7 @@ function AdminVendorsPage() {
 
   if (gate.isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FFFFFF] p-10 text-center text-[#78716C]">
+      <div className="flex min-h-screen items-center justify-center bg-[#FFFFFF] p-10 text-center text-[#777777]">
         Loading admin session…
       </div>
     );
@@ -41,10 +41,10 @@ function AdminVendorsPage() {
   if (!gate.data?.unlocked) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-[#FFFFFF] p-10 text-center animate-premium-fade">
-        <div className="max-w-md rounded-2xl border border-[#E7E5E4] bg-white p-8 shadow-sm">
+        <div className="max-w-md rounded-2xl border border-[#E5E5E5] bg-white p-8 shadow-sm">
           <Store className="mx-auto mb-3 h-10 w-10 text-[#E2553C]" />
-          <h2 className="text-lg font-bold text-[#1C1917]">Admin Authentication Required</h2>
-          <p className="mt-1 text-xs text-[#78716C]">
+          <h2 className="text-lg font-bold text-[#000000]">Admin Authentication Required</h2>
+          <p className="mt-1 text-xs text-[#777777]">
             Please sign in or unlock the Rohi admin panel to manage vendors and suppliers.
           </p>
           <Link
@@ -59,9 +59,9 @@ function AdminVendorsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F4EFEA] animate-premium-fade">
+    <div className="min-h-screen bg-[#F7F7F7] animate-premium-fade">
       {/* Top Admin Header Bar */}
-      <header className="border-b border-[#E7E5E4] bg-[#000000] text-white">
+      <header className="border-b border-[#E5E5E5] bg-[#000000] text-white">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#E2553C] text-white shadow-sm">

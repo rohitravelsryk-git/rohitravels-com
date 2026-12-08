@@ -273,7 +273,7 @@ export function AirlineContactDetailsTable({
       <div style={topBarStyle}>
         <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
           <div style={searchContainerStyle}>
-            <Search size={15} style={{ color: "#78716C" }} />
+            <Search size={15} style={{ color: "#777777" }} />
             <input
               type="text"
               placeholder="Search airline, person, phone, email, bank, IBAN, address..."
@@ -285,7 +285,7 @@ export function AirlineContactDetailsTable({
               <button
                 type="button"
                 onClick={() => setSearch("")}
-                style={{ background: "none", border: "none", cursor: "pointer", color: "#78716C", padding: 2 }}
+                style={{ background: "none", border: "none", cursor: "pointer", color: "#777777", padding: 2 }}
               >
                 <X size={14} />
               </button>
@@ -373,7 +373,7 @@ export function AirlineContactDetailsTable({
                     }}
                   >
                     {/* Index */}
-                    <td style={{ ...tdStyle, textAlign: "center", color: "#78716C", fontSize: 11 }}>
+                    <td style={{ ...tdStyle, textAlign: "center", color: "#777777", fontSize: 11 }}>
                       {idx + 1}
                     </td>
 
@@ -393,7 +393,7 @@ export function AirlineContactDetailsTable({
                           </div>
                         ) : null}
                         <div>
-                          <div style={{ fontWeight: 700, color: "#1C1917", fontSize: 12.5 }}>
+                          <div style={{ fontWeight: 700, color: "#000000", fontSize: 12.5 }}>
                             {item.airline_name}
                           </div>
                           {iata ? (
@@ -406,7 +406,7 @@ export function AirlineContactDetailsTable({
                     {/* Airline Contact Person & Number */}
                     <td style={tdStyle}>
                       <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
-                        {item.contact_person ? <span style={{ fontWeight: 600, color: "#1C1917", fontSize: 12 }}>{item.contact_person}</span> : null}
+                        {item.contact_person ? <span style={{ fontWeight: 600, color: "#000000", fontSize: 12 }}>{item.contact_person}</span> : null}
                         {item.contact_number ? (
                           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                             <Phone size={13} style={{ color: "#E2553C", flexShrink: 0 }} />
@@ -482,18 +482,18 @@ export function AirlineContactDetailsTable({
 
                     {/* Bank Name */}
                     <td style={tdStyle}>
-                      {item.bank_name ? <div style={{ display: "flex", alignItems: "center", gap: 4 }}><Building size={12} style={{ color: "#E2553C", flexShrink: 0 }} /><span style={{ fontWeight: 600, color: "#1C1917", fontSize: 11.5 }}>{item.bank_name}</span></div> : <span style={emptyFieldStyle}>—</span>}
+                      {item.bank_name ? <div style={{ display: "flex", alignItems: "center", gap: 4 }}><Building size={12} style={{ color: "#E2553C", flexShrink: 0 }} /><span style={{ fontWeight: 600, color: "#000000", fontSize: 11.5 }}>{item.bank_name}</span></div> : <span style={emptyFieldStyle}>—</span>}
                     </td>
                     {/* Account Title */}
                     <td style={tdStyle}>
-                      {item.account_title ? <span style={{ color: "#1C1917", fontSize: 11.5, fontWeight: 600 }}>{item.account_title}</span> : <span style={emptyFieldStyle}>—</span>}
+                      {item.account_title ? <span style={{ color: "#000000", fontSize: 11.5, fontWeight: 600 }}>{item.account_title}</span> : <span style={emptyFieldStyle}>—</span>}
                     </td>
 
                     {/* IBAN */}
                     <td style={tdStyle}>
                       {item.iban ? (
                         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                          <CreditCard size={12} style={{ color: "#78716C", flexShrink: 0 }} />
+                          <CreditCard size={12} style={{ color: "#777777", flexShrink: 0 }} />
                           <span style={ibanTextStyle}>{item.iban}</span>
                           <button
                             type="button"
@@ -513,7 +513,7 @@ export function AirlineContactDetailsTable({
                     <td style={tdStyle}>
                       {item.address ? (
                         <div style={{ display: "flex", alignItems: "flex-start", gap: 6 }}>
-                          <MapPin size={13} style={{ color: "#78716C", marginTop: 2, flexShrink: 0 }} />
+                          <MapPin size={13} style={{ color: "#777777", marginTop: 2, flexShrink: 0 }} />
                           <span style={addressTextStyle}>{item.address}</span>
                         </div>
                       ) : (
@@ -885,9 +885,9 @@ export function AirlineContactDetailsTable({
                 <X size={18} />
               </button>
             </div>
-            <div style={{ padding: "16px 20px", color: "#1C1917", fontSize: 13, lineHeight: 1.6 }}>
+            <div style={{ padding: "16px 20px", color: "#000000", fontSize: 13, lineHeight: 1.6 }}>
               Are you sure you want to remove <strong>{deleteItem.airline_name}</strong> from the airline directory?
-              <div style={{ marginTop: 8, fontSize: 12, color: "#78716C" }}>
+              <div style={{ marginTop: 8, fontSize: 12, color: "#777777" }}>
                 This record will be removed from the database and the Google Sheets tab 'Airline Contact Details' will be immediately updated.
               </div>
             </div>
@@ -935,7 +935,7 @@ const topBarStyle: React.CSSProperties = {
   padding: "10px 16px",
   backgroundColor: "#FFFFFF",
   borderRadius: 8,
-  border: "1px solid #E7E5E4",
+  border: "1px solid #E5E5E5",
 };
 
 const searchContainerStyle: React.CSSProperties = {
@@ -943,7 +943,7 @@ const searchContainerStyle: React.CSSProperties = {
   alignItems: "center",
   gap: 8,
   backgroundColor: "#FFFFFF",
-  border: "1px solid #E7E5E4",
+  border: "1px solid #E5E5E5",
   borderRadius: 6,
   padding: "6px 10px",
   minWidth: 260,
@@ -954,7 +954,7 @@ const searchInputStyle: React.CSSProperties = {
   border: "none",
   outline: "none",
   fontSize: 12,
-  color: "#1C1917",
+  color: "#000000",
   width: "100%",
   backgroundColor: "transparent",
 };
@@ -962,8 +962,8 @@ const searchInputStyle: React.CSSProperties = {
 const countBadgeStyle: React.CSSProperties = {
   fontSize: 11,
   fontWeight: 600,
-  color: "#78716C",
-  backgroundColor: "#F4EFEA",
+  color: "#777777",
+  backgroundColor: "#F7F7F7",
   padding: "4px 8px",
   borderRadius: 4,
 };
@@ -1004,8 +1004,8 @@ const ghostBtnStyle: React.CSSProperties = {
   gap: 6,
   padding: "7px 12px",
   backgroundColor: "#FFFFFF",
-  border: "1px solid #E7E5E4",
-  color: "#1C1917",
+  border: "1px solid #E5E5E5",
+  color: "#000000",
   fontSize: 12,
   fontWeight: 500,
   borderRadius: 6,
@@ -1016,7 +1016,7 @@ const syncAlertStyle: React.CSSProperties = {
   display: "flex",
   alignItems: "center",
   padding: "8px 12px",
-  backgroundColor: "#F4EFEA",
+  backgroundColor: "#F7F7F7",
   border: "1px solid #E2553C",
   borderRadius: 6,
   fontSize: 12,
@@ -1027,7 +1027,7 @@ const syncAlertStyle: React.CSSProperties = {
 const tableContainerStyle: React.CSSProperties = {
   backgroundColor: "#FFFFFF",
   borderRadius: 8,
-  border: "1px solid #E7E5E4",
+  border: "1px solid #E5E5E5",
   overflow: "visible",
   boxShadow: "0 1px 3px rgba(0,0,0,0.04)",
   width: "100%",
@@ -1055,14 +1055,14 @@ const thStyle: React.CSSProperties = {
 };
 
 const trStyle: React.CSSProperties = {
-  borderBottom: "1px solid #E7E5E4",
+  borderBottom: "1px solid #E5E5E5",
   transition: "background-color 0.15s ease",
 };
 
 const tdStyle: React.CSSProperties = {
   padding: "9px 8px",
   verticalAlign: "middle",
-  color: "#1C1917",
+  color: "#000000",
   lineHeight: 1.4,
   wordBreak: "break-word",
 };
@@ -1070,7 +1070,7 @@ const tdStyle: React.CSSProperties = {
 const emptyTdStyle: React.CSSProperties = {
   padding: "40px 16px",
   textAlign: "center",
-  color: "#78716C",
+  color: "#777777",
   fontStyle: "italic",
   fontSize: 13,
 };
@@ -1080,7 +1080,7 @@ const logoBadgeStyle: React.CSSProperties = {
   height: 28,
   borderRadius: 4,
   backgroundColor: "#FFFFFF",
-  border: "1px solid #E7E5E4",
+  border: "1px solid #E5E5E5",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -1092,7 +1092,7 @@ const iataBadgeStyle: React.CSSProperties = {
   fontSize: 9.5,
   fontWeight: 700,
   color: "#E2553C",
-  backgroundColor: "#F4EFEA",
+  backgroundColor: "#F7F7F7",
   padding: "1px 5px",
   borderRadius: 3,
   display: "inline-block",
@@ -1102,19 +1102,19 @@ const iataBadgeStyle: React.CSSProperties = {
 const phoneTextStyle: React.CSSProperties = {
   fontSize: 11.5,
   fontWeight: 600,
-  color: "#1C1917",
+  color: "#000000",
 };
 
 const supportTextStyle: React.CSSProperties = {
   fontSize: 11.5,
-  color: "#1C1917",
+  color: "#000000",
   whiteSpace: "pre-wrap",
 };
 
 const ibanTextStyle: React.CSSProperties = {
   fontSize: 11,
   fontFamily: "monospace",
-  color: "#1C1917",
+  color: "#000000",
   fontWeight: 600,
 };
 
@@ -1125,7 +1125,7 @@ const addressTextStyle: React.CSSProperties = {
 };
 
 const emptyFieldStyle: React.CSSProperties = {
-  color: "#A8A29E",
+  color: "#777777",
   fontSize: 12,
 };
 
@@ -1133,7 +1133,7 @@ const copyBtnStyle: React.CSSProperties = {
   background: "none",
   border: "none",
   cursor: "pointer",
-  color: "#78716C",
+  color: "#777777",
   padding: 2,
   display: "inline-flex",
   alignItems: "center",
@@ -1146,7 +1146,7 @@ const actionBtnStyle: React.CSSProperties = {
   background: "none",
   border: "none",
   cursor: "pointer",
-  color: "#78716C",
+  color: "#777777",
   padding: 4,
   display: "inline-flex",
   alignItems: "center",
@@ -1180,7 +1180,7 @@ const modalBoxStyle: React.CSSProperties = {
   maxHeight: "90vh",
   overflowY: "auto",
   boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.2)",
-  border: "1px solid #E7E5E4",
+  border: "1px solid #E5E5E5",
 };
 
 const modalHeaderStyle: React.CSSProperties = {
@@ -1188,8 +1188,8 @@ const modalHeaderStyle: React.CSSProperties = {
   alignItems: "center",
   justifyContent: "space-between",
   padding: "14px 20px",
-  borderBottom: "1px solid #E7E5E4",
-  backgroundColor: "#F4EFEA",
+  borderBottom: "1px solid #E5E5E5",
+  backgroundColor: "#F7F7F7",
 };
 
 const modalTitleStyle: React.CSSProperties = {
@@ -1203,7 +1203,7 @@ const closeBtnStyle: React.CSSProperties = {
   background: "none",
   border: "none",
   cursor: "pointer",
-  color: "#78716C",
+  color: "#777777",
   padding: 4,
 };
 
@@ -1235,15 +1235,15 @@ const formGroupStyle: React.CSSProperties = {
 const labelStyle: React.CSSProperties = {
   fontSize: 11.5,
   fontWeight: 600,
-  color: "#1C1917",
+  color: "#000000",
 };
 
 const inputStyle: React.CSSProperties = {
   padding: "8px 10px",
   borderRadius: 6,
-  border: "1px solid #E7E5E4",
+  border: "1px solid #E5E5E5",
   fontSize: 12,
-  color: "#1C1917",
+  color: "#000000",
   backgroundColor: "#FFFFFF",
   outline: "none",
 };
@@ -1251,9 +1251,9 @@ const inputStyle: React.CSSProperties = {
 const textareaStyle: React.CSSProperties = {
   padding: "8px 10px",
   borderRadius: 6,
-  border: "1px solid #E7E5E4",
+  border: "1px solid #E5E5E5",
   fontSize: 12,
-  color: "#1C1917",
+  color: "#000000",
   backgroundColor: "#FFFFFF",
   outline: "none",
   resize: "vertical",
@@ -1265,6 +1265,6 @@ const modalFooterStyle: React.CSSProperties = {
   justifyContent: "flex-end",
   gap: 8,
   paddingTop: 12,
-  borderTop: "1px solid #E7E5E4",
+  borderTop: "1px solid #E5E5E5",
   marginTop: 6,
 };

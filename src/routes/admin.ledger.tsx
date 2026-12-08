@@ -115,7 +115,7 @@ export function AdminLedgerPage() {
 
   if (gate.isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FFFFFF] p-10 text-center text-[#78716C]">
+      <div className="flex min-h-screen items-center justify-center bg-[#FFFFFF] p-10 text-center text-[#777777]">
         Loading admin session…
       </div>
     );
@@ -124,10 +124,10 @@ export function AdminLedgerPage() {
   if (!gate.data?.unlocked) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-[#FFFFFF] p-10 text-center">
-        <div className="max-w-md rounded-2xl border border-[#E7E5E4] bg-white p-8 shadow-sm">
+        <div className="max-w-md rounded-2xl border border-[#E5E5E5] bg-white p-8 shadow-sm">
           <Wallet className="mx-auto mb-3 h-10 w-10 text-[#E2553C]" />
-          <h2 className="text-lg font-bold text-[#1C1917]">Admin Authentication Required</h2>
-          <p className="mt-1 text-xs text-[#78716C]">
+          <h2 className="text-lg font-bold text-[#000000]">Admin Authentication Required</h2>
+          <p className="mt-1 text-xs text-[#777777]">
             Please sign in or unlock the Rohi admin panel to view party ledgers.
           </p>
           <a
@@ -173,9 +173,9 @@ export function AdminLedgerPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#F4EFEA] text-[#1C1917]">
+    <div className="min-h-screen bg-[#F7F7F7] text-[#000000]">
       {/* Top Admin Header Bar */}
-      <header className="border-b border-[#E7E5E4] bg-[#000000] text-white">
+      <header className="border-b border-[#E5E5E5] bg-[#000000] text-white">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#E2553C] text-white shadow-sm">
@@ -225,9 +225,9 @@ export function AdminLedgerPage() {
           <div className="space-y-5">
             {/* 4 Summary Stat Cards */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-4 shadow-sm">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] p-4 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#78716C]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#777777]">
                     Total Receivables (DR)
                   </span>
                   <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
@@ -237,14 +237,14 @@ export function AdminLedgerPage() {
                 <div className="mt-2 text-2xl font-black text-emerald-700">
                   Rs {totalDR.toLocaleString()}
                 </div>
-                <p className="mt-1 text-[11px] text-[#78716C]">
+                <p className="mt-1 text-[11px] text-[#777777]">
                   Amounts agents & clients owe to Rohi Travels
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-4 shadow-sm">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] p-4 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#78716C]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#777777]">
                     Total Payables (CR)
                   </span>
                   <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
@@ -254,14 +254,14 @@ export function AdminLedgerPage() {
                 <div className="mt-2 text-2xl font-black text-rose-700">
                   Rs {totalCR.toLocaleString()}
                 </div>
-                <p className="mt-1 text-[11px] text-[#78716C]">
+                <p className="mt-1 text-[11px] text-[#777777]">
                   Amounts Rohi Travels owes to suppliers & agents
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-4 shadow-sm">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] p-4 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#78716C]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#777777]">
                     Net Position
                   </span>
                   <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#E2553C]/10 text-[#E2553C]">
@@ -270,39 +270,39 @@ export function AdminLedgerPage() {
                 </div>
                 <div
                   className={`mt-2 text-2xl font-black ${
-                    netBalance >= 0 ? "text-[#1C1917]" : "text-rose-700"
+                    netBalance >= 0 ? "text-[#000000]" : "text-rose-700"
                   }`}
                 >
                   Rs {netBalance.toLocaleString()}{" "}
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#78716C]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#777777]">
                     {netBalance >= 0 ? "(DR)" : "(CR)"}
                   </span>
                 </div>
-                <p className="mt-1 text-[11px] text-[#78716C]">
+                <p className="mt-1 text-[11px] text-[#777777]">
                   Overall net outstanding balance
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-4 shadow-sm">
+              <div className="rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] p-4 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#78716C]">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#777777]">
                     Registered Accounts
                   </span>
                   <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                     <Users className="h-4 w-4" />
                   </div>
                 </div>
-                <div className="mt-2 text-2xl font-black text-[#1C1917]">
+                <div className="mt-2 text-2xl font-black text-[#000000]">
                   {list.length}
                 </div>
-                <p className="mt-1 text-[11px] text-[#78716C]">
+                <p className="mt-1 text-[11px] text-[#777777]">
                   Live synced with Google Sheets
                 </p>
               </div>
             </div>
 
             {/* Filter Pills and Search Bar */}
-            <div className="flex flex-col gap-3 rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-3 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] p-3 shadow-sm sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
@@ -310,7 +310,7 @@ export function AdminLedgerPage() {
                   className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
                     filterType === "all"
                       ? "bg-[#000000] text-white shadow-sm"
-                      : "bg-white text-[#78716C] border border-[#E7E5E4] hover:bg-[#F4EFEA]"
+                      : "bg-white text-[#777777] border border-[#E5E5E5] hover:bg-[#F7F7F7]"
                   }`}
                 >
                   All Accounts ({list.length})
@@ -342,8 +342,8 @@ export function AdminLedgerPage() {
                   onClick={() => setFilterType("zero")}
                   className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
                     filterType === "zero"
-                      ? "bg-[#78716C] text-white shadow-sm"
-                      : "bg-white text-[#78716C] border border-[#E7E5E4] hover:bg-[#F4EFEA]"
+                      ? "bg-[#777777] text-white shadow-sm"
+                      : "bg-white text-[#777777] border border-[#E5E5E5] hover:bg-[#F7F7F7]"
                   }`}
                 >
                   Settled (0) ({list.filter((a: any) => (Number(a.balance) || 0) === 0).length})
@@ -351,32 +351,32 @@ export function AdminLedgerPage() {
               </div>
 
               <div className="relative min-w-[260px] sm:max-w-xs">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#78716C]" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#777777]" />
                 <input
                   type="text"
                   placeholder="Search account, code, contact…"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full rounded-lg border border-[#E7E5E4] bg-white py-1.5 pl-8 pr-3 text-xs text-[#1C1917] placeholder-[#78716C] focus:border-[#E2553C] focus:outline-none focus:ring-1 focus:ring-[#E2553C]"
+                  className="w-full rounded-lg border border-[#E5E5E5] bg-white py-1.5 pl-8 pr-3 text-xs text-[#000000] placeholder-[#777777] focus:border-[#E2553C] focus:outline-none focus:ring-1 focus:ring-[#E2553C]"
                 />
               </div>
             </div>
 
             {/* Accounts Directory Table */}
-            <div className="overflow-hidden rounded-xl border border-[#E7E5E4] bg-white shadow-sm">
+            <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
               {isLoading ? (
-                <div className="py-16 text-center text-xs text-[#78716C]">
+                <div className="py-16 text-center text-xs text-[#777777]">
                   Loading ledger accounts…
                 </div>
               ) : filteredAccounts.length === 0 ? (
-                <div className="py-16 text-center text-xs text-[#78716C]">
+                <div className="py-16 text-center text-xs text-[#777777]">
                   No accounts found matching current criteria.
                 </div>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="border-b border-[#E7E5E4] bg-[#FFFFFF] text-[11px] font-bold uppercase tracking-wider text-[#78716C]">
+                      <tr className="border-b border-[#E5E5E5] bg-[#FFFFFF] text-[11px] font-bold uppercase tracking-wider text-[#777777]">
                         <th className="py-3 px-4">Account / Partner Name</th>
                         <th className="py-3 px-4">Role / Category</th>
                         <th className="py-3 px-4">Contact & Code</th>
@@ -386,7 +386,7 @@ export function AdminLedgerPage() {
                         <th className="py-3 px-4 text-center">Statement</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E7E5E4]">
+                    <tbody className="divide-y divide-[#E5E5E5]">
                       {filteredAccounts.map((acc: any) => {
                         const bal = Number(acc.balance) || 0;
                         const debits = Number(acc.total_debits) || 0;
@@ -398,10 +398,10 @@ export function AdminLedgerPage() {
                             className="transition-colors hover:bg-[#FFFFFF]/70"
                           >
                             <td className="py-3 px-4">
-                              <div className="font-bold text-[#1C1917]">
+                              <div className="font-bold text-[#000000]">
                                 {acc.agency_name}
                               </div>
-                              <div className="text-[11px] text-[#78716C]">
+                              <div className="text-[11px] text-[#777777]">
                                 {acc.contact_person || "—"}
                               </div>
                             </td>
@@ -419,10 +419,10 @@ export function AdminLedgerPage() {
                               </span>
                             </td>
                             <td className="py-3 px-4">
-                              <div className="font-mono text-[11px] text-[#1C1917]">
+                              <div className="font-mono text-[11px] text-[#000000]">
                                 {acc.user_code || "—"}
                               </div>
-                              <div className="text-[11px] text-[#78716C]">
+                              <div className="text-[11px] text-[#777777]">
                                 {acc.contact || acc.cell_number || "—"}
                               </div>
                             </td>
@@ -452,7 +452,7 @@ export function AdminLedgerPage() {
                               <button
                                 type="button"
                                 onClick={() => setSelectedAccountId(acc.user_id)}
-                                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-white px-3 py-1.5 text-xs font-bold text-[#000000] shadow-sm hover:border-[#E2553C] hover:bg-[#FFFFFF]"
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E5E5] bg-white px-3 py-1.5 text-xs font-bold text-[#000000] shadow-sm hover:border-[#E2553C] hover:bg-[#FFFFFF]"
                               >
                                 <Eye className="h-3.5 w-3.5 text-[#E2553C]" />
                                 <span>Statement</span>
@@ -616,19 +616,19 @@ function PartyLedgerDetail({
   return (
     <div className="space-y-4">
       {/* Detail Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-4 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] p-4 shadow-sm">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E7E5E4] bg-white text-[#1C1917] shadow-sm hover:bg-[#F4EFEA]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E5E5] bg-white text-[#000000] shadow-sm hover:bg-[#F7F7F7]"
             title="Back to accounts"
           >
             <ArrowLeft className="h-4 w-4" />
           </button>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-lg font-bold text-[#1C1917]">
+              <h2 className="text-lg font-bold text-[#000000]">
                 {account.agency_name}
               </h2>
               <span className="rounded bg-[#E2553C]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#E2553C]">
@@ -638,7 +638,7 @@ function PartyLedgerDetail({
                 {account.party_type || "Agent"}
               </span>
             </div>
-            <p className="text-xs text-[#78716C]">
+            <p className="text-xs text-[#777777]">
               {account.contact_person && `${account.contact_person} • `}
               {account.contact || account.cell_number || "No contact"}
             </p>
@@ -672,63 +672,63 @@ function PartyLedgerDetail({
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-xs font-medium text-[#1C1917] shadow-sm hover:bg-[#F4EFEA]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E5E5] bg-white px-2.5 py-1.5 text-xs font-medium text-[#000000] shadow-sm hover:bg-[#F7F7F7]"
             title="Print Voucher"
           >
-            <Printer className="h-3.5 w-3.5 text-[#78716C]" />
+            <Printer className="h-3.5 w-3.5 text-[#777777]" />
             <span>Print</span>
           </button>
 
           <button
             type="button"
             onClick={handleExportPDF}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-xs font-medium text-[#1C1917] shadow-sm hover:bg-[#F4EFEA]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E5E5] bg-white px-2.5 py-1.5 text-xs font-medium text-[#000000] shadow-sm hover:bg-[#F7F7F7]"
             title="Export PDF"
           >
-            <FileText className="h-3.5 w-3.5 text-[#78716C]" />
+            <FileText className="h-3.5 w-3.5 text-[#777777]" />
             <span>PDF</span>
           </button>
 
           <button
             type="button"
             onClick={handleExportExcel}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-xs font-medium text-[#1C1917] shadow-sm hover:bg-[#F4EFEA]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E5E5] bg-white px-2.5 py-1.5 text-xs font-medium text-[#000000] shadow-sm hover:bg-[#F7F7F7]"
             title="Export Excel"
           >
-            <Download className="h-3.5 w-3.5 text-[#78716C]" />
+            <Download className="h-3.5 w-3.5 text-[#777777]" />
             <span>Excel</span>
           </button>
         </div>
       </div>
 
       {/* Search and Date Filter Controls */}
-      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#E7E5E4] bg-white p-3 shadow-sm">
+      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#E5E5E5] bg-white p-3 shadow-sm">
         <div className="relative flex-1 min-w-[200px]">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#78716C]" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#777777]" />
           <input
             type="text"
             placeholder="Search particulars / reference…"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-lg border border-[#E7E5E4] bg-[#FFFFFF] py-1.5 pl-8 pr-3 text-xs text-[#1C1917] placeholder-[#78716C] focus:border-[#E2553C] focus:outline-none"
+            className="w-full rounded-lg border border-[#E5E5E5] bg-[#FFFFFF] py-1.5 pl-8 pr-3 text-xs text-[#000000] placeholder-[#777777] focus:border-[#E2553C] focus:outline-none"
           />
         </div>
-        <div className="flex items-center gap-1.5 text-xs text-[#78716C]">
+        <div className="flex items-center gap-1.5 text-xs text-[#777777]">
           <span>From:</span>
           <input
             type="date"
             value={fromDate}
             onChange={(e) => setFromDate(e.target.value)}
-            className="rounded-lg border border-[#E7E5E4] bg-[#FFFFFF] px-2 py-1 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+            className="rounded-lg border border-[#E5E5E5] bg-[#FFFFFF] px-2 py-1 text-xs text-[#000000] focus:border-[#E2553C] focus:outline-none"
           />
         </div>
-        <div className="flex items-center gap-1.5 text-xs text-[#78716C]">
+        <div className="flex items-center gap-1.5 text-xs text-[#777777]">
           <span>To:</span>
           <input
             type="date"
             value={toDate}
             onChange={(e) => setToDate(e.target.value)}
-            className="rounded-lg border border-[#E7E5E4] bg-[#FFFFFF] px-2 py-1 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+            className="rounded-lg border border-[#E5E5E5] bg-[#FFFFFF] px-2 py-1 text-xs text-[#000000] focus:border-[#E2553C] focus:outline-none"
           />
         </div>
         {(searchQuery || fromDate || toDate) && (
@@ -739,7 +739,7 @@ function PartyLedgerDetail({
               setFromDate("");
               setToDate("");
             }}
-            className="rounded-lg border border-[#E7E5E4] bg-[#FFFFFF] px-2.5 py-1 text-xs font-bold text-[#78716C] hover:bg-stone-200"
+            className="rounded-lg border border-[#E5E5E5] bg-[#FFFFFF] px-2.5 py-1 text-xs font-bold text-[#777777] hover:bg-stone-200"
           >
             Clear
           </button>
@@ -747,11 +747,11 @@ function PartyLedgerDetail({
       </div>
 
       {/* Detailed Ledger Transactions Table */}
-      <div className="overflow-hidden rounded-xl border border-[#E7E5E4] bg-white shadow-sm">
+      <div className="overflow-hidden rounded-xl border border-[#E5E5E5] bg-white shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-[#E7E5E4] bg-[#FFFFFF] text-[11px] font-bold uppercase tracking-wider text-[#78716C]">
+              <tr className="border-b border-[#E5E5E5] bg-[#FFFFFF] text-[11px] font-bold uppercase tracking-wider text-[#777777]">
                 <th className="py-2.5 px-4 w-[120px]">Date</th>
                 <th className="py-2.5 px-4">Particulars / Details</th>
                 <th className="py-2.5 px-4 text-right w-[140px]">Debit (DR)</th>
@@ -760,10 +760,10 @@ function PartyLedgerDetail({
                 <th className="py-2.5 px-4 text-center w-[60px]" />
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E7E5E4]">
+            <tbody className="divide-y divide-[#E5E5E5]">
               {filteredEntries.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-xs text-[#78716C]">
+                  <td colSpan={6} className="py-12 text-center text-xs text-[#777777]">
                     No statement entries found.
                   </td>
                 </tr>
@@ -778,11 +778,11 @@ function PartyLedgerDetail({
                       key={row.id}
                       className="transition-colors hover:bg-[#FFFFFF]/70"
                     >
-                      <td className="py-2.5 px-4 font-mono text-[11px] text-[#78716C]">
+                      <td className="py-2.5 px-4 font-mono text-[11px] text-[#777777]">
                         {row.date ? String(row.date).slice(0, 10) : "—"}
                       </td>
                       <td className="py-2.5 px-4">
-                        <div className="font-medium text-[#1C1917]">
+                        <div className="font-medium text-[#000000]">
                           {row.details || "—"}
                         </div>
                       </td>
@@ -792,7 +792,7 @@ function PartyLedgerDetail({
                       <td className="py-2.5 px-4 text-right font-mono font-semibold text-rose-700">
                         {c > 0 ? `Rs ${c.toLocaleString()}` : "—"}
                       </td>
-                      <td className="py-2.5 px-4 text-right font-mono font-bold text-[#1C1917]">
+                      <td className="py-2.5 px-4 text-right font-mono font-bold text-[#000000]">
                         Rs {running.toLocaleString()}
                       </td>
                       <td className="py-2.5 px-4 text-center">
@@ -818,7 +818,7 @@ function PartyLedgerDetail({
             </tbody>
             {filteredEntries.length > 0 && (
               <tfoot>
-                <tr className="border-t-2 border-[#000000] bg-[#FFFFFF] font-bold text-xs text-[#1C1917]">
+                <tr className="border-t-2 border-[#000000] bg-[#FFFFFF] font-bold text-xs text-[#000000]">
                   <td colSpan={2} className="py-3 px-4 uppercase tracking-wider">
                     Statement Totals ({filteredEntries.length} entries)
                   </td>
@@ -828,7 +828,7 @@ function PartyLedgerDetail({
                   <td className="py-3 px-4 text-right font-mono text-rose-700">
                     Rs {filteredEntries.reduce((s: number, r: any) => s + (Number(r.credit) || 0), 0).toLocaleString()}
                   </td>
-                  <td className="py-3 px-4 text-right font-mono text-[#1C1917]">
+                  <td className="py-3 px-4 text-right font-mono text-[#000000]">
                     Rs {bal.toLocaleString()}
                   </td>
                   <td />
@@ -842,18 +842,18 @@ function PartyLedgerDetail({
       {/* Add Entry Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-[#E7E5E4] bg-white p-6 shadow-xl animate-premium-fade">
-            <div className="flex items-center justify-between border-b border-[#E7E5E4] pb-3">
+          <div className="w-full max-w-md rounded-2xl border border-[#E5E5E5] bg-white p-6 shadow-xl animate-premium-fade">
+            <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
               <div>
-                <h3 className="text-base font-bold text-[#1C1917]">
+                <h3 className="text-base font-bold text-[#000000]">
                   New Ledger Entry
                 </h3>
-                <p className="text-xs text-[#78716C]">{account.agency_name}</p>
+                <p className="text-xs text-[#777777]">{account.agency_name}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="rounded-lg p-1 text-[#78716C] hover:bg-stone-100"
+                className="rounded-lg p-1 text-[#777777] hover:bg-stone-100"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -862,7 +862,7 @@ function PartyLedgerDetail({
             <form onSubmit={handleAddSubmit} className="mt-4 space-y-4">
               {/* Debit / Credit Switcher */}
               <div>
-                <label className="block text-xs font-bold text-[#1C1917] mb-1.5">
+                <label className="block text-xs font-bold text-[#000000] mb-1.5">
                   Entry Type
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -899,7 +899,7 @@ function PartyLedgerDetail({
 
               {/* Date */}
               <div>
-                <label className="block text-xs font-bold text-[#1C1917] mb-1">
+                <label className="block text-xs font-bold text-[#000000] mb-1">
                   Transaction Date
                 </label>
                 <input
@@ -907,13 +907,13 @@ function PartyLedgerDetail({
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
                   required
-                  className="w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+                  className="w-full rounded-lg border border-[#E5E5E5] px-3 py-2 text-xs text-[#000000] focus:border-[#E2553C] focus:outline-none"
                 />
               </div>
 
               {/* Particulars / Details */}
               <div>
-                <label className="block text-xs font-bold text-[#1C1917] mb-1">
+                <label className="block text-xs font-bold text-[#000000] mb-1">
                   Particulars / Description
                 </label>
                 <input
@@ -922,13 +922,13 @@ function PartyLedgerDetail({
                   value={details}
                   onChange={(e) => setDetails(e.target.value)}
                   required
-                  className="w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+                  className="w-full rounded-lg border border-[#E5E5E5] px-3 py-2 text-xs text-[#000000] focus:border-[#E2553C] focus:outline-none"
                 />
               </div>
 
               {/* Amount */}
               <div>
-                <label className="block text-xs font-bold text-[#1C1917] mb-1">
+                <label className="block text-xs font-bold text-[#000000] mb-1">
                   Amount (PKR)
                 </label>
                 <input
@@ -939,15 +939,15 @@ function PartyLedgerDetail({
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                   required
-                  className="w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-sm font-mono font-bold text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
+                  className="w-full rounded-lg border border-[#E5E5E5] px-3 py-2 text-sm font-mono font-bold text-[#000000] focus:border-[#E2553C] focus:outline-none"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#E7E5E4]">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#E5E5E5]">
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="rounded-lg border border-[#E7E5E4] bg-white px-4 py-2 text-xs font-bold text-[#78716C] hover:bg-stone-50"
+                  className="rounded-lg border border-[#E5E5E5] bg-white px-4 py-2 text-xs font-bold text-[#777777] hover:bg-stone-50"
                 >
                   Cancel
                 </button>
