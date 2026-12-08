@@ -89,7 +89,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-x-6 gap-y-8 border-b border-black px-5 py-6 sm:grid-cols-4 sm:px-5 lg:grid-cols-4 lg:gap-x-7 lg:py-7 lg:pl-[calc(25%+18px)]">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-8 border-b border-black px-5 py-6 sm:grid-cols-4 sm:px-5 lg:grid-cols-4 lg:gap-x-7 lg:py-7">
         <LinkGroup title="Industries" links={[
           { label: "Individual travellers", href: "/#live-fares" },
           { label: "Umrah travellers", href: "/#live-fares" },
@@ -126,7 +126,7 @@ export function SiteFooter() {
         ]} />
         <LinkGroup title="Contact" links={[
           { label: WA2_DISPLAY, href: `tel:${WA2_TEL}` },
-          { label: "Landline ${LANDLINE_DISPLAY}", href: `tel:${LANDLINE_TEL}` },
+          { label: `Landline ${LANDLINE_DISPLAY}`, href: `tel:${LANDLINE_TEL}` },
           { label: "rohitravels@gmail.com", href: "mailto:rohitravels@gmail.com" },
         ]} />
         <LinkGroup title="Visit us" links={[
