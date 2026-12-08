@@ -29,7 +29,7 @@ export function SiteFooter() {
   if (path === "/print-format" || path === "/testing" || path.startsWith("/admin") || path === "/agent/login" || (path.startsWith("/agent") && path !== "/agent/register")) return null;
 
   return (
-    <footer className="print:hidden border-t border-[var(--rohi-border)] bg-[var(--rohi-surface-strong)] text-[var(--rohi-text-inverse)]">
+    <footer className="print:hidden border-t border-white/20 bg-[#E2553C] text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 md:py-14 lg:grid-cols-4 lg:gap-12 lg:px-8">
         <div className="min-w-0">
           <div className="flex items-center gap-3">
