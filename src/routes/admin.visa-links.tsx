@@ -19,10 +19,10 @@ export const Route = createFileRoute("/admin/visa-links")({
     try { await context.queryClient.ensureQueryData({ queryKey: ["visa-links"], queryFn: () => listVisaLinks() }); } catch {}
   },
   errorComponent: ({ error, reset }) => (
-    <div className="min-h-screen grid place-items-center p-8" style={{ background: "#e3dacc", color: "#141413" }}>
+    <div className="min-h-screen grid place-items-center p-8" style={{ background: "#e3dacc", color: "#000000" }}>
       <div className="rounded-2xl bg-white p-8 text-center shadow-lg">
         <p className="mb-4">{error instanceof Error ? error.message : String(error)}</p>
-        <button onClick={reset} className="rounded-lg px-4 py-2 font-semibold" style={{ background: "#d97757", color: "#141413" }}>Retry</button>
+        <button onClick={reset} className="rounded-lg px-4 py-2 font-semibold" style={{ background: "#d97757", color: "#000000" }}>Retry</button>
       </div>
     </div>
   ),
@@ -227,8 +227,8 @@ function AdminVisaLinksPage() {
   };
 
   return (
-    <div className="min-h-screen" style={{ background: "#e3dacc", color: "#141413" }}>
-      <header className="sticky top-0 z-40 border-b border-black/10 bg-[#141413] text-[#e3dacc] shadow-sm">
+    <div className="min-h-screen" style={{ background: "#e3dacc", color: "#000000" }}>
+      <header className="sticky top-0 z-40 border-b border-black/10 bg-[#000000] text-[#e3dacc] shadow-sm">
         <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-4 py-3">
           <div className="flex items-center gap-3">
             <Plane className="h-5 w-5 -rotate-45 text-[#d97757]" />
@@ -237,7 +237,7 @@ function AdminVisaLinksPage() {
           <div className="flex items-center gap-2">
             <AdminHeaderExtras />
             <a href="/" className="hidden items-center gap-1.5 rounded-lg border border-white/20 px-3 py-2 text-xs font-semibold hover:bg-white/10 sm:inline-flex"><Home className="h-3.5 w-3.5" /> Home</a>
-            <button onClick={onLogout} className="inline-flex items-center gap-1.5 rounded-lg bg-[#d97757] px-3 py-2 text-xs font-semibold text-[#141413]"><LogOut className="h-3.5 w-3.5" /> Logout</button>
+            <button onClick={onLogout} className="inline-flex items-center gap-1.5 rounded-lg bg-[#d97757] px-3 py-2 text-xs font-semibold text-[#000000]"><LogOut className="h-3.5 w-3.5" /> Logout</button>
           </div>
         </div>
         <AdminTabs />
@@ -257,7 +257,7 @@ function AdminVisaLinksPage() {
             <h2 className="text-sm font-bold">Visa verification directory</h2>
             <p className="mt-1 text-xs opacity-60">Supabase is the source of truth; the existing Addons sheet is only a mirror.</p>
           </div>
-          <button type="button" onClick={openAdd} className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-[#d97757] px-4 text-xs font-bold text-[#141413]">
+          <button type="button" onClick={openAdd} className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-[#d97757] px-4 text-xs font-bold text-[#000000]">
             <Plus className="h-4 w-4" /> Add Visa Link
           </button>
         </section>
@@ -279,7 +279,7 @@ function AdminVisaLinksPage() {
                 type="button"
                 onClick={() => setCountryFilter("ALL")}
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition hover:opacity-90"
-                style={countryFilter === "ALL" ? { background: "#d97757", color: "#141413" } : { background: "#eee9e1", color: "#141413" }}
+                style={countryFilter === "ALL" ? { background: "#d97757", color: "#000000" } : { background: "#eee9e1", color: "#000000" }}
               >
                 <Globe2 className="h-3.5 w-3.5" /> All countries ({data.length})
               </button>
@@ -291,7 +291,7 @@ function AdminVisaLinksPage() {
                     type="button"
                     onClick={() => setCountryFilter(country)}
                     className="inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-2 text-xs font-bold transition hover:opacity-90"
-                    style={countryFilter === country ? { background: "#141413", color: "#e3dacc" } : { background: "#eee9e1", color: "#141413" }}
+                    style={countryFilter === country ? { background: "#000000", color: "#e3dacc" } : { background: "#eee9e1", color: "#000000" }}
                   >
                     <FlagImg country={country} size={15} />
                     <span>{country}</span>
@@ -314,7 +314,7 @@ function AdminVisaLinksPage() {
             {grouped.map(([country, links]) => (
               <section key={country} className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_4px_12px_rgba(0,0,0,.05)]">
                 <header className="flex flex-wrap items-center gap-3 border-b border-black/10 bg-[#f1ece4] px-5 py-4">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#141413] text-[#e3dacc] overflow-hidden p-1.5">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#000000] text-[#e3dacc] overflow-hidden p-1.5">
                     <FlagImg country={country} size={20} />
                   </span>
                   <div>
@@ -330,7 +330,7 @@ function AdminVisaLinksPage() {
                           <p className="text-sm font-bold leading-5">{link.purpose}</p>
                           <p className="mt-2 truncate text-[11px] opacity-50" title={link.url}>{link.url}</p>
                         </div>
-                        <span className="shrink-0 rounded-full bg-[#141413] px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-[#e3dacc]">Official</span>
+                        <span className="shrink-0 rounded-full bg-[#000000] px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-[#e3dacc]">Official</span>
                       </div>
                       <div className="mt-4 flex items-center justify-between gap-2">
                         <a href={link.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2f6fed] hover:underline">
@@ -407,7 +407,7 @@ function AdminVisaLinksPage() {
             </div>
             <DialogFooter>
               <button type="button" disabled={busy} onClick={closeForm} className="rounded-lg border border-black/15 px-4 py-2 text-xs font-semibold disabled:opacity-50">Cancel</button>
-              <button type="button" disabled={busy} onClick={save} className="inline-flex items-center gap-1.5 rounded-lg bg-[#d97757] px-4 py-2 text-xs font-bold text-[#141413] disabled:opacity-50">
+              <button type="button" disabled={busy} onClick={save} className="inline-flex items-center gap-1.5 rounded-lg bg-[#d97757] px-4 py-2 text-xs font-bold text-[#000000] disabled:opacity-50">
                 {busy ? "Saving…" : <><Save className="h-4 w-4" /> {editing ? "Save Changes" : "Save Visa Link"}</>}
               </button>
             </DialogFooter>
@@ -418,11 +418,11 @@ function AdminVisaLinksPage() {
       {/* Countries Directory Modal */}
       {showCountriesModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-xl rounded-2xl border border-[#E7E5E4] bg-[#FAF9F5] p-6 shadow-xl">
+          <div className="w-full max-w-xl rounded-2xl border border-[#E7E5E4] bg-[#FFFFFF] p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between border-b border-[#E7E5E4] pb-3">
               <div className="flex items-center gap-2">
-                <Globe2 className="h-5 w-5 text-[#D97757]" />
-                <h3 className="text-base font-bold text-[#141413]">Manage Countries Directory</h3>
+                <Globe2 className="h-5 w-5 text-[#E2553C]" />
+                <h3 className="text-base font-bold text-[#000000]">Manage Countries Directory</h3>
               </div>
               <button
                 onClick={() => setShowCountriesModal(false)}
@@ -441,14 +441,14 @@ function AdminVisaLinksPage() {
                 value={newCtryName}
                 onChange={(e) => setNewCtryName(e.target.value)}
                 placeholder="Country Name (e.g. Oman)"
-                className="flex-1 rounded-xl border border-input bg-background px-3 py-2 text-xs outline-none focus:border-[#D97757]"
+                className="flex-1 rounded-xl border border-input bg-background px-3 py-2 text-xs outline-none focus:border-[#E2553C]"
               />
               <input
                 value={newCtryCode}
                 onChange={(e) => setNewCtryCode(e.target.value.toUpperCase())}
                 placeholder="ISO (OM)"
                 maxLength={4}
-                className="w-20 rounded-xl border border-input bg-background px-3 py-2 text-xs uppercase outline-none focus:border-[#D97757]"
+                className="w-20 rounded-xl border border-input bg-background px-3 py-2 text-xs uppercase outline-none focus:border-[#E2553C]"
               />
               <button
                 onClick={async () => {
@@ -459,7 +459,7 @@ function AdminVisaLinksPage() {
                   refetchCountries();
                 }}
                 disabled={!newCtryName.trim()}
-                className="rounded-xl bg-[#141413] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#D97757] disabled:opacity-50"
+                className="rounded-xl bg-[#000000] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#E2553C] disabled:opacity-50"
               >
                 Add Country
               </button>
@@ -487,7 +487,7 @@ function AdminVisaLinksPage() {
                           setEditingCtryId(null);
                           refetchCountries();
                         }}
-                        className="rounded-lg bg-[#141413] px-2.5 py-1 font-bold text-white"
+                        className="rounded-lg bg-[#000000] px-2.5 py-1 font-bold text-white"
                       >
                         Save
                       </button>
@@ -541,7 +541,7 @@ function AdminVisaLinksPage() {
             <div className="mt-4 flex justify-end">
               <button
                 onClick={() => setShowCountriesModal(false)}
-                className="rounded-xl bg-[#141413] px-4 py-2 text-xs font-bold text-white hover:bg-[#D97757]"
+                className="rounded-xl bg-[#000000] px-4 py-2 text-xs font-bold text-white hover:bg-[#E2553C]"
               >
                 Done
               </button>

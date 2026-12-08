@@ -106,17 +106,17 @@ function AdminStickyNotes() {
   if (isLoading) {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-[#D97757]" />
+        <Loader2 className="h-8 w-8 animate-spin text-[#E2553C]" />
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-[#F4EFEA] animate-premium-fade">
-      <header className="border-b border-[#E7E5E4] bg-[#141413] text-white">
+      <header className="border-b border-[#E7E5E4] bg-[#000000] text-white">
         <div className="mx-auto flex max-w-[1600px] items-center justify-between px-4 py-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#D97757]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#E2553C]">
               <Plane className="h-5 w-5 -rotate-45 text-white" />
             </div>
             <div>
@@ -127,7 +127,7 @@ function AdminStickyNotes() {
           <div className="flex gap-2">
             <AdminHeaderExtras />
             <a href="/" className="inline-flex items-center gap-1.5 rounded-full border border-[#3d3d3a] bg-[#262624] px-3 py-1.5 text-[13px] font-medium text-white transition-colors hover:border-[#55554f] hover:bg-[#34342f]"><Home className="h-3.5 w-3.5" /> Home</a>
-            <button onClick={handleLogout} className="inline-flex items-center gap-2 rounded-lg bg-[#D97757] px-3 py-1.5 text-[13px] font-medium text-white transition-colors hover:bg-[#c66849]">
+            <button onClick={handleLogout} className="inline-flex items-center gap-2 rounded-lg bg-[#E2553C] px-3 py-1.5 text-[13px] font-medium text-white transition-colors hover:bg-[#c66849]">
               <LogOut className="h-3.5 w-3.5" /> Logout
             </button>
           </div>
@@ -145,7 +145,7 @@ function AdminStickyNotes() {
             />
           </div>
           
-          <div className="flex items-center gap-4 rounded-2xl border border-[#E7E5E4] bg-[#FAF9F5] p-2 shadow-sm">
+          <div className="flex items-center gap-4 rounded-2xl border border-[#E7E5E4] bg-[#FFFFFF] p-2 shadow-sm">
             <span className="pl-4 text-[10px] font-black uppercase tracking-widest text-[#78716C]">Portal Status</span>
             <button
               onClick={() => setIsEnabled(!isEnabled)}
@@ -157,7 +157,7 @@ function AdminStickyNotes() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E7E5E4] bg-[#FAF9F5] p-8 shadow-xl">
+        <div className="rounded-2xl border border-[#E7E5E4] bg-[#FFFFFF] p-8 shadow-xl">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <label className="text-[11px] font-black uppercase tracking-[0.2em] text-[#1C1917]">
@@ -170,7 +170,7 @@ function AdminStickyNotes() {
             <textarea
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              className="h-64 w-full rounded-xl border border-[#E7E5E4] bg-white p-5 font-mono text-sm leading-relaxed text-[#1C1917] outline-none focus:border-[#D97757] focus:ring-4 focus:ring-[#D97757]/10"
+              className="h-64 w-full rounded-xl border border-[#E7E5E4] bg-white p-5 font-mono text-sm leading-relaxed text-[#1C1917] outline-none focus:border-[#E2553C] focus:ring-4 focus:ring-[#E2553C]/10"
               placeholder="Enter login IDs, passwords, and special instructions here..."
             />
             <div className="flex items-center justify-between pt-4">
@@ -184,7 +184,7 @@ function AdminStickyNotes() {
               <button
                 onClick={handleSave}
                 disabled={busy}
-                className="flex items-center gap-2 rounded-xl bg-[#141413] px-8 py-3 text-sm font-bold text-white shadow-lg transition-all hover:bg-[#D97757] active:scale-[0.98] disabled:opacity-50"
+                className="flex items-center gap-2 rounded-xl bg-[#000000] px-8 py-3 text-sm font-bold text-white shadow-lg transition-all hover:bg-[#E2553C] active:scale-[0.98] disabled:opacity-50"
               >
                 {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
                 Save Changes
@@ -193,8 +193,8 @@ function AdminStickyNotes() {
           </div>
         </div>
 
-        <div className="flex items-start gap-3 rounded-xl border border-[#D97757]/30 bg-[#D97757]/10 p-6">
-          <Info className="mt-1 h-5 w-5 text-[#D97757] shrink-0" />
+        <div className="flex items-start gap-3 rounded-xl border border-[#E2553C]/30 bg-[#E2553C]/10 p-6">
+          <Info className="mt-1 h-5 w-5 text-[#E2553C] shrink-0" />
           <div>
             <h4 className="text-sm font-black uppercase tracking-widest text-[#1C1917]">Quick Usage Guide</h4>
             <p className="mt-1 text-xs font-medium text-[#78716C] leading-relaxed">

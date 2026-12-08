@@ -328,7 +328,7 @@ export function AirlineContactDetailsTable({
           <button
             type="button"
             onClick={() => setSyncMessage(null)}
-            style={{ background: "none", border: "none", cursor: "pointer", color: "#141413", marginLeft: "auto" }}
+            style={{ background: "none", border: "none", cursor: "pointer", color: "#000000", marginLeft: "auto" }}
           >
             <X size={14} />
           </button>
@@ -369,7 +369,7 @@ export function AirlineContactDetailsTable({
                     key={item.id}
                     style={{
                       ...trStyle,
-                      backgroundColor: idx % 2 === 0 ? "#FAF9F5" : "#FFFFFF",
+                      backgroundColor: idx % 2 === 0 ? "#FFFFFF" : "#FFFFFF",
                     }}
                   >
                     {/* Index */}
@@ -409,7 +409,7 @@ export function AirlineContactDetailsTable({
                         {item.contact_person ? <span style={{ fontWeight: 600, color: "#1C1917", fontSize: 12 }}>{item.contact_person}</span> : null}
                         {item.contact_number ? (
                           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                            <Phone size={13} style={{ color: "#D97757", flexShrink: 0 }} />
+                            <Phone size={13} style={{ color: "#E2553C", flexShrink: 0 }} />
                             <span style={phoneTextStyle}>{item.contact_number}</span>
                             <button type="button" onClick={() => handleCopy(item.contact_number, `p-${item.id}`)} style={copyBtnStyle} title="Copy phone">
                               {copiedId === `p-${item.id}` ? <Check size={12} color="#16a34a" /> : <Copy size={12} />}
@@ -424,7 +424,7 @@ export function AirlineContactDetailsTable({
                     <td style={tdStyle}>
                       {item.sales_support ? (
                         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                          <Mail size={13} style={{ color: "#D97757", flexShrink: 0 }} />
+                          <Mail size={13} style={{ color: "#E2553C", flexShrink: 0 }} />
                           <span style={supportTextStyle}>{item.sales_support}</span>
                           <button
                             type="button"
@@ -444,7 +444,7 @@ export function AirlineContactDetailsTable({
                     <td style={tdStyle}>
                       {item.topup_email ? (
                         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                          <Mail size={13} style={{ color: "#D97757", flexShrink: 0 }} />
+                          <Mail size={13} style={{ color: "#E2553C", flexShrink: 0 }} />
                           <span style={supportTextStyle}>{item.topup_email}</span>
                           <button
                             type="button"
@@ -464,7 +464,7 @@ export function AirlineContactDetailsTable({
                     <td style={tdStyle}>
                       {item.otb_email ? (
                         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                          <Mail size={13} style={{ color: "#D97757", flexShrink: 0 }} />
+                          <Mail size={13} style={{ color: "#E2553C", flexShrink: 0 }} />
                           <span style={supportTextStyle}>{item.otb_email}</span>
                           <button
                             type="button"
@@ -482,7 +482,7 @@ export function AirlineContactDetailsTable({
 
                     {/* Bank Name */}
                     <td style={tdStyle}>
-                      {item.bank_name ? <div style={{ display: "flex", alignItems: "center", gap: 4 }}><Building size={12} style={{ color: "#D97757", flexShrink: 0 }} /><span style={{ fontWeight: 600, color: "#1C1917", fontSize: 11.5 }}>{item.bank_name}</span></div> : <span style={emptyFieldStyle}>—</span>}
+                      {item.bank_name ? <div style={{ display: "flex", alignItems: "center", gap: 4 }}><Building size={12} style={{ color: "#E2553C", flexShrink: 0 }} /><span style={{ fontWeight: 600, color: "#1C1917", fontSize: 11.5 }}>{item.bank_name}</span></div> : <span style={emptyFieldStyle}>—</span>}
                     </td>
                     {/* Account Title */}
                     <td style={tdStyle}>
@@ -933,7 +933,7 @@ const topBarStyle: React.CSSProperties = {
   flexWrap: "wrap",
   gap: 12,
   padding: "10px 16px",
-  backgroundColor: "#FAF9F5",
+  backgroundColor: "#FFFFFF",
   borderRadius: 8,
   border: "1px solid #E7E5E4",
 };
@@ -973,9 +973,9 @@ const syncBtnStyle: React.CSSProperties = {
   alignItems: "center",
   gap: 6,
   padding: "7px 12px",
-  backgroundColor: "#FAF9F5",
-  border: "1px solid #D97757",
-  color: "#D97757",
+  backgroundColor: "#FFFFFF",
+  border: "1px solid #E2553C",
+  color: "#E2553C",
   fontSize: 12,
   fontWeight: 600,
   borderRadius: 6,
@@ -988,9 +988,9 @@ const primaryBtnStyle: React.CSSProperties = {
   alignItems: "center",
   gap: 6,
   padding: "7px 14px",
-  backgroundColor: "#141413",
+  backgroundColor: "#000000",
   border: "none",
-  color: "#FAF9F5",
+  color: "#FFFFFF",
   fontSize: 12,
   fontWeight: 600,
   borderRadius: 6,
@@ -1017,10 +1017,10 @@ const syncAlertStyle: React.CSSProperties = {
   alignItems: "center",
   padding: "8px 12px",
   backgroundColor: "#F4EFEA",
-  border: "1px solid #D97757",
+  border: "1px solid #E2553C",
   borderRadius: 6,
   fontSize: 12,
-  color: "#141413",
+  color: "#000000",
   fontWeight: 500,
 };
 
@@ -1040,17 +1040,17 @@ const tableStyle: React.CSSProperties = {
 };
 
 const theadRowStyle: React.CSSProperties = {
-  backgroundColor: "#141413",
+  backgroundColor: "#000000",
 };
 
 const thStyle: React.CSSProperties = {
   padding: "12px 9px",
-  color: "#FAF9F5",
+  color: "#FFFFFF",
   fontSize: 11,
   fontWeight: 800,
   letterSpacing: "0.045em",
   textAlign: "left",
-  borderBottom: "2px solid #D97757",
+  borderBottom: "2px solid #E2553C",
   whiteSpace: "nowrap",
 };
 
@@ -1079,7 +1079,7 @@ const logoBadgeStyle: React.CSSProperties = {
   width: 28,
   height: 28,
   borderRadius: 4,
-  backgroundColor: "#FAF9F5",
+  backgroundColor: "#FFFFFF",
   border: "1px solid #E7E5E4",
   display: "flex",
   alignItems: "center",
@@ -1091,7 +1091,7 @@ const logoBadgeStyle: React.CSSProperties = {
 const iataBadgeStyle: React.CSSProperties = {
   fontSize: 9.5,
   fontWeight: 700,
-  color: "#D97757",
+  color: "#E2553C",
   backgroundColor: "#F4EFEA",
   padding: "1px 5px",
   borderRadius: 3,
@@ -1173,7 +1173,7 @@ const overlayStyle: React.CSSProperties = {
 };
 
 const modalBoxStyle: React.CSSProperties = {
-  backgroundColor: "#FAF9F5",
+  backgroundColor: "#FFFFFF",
   borderRadius: 10,
   width: "100%",
   maxWidth: 680,
@@ -1196,7 +1196,7 @@ const modalTitleStyle: React.CSSProperties = {
   margin: 0,
   fontSize: 14,
   fontWeight: 700,
-  color: "#141413",
+  color: "#000000",
 };
 
 const closeBtnStyle: React.CSSProperties = {

@@ -457,18 +457,18 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
 
 
       {/* Airline partners — news-style ticker */}
-      <section aria-label="Airline partners" className="relative overflow-hidden bg-[#D97757]">
+      <section aria-label="Airline partners" className="relative overflow-hidden bg-[#E2553C]">
         <div className="mx-auto flex max-w-7xl items-stretch">
-          <div className="relative z-10 flex shrink-0 items-center gap-2 bg-[#141413] px-4 py-3 text-[10.5px] font-bold uppercase tracking-[0.24em] text-white md:px-6">
-            <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D97757] opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#D97757]" /></span>
+          <div className="relative z-10 flex shrink-0 items-center gap-2 bg-[#000000] px-4 py-3 text-[10.5px] font-bold uppercase tracking-[0.24em] text-white md:px-6">
+            <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E2553C] opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#E2553C]" /></span>
             <span className="hidden sm:inline">Airline Partners</span><span className="sm:hidden">Partners</span>
-            <span aria-hidden="true" className="absolute -right-3 top-0 h-full w-6 skew-x-[-16deg] bg-[#141413]" />
+            <span aria-hidden="true" className="absolute -right-3 top-0 h-full w-6 skew-x-[-16deg] bg-[#000000]" />
           </div>
           <div className="group relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
             <div className="flex w-max items-center gap-3 py-2.5 pl-6 animate-[marquee-x_40s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
               {[...PARTNER_AIRLINES, ...PARTNER_AIRLINES].map((a, i) => (
                 <div key={`${a.name}-${i}`} aria-hidden={i >= PARTNER_AIRLINES.length} className="flex h-9 shrink-0 items-center gap-3">
-                  <span className="flex h-9 w-[104px] items-center justify-center rounded-lg bg-[#FAF9F5] px-3 shadow-sm ring-1 ring-black/5">
+                  <span className="flex h-9 w-[104px] items-center justify-center rounded-lg bg-[#FFFFFF] px-3 shadow-sm ring-1 ring-black/5">
                     <img src={a.src} alt={i < PARTNER_AIRLINES.length ? a.name : ""} loading="lazy" decoding="async" className="max-h-6 max-w-full object-contain" />
                   </span>
                   <span aria-hidden="true" className="text-xs text-white/70">✦</span>
@@ -500,7 +500,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
         <div className="mx-auto max-w-7xl px-4">
           <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Text variant="small" className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#D97757] leading-[normal]">Live group fares</Text>
+              <Text variant="small" className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#E2553C] leading-[normal]">Live group fares</Text>
               <Heading level={2} className="mt-2 font-sans text-3xl font-semibold tracking-tight text-[#1C1917] md:text-4xl">Trending Destinations</Heading>
             </div>
             <Text variant="small" className="max-w-sm text-sm text-[#78716C] leading-relaxed md:text-right">
@@ -551,15 +551,15 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
       <section id="live-fares" className="mx-auto mt-12 max-w-7xl px-4 pb-16 animate-premium-fade-up scroll-mt-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <Text variant="small" className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.28em] text-[#D97757] leading-[normal]">
-              <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D97757] opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#D97757]" /></span>
+            <Text variant="small" className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.28em] text-[#E2553C] leading-[normal]">
+              <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E2553C] opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#E2553C]" /></span>
               Live now
             </Text>
             <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <Heading level={2} className="font-sans text-3xl font-semibold tracking-tight text-[#1C1917] md:text-4xl">
                 {activeCat === "ALL" ? "All Live Fares" : titleCase(activeCat)}
               </Heading>
-              <span className="rounded-full bg-[#141413] px-2.5 py-1 text-[11px] font-semibold tabular-nums text-white">
+              <span className="rounded-full bg-[#000000] px-2.5 py-1 text-[11px] font-semibold tabular-nums text-white">
                 {faresUnavailable ? "temporarily unavailable" : `${filtered.length} ${filtered.length === 1 ? "result" : "results"}`}
               </span>
             </div>

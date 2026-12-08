@@ -304,16 +304,16 @@ export function VendorsTable() {
     <div className="space-y-5">
       {/* Top Stat Cards in Rohi Warm Clay */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] p-3.5 shadow-sm">
+        <div className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-3.5 shadow-sm">
           <div className="flex items-center justify-between text-xs font-semibold text-[#78716C]">
             <span>Total Vendors</span>
-            <Building2 className="h-4 w-4 text-[#D97757]" />
+            <Building2 className="h-4 w-4 text-[#E2553C]" />
           </div>
           <p className="mt-1 text-2xl font-black tracking-tight text-[#1C1917]">{stats.total}</p>
           <span className="text-[11px] text-[#78716C]">{stats.active} active suppliers</span>
         </div>
 
-        <div className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] p-3.5 shadow-sm">
+        <div className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-3.5 shadow-sm">
           <div className="flex items-center justify-between text-xs font-semibold text-[#78716C]">
             <span>Active Suppliers</span>
             <CheckCircle2 className="h-4 w-4 text-emerald-600" />
@@ -322,7 +322,7 @@ export function VendorsTable() {
           <span className="text-[11px] text-[#78716C]">{stats.total - stats.active} inactive</span>
         </div>
 
-        <div className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] p-3.5 shadow-sm">
+        <div className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-3.5 shadow-sm">
           <div className="flex items-center justify-between text-xs font-semibold text-[#78716C]">
             <span>Total Opening</span>
             <Wallet className="h-4 w-4 text-[#78716C]" />
@@ -333,12 +333,12 @@ export function VendorsTable() {
           <span className="text-[11px] text-[#78716C]">Initial ledger sum</span>
         </div>
 
-        <div className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] p-3.5 shadow-sm">
+        <div className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-3.5 shadow-sm">
           <div className="flex items-center justify-between text-xs font-semibold text-[#78716C]">
             <span>Current Balance</span>
-            <Wallet className="h-4 w-4 text-[#D97757]" />
+            <Wallet className="h-4 w-4 text-[#E2553C]" />
           </div>
-          <p className="mt-1 text-lg font-black tracking-tight text-[#D97757] sm:text-xl">
+          <p className="mt-1 text-lg font-black tracking-tight text-[#E2553C] sm:text-xl">
             {formatPKR(stats.totalCurrent)}
           </p>
           <span className="text-[11px] text-[#78716C]">Live outstanding balance</span>
@@ -346,7 +346,7 @@ export function VendorsTable() {
       </div>
 
       {/* Control Bar: Search, Category, Status, Actions */}
-      <div className="flex flex-col gap-3 rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] p-4 shadow-sm md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-4 shadow-sm md:flex-row md:items-center md:justify-between">
         <div className="flex flex-1 flex-wrap items-center gap-2.5">
           {/* Search */}
           <div className="relative min-w-[220px] flex-1 max-w-md">
@@ -356,7 +356,7 @@ export function VendorsTable() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search code, vendor, contact, phone, city…"
-              className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white pl-9 pr-3 text-xs font-medium text-[#1C1917] placeholder:text-[#78716C] focus:border-[#D97757] focus:outline-none focus:ring-1 focus:ring-[#D97757]"
+              className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white pl-9 pr-3 text-xs font-medium text-[#1C1917] placeholder:text-[#78716C] focus:border-[#E2553C] focus:outline-none focus:ring-1 focus:ring-[#E2553C]"
             />
             {search && (
               <button
@@ -373,7 +373,7 @@ export function VendorsTable() {
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="h-9 rounded-lg border border-[#E7E5E4] bg-white px-2.5 text-xs font-medium text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+            className="h-9 rounded-lg border border-[#E7E5E4] bg-white px-2.5 text-xs font-medium text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
           >
             {CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>
@@ -388,7 +388,7 @@ export function VendorsTable() {
               type="button"
               onClick={() => setStatusFilter("all")}
               className={`rounded-md px-2.5 py-1 font-semibold transition-colors ${
-                statusFilter === "all" ? "bg-[#141413] text-white" : "text-[#78716C] hover:text-[#1C1917]"
+                statusFilter === "all" ? "bg-[#000000] text-white" : "text-[#78716C] hover:text-[#1C1917]"
               }`}
             >
               All
@@ -397,7 +397,7 @@ export function VendorsTable() {
               type="button"
               onClick={() => setStatusFilter("active")}
               className={`rounded-md px-2.5 py-1 font-semibold transition-colors ${
-                statusFilter === "active" ? "bg-[#141413] text-white" : "text-[#78716C] hover:text-[#1C1917]"
+                statusFilter === "active" ? "bg-[#000000] text-white" : "text-[#78716C] hover:text-[#1C1917]"
               }`}
             >
               Active
@@ -406,7 +406,7 @@ export function VendorsTable() {
               type="button"
               onClick={() => setStatusFilter("inactive")}
               className={`rounded-md px-2.5 py-1 font-semibold transition-colors ${
-                statusFilter === "inactive" ? "bg-[#141413] text-white" : "text-[#78716C] hover:text-[#1C1917]"
+                statusFilter === "inactive" ? "bg-[#000000] text-white" : "text-[#78716C] hover:text-[#1C1917]"
               }`}
             >
               Inactive
@@ -419,7 +419,7 @@ export function VendorsTable() {
           <button
             type="button"
             onClick={openAddModal}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#D97757] px-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-[#c66849]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#E2553C] px-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-[#c66849]"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>New Vendor</span>
@@ -430,9 +430,9 @@ export function VendorsTable() {
             onClick={handleManualSync}
             disabled={syncing}
             title="Instant Live Sync to Google Sheets Vendors tab"
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs font-semibold text-[#1C1917] transition-colors hover:bg-[#FAF9F5] disabled:opacity-50"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs font-semibold text-[#1C1917] transition-colors hover:bg-[#FFFFFF] disabled:opacity-50"
           >
-            <RefreshCw className={`h-3.5 w-3.5 text-[#D97757] ${syncing ? "animate-spin" : ""}`} />
+            <RefreshCw className={`h-3.5 w-3.5 text-[#E2553C] ${syncing ? "animate-spin" : ""}`} />
             <span>{syncing ? "Syncing…" : "Sync Sheets"}</span>
           </button>
 
@@ -441,7 +441,7 @@ export function VendorsTable() {
             target="_blank"
             rel="noopener noreferrer"
             title="Open Vendors Google Sheet"
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs font-semibold text-[#1C1917] transition-colors hover:bg-[#FAF9F5]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs font-semibold text-[#1C1917] transition-colors hover:bg-[#FFFFFF]"
           >
             <FileSpreadsheet className="h-3.5 w-3.5 text-emerald-600" />
             <span className="hidden sm:inline">Google Sheet</span>
@@ -455,7 +455,7 @@ export function VendorsTable() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[#E7E5E4] bg-[#141413] text-[11px] font-bold uppercase tracking-wider text-white">
+              <tr className="border-b border-[#E7E5E4] bg-[#000000] text-[11px] font-bold uppercase tracking-wider text-white">
                 <th className="px-3 py-3 text-center w-24">Code</th>
                 <th className="px-4 py-3">Vendor / Supplier</th>
                 <th className="px-3 py-3">Category</th>
@@ -474,7 +474,7 @@ export function VendorsTable() {
                 <tr>
                   <td colSpan={11} className="py-12 text-center text-[#78716C]">
                     <div className="inline-flex items-center gap-2">
-                      <Loader2 className="h-4 w-4 animate-spin text-[#D97757]" />
+                      <Loader2 className="h-4 w-4 animate-spin text-[#E2553C]" />
                       <span>Loading vendors catalog…</span>
                     </div>
                   </td>
@@ -493,7 +493,7 @@ export function VendorsTable() {
                       <button
                         type="button"
                         onClick={openAddModal}
-                        className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#D97757] px-3 py-1.5 text-xs font-bold text-white"
+                        className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#E2553C] px-3 py-1.5 text-xs font-bold text-white"
                       >
                         <Plus className="h-3.5 w-3.5" /> Add Vendor
                       </button>
@@ -506,11 +506,11 @@ export function VendorsTable() {
                   return (
                     <tr
                       key={vendor.id}
-                      className="transition-colors hover:bg-[#FAF9F5]"
+                      className="transition-colors hover:bg-[#FFFFFF]"
                     >
                       {/* Code */}
                       <td className="px-3 py-3 text-center">
-                        <span className="inline-block rounded border border-[#E7E5E4] bg-[#F4EFEA] px-2 py-0.5 font-mono text-[10px] font-bold text-[#141413]">
+                        <span className="inline-block rounded border border-[#E7E5E4] bg-[#F4EFEA] px-2 py-0.5 font-mono text-[10px] font-bold text-[#000000]">
                           {vendor.vendor_code || "—"}
                         </span>
                       </td>
@@ -525,8 +525,8 @@ export function VendorsTable() {
 
                       {/* Category */}
                       <td className="px-3 py-3 whitespace-nowrap">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF9F5] px-2 py-0.5 text-[10px] font-medium text-[#78716C] border border-[#E7E5E4]">
-                          <Tag className="h-2.5 w-2.5 text-[#D97757]" />
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#FFFFFF] px-2 py-0.5 text-[10px] font-medium text-[#78716C] border border-[#E7E5E4]">
+                          <Tag className="h-2.5 w-2.5 text-[#E2553C]" />
                           {vendor.category || "Vendor"}
                         </span>
                       </td>
@@ -563,7 +563,7 @@ export function VendorsTable() {
                         {vendor.email ? (
                           <a
                             href={`mailto:${vendor.email}`}
-                            className="inline-flex items-center gap-1 text-[#1C1917] hover:text-[#D97757]"
+                            className="inline-flex items-center gap-1 text-[#1C1917] hover:text-[#E2553C]"
                           >
                             <Mail className="h-3 w-3 text-[#78716C]" />
                             <span className="max-w-[150px] truncate">{vendor.email}</span>
@@ -591,7 +591,7 @@ export function VendorsTable() {
                       </td>
 
                       {/* Current Balance */}
-                      <td className="px-3 py-3 text-right font-mono font-bold text-[#D97757] whitespace-nowrap">
+                      <td className="px-3 py-3 text-right font-mono font-bold text-[#E2553C] whitespace-nowrap">
                         {formatPKR(vendor.current_balance)}
                       </td>
 
@@ -645,7 +645,7 @@ export function VendorsTable() {
         </div>
 
         {/* Footer info bar */}
-        <div className="flex items-center justify-between border-t border-[#E7E5E4] bg-[#FAF9F5] px-4 py-2.5 text-[11px] text-[#78716C]">
+        <div className="flex items-center justify-between border-t border-[#E7E5E4] bg-[#FFFFFF] px-4 py-2.5 text-[11px] text-[#78716C]">
           <span>
             Showing <strong className="text-[#1C1917]">{filteredVendors.length}</strong> of{" "}
             <strong className="text-[#1C1917]">{vendors.length}</strong> total registered vendors
@@ -660,7 +660,7 @@ export function VendorsTable() {
       {addModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
           <div className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#E7E5E4] bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#E7E5E4] bg-[#D97757] px-5 py-3.5 text-white">
+            <div className="flex items-center justify-between border-b border-[#E7E5E4] bg-[#E2553C] px-5 py-3.5 text-white">
               <div className="flex items-center gap-2">
                 <Building2 className="h-5 w-5" />
                 <h3 className="text-sm font-bold uppercase tracking-wider">Register New Vendor</h3>
@@ -685,7 +685,7 @@ export function VendorsTable() {
                     value={formCode}
                     onChange={(e) => setFormCode(e.target.value)}
                     placeholder="e.g. VND-1003"
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-[#FAF9F5] px-3 font-mono text-xs font-bold text-[#1C1917] focus:border-[#D97757] focus:bg-white focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-[#FFFFFF] px-3 font-mono text-xs font-bold text-[#1C1917] focus:border-[#E2553C] focus:bg-white focus:outline-none"
                   />
                 </div>
 
@@ -696,7 +696,7 @@ export function VendorsTable() {
                   <select
                     value={formCategory}
                     onChange={(e) => setFormCategory(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
                   >
                     <option value="Airline / GDS">Airline / GDS</option>
                     <option value="Visa / Portal">Visa / Portal</option>
@@ -720,7 +720,7 @@ export function VendorsTable() {
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
                   placeholder="e.g. Air Sial Direct Portal / Madina Travels"
-                  className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
                 />
               </div>
 
@@ -732,7 +732,7 @@ export function VendorsTable() {
                     value={formContact}
                     onChange={(e) => setFormContact(e.target.value)}
                     placeholder="Full Name"
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
 
@@ -743,7 +743,7 @@ export function VendorsTable() {
                     value={formPhone}
                     onChange={(e) => setFormPhone(e.target.value)}
                     placeholder="0300-1234567"
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
               </div>
@@ -756,7 +756,7 @@ export function VendorsTable() {
                     value={formEmail}
                     onChange={(e) => setFormEmail(e.target.value)}
                     placeholder="vendor@example.com"
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
 
@@ -767,7 +767,7 @@ export function VendorsTable() {
                     value={formCity}
                     onChange={(e) => setFormCity(e.target.value)}
                     placeholder="e.g. Rahim Yar Khan / Lahore"
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
               </div>
@@ -780,7 +780,7 @@ export function VendorsTable() {
                     step="0.01"
                     value={formOpeningBalance}
                     onChange={(e) => setFormOpeningBalance(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 font-mono text-xs text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 font-mono text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
 
@@ -791,7 +791,7 @@ export function VendorsTable() {
                     step="0.01"
                     value={formCurrentBalance}
                     onChange={(e) => setFormCurrentBalance(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 font-mono text-xs text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 font-mono text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
               </div>
@@ -803,7 +803,7 @@ export function VendorsTable() {
                   value={formNotes}
                   onChange={(e) => setFormNotes(e.target.value)}
                   placeholder="Optional portal login notes, address, or payment terms…"
-                  className="w-full rounded-lg border border-[#E7E5E4] bg-white p-2.5 text-xs text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+                  className="w-full rounded-lg border border-[#E7E5E4] bg-white p-2.5 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
                 />
               </div>
 
@@ -813,7 +813,7 @@ export function VendorsTable() {
                   id="add-active"
                   checked={formIsActive}
                   onChange={(e) => setFormIsActive(e.target.checked)}
-                  className="h-4 w-4 rounded border-[#E7E5E4] text-[#D97757] focus:ring-[#D97757]"
+                  className="h-4 w-4 rounded border-[#E7E5E4] text-[#E2553C] focus:ring-[#E2553C]"
                 />
                 <label htmlFor="add-active" className="text-xs font-semibold text-[#1C1917]">
                   Active Supplier (Available in ticket & accounts forms)
@@ -824,14 +824,14 @@ export function VendorsTable() {
                 <button
                   type="button"
                   onClick={() => setAddModalOpen(false)}
-                  className="rounded-lg border border-[#E7E5E4] bg-white px-4 py-2 text-xs font-semibold text-[#78716C] hover:bg-[#FAF9F5]"
+                  className="rounded-lg border border-[#E7E5E4] bg-white px-4 py-2 text-xs font-semibold text-[#78716C] hover:bg-[#FFFFFF]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#D97757] px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow hover:bg-[#c66849] disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#E2553C] px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow hover:bg-[#c66849] disabled:opacity-50"
                 >
                   {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                   <span>{saving ? "Saving…" : "Save Vendor"}</span>
@@ -846,9 +846,9 @@ export function VendorsTable() {
       {editItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
           <div className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#E7E5E4] bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#E7E5E4] bg-[#141413] px-5 py-3.5 text-white">
+            <div className="flex items-center justify-between border-b border-[#E7E5E4] bg-[#000000] px-5 py-3.5 text-white">
               <div className="flex items-center gap-2">
-                <Pencil className="h-4 w-4 text-[#D97757]" />
+                <Pencil className="h-4 w-4 text-[#E2553C]" />
                 <h3 className="text-sm font-bold uppercase tracking-wider">
                   Edit Vendor • {editItem.vendor_code}
                 </h3>
@@ -870,7 +870,7 @@ export function VendorsTable() {
                     type="text"
                     value={formCode}
                     onChange={(e) => setFormCode(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-[#FAF9F5] px-3 font-mono text-xs font-bold text-[#1C1917] focus:border-[#D97757] focus:bg-white focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-[#FFFFFF] px-3 font-mono text-xs font-bold text-[#1C1917] focus:border-[#E2553C] focus:bg-white focus:outline-none"
                   />
                 </div>
 
@@ -879,7 +879,7 @@ export function VendorsTable() {
                   <select
                     value={formCategory}
                     onChange={(e) => setFormCategory(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
                   >
                     <option value="Airline / GDS">Airline / GDS</option>
                     <option value="Visa / Portal">Visa / Portal</option>
@@ -902,7 +902,7 @@ export function VendorsTable() {
                   required
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
                 />
               </div>
 
@@ -913,7 +913,7 @@ export function VendorsTable() {
                     type="text"
                     value={formContact}
                     onChange={(e) => setFormContact(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
 
@@ -923,7 +923,7 @@ export function VendorsTable() {
                     type="text"
                     value={formPhone}
                     onChange={(e) => setFormPhone(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
               </div>
@@ -935,7 +935,7 @@ export function VendorsTable() {
                     type="email"
                     value={formEmail}
                     onChange={(e) => setFormEmail(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
 
@@ -945,7 +945,7 @@ export function VendorsTable() {
                     type="text"
                     value={formCity}
                     onChange={(e) => setFormCity(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
               </div>
@@ -958,7 +958,7 @@ export function VendorsTable() {
                     step="0.01"
                     value={formOpeningBalance}
                     onChange={(e) => setFormOpeningBalance(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 font-mono text-xs text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 font-mono text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
 
@@ -969,7 +969,7 @@ export function VendorsTable() {
                     step="0.01"
                     value={formCurrentBalance}
                     onChange={(e) => setFormCurrentBalance(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 font-mono text-xs text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-[#E7E5E4] bg-white px-3 font-mono text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
                   />
                 </div>
               </div>
@@ -980,7 +980,7 @@ export function VendorsTable() {
                   rows={2}
                   value={formNotes}
                   onChange={(e) => setFormNotes(e.target.value)}
-                  className="w-full rounded-lg border border-[#E7E5E4] bg-white p-2.5 text-xs text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+                  className="w-full rounded-lg border border-[#E7E5E4] bg-white p-2.5 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
                 />
               </div>
 
@@ -990,7 +990,7 @@ export function VendorsTable() {
                   id="edit-active"
                   checked={formIsActive}
                   onChange={(e) => setFormIsActive(e.target.checked)}
-                  className="h-4 w-4 rounded border-[#E7E5E4] text-[#D97757] focus:ring-[#D97757]"
+                  className="h-4 w-4 rounded border-[#E7E5E4] text-[#E2553C] focus:ring-[#E2553C]"
                 />
                 <label htmlFor="edit-active" className="text-xs font-semibold text-[#1C1917]">
                   Active Supplier
@@ -1001,16 +1001,16 @@ export function VendorsTable() {
                 <button
                   type="button"
                   onClick={() => setEditItem(null)}
-                  className="rounded-lg border border-[#E7E5E4] bg-white px-4 py-2 text-xs font-semibold text-[#78716C] hover:bg-[#FAF9F5]"
+                  className="rounded-lg border border-[#E7E5E4] bg-white px-4 py-2 text-xs font-semibold text-[#78716C] hover:bg-[#FFFFFF]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#141413] px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow hover:bg-black disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#000000] px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow hover:bg-black disabled:opacity-50"
                 >
-                  {saving && <Loader2 className="h-3.5 w-3.5 animate-spin text-[#D97757]" />}
+                  {saving && <Loader2 className="h-3.5 w-3.5 animate-spin text-[#E2553C]" />}
                   <span>{saving ? "Saving…" : "Update Vendor"}</span>
                 </button>
               </div>
@@ -1042,7 +1042,7 @@ export function VendorsTable() {
               <button
                 type="button"
                 onClick={() => setDeleteItem(null)}
-                className="rounded-lg border border-[#E7E5E4] bg-white px-4 py-2 text-xs font-semibold text-[#78716C] hover:bg-[#FAF9F5]"
+                className="rounded-lg border border-[#E7E5E4] bg-white px-4 py-2 text-xs font-semibold text-[#78716C] hover:bg-[#FFFFFF]"
               >
                 Cancel
               </button>

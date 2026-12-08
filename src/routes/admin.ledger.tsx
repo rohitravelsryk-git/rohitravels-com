@@ -115,7 +115,7 @@ export function AdminLedgerPage() {
 
   if (gate.isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FAF9F5] p-10 text-center text-[#78716C]">
+      <div className="flex min-h-screen items-center justify-center bg-[#FFFFFF] p-10 text-center text-[#78716C]">
         Loading admin session…
       </div>
     );
@@ -123,16 +123,16 @@ export function AdminLedgerPage() {
 
   if (!gate.data?.unlocked) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#FAF9F5] p-10 text-center">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#FFFFFF] p-10 text-center">
         <div className="max-w-md rounded-2xl border border-[#E7E5E4] bg-white p-8 shadow-sm">
-          <Wallet className="mx-auto mb-3 h-10 w-10 text-[#D97757]" />
+          <Wallet className="mx-auto mb-3 h-10 w-10 text-[#E2553C]" />
           <h2 className="text-lg font-bold text-[#1C1917]">Admin Authentication Required</h2>
           <p className="mt-1 text-xs text-[#78716C]">
             Please sign in or unlock the Rohi admin panel to view party ledgers.
           </p>
           <a
             href="/admin"
-            className="mt-5 inline-block rounded-lg bg-[#D97757] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow hover:bg-[#c66849]"
+            className="mt-5 inline-block rounded-lg bg-[#E2553C] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow hover:bg-[#c66849]"
           >
             Go to Admin Login →
           </a>
@@ -175,10 +175,10 @@ export function AdminLedgerPage() {
   return (
     <div className="min-h-screen bg-[#F4EFEA] text-[#1C1917]">
       {/* Top Admin Header Bar */}
-      <header className="border-b border-[#E7E5E4] bg-[#141413] text-white">
+      <header className="border-b border-[#E7E5E4] bg-[#000000] text-white">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#D97757] text-white shadow-sm">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#E2553C] text-white shadow-sm">
               <Wallet className="h-5 w-5" />
             </div>
             <div>
@@ -202,7 +202,7 @@ export function AdminLedgerPage() {
             </a>
             <button
               onClick={onLogout}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#D97757] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#c66849]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#E2553C] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#c66849]"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>Logout</span>
@@ -225,7 +225,7 @@ export function AdminLedgerPage() {
           <div className="space-y-5">
             {/* 4 Summary Stat Cards */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] p-4 shadow-sm">
+              <div className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-4 shadow-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-wider text-[#78716C]">
                     Total Receivables (DR)
@@ -242,7 +242,7 @@ export function AdminLedgerPage() {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] p-4 shadow-sm">
+              <div className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-4 shadow-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-wider text-[#78716C]">
                     Total Payables (CR)
@@ -259,12 +259,12 @@ export function AdminLedgerPage() {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] p-4 shadow-sm">
+              <div className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-4 shadow-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-wider text-[#78716C]">
                     Net Position
                   </span>
-                  <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#D97757]/10 text-[#D97757]">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#E2553C]/10 text-[#E2553C]">
                     <Scale className="h-4 w-4" />
                   </div>
                 </div>
@@ -283,7 +283,7 @@ export function AdminLedgerPage() {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] p-4 shadow-sm">
+              <div className="rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-4 shadow-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-wider text-[#78716C]">
                     Registered Accounts
@@ -302,14 +302,14 @@ export function AdminLedgerPage() {
             </div>
 
             {/* Filter Pills and Search Bar */}
-            <div className="flex flex-col gap-3 rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] p-3 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-3 shadow-sm sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => setFilterType("all")}
                   className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all ${
                     filterType === "all"
-                      ? "bg-[#141413] text-white shadow-sm"
+                      ? "bg-[#000000] text-white shadow-sm"
                       : "bg-white text-[#78716C] border border-[#E7E5E4] hover:bg-[#F4EFEA]"
                   }`}
                 >
@@ -357,7 +357,7 @@ export function AdminLedgerPage() {
                   placeholder="Search account, code, contact…"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full rounded-lg border border-[#E7E5E4] bg-white py-1.5 pl-8 pr-3 text-xs text-[#1C1917] placeholder-[#78716C] focus:border-[#D97757] focus:outline-none focus:ring-1 focus:ring-[#D97757]"
+                  className="w-full rounded-lg border border-[#E7E5E4] bg-white py-1.5 pl-8 pr-3 text-xs text-[#1C1917] placeholder-[#78716C] focus:border-[#E2553C] focus:outline-none focus:ring-1 focus:ring-[#E2553C]"
                 />
               </div>
             </div>
@@ -376,7 +376,7 @@ export function AdminLedgerPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="border-b border-[#E7E5E4] bg-[#FAF9F5] text-[11px] font-bold uppercase tracking-wider text-[#78716C]">
+                      <tr className="border-b border-[#E7E5E4] bg-[#FFFFFF] text-[11px] font-bold uppercase tracking-wider text-[#78716C]">
                         <th className="py-3 px-4">Account / Partner Name</th>
                         <th className="py-3 px-4">Role / Category</th>
                         <th className="py-3 px-4">Contact & Code</th>
@@ -395,7 +395,7 @@ export function AdminLedgerPage() {
                         return (
                           <tr
                             key={acc.user_id}
-                            className="transition-colors hover:bg-[#FAF9F5]/70"
+                            className="transition-colors hover:bg-[#FFFFFF]/70"
                           >
                             <td className="py-3 px-4">
                               <div className="font-bold text-[#1C1917]">
@@ -452,9 +452,9 @@ export function AdminLedgerPage() {
                               <button
                                 type="button"
                                 onClick={() => setSelectedAccountId(acc.user_id)}
-                                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-white px-3 py-1.5 text-xs font-bold text-[#141413] shadow-sm hover:border-[#D97757] hover:bg-[#FAF9F5]"
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7E5E4] bg-white px-3 py-1.5 text-xs font-bold text-[#000000] shadow-sm hover:border-[#E2553C] hover:bg-[#FFFFFF]"
                               >
-                                <Eye className="h-3.5 w-3.5 text-[#D97757]" />
+                                <Eye className="h-3.5 w-3.5 text-[#E2553C]" />
                                 <span>Statement</span>
                               </button>
                             </td>
@@ -616,7 +616,7 @@ function PartyLedgerDetail({
   return (
     <div className="space-y-4">
       {/* Detail Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E7E5E4] bg-[#FAF9F5] p-4 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E7E5E4] bg-[#FFFFFF] p-4 shadow-sm">
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -631,7 +631,7 @@ function PartyLedgerDetail({
               <h2 className="text-lg font-bold text-[#1C1917]">
                 {account.agency_name}
               </h2>
-              <span className="rounded bg-[#D97757]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#D97757]">
+              <span className="rounded bg-[#E2553C]/10 px-2 py-0.5 font-mono text-[11px] font-bold text-[#E2553C]">
                 {account.user_code || "CODE"}
               </span>
               <span className="rounded bg-stone-100 px-2 py-0.5 text-[10px] font-bold text-stone-600">
@@ -663,7 +663,7 @@ function PartyLedgerDetail({
           <button
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#D97757] px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-[#c66849]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#E2553C] px-3 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-[#c66849]"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Add Entry</span>
@@ -710,7 +710,7 @@ function PartyLedgerDetail({
             placeholder="Search particulars / reference…"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-lg border border-[#E7E5E4] bg-[#FAF9F5] py-1.5 pl-8 pr-3 text-xs text-[#1C1917] placeholder-[#78716C] focus:border-[#D97757] focus:outline-none"
+            className="w-full rounded-lg border border-[#E7E5E4] bg-[#FFFFFF] py-1.5 pl-8 pr-3 text-xs text-[#1C1917] placeholder-[#78716C] focus:border-[#E2553C] focus:outline-none"
           />
         </div>
         <div className="flex items-center gap-1.5 text-xs text-[#78716C]">
@@ -719,7 +719,7 @@ function PartyLedgerDetail({
             type="date"
             value={fromDate}
             onChange={(e) => setFromDate(e.target.value)}
-            className="rounded-lg border border-[#E7E5E4] bg-[#FAF9F5] px-2 py-1 text-xs text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+            className="rounded-lg border border-[#E7E5E4] bg-[#FFFFFF] px-2 py-1 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
           />
         </div>
         <div className="flex items-center gap-1.5 text-xs text-[#78716C]">
@@ -728,7 +728,7 @@ function PartyLedgerDetail({
             type="date"
             value={toDate}
             onChange={(e) => setToDate(e.target.value)}
-            className="rounded-lg border border-[#E7E5E4] bg-[#FAF9F5] px-2 py-1 text-xs text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+            className="rounded-lg border border-[#E7E5E4] bg-[#FFFFFF] px-2 py-1 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
           />
         </div>
         {(searchQuery || fromDate || toDate) && (
@@ -739,7 +739,7 @@ function PartyLedgerDetail({
               setFromDate("");
               setToDate("");
             }}
-            className="rounded-lg border border-[#E7E5E4] bg-[#FAF9F5] px-2.5 py-1 text-xs font-bold text-[#78716C] hover:bg-stone-200"
+            className="rounded-lg border border-[#E7E5E4] bg-[#FFFFFF] px-2.5 py-1 text-xs font-bold text-[#78716C] hover:bg-stone-200"
           >
             Clear
           </button>
@@ -751,7 +751,7 @@ function PartyLedgerDetail({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-[#E7E5E4] bg-[#FAF9F5] text-[11px] font-bold uppercase tracking-wider text-[#78716C]">
+              <tr className="border-b border-[#E7E5E4] bg-[#FFFFFF] text-[11px] font-bold uppercase tracking-wider text-[#78716C]">
                 <th className="py-2.5 px-4 w-[120px]">Date</th>
                 <th className="py-2.5 px-4">Particulars / Details</th>
                 <th className="py-2.5 px-4 text-right w-[140px]">Debit (DR)</th>
@@ -776,7 +776,7 @@ function PartyLedgerDetail({
                   return (
                     <tr
                       key={row.id}
-                      className="transition-colors hover:bg-[#FAF9F5]/70"
+                      className="transition-colors hover:bg-[#FFFFFF]/70"
                     >
                       <td className="py-2.5 px-4 font-mono text-[11px] text-[#78716C]">
                         {row.date ? String(row.date).slice(0, 10) : "—"}
@@ -818,7 +818,7 @@ function PartyLedgerDetail({
             </tbody>
             {filteredEntries.length > 0 && (
               <tfoot>
-                <tr className="border-t-2 border-[#141413] bg-[#FAF9F5] font-bold text-xs text-[#1C1917]">
+                <tr className="border-t-2 border-[#000000] bg-[#FFFFFF] font-bold text-xs text-[#1C1917]">
                   <td colSpan={2} className="py-3 px-4 uppercase tracking-wider">
                     Statement Totals ({filteredEntries.length} entries)
                   </td>
@@ -907,7 +907,7 @@ function PartyLedgerDetail({
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
                   required
-                  className="w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-xs text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+                  className="w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
                 />
               </div>
 
@@ -922,7 +922,7 @@ function PartyLedgerDetail({
                   value={details}
                   onChange={(e) => setDetails(e.target.value)}
                   required
-                  className="w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-xs text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+                  className="w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-xs text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
                 />
               </div>
 
@@ -939,7 +939,7 @@ function PartyLedgerDetail({
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
                   required
-                  className="w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-sm font-mono font-bold text-[#1C1917] focus:border-[#D97757] focus:outline-none"
+                  className="w-full rounded-lg border border-[#E7E5E4] px-3 py-2 text-sm font-mono font-bold text-[#1C1917] focus:border-[#E2553C] focus:outline-none"
                 />
               </div>
 
@@ -954,7 +954,7 @@ function PartyLedgerDetail({
                 <button
                   type="submit"
                   disabled={addMutation.isPending}
-                  className="rounded-lg bg-[#D97757] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#c66849] disabled:opacity-50"
+                  className="rounded-lg bg-[#E2553C] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#c66849] disabled:opacity-50"
                 >
                   {addMutation.isPending ? "Posting…" : "Post to Ledger"}
                 </button>

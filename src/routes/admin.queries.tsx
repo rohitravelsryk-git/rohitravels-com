@@ -572,11 +572,11 @@ function AdminQueriesPage() {
       {/* Inquiry Services Management Dialog */}
       {showServicesModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-xl rounded-2xl border border-[#E7E5E4] bg-[#FAF9F5] p-6 shadow-xl">
+          <div className="w-full max-w-xl rounded-2xl border border-[#E7E5E4] bg-[#FFFFFF] p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between border-b border-[#E7E5E4] pb-3">
               <div className="flex items-center gap-2">
-                <Layers className="h-5 w-5 text-[#D97757]" />
-                <h3 className="text-base font-bold text-[#141413]">Manage Customer Inquiry Channels</h3>
+                <Layers className="h-5 w-5 text-[#E2553C]" />
+                <h3 className="text-base font-bold text-[#000000]">Manage Customer Inquiry Channels</h3>
               </div>
               <button
                 onClick={() => setShowServicesModal(false)}
@@ -595,7 +595,7 @@ function AdminQueriesPage() {
                 value={newSvcLabel}
                 onChange={(e) => setNewSvcLabel(e.target.value)}
                 placeholder="New inquiry channel (e.g. Umrah Packages)"
-                className="flex-1 rounded-xl border border-input bg-background px-3 py-2 text-xs outline-none focus:border-[#D97757]"
+                className="flex-1 rounded-xl border border-input bg-background px-3 py-2 text-xs outline-none focus:border-[#E2553C]"
               />
               <button
                 onClick={async () => {
@@ -605,7 +605,7 @@ function AdminQueriesPage() {
                   refetchServices();
                 }}
                 disabled={!newSvcLabel.trim()}
-                className="rounded-xl bg-[#141413] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#D97757] disabled:opacity-50"
+                className="rounded-xl bg-[#000000] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#E2553C] disabled:opacity-50"
               >
                 Add Channel
               </button>
@@ -628,7 +628,7 @@ function AdminQueriesPage() {
                           setEditingSvcId(null);
                           refetchServices();
                         }}
-                        className="rounded-lg bg-[#141413] px-2.5 py-1 font-bold text-white"
+                        className="rounded-lg bg-[#000000] px-2.5 py-1 font-bold text-white"
                       >
                         Save
                       </button>
@@ -674,7 +674,7 @@ function AdminQueriesPage() {
             <div className="mt-4 flex justify-end">
               <button
                 onClick={() => setShowServicesModal(false)}
-                className="rounded-xl bg-[#141413] px-4 py-2 text-xs font-bold text-white hover:bg-[#D97757]"
+                className="rounded-xl bg-[#000000] px-4 py-2 text-xs font-bold text-white hover:bg-[#E2553C]"
               >
                 Done
               </button>
