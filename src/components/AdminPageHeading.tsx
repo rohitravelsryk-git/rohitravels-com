@@ -18,14 +18,18 @@ export function AdminPageHeading({
   action?: ReactNode;
 }) {
   return (
-    <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
-      <div className="min-w-0">
-        <div className="inline-flex max-w-full min-w-0 items-center gap-2 rounded-[var(--rohi-radius-md)] border border-[var(--rohi-border-strong)] bg-[var(--rohi-surface-strong)] px-4 py-2.5 text-sm font-semibold tracking-tight text-[var(--rohi-text-inverse)] shadow-[var(--rohi-shadow-sm)]" title={countLabel}>
-          <Icon className="h-4 w-4 shrink-0 text-[var(--rohi-brand)]" />
-          <span className="truncate">{label}</span>
-          {typeof count === "number" && <span className="rounded-full border border-white/10 bg-white/10 px-2 py-0.5 text-[10px] font-semibold tabular-nums text-white/90">{count}</span>}
+    <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="flex min-w-0 items-start gap-3">
+        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-subtle)] text-[var(--accent)]">
+          <Icon className="h-5 w-5" />
+        </span>
+        <div className="min-w-0">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <h1 className="truncate text-xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-2xl">{label}</h1>
+            {typeof count === "number" && <span title={countLabel} className="rounded-md border border-[var(--border-default)] bg-[var(--bg-tertiary)] px-2 py-0.5 text-xs font-semibold tabular-nums text-[var(--text-secondary)]">{count}</span>}
+          </div>
+          {description && <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">{description}</p>}
         </div>
-        {description && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--rohi-text-muted)]">{description}</p>}
       </div>
       {action}
     </div>
