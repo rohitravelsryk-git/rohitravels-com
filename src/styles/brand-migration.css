@@ -179,12 +179,35 @@ html body [data-radix-alert-dialog-content] {
   --rohi-info-soft: #F2F2F2;
   --rohi-danger: #C53E35;
   --rohi-danger-soft: #FCEDEC;
+  --rohi-brand-info: #333333;
+  --rohi-brand-success: #2E7D52;
+  --rohi-brand-warning: #A56A00;
+  --rohi-brand-danger: #C53E35;
+  --rohi-success: #2E7D52;
+  --rohi-success-soft: #EAF4EE;
+  --rohi-warning: #A56A00;
+  --rohi-warning-soft: #FFF5DF;
+  --rohi-info: #333333;
+  --rohi-info-soft: #F2F2F2;
+  --rohi-danger: #C53E35;
+  --rohi-danger-soft: #FCEDEC;
   --rohi-brand-contrast: #FFFFFF;
   --rohi-text: #000000;
   --rohi-text-muted: #777777;
   --rohi-text-subtle: #333333;
   --rohi-border: #E5E5E5;
   --rohi-border-strong: #D0D0D0;
+  --rohi-radius-sm: 6px;
+  --rohi-radius-md: 8px;
+  --rohi-radius-lg: 12px;
+  --rohi-radius-control: 6px;
+  --rohi-radius-card: 12px;
+  --rohi-radius-panel: 16px;
+  --rohi-shadow-sm: 0 1px 2px rgb(0 0 0 / 4%);
+  --rohi-shadow-md: 0 4px 12px rgb(0 0 0 / 6%);
+  --rohi-shadow-lg: 0 12px 28px rgb(0 0 0 / 10%);
+  --rohi-shadow-card: 0 4px 14px rgb(0 0 0 / 6%);
+  --rohi-shadow-floating: 0 12px 28px rgb(0 0 0 / 10%);
   --font-sans: "Inter", Arial, ui-sans-serif, system-ui, sans-serif;
   --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
   --transition-base: 200ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -271,8 +294,8 @@ tbody tr:hover { background: rgb(226 85 60 / 4%); }
   animation: rohi-enter 250ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 @keyframes rohi-enter {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 @media (hover: hover) and (pointer: fine) {
   [data-slot="card"]:hover, .rohi-surface:hover, .rohi-surface-strong:hover {

@@ -130,9 +130,9 @@ body {
 /* Prevent dropdowns and menus from visually fighting page content. */
 [data-radix-popper-content-wrapper], [data-radix-menu-content], [role="menu"], [data-radix-dropdown-menu-content] {
   z-index: var(--z-dropdown, 1000) !important;
-  background-color: var(--rohi-surface, #FAF9F5) !important;
-  color: var(--rohi-text, #1F1D1A) !important;
-  border-color: var(--rohi-border, #EBE9DF) !important;
+  background-color: var(--rohi-surface, #FFFFFF) !important;
+  color: var(--rohi-text, #000000) !important;
+  border-color: var(--rohi-border, #E5E5E5) !important;
 }
 [data-radix-dialog-overlay] {
   z-index: var(--z-modal, 1100) !important;
@@ -140,135 +140,12 @@ body {
 }
 [data-radix-dialog-content], [role="dialog"], [data-radix-alert-dialog-content] {
   z-index: calc(var(--z-modal, 1100) + 1) !important;
-  background-color: var(--rohi-surface, #FAF9F5) !important;
-  color: var(--rohi-text, #1F1D1A) !important;
-  border-color: var(--rohi-border, #EBE9DF) !important;
+  background-color: var(--rohi-surface, #FFFFFF) !important;
+  color: var(--rohi-text, #000000) !important;
+  border-color: var(--rohi-border, #E5E5E5) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-}
-
-
-/* Brandfetch-inspired global visual system — Rohi identity retained. */
-:root {
-  /* Sabre's Brandfetch profile uses this same three-color identity. */
-  --bg-primary: #FFFFFF;
-  --bg-secondary: #FFFFFF;
-  --bg-tertiary: #FFFFFF;
-  --bg-accent-tint: rgb(226 85 60 / 7%);
-  --text-primary: #000000;
-  --text-secondary: rgb(0 0 0 / 68%);
-  --text-muted: rgb(0 0 0 / 48%);
-  --text-inverse: #FFFFFF;
-  --accent: #E2553C;
-  --accent-hover: #E2553C;
-  --accent-ink: #E2553C;
-  --accent-subtle: rgb(226 85 60 / 8%);
-  --border-default: rgb(0 0 0 / 12%);
-  --border-focus: #E2553C;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-base: 250ms cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-slow: 400ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-html, body {
-  font-family: var(--font-sans);
-  font-optical-sizing: auto;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-body {
-  color: var(--text-primary);
-  background: #FFFFFF;
-  font-size: 15px;
-  line-height: 1.6;
-  letter-spacing: -0.008em;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-}
-
-h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; }
-h2 { font-size: clamp(1.5rem, 3vw, 2.125rem); line-height: 1.2; }
-h3 { font-size: clamp(1.125rem, 2vw, 1.375rem); line-height: 1.3; }
-p { color: inherit; }
-small, [data-muted="true"] { color: var(--text-muted); }
-
-a {
-  text-underline-offset: 3px;
-  transition: color var(--transition-fast), opacity var(--transition-fast);
-}
-a:hover { color: var(--accent); }
-
-button, [role="button"], input, select, textarea {
-  font-family: var(--font-sans);
-  -webkit-tap-highlight-color: transparent;
-}
-
-button, [role="button"] {
-  transition:
-    color var(--transition-fast),
-    background-color var(--transition-fast),
-    border-color var(--transition-fast),
-    box-shadow var(--transition-base),
-    transform var(--transition-fast);
-}
-button:active, [role="button"]:active { transform: scale(.985); }
-
-input, select, textarea {
-  border-color: var(--border-default);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-}
-input:focus, select:focus, textarea:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-subtle);
-}
-
-[data-slot="card"], .rohi-surface, .rohi-surface-strong {
-  border-color: var(--border-default);
-  box-shadow: 0 2px 10px rgb(0 0 0 / 4%);
-  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
-}
-@media (hover: hover) and (pointer: fine) {
-  [data-slot="card"]:hover, .rohi-surface:hover, .rohi-surface-strong:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
-    border-color: rgb(226 85 60 / 28%);
-  }
-}
-
-thead th {
-  background: #FFFFFF;
-  color: rgb(0 0 0 / 55%);
-  font-size: .7rem;
-  font-weight: 600;
-  letter-spacing: .055em;
-  text-transform: uppercase;
-}
-td, th { border-color: var(--border-default); }
-
-@keyframes brandfetch-page-enter {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-#route-content > * {
-  animation: brandfetch-page-enter 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-@media (prefers-reduced-motion: reduce) {
-  #route-content > * { animation: none; }
-  [data-slot="card"], .rohi-surface, .rohi-surface-strong,
-  button, [role="button"], a, input, select, textarea {
-    transition: none !important;
-  }
 }
