@@ -112,12 +112,7 @@ const PARTNER_AIRLINES: { name: string; src: string }[] = [
 ];
 
 // Rohi Warm Clay gradients for the 3D trending cards (palette colours only).
-const TRENDING_STYLES = [
-  "linear-gradient(145deg, #D97757 0%, #B85C3E 100%)",
-  "linear-gradient(145deg, #2A2826 0%, #141413 100%)",
-  "linear-gradient(145deg, #C4683F 0%, #8A4128 100%)",
-  "linear-gradient(145deg, #78716C 0%, #1C1917 100%)",
-] as const;
+const TRENDING_STYLES = ["#000000", "#E2553C"] as const;
 
 function fareAmount(text: string | null | undefined): number | null {
   const m = (text ?? "").match(/(\d{1,3}(?:,\d{3})+|\d{3,})/);
@@ -127,55 +122,36 @@ function fareAmount(text: string | null | undefined): number | null {
 }
 
 function TrendingCard({ index, city, code, count, low, onSelect }: { index: number; city: string; code: string; count: number; low: number | null; onSelect: () => void }) {
-  const ref = useRef<HTMLButtonElement>(null);
-  const onMove = (e: { clientX: number; clientY: number; pointerType: string }) => {
-    const el = ref.current;
-    if (!el || e.pointerType !== "mouse") return;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 12}deg) translateZ(0)`;
-    el.style.setProperty("--gx", `${(x + 0.5) * 100}%`);
-    el.style.setProperty("--gy", `${(y + 0.5) * 100}%`);
-  };
-  const onLeave = () => {
-    if (ref.current) ref.current.style.transform = "";
-  };
   return (
     <motion.div
-      initial={{ opacity: 0, y: 28, rotateX: 12 }}
-      whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ delay: Math.min(index, 7) * 0.07, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="[transform-style:preserve-3d]"
+      initial={{ opacity: 0, y: 8 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ delay: Math.min(index, 7) * 0.035, duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
     >
       <button
-        ref={ref}
         type="button"
         onClick={onSelect}
-        onPointerMove={onMove}
-        onPointerLeave={onLeave}
         style={{ background: TRENDING_STYLES[index % TRENDING_STYLES.length] }}
-        className="group relative flex h-52 w-full flex-col justify-between overflow-hidden rounded-2xl p-5 text-left text-white shadow-[0_18px_40px_-18px_rgba(20,20,19,0.55)] transition-[transform,box-shadow] duration-300 ease-out [transform-style:preserve-3d] hover:shadow-[0_28px_50px_-20px_rgba(20,20,19,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97757] focus-visible:ring-offset-2"
+        className="group relative flex h-48 w-full flex-col justify-between overflow-hidden rounded-xl p-5 text-left text-white shadow-md transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2553C] focus-visible:ring-offset-2"
         aria-label={`See ${count} live ${count === 1 ? "fare" : "fares"} to ${city}`}
       >
-        <span aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ background: "radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgba(255,255,255,0.22), transparent 55%)" }} />
-        <span aria-hidden="true" className="pointer-events-none absolute -bottom-4 -right-1 select-none font-sans text-[88px] font-black leading-none tracking-tighter text-white/10 [transform:translateZ(30px)]">{code}</span>
-        <div className="relative [transform:translateZ(40px)]">
-          <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-white/70">Group fares to</span>
+        <span aria-hidden="true" className="pointer-events-none absolute -bottom-4 -right-1 select-none font-sans text-[76px] font-semibold leading-none tracking-tighter text-white/10">{code}</span>
+        <div className="relative">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/70">Group fares to</span>
           <div className="mt-1 font-sans text-2xl font-semibold leading-tight">{titleCase(city)}</div>
-          <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-medium text-white/90 backdrop-blur-sm">{count} live {count === 1 ? "fare" : "fares"}</span>
+          <span className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-white/15 px-2.5 py-1 text-[11px] font-medium text-white/90">{count} live {count === 1 ? "fare" : "fares"}</span>
         </div>
-        <div className="relative flex items-end justify-between gap-3 [transform:translateZ(50px)]">
+        <div className="relative flex items-end justify-between gap-3">
           {low != null ? (
             <div className="flex items-baseline gap-1.5">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-white/70">From PKR</span>
-              <span className="font-sans text-[26px] font-bold tabular-nums leading-none">{low.toLocaleString("en-US")}</span>
+              <span className="text-[10px] font-medium uppercase tracking-wide text-white/70">From PKR</span>
+              <span className="font-sans text-2xl font-semibold tabular-nums leading-none">{low.toLocaleString("en-US")}</span>
             </div>
           ) : (
             <span className="text-sm font-semibold text-white/85">Fare on WhatsApp</span>
           )}
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:rotate-45 group-hover:bg-white group-hover:text-[#141413]"><ArrowUpRight className="h-5 w-5" /></span>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/15"><ArrowUpRight className="h-5 w-5" /></span>
         </div>
       </button>
     </motion.div>
