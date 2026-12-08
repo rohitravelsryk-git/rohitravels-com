@@ -135,6 +135,7 @@ export function SiteFooter() {
         ]} />
       </div>
 
+        </div>
       </div>
       <div className="flex flex-col gap-3 border-t border-black px-5 py-4 text-[10px] leading-relaxed sm:flex-row sm:items-center sm:justify-between sm:px-7">
         <p>© {new Date().getFullYear()} Rohi International Travels. All rights reserved.</p>

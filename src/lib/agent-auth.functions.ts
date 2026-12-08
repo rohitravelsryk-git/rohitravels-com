@@ -51,8 +51,7 @@ export const registerAgent = createServerFn({ method: "POST" })
       type: "signup",
       email,
       password: data.password,
-      data: { agency_name: agencyName },
-      options: { redirectTo: `${base}/agent/login` },
+      options: { data: { agency_name: agencyName }, redirectTo: `${base}/agent/login` },
     });
     const verificationLink = signup?.properties?.action_link;
     if (createErr || !signup?.user || !verificationLink) {
