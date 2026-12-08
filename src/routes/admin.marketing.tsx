@@ -1057,17 +1057,17 @@ function SavedList() {
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
   const visible = q ? filtered.filter((x) => (x.title + " " + (x.serviceTitle || "") + " " + (x.text || "")).toLowerCase().includes(q)) : filtered;
-  const field = "w-full rounded-[10px] border border-[#E7E5E4] bg-white px-3 py-2.5 text-sm text-[#1C1917] outline-none focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20";
+  const field = "w-full rounded-[10px] border border-[#E7E5E4] bg-white px-3 py-2.5 text-sm text-[#1C1917] outline-none focus:border-[#E2553C] focus:ring-2 focus:ring-[#E2553C]/20";
   const lbl = "mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.08em] text-[#78716C]";
-  const panel = "overflow-hidden rounded-[20px] border border-[#E7E5E4] bg-[#FAF9F5] shadow-[0_12px_40px_-28px_rgba(20,20,19,0.45)]";
-  const ghostBtn = "inline-flex items-center justify-center gap-2 rounded-full border border-[#E7E5E4] bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-[#141413] transition-colors hover:border-[#D97757] hover:text-[#D97757] disabled:opacity-50";
-  const darkBtn = "inline-flex items-center justify-center gap-2 rounded-full bg-[#141413] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-[#FAF9F5] transition-colors hover:bg-[#1C1917] disabled:opacity-50";
-  const accentBtn = "inline-flex items-center justify-center gap-2 rounded-full bg-[#D97757] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-white transition-colors hover:bg-[#c66748] disabled:opacity-50";
+  const panel = "overflow-hidden rounded-[20px] border border-[#E7E5E4] bg-[#FFFFFF] shadow-[0_12px_40px_-28px_rgba(20,20,19,0.45)]";
+  const ghostBtn = "inline-flex items-center justify-center gap-2 rounded-full border border-[#E7E5E4] bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-[#000000] transition-colors hover:border-[#E2553C] hover:text-[#E2553C] disabled:opacity-50";
+  const darkBtn = "inline-flex items-center justify-center gap-2 rounded-full bg-[#000000] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-[#FFFFFF] transition-colors hover:bg-[#1C1917] disabled:opacity-50";
+  const accentBtn = "inline-flex items-center justify-center gap-2 rounded-full bg-[#E2553C] px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-white transition-colors hover:bg-[#c66748] disabled:opacity-50";
   return (
     <div className="space-y-4">
       <header className="flex flex-wrap items-center justify-end gap-2">
         <div className="flex items-center gap-2">
-          <span className="rounded-full border border-[#E7E5E4] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#1C1917]"><span className="font-bold text-[#D97757]">{items.length}</span> saved</span>
+          <span className="rounded-full border border-[#E7E5E4] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#1C1917]"><span className="font-bold text-[#E2553C]">{items.length}</span> saved</span>
           {selected && <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[11px] font-semibold text-emerald-800"><CheckCircle2 className="h-3.5 w-3.5" /> 1 selected</span>}
         </div>
       </header>
@@ -1091,13 +1091,13 @@ function SavedList() {
               const on = item.id === selectedId;
               return (
                 <button type="button" key={item.id} onClick={() => setSelectedId(item.id)} aria-pressed={on}
-                  className={"flex w-full items-center gap-3 rounded-2xl border p-2.5 text-left transition-all " + (on ? "border-[#D97757] bg-white shadow-sm ring-2 ring-[#D97757]/20" : "border-[#E7E5E4] bg-white/70 hover:border-[#D97757]/50 hover:bg-white")}>
-                  <span className={"flex h-5 w-5 shrink-0 items-center justify-center rounded-md border " + (on ? "border-[#D97757] bg-[#D97757] text-white" : "border-[#E7E5E4] bg-white")}>{on && <Check className="h-3.5 w-3.5" />}</span>
+                  className={"flex w-full items-center gap-3 rounded-2xl border p-2.5 text-left transition-all " + (on ? "border-[#E2553C] bg-white shadow-sm ring-2 ring-[#E2553C]/20" : "border-[#E7E5E4] bg-white/70 hover:border-[#E2553C]/50 hover:bg-white")}>
+                  <span className={"flex h-5 w-5 shrink-0 items-center justify-center rounded-md border " + (on ? "border-[#E2553C] bg-[#E2553C] text-white" : "border-[#E7E5E4] bg-white")}>{on && <Check className="h-3.5 w-3.5" />}</span>
                   {item.image
                     ? <img src={item.image} alt="" className="h-14 w-16 shrink-0 rounded-xl object-cover" />
-                    : <span className="flex h-14 w-16 shrink-0 items-center justify-center rounded-xl bg-[#141413] text-[#D97757]"><Plane className="h-6 w-6 -rotate-12" /></span>}
+                    : <span className="flex h-14 w-16 shrink-0 items-center justify-center rounded-xl bg-[#000000] text-[#E2553C]"><Plane className="h-6 w-6 -rotate-12" /></span>}
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-bold text-[#141413]">{item.title}</span>
+                    <span className="block truncate text-sm font-bold text-[#000000]">{item.title}</span>
                     <span className="mt-0.5 block truncate text-[11px] text-[#78716C]">{item.fareSnapshot?.origin_code && item.fareSnapshot?.destination_code ? item.fareSnapshot.origin_code + " → " + item.fareSnapshot.destination_code : "WhatsApp Status campaign"}</span>
                     <span className="block text-[11px] text-[#78716C]">Created {formatDateShort(item.createdAt)}{item.fareSnapshot?.flight_date ? " · Flight " + fmtDate(item.fareSnapshot.flight_date) : ""}</span>
                   </span>
@@ -1112,7 +1112,7 @@ function SavedList() {
         {/* ── Editor ── */}
         <section className={panel}>
           <div className="flex items-center justify-between gap-3 border-b border-[#E7E5E4] bg-white px-4 py-3">
-            <span className="inline-flex items-center gap-2 text-sm font-bold text-[#141413]"><Pencil className="h-4 w-4 text-[#D97757]" /> Edit campaign</span>
+            <span className="inline-flex items-center gap-2 text-sm font-bold text-[#000000]"><Pencil className="h-4 w-4 text-[#E2553C]" /> Edit campaign</span>
             {selected && <span className="truncate text-[11px] text-[#78716C]">Created {formatDateShort(selected.createdAt)}</span>}
           </div>
           <div className="p-4">
@@ -1121,7 +1121,7 @@ function SavedList() {
                 <label className="block"><span className={lbl}>Campaign name</span><input value={campaignTitle} onChange={(e) => setCampaignTitle(e.target.value)} className={field + " font-semibold"} placeholder="Campaign name" /></label>
                 <label className="block">
                   <span className={lbl}>WhatsApp Status</span>
-                  <textarea value={draftText} rows={8} onChange={(e) => setDraftText(limitWhatsAppStatus(e.target.value))} className="min-h-[200px] w-full resize-y rounded-xl border border-[#E7E5E4] bg-white px-3.5 py-3 font-sans text-[14px] leading-relaxed text-[#1C1917] outline-none focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20" placeholder="Write the campaign text. Each line becomes a point on the image and video." />
+                  <textarea value={draftText} rows={8} onChange={(e) => setDraftText(limitWhatsAppStatus(e.target.value))} className="min-h-[200px] w-full resize-y rounded-xl border border-[#E7E5E4] bg-white px-3.5 py-3 font-sans text-[14px] leading-relaxed text-[#1C1917] outline-none focus:border-[#E2553C] focus:ring-2 focus:ring-[#E2553C]/20" placeholder="Write the campaign text. Each line becomes a point on the image and video." />
                 </label>
 
                 {saveMessage && <p className="rounded-lg bg-emerald-50 px-3 py-2 text-[11px] font-semibold text-emerald-800">{saveMessage}</p>}
@@ -1139,7 +1139,7 @@ function SavedList() {
               </div>
             ) : (
               <div className="flex min-h-[360px] items-center justify-center text-center">
-                <div><span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F4EFEA] text-[#D97757]"><Bookmark className="h-6 w-6" /></span><p className="mt-3 text-sm font-semibold text-[#141413]">Choose a saved campaign</p><p className="mt-1 text-xs text-[#78716C]">Pick one from the list, or press New campaign.</p></div>
+                <div><span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F4EFEA] text-[#E2553C]"><Bookmark className="h-6 w-6" /></span><p className="mt-3 text-sm font-semibold text-[#000000]">Choose a saved campaign</p><p className="mt-1 text-xs text-[#78716C]">Pick one from the list, or press New campaign.</p></div>
               </div>
             )}
           </div>
@@ -1148,11 +1148,11 @@ function SavedList() {
         {/* ── Live preview + downloads ── */}
         <section className={panel + " xl:sticky xl:top-4"}>
           <div className="flex items-center justify-between gap-2 border-b border-[#E7E5E4] bg-white px-4 py-3">
-            <span className="inline-flex items-center gap-2 text-sm font-bold text-[#141413]"><ImageIcon className="h-4 w-4 text-[#D97757]" /> Live preview</span>
+            <span className="inline-flex items-center gap-2 text-sm font-bold text-[#000000]"><ImageIcon className="h-4 w-4 text-[#E2553C]" /> Live preview</span>
             {selected && (
               <div className="inline-flex rounded-full bg-[#F4EFEA] p-0.5 text-[11px] font-bold">
-                <button type="button" onClick={() => setPreviewTab("image")} className={"rounded-full px-3 py-1 " + (previewTab === "image" ? "bg-[#141413] text-[#FAF9F5]" : "text-[#1C1917]")}>Image</button>
-                <button type="button" onClick={() => setPreviewTab("video")} className={"rounded-full px-3 py-1 " + (previewTab === "video" ? "bg-[#141413] text-[#FAF9F5]" : "text-[#1C1917]")}>Video</button>
+                <button type="button" onClick={() => setPreviewTab("image")} className={"rounded-full px-3 py-1 " + (previewTab === "image" ? "bg-[#000000] text-[#FFFFFF]" : "text-[#1C1917]")}>Image</button>
+                <button type="button" onClick={() => setPreviewTab("video")} className={"rounded-full px-3 py-1 " + (previewTab === "video" ? "bg-[#000000] text-[#FFFFFF]" : "text-[#1C1917]")}>Video</button>
               </div>
             )}
           </div>
@@ -1162,7 +1162,7 @@ function SavedList() {
             ) : previewTab === "image" ? <>
               {image
                 ? <img src={image} alt="Campaign image preview" className="aspect-[4/5] w-full rounded-2xl border border-[#E7E5E4] bg-white object-contain" />
-                : <div className="flex aspect-[4/5] items-center justify-center rounded-2xl border border-dashed border-[#E7E5E4] bg-white text-xs text-[#78716C]"><RefreshCw className="mr-2 h-4 w-4 animate-spin text-[#D97757]" /> Building image…</div>}
+                : <div className="flex aspect-[4/5] items-center justify-center rounded-2xl border border-dashed border-[#E7E5E4] bg-white text-xs text-[#78716C]"><RefreshCw className="mr-2 h-4 w-4 animate-spin text-[#E2553C]" /> Building image…</div>}
               <div className="flex gap-2">
                 <button type="button" disabled={!image} onClick={() => image && download(image, "rohi-" + slugify(selected?.title || "saved-campaign") + ".png")} className={darkBtn + " flex-1"}><Download className="h-4 w-4" /> Download image</button>
                 <button type="button" disabled={busy} onClick={() => void generateFreeImage()} title="Rebuild image" aria-label="Rebuild image" className={ghostBtn + " px-3"}><RefreshCw className="h-4 w-4" /></button>
@@ -1170,8 +1170,8 @@ function SavedList() {
               <p className="text-center text-[10px] text-[#78716C]">1080 × 1920 Full HD · WhatsApp Status, Instagram &amp; Facebook</p>
             </> : <>
               {video
-                ? <video src={video} controls playsInline className="mx-auto aspect-[9/16] max-h-[520px] rounded-2xl bg-[#141413] object-contain" />
-                : <div className="mx-auto flex aspect-[9/16] max-h-[520px] items-center justify-center rounded-2xl border border-dashed border-[#E7E5E4] bg-white text-xs text-[#78716C]"><Film className="mr-2 h-4 w-4 animate-pulse text-[#D97757]" /> Building video…</div>}
+                ? <video src={video} controls playsInline className="mx-auto aspect-[9/16] max-h-[520px] rounded-2xl bg-[#000000] object-contain" />
+                : <div className="mx-auto flex aspect-[9/16] max-h-[520px] items-center justify-center rounded-2xl border border-dashed border-[#E7E5E4] bg-white text-xs text-[#78716C]"><Film className="mr-2 h-4 w-4 animate-pulse text-[#E2553C]" /> Building video…</div>}
               <div className="flex gap-2">
                 <button type="button" disabled={!video} onClick={() => video && download(video, "rohi-" + slugify(selected?.title || "saved-campaign") + "." + videoExt)} className={accentBtn + " flex-1"}><Download className="h-4 w-4" /> Download video</button>
                 <button type="button" disabled={busy} onClick={() => void generateFreeReel()} title="Rebuild video" aria-label="Rebuild video" className={ghostBtn + " px-3"}><RefreshCw className="h-4 w-4" /></button>
@@ -1190,7 +1190,7 @@ function SavedList() {
 const PLATFORM_META: Record<SocialPlatform, { label: string; icon: typeof Facebook; color: string }> = {
   facebook: { label: "Facebook", icon: Facebook, color: "#1877F2" },
   instagram: { label: "Instagram", icon: Instagram, color: "#E4405F" },
-  twitter: { label: "X (Twitter)", icon: Twitter, color: "#141413" },
+  twitter: { label: "X (Twitter)", icon: Twitter, color: "#000000" },
   linkedin: { label: "LinkedIn", icon: Linkedin, color: "#0A66C2" },
   whatsapp: { label: "WhatsApp", icon: MessageCircle, color: "#25D366" },
 };

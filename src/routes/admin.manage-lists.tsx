@@ -16,7 +16,7 @@ function RedirectToAddons() {
   }, []);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#FAF9F5] p-6 text-center">
+    <div className="flex min-h-screen items-center justify-center bg-[#FFFFFF] p-6 text-center">
       <p className="text-sm font-semibold text-[#1C1917]">Redirecting to Addons…</p>
     </div>
   );

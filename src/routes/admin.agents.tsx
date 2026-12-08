@@ -224,11 +224,11 @@ function AgentsInner() {
               <div className="space-y-3">
                 <div>
                   <label htmlFor="agent-new-password" className="mb-1 block text-xs font-semibold text-navy">New password (minimum 12 characters)</label>
-                  <input id="agent-new-password" type="password" autoComplete="new-password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-[#141413]" />
+                  <input id="agent-new-password" type="password" autoComplete="new-password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-[#000000]" />
                 </div>
                 <div>
                   <label htmlFor="agent-confirm-password" className="mb-1 block text-xs font-semibold text-navy">Confirm new password</label>
-                  <input id="agent-confirm-password" type="password" autoComplete="new-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-[#141413]" />
+                  <input id="agent-confirm-password" type="password" autoComplete="new-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-[#000000]" />
                 </div>
                 {confirmPassword.length > 0 && newPassword !== confirmPassword && (
                   <p className="text-xs font-medium text-error">Passwords do not match.</p>
@@ -406,7 +406,7 @@ function AgentsInner() {
                     <td className="sticky left-0 whitespace-nowrap bg-card px-3 py-3 font-sans tabular-nums text-xs font-bold text-[color:var(--ledger-brown)]">
                       {editing ? (
                         <input
-                          className="w-24 rounded border border-border bg-white px-2 py-1 text-xs font-bold uppercase tracking-wider text-[#141413]"
+                          className="w-24 rounded border border-border bg-white px-2 py-1 text-xs font-bold uppercase tracking-wider text-[#000000]"
                           value={draft.user_code ?? ""}
                           placeholder="RIT-XXXXX"
                           onChange={(e) => setDraft({ ...draft, user_code: e.target.value.toUpperCase() })}

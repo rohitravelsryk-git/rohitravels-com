@@ -60,8 +60,8 @@ export const RibbonHeader: React.FC<RibbonHeaderProps> = ({
   };
 
   const addAgencyBranding = () => {
-    addAnnotation({ pageIndex: currentPageIndex, type: 'text', text: 'ROHI INTERNATIONAL TRAVELS', x: 5, y: 2.5, width: 55, height: 5, fontSize: 15, fontFamily: 'Helvetica', fontWeight: 'bold', textColor: '#141413', backgroundColor: '#FFFFFF' });
-    addAnnotation({ pageIndex: currentPageIndex, type: 'text', text: 'Sardar Market, Shahi Road, Rahim Yar Khan · 0305-6622988', x: 5, y: 94, width: 75, height: 3.5, fontSize: 9, fontFamily: 'Helvetica', textColor: '#141413', backgroundColor: '#FFFFFF' });
+    addAnnotation({ pageIndex: currentPageIndex, type: 'text', text: 'ROHI INTERNATIONAL TRAVELS', x: 5, y: 2.5, width: 55, height: 5, fontSize: 15, fontFamily: 'Helvetica', fontWeight: 'bold', textColor: '#000000', backgroundColor: '#FFFFFF' });
+    addAnnotation({ pageIndex: currentPageIndex, type: 'text', text: 'Sardar Market, Shahi Road, Rahim Yar Khan · 0305-6622988', x: 5, y: 94, width: 75, height: 3.5, fontSize: 9, fontFamily: 'Helvetica', textColor: '#000000', backgroundColor: '#FFFFFF' });
     setActiveTool('select');
   };
 

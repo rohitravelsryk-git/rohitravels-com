@@ -512,7 +512,7 @@ function BankWalletOpeningRow({
       onDragEnd={onDragEnd}
       style={{
         opacity: isDragging ? 0.45 : 1,
-        borderTop: isOver ? "2px solid var(--accent, #D97757)" : undefined,
+        borderTop: isOver ? "2px solid var(--accent, #E2553C)" : undefined,
         background: isOver ? "rgba(217, 119, 87, 0.08)" : undefined,
         transition: "background 0.15s ease",
       }}
@@ -571,7 +571,7 @@ function BankWalletOpeningRow({
             padding: "3px 8px",
             borderRadius: 5,
             background: account.kind === "cash" ? "rgba(22, 101, 52, 0.12)" : account.kind === "wallet" ? "rgba(217,119,87,.14)" : "rgba(0,0,0,0.06)",
-            color: account.kind === "cash" ? "#166534" : account.kind === "wallet" ? "var(--accent, #D97757)" : "var(--foreground)",
+            color: account.kind === "cash" ? "#166534" : account.kind === "wallet" ? "var(--accent, #E2553C)" : "var(--foreground)",
           }}
         >
           {account.kind}
@@ -587,7 +587,7 @@ function BankWalletOpeningRow({
             onChange={(e) => setOpening(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter") void handleSave(); if (e.key === "Escape") cancelEdit(); }}
             style={{
-              borderColor: isDirty ? "var(--accent, #D97757)" : undefined,
+              borderColor: isDirty ? "var(--accent, #E2553C)" : undefined,
               fontWeight: 650,
             }}
           />
@@ -604,7 +604,7 @@ function BankWalletOpeningRow({
             onChange={(e) => setOpeningDate(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter") void handleSave(); }}
             style={{
-              borderColor: isDirty ? "var(--accent, #D97757)" : undefined,
+              borderColor: isDirty ? "var(--accent, #E2553C)" : undefined,
             }}
           />
         ) : (
@@ -1944,12 +1944,12 @@ export function AccountsBookClone({ initialTab }: { initialTab?: TabId } = {}) {
                                 borderRadius: 6,
                                 background: "rgba(217,119,87,0.09)",
                                 border: "1px solid rgba(217,119,87,0.22)",
-                                color: "#141413",
+                                color: "#000000",
                                 whiteSpace: "nowrap"
                               }}
                               title={`Entry posted to: ${linkCat} & ${acc}`}
                             >
-                              <span style={{ color: "#D97757" }}>{linkCat}</span>
+                              <span style={{ color: "#E2553C" }}>{linkCat}</span>
                               <span style={{ color: "var(--muted-foreground)", fontWeight: 400 }}>•</span>
                               <span>{acc}</span>
                             </span>

@@ -1216,25 +1216,25 @@ function AdminPanel({
         {showAddRow && (() => {
           const fieldLabel = "mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.06em] text-[#78716C]";
           const fieldHint = "ml-1 normal-case tracking-normal font-normal text-[#78716C]";
-          const box = "flex min-h-[44px] items-center gap-2 rounded-[10px] border border-[#E7E5E4] bg-white px-3 text-sm font-medium text-[#1C1917] focus-within:border-[#D97757] focus-within:ring-2 focus-within:ring-[#D97757]/20";
+          const box = "flex min-h-[44px] items-center gap-2 rounded-[10px] border border-[#E7E5E4] bg-white px-3 text-sm font-medium text-[#1C1917] focus-within:border-[#E2553C] focus-within:ring-2 focus-within:ring-[#E2553C]/20";
           const card = "rounded-2xl border border-[#E7E5E4] bg-white px-5 py-[18px]";
-          const cardTitle = "mb-3.5 text-[13px] font-bold text-[#141413]";
+          const cardTitle = "mb-3.5 text-[13px] font-bold text-[#000000]";
           const seatsNum = parseInt(draft.seats || "0", 10) || 0;
           const previewAirline = draft.airline || "Airline";
           const previewFlights = draft.flight_details_raw.trim().split(/\n+/).filter(Boolean);
           const previewReturn = draft.is_return ? draft.return_details_raw.trim().split(/\n+/).filter(Boolean) : [];
           const routeCodes = `${draft.origin_code || "—"} → ${draft.destination_code || "—"}${draft.is_return ? ` → ${draft.origin_code || "—"}` : ""}`;
           return (
-          <div className="fixed inset-0 z-[80] flex items-center justify-center overflow-hidden bg-[#141413]/60 p-2 backdrop-blur-sm sm:p-3">
-            <div className="flex max-h-[calc(100dvh-1.5rem)] w-full max-w-7xl flex-col overflow-hidden rounded-[18px] bg-[#FAF9F5] shadow-2xl">
+          <div className="fixed inset-0 z-[80] flex items-center justify-center overflow-hidden bg-[#000000]/60 p-2 backdrop-blur-sm sm:p-3">
+            <div className="flex max-h-[calc(100dvh-1.5rem)] w-full max-w-7xl flex-col overflow-hidden rounded-[18px] bg-[#FFFFFF] shadow-2xl">
 
               {/* Header */}
-              <div className="flex items-center justify-between gap-4 bg-[#141413] px-6 py-5 text-[#FAF9F5] sm:px-8">
+              <div className="flex items-center justify-between gap-4 bg-[#000000] px-6 py-5 text-[#FFFFFF] sm:px-8">
                 <div>
                   <p className="text-xl font-bold">Add new group fare</p>
                   <p className="mt-1 text-xs text-[#E7E5E4]/80">Sector is generated automatically from the route</p>
                 </div>
-                <button onClick={() => setShowAddRow(false)} className="flex h-10 w-10 items-center justify-center rounded-full text-[#FAF9F5] hover:bg-white/10" aria-label="Close">
+                <button onClick={() => setShowAddRow(false)} className="flex h-10 w-10 items-center justify-center rounded-full text-[#FFFFFF] hover:bg-white/10" aria-label="Close">
                   <X className="h-5 w-5" />
                 </button>
               </div>
@@ -1257,7 +1257,7 @@ function AdminPanel({
                               role="radio"
                               aria-checked={draft.group_type === t}
                               onClick={() => setDraft({ ...draft, group_type: t, pnr: t === "party" ? "" : draft.pnr })}
-                              className={`flex-1 rounded-lg text-[13px] font-semibold transition-colors ${draft.group_type === t ? "bg-[#141413] text-[#FAF9F5]" : "text-[#78716C] hover:text-[#141413]"}`}
+                              className={`flex-1 rounded-lg text-[13px] font-semibold transition-colors ${draft.group_type === t ? "bg-[#000000] text-[#FFFFFF]" : "text-[#78716C] hover:text-[#000000]"}`}
                             >
                               {t === "party" ? "Party group" : "Self group"}
                             </button>
@@ -1287,7 +1287,7 @@ function AdminPanel({
                       </div>
                     </div>
                     <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex flex-wrap items-center gap-1.5 rounded-full bg-[#D97757]/15 px-3 py-[7px] text-xs font-semibold text-[#141413]">
+                      <span className="inline-flex flex-wrap items-center gap-1.5 rounded-full bg-[#E2553C]/15 px-3 py-[7px] text-xs font-semibold text-[#000000]">
                         Sector · {routeCodes}
                         {draft.origin && draft.destination && (
                           <span dir="rtl" className="font-normal text-[#1C1917]/70">
@@ -1310,7 +1310,7 @@ function AdminPanel({
                             const checked = e.target.checked;
                             setDraft(prev => ({ ...prev, is_return: checked, category: categoryForReturnToggle(prev, checked) }));
                           }}
-                          className="h-4 w-4 rounded border-[#E7E5E4] accent-[#D97757]"
+                          className="h-4 w-4 rounded border-[#E7E5E4] accent-[#E2553C]"
                         />
                         Return group fare (Umrah)
                       </label>
@@ -1318,14 +1318,14 @@ function AdminPanel({
                     <div className={`grid grid-cols-1 gap-3.5 ${draft.is_return ? "sm:grid-cols-2" : ""}`}>
                       <div>
                         <span className={fieldLabel}>{draft.is_return ? "Departure flights *" : "Flight details *"}<span className={fieldHint}>one flight per line</span></span>
-                        <div className="rounded-[10px] border border-[#E7E5E4] bg-white px-3 py-2 focus-within:border-[#D97757] focus-within:ring-2 focus-within:ring-[#D97757]/20">
+                        <div className="rounded-[10px] border border-[#E7E5E4] bg-white px-3 py-2 focus-within:border-[#E2553C] focus-within:ring-2 focus-within:ring-[#E2553C]/20">
                           <MultiLineCell value={draft.flight_details_raw} onChange={(v)=>setDraft({...draft, flight_details_raw: v})} />
                         </div>
                       </div>
                       {draft.is_return && (
                         <div>
                           <span className={fieldLabel}>Return flights *<span className={fieldHint}>one flight per line</span></span>
-                          <div className="rounded-[10px] border border-[#E7E5E4] bg-white px-3 py-2 focus-within:border-[#D97757] focus-within:ring-2 focus-within:ring-[#D97757]/20">
+                          <div className="rounded-[10px] border border-[#E7E5E4] bg-white px-3 py-2 focus-within:border-[#E2553C] focus-within:ring-2 focus-within:ring-[#E2553C]/20">
                             <MultiLineCell value={draft.return_details_raw} onChange={(v)=>setDraft({...draft, return_details_raw: v})} />
                           </div>
                         </div>
@@ -1339,7 +1339,7 @@ function AdminPanel({
                       </div>
                       <div>
                         <span className={fieldLabel}>Meal</span>
-                        <select value={draft.meal} onChange={(e)=>setDraft({...draft, meal: e.target.value})} className="h-11 w-full rounded-[10px] border border-[#E7E5E4] bg-white px-3 text-sm font-medium text-[#1C1917] outline-none focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20">
+                        <select value={draft.meal} onChange={(e)=>setDraft({...draft, meal: e.target.value})} className="h-11 w-full rounded-[10px] border border-[#E7E5E4] bg-white px-3 text-sm font-medium text-[#1C1917] outline-none focus:border-[#E2553C] focus:ring-2 focus:ring-[#E2553C]/20">
                           <option value="">Select meal…</option><option value="Included">Included</option><option value="Not Included">Not included</option>
                         </select>
                       </div>
@@ -1347,7 +1347,7 @@ function AdminPanel({
                         <span className={fieldLabel}>Seats{draft.group_type === "self" ? " *" : ""}</span>
                         <div className="flex h-11 overflow-hidden rounded-[10px] border border-[#E7E5E4] bg-white">
                           <button type="button" aria-label="Fewer seats" onClick={()=>setDraft({...draft, seats: String(Math.max(0, seatsNum - 1))})} className="w-11 shrink-0 bg-[#F4EFEA] text-lg text-[#1C1917] hover:bg-[#E7E5E4]">−</button>
-                          <input value={draft.seats} onChange={(e)=>setDraft({...draft, seats: e.target.value})} placeholder="0" inputMode="numeric" className="min-w-0 flex-1 bg-transparent text-center text-sm font-bold text-[#141413] outline-none" />
+                          <input value={draft.seats} onChange={(e)=>setDraft({...draft, seats: e.target.value})} placeholder="0" inputMode="numeric" className="min-w-0 flex-1 bg-transparent text-center text-sm font-bold text-[#000000] outline-none" />
                           <button type="button" aria-label="More seats" onClick={()=>setDraft({...draft, seats: String(seatsNum + 1)})} className="w-11 shrink-0 bg-[#F4EFEA] text-lg text-[#1C1917] hover:bg-[#E7E5E4]">+</button>
                         </div>
                       </div>
@@ -1361,17 +1361,17 @@ function AdminPanel({
                       </div>
                     <div className="mt-3 flex flex-wrap items-center gap-3">
                       <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#1C1917]">
-                        <input type="checkbox" checked={draft.hide_fare_after_2h} onChange={(e) => setDraft({ ...draft, hide_fare_after_2h: e.target.checked })} className="h-4 w-4 rounded border-[#E7E5E4] accent-[#D97757]" />
+                        <input type="checkbox" checked={draft.hide_fare_after_2h} onChange={(e) => setDraft({ ...draft, hide_fare_after_2h: e.target.checked })} className="h-4 w-4 rounded border-[#E7E5E4] accent-[#E2553C]" />
                         Auto-hide fare (switch to "Fare on WhatsApp")
                       </label>
-                      {draft.hide_fare_after_2h && <select value={draft.auto_hide_hours} onChange={(e) => setDraft({ ...draft, auto_hide_hours: parseInt(e.target.value, 10) })} className="h-9 rounded-lg border border-[#E7E5E4] bg-white px-2 text-xs font-semibold text-[#1C1917] outline-none focus:border-[#D97757]">{[1, 2, 4, 6, 12, 24, 48, 72].map(h => <option key={h} value={h}>after {h} {h === 1 ? "hour" : "hours"}</option>)}</select>}
+                      {draft.hide_fare_after_2h && <select value={draft.auto_hide_hours} onChange={(e) => setDraft({ ...draft, auto_hide_hours: parseInt(e.target.value, 10) })} className="h-9 rounded-lg border border-[#E7E5E4] bg-white px-2 text-xs font-semibold text-[#1C1917] outline-none focus:border-[#E2553C]">{[1, 2, 4, 6, 12, 24, 48, 72].map(h => <option key={h} value={h}>after {h} {h === 1 ? "hour" : "hours"}</option>)}</select>}
                     </div>
                   </div>
 
                   {/* 3 · Confidential (internal) */}
                   <div className={card}>
                     <div className="mb-3.5 flex items-center justify-between gap-2">
-                      <p className="text-[13px] font-bold text-[#141413]">3 · Confidential</p>
+                      <p className="text-[13px] font-bold text-[#000000]">3 · Confidential</p>
                       <span className="rounded-full bg-[#F4EFEA] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#78716C]">Internal · not shown to customers</span>
                     </div>
                     <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
@@ -1407,7 +1407,7 @@ function AdminPanel({
                 <aside className="hidden">
                   <p className="text-[11px] tracking-[0.08em] text-[#E7E5E4]/70">WHAT CUSTOMERS SEE</p>
                   <div className="mt-3.5 flex items-center gap-2">
-                    {draft.category && <span className="rounded-full bg-[#D97757] px-2 py-0.5 text-[10px] font-bold tracking-wider text-white">{draft.category}</span>}
+                    {draft.category && <span className="rounded-full bg-[#E2553C] px-2 py-0.5 text-[10px] font-bold tracking-wider text-white">{draft.category}</span>}
                     <span className="rounded-full border border-white/20 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-[#E7E5E4]">{draft.group_type === "self" ? "SELF GROUP" : "PARTY GROUP"}</span>
                   </div>
                   <p className="mb-1 mt-2.5 break-words text-[22px] font-bold leading-tight">
@@ -1418,7 +1418,7 @@ function AdminPanel({
                     {previewFlights.length ? previewFlights.map((l, i) => <div key={i} className="break-words">{l.toUpperCase()}</div>) : <div className="text-[#E7E5E4]/50">Flight details appear here</div>}
                     {previewReturn.length > 0 && (
                       <>
-                        <div className="mt-1 text-[10px] tracking-widest text-[#D97757]">RETURN</div>
+                        <div className="mt-1 text-[10px] tracking-widest text-[#E2553C]">RETURN</div>
                         {previewReturn.map((l, i) => <div key={`r${i}`} className="break-words">{l.toUpperCase()}</div>)}
                       </>
                     )}
@@ -1426,7 +1426,7 @@ function AdminPanel({
                       {[draft.baggage, draft.seats ? `${draft.seats} seats` : "", draft.meal ? `Meal ${draft.meal.toLowerCase()}` : ""].filter(Boolean).join(" · ") || "Baggage · seats"}
                     </div>
                   </div>
-                  <div className="rounded-full bg-[#D97757] p-3 text-center text-[13px] font-bold">
+                  <div className="rounded-full bg-[#E2553C] p-3 text-center text-[13px] font-bold">
                     BOOK NOW · {(draft.price_text || "FARE ON WHATSAPP").toUpperCase()}
                   </div>
                 </aside>
@@ -1434,10 +1434,10 @@ function AdminPanel({
 
               {/* Footer */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E7E5E4] bg-white px-6 py-4 sm:px-8">
-                <a href="/admin/addons" className="inline-flex h-11 items-center gap-2 rounded-full border border-[#E7E5E4] bg-white px-5 text-[13px] font-bold uppercase tracking-[0.04em] text-[#141413] hover:bg-[#F4EFEA]"><Settings className="h-3.5 w-3.5" /> Addons</a>
+                <a href="/admin/addons" className="inline-flex h-11 items-center gap-2 rounded-full border border-[#E7E5E4] bg-white px-5 text-[13px] font-bold uppercase tracking-[0.04em] text-[#000000] hover:bg-[#F4EFEA]"><Settings className="h-3.5 w-3.5" /> Addons</a>
                 <div className="flex items-center gap-2.5">
-                  <button onClick={() => setShowAddRow(false)} className="h-11 rounded-full border border-[#E7E5E4] bg-white px-5 text-[13px] font-bold uppercase tracking-[0.04em] text-[#141413] hover:bg-[#F4EFEA]">Cancel</button>
-                  <button onClick={addRow} disabled={busy} className="inline-flex h-11 items-center gap-2 rounded-full bg-[#D97757] px-6 text-[13px] font-bold uppercase tracking-[0.04em] text-white hover:bg-[#c66748] disabled:opacity-50">
+                  <button onClick={() => setShowAddRow(false)} className="h-11 rounded-full border border-[#E7E5E4] bg-white px-5 text-[13px] font-bold uppercase tracking-[0.04em] text-[#000000] hover:bg-[#F4EFEA]">Cancel</button>
+                  <button onClick={addRow} disabled={busy} className="inline-flex h-11 items-center gap-2 rounded-full bg-[#E2553C] px-6 text-[13px] font-bold uppercase tracking-[0.04em] text-white hover:bg-[#c66748] disabled:opacity-50">
                     <Check className="h-4 w-4" /> {busy ? "Saving…" : "Save fare"}
                   </button>
                 </div>

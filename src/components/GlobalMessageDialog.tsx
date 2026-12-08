@@ -39,7 +39,7 @@ export function GlobalMessageDialog() {
             <Icon className="h-5 w-5" />
           </span>
           <div className="min-w-0 flex-1">
-            <h2 className="text-sm font-black text-[#141413]">{isSuccess ? "Success" : isInfo ? "Notice" : "Please check"}</h2>
+            <h2 className="text-sm font-black text-[#000000]">{isSuccess ? "Success" : isInfo ? "Notice" : "Please check"}</h2>
             <p className="mt-1 text-sm leading-6 text-black/65">{payload.message}</p>
           </div>
           <button type="button" onClick={() => setPayload(null)} className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-black/45 hover:bg-black/5 hover:text-black" aria-label="Close">

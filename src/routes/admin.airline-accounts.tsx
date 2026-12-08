@@ -1390,8 +1390,8 @@ function AirlineLedgerApp() {
         <div
           role="alert"
           style={{
-            background: "#D97757",
-            color: "#FAF9F5",
+            background: "#E2553C",
+            color: "#FFFFFF",
             padding: "10px 16px",
             fontSize: 13,
             fontWeight: 600,
@@ -1402,7 +1402,7 @@ function AirlineLedgerApp() {
           {ledgerRepairIssue}
           <button
             onClick={() => setLedgerRepairIssue(null)}
-            style={{ marginLeft: 12, background: "transparent", border: "1px solid #FAF9F5", color: "#FAF9F5", borderRadius: 6, padding: "2px 8px", cursor: "pointer", fontSize: 11 }}
+            style={{ marginLeft: 12, background: "transparent", border: "1px solid #FFFFFF", color: "#FFFFFF", borderRadius: 6, padding: "2px 8px", cursor: "pointer", fontSize: 11 }}
           >
             Dismiss
           </button>
@@ -1990,7 +1990,7 @@ function AgentNameField({ value, search, options, onSearch, onSelect }: {
             // list pushes the fields below down instead of covering them —
             // Pax Name and the other fields stay visible while searching.
             maxHeight: 220, overflowY: "auto", marginTop: 4,
-            background: "var(--card, #FAF9F5)", border: "1px solid var(--border, #E7E5E4)",
+            background: "var(--card, #FFFFFF)", border: "1px solid var(--border, #E7E5E4)",
             borderRadius: 8, boxShadow: "0 12px 30px rgba(20,20,19,0.16)",
           }}
         >
@@ -3427,14 +3427,14 @@ const styles: Record<string, React.CSSProperties> = {
     marginTop: 4,
     fontSize: 20,
     fontWeight: 800,
-    color: "var(--foreground, #141413)",
+    color: "var(--foreground, #000000)",
     fontVariantNumeric: "tabular-nums",
     lineHeight: 1.2,
   },
   balanceCardCurrUnit: {
     fontSize: 13,
     fontWeight: 700,
-    color: "var(--accent-clay, #D97757)",
+    color: "var(--accent-clay, #E2553C)",
     marginLeft: 3,
   },
   balanceCardValueSub: {
