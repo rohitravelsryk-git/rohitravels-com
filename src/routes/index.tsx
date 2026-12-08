@@ -485,8 +485,6 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
           } else m.set(key, { city: f.destination, code: f.destination_code, count: 1, low: n });
         });
         const dests = Array.from(m.values()).sort((a, b) => b.count - a.count).slice(0, 8);
-        const airlineCount = new Set(fares.map((f) => f.airline)).size;
-        const routeCount = new Set(fares.map((f) => `${f.origin_code}-${f.destination_code}`)).size;
         return (
       <section className="mt-12 bg-[#F7F7F7] py-14">
         <div className="mx-auto max-w-7xl px-4">
