@@ -443,12 +443,12 @@
 @utility card-warm { background: var(--bg-card-warm); }
 @utility card-sage { background: var(--bg-card-sage); }
 @utility card-teal { background: var(--bg-card-teal); }
-@utility hero-premium { background: linear-gradient(180deg, var(--color-background), var(--color-secondary)); }
-@utility destination-ocean { background: linear-gradient(135deg, var(--color-booking-blue), var(--color-navy)); }
-@utility destination-coral { background: linear-gradient(135deg, var(--color-accent), var(--color-booking-rose)); }
-@utility destination-forest { background: linear-gradient(135deg, var(--color-booking-green), var(--color-navy)); }
-@utility destination-sky { background: linear-gradient(135deg, var(--color-booking-blue-soft), var(--color-booking-blue)); }
-@utility destination-sunset { background: linear-gradient(135deg, var(--color-booking-amber), var(--color-accent)); }
+@utility hero-premium { background: var(--color-background); }
+@utility destination-ocean { background: var(--color-navy); }
+@utility destination-coral { background: var(--color-accent); }
+@utility destination-forest { background: var(--color-navy); }
+@utility destination-sky { background: var(--color-bg-tertiary); color: var(--color-text-primary); }
+@utility destination-sunset { background: var(--color-accent); }
 @utility text-gold { color: var(--color-gold); }
 @utility bg-gold { background-color: var(--color-gold); }
 @utility bg-navy { background-color: var(--color-navy); }
