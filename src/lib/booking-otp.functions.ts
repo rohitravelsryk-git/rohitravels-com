@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
+import { seatsTotal, seatsAvailable } from "./seat-capacity";
 
 /**
  * Mandatory email OTP verification for every B2B Agent Portal booking.
@@ -122,12 +123,29 @@ export const createVerifiedBooking = createServerFn({ method: "POST" })
     let snapshot = data.fare_snapshot ?? {};
     const { data: fareRow } = await supabaseAdmin
       .from("fares")
-      .select("group_type, pnr")
+      .select("group_type, pnr, seats")
       .eq("id", data.fare_id)
       .maybeSingle();
-    const fare = fareRow as { group_type?: string | null; pnr?: string | null } | null;
+    const fare = fareRow as { group_type?: string | null; pnr?: string | null; seats?: string | null } | null;
     if (fare && (fare.group_type ?? "").toLowerCase() === "self") {
       snapshot = { ...snapshot, group_type: "self", pnr: (fare.pnr ?? "").trim().toUpperCase() };
+
+      // Self-group fares have a fixed seat inventory: the same rule the booking popup shows,
+      // enforced here so a request cannot hold more seats than the fare has left.
+      const total = seatsTotal(fare.seats);
+      if (total > 0) {
+        const [{ data: held, error: heldErr }, { data: ticketed, error: ticketErr }] = await Promise.all([
+          supabaseAdmin.from("agent_bookings").select("seats").eq("fare_id", data.fare_id).in("status", ["submitted", "pending", "on hold"]),
+          supabaseAdmin.from("group_tickets").select("seats").eq("fare_id", data.fare_id),
+        ]);
+        if (heldErr || ticketErr) return { ok: false as const, error: "Seat availability could not be checked. Please try again." };
+        const taken = [...((held ?? []) as { seats?: number | null }[]), ...((ticketed ?? []) as { seats?: number | null }[])]
+          .reduce((sum, r) => sum + (Number(r.seats) || 0), 0);
+        const available = seatsAvailable(total, taken);
+        if (data.seats > available) {
+          return { ok: false as const, error: `Only ${available} seat${available === 1 ? "" : "s"} available for this fare.` };
+        }
+      }
     }
 
     const { data: inserted, error } = await supabaseAdmin
