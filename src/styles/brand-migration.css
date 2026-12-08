@@ -7,11 +7,11 @@
   --rohi-brand-cream: #FFFFFF;
   --rohi-brand-cream-soft: #FFFFFF;
   --rohi-brand-onyx: #000000;
-  --rohi-brand-onyx-soft: #000000;
+  --rohi-brand-onyx-soft: var(--text-secondary);
   --rohi-brand-rust: var(--accent);
   --rohi-brand-rust-dark: var(--accent-hover);
-  --rohi-brand-border: #000000;
-  --rohi-brand-muted: #000000;
+  --rohi-brand-border: var(--border-default);
+  --rohi-brand-muted: var(--text-muted);
   --rohi-brand-success: #E2553C;
   --rohi-brand-warning: #E2553C;
   --rohi-brand-info: #E2553C;
