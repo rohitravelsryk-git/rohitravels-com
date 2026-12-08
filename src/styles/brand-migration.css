@@ -124,3 +124,154 @@ html body [data-radix-alert-dialog-content] {
   box-shadow: 0 18px 52px rgba(23, 22, 20, .22);
 }
 
+
+
+/* Rohi enterprise visual system — Sabre-inspired, using Rohi's own identity. */
+:root {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #F7F7F7;
+  --bg-accent-tint: #F2F2F2;
+  --text-primary: #000000;
+  --text-secondary: #333333;
+  --text-muted: #777777;
+  --text-inverse: #FFFFFF;
+  --accent: #E2553C;
+  --accent-hover: #C94B35;
+  --accent-ink: #E2553C;
+  --accent-subtle: rgb(226 85 60 / 8%);
+  --border-default: #E5E5E5;
+  --border-focus: #E2553C;
+  --success: #2E7D52;
+  --success-soft: #EAF4EE;
+  --warning: #A56A00;
+  --warning-soft: #FFF5DF;
+  --info: #333333;
+  --info-soft: #F2F2F2;
+  --error: #C53E35;
+  --error-soft: #FCEDEC;
+  --navy: #000000;
+  --gold: #E2553C;
+  --whatsapp: #E2553C;
+  --rohi-surface: #FFFFFF;
+  --rohi-surface-muted: #F7F7F7;
+  --rohi-surface-strong: #000000;
+  --rohi-surface-stronger: #000000;
+  --rohi-brand: #E2553C;
+  --rohi-brand-soft: #F2F2F2;
+  --rohi-brand-contrast: #FFFFFF;
+  --rohi-text: #000000;
+  --rohi-text-muted: #777777;
+  --rohi-text-subtle: #333333;
+  --rohi-border: #E5E5E5;
+  --rohi-border-strong: #D0D0D0;
+  --font-sans: "Inter", Arial, ui-sans-serif, system-ui, sans-serif;
+  --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-base: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html, body {
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: -0.008em;
+}
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.25; }
+h3 { font-size: 1.25rem; line-height: 1.35; }
+a { text-underline-offset: 3px; }
+button, [role="button"], input, select, textarea { font-family: var(--font-sans); }
+input, select, textarea {
+  border-color: var(--border-default);
+  background-color: #FFFFFF;
+  color: var(--text-primary);
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-subtle);
+}
+table { border-collapse: separate; border-spacing: 0; }
+thead th {
+  background: #F7F7F7;
+  color: #777777;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+td, th { border-color: var(--border-default); }
+tbody tr:hover { background: rgb(226 85 60 / 4%); }
+.admin-portal, .agent-portal { font-family: var(--font-sans); }
+.admin-portal main, .agent-portal main { min-width: 0; }
+.admin-portal [aria-label="Admin portal"] {
+  background: #000000;
+  border-bottom: 1px solid rgb(255 255 255 / 12%);
+  color: #FFFFFF;
+}
+.admin-portal [aria-label="Admin portal"] a,
+.admin-portal [aria-label="Admin portal"] button { font-family: var(--font-sans); }
+.agent-portal header {
+  background: #000000;
+  color: #FFFFFF;
+  border-color: rgb(255 255 255 / 12%);
+}
+.agent-portal header [aria-expanded="true"],
+.agent-portal header a[aria-current="page"] {
+  color: #E2553C;
+}
+[data-radix-popper-content-wrapper],
+[data-radix-menu-content],
+[role="menu"],
+[data-radix-dropdown-menu-content] {
+  border-color: var(--border-default) !important;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 12%) !important;
+}
+[data-radix-dialog-content], [role="dialog"], [data-radix-alert-dialog-content] {
+  border-color: var(--border-default) !important;
+  box-shadow: 0 20px 56px rgb(0 0 0 / 16%) !important;
+}
+#route-content > * {
+  animation: rohi-enter 250ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes rohi-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-slot="card"]:hover, .rohi-surface:hover, .rohi-surface-strong:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 7%);
+    border-color: rgb(226 85 60 / 24%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #route-content > * { animation: none !important; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+@media (max-width: 639px) {
+  .admin-portal main, .agent-portal main { overflow-x: clip; }
+  .admin-portal button, .admin-portal a[role="button"],
+  .agent-portal button, .agent-portal a[role="button"] { min-height: 40px; }
+}
