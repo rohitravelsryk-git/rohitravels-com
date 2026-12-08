@@ -4,18 +4,18 @@
  */
 
 :root {
-  --rohi-brand-cream: var(--bg-tertiary);
-  --rohi-brand-cream-soft: var(--bg-primary);
-  --rohi-brand-onyx: #1F1F1F;
-  --rohi-brand-onyx-soft: #2E2E2C;
+  --rohi-brand-cream: #FFFFFF;
+  --rohi-brand-cream-soft: #FFFFFF;
+  --rohi-brand-onyx: #000000;
+  --rohi-brand-onyx-soft: #000000;
   --rohi-brand-rust: var(--accent);
   --rohi-brand-rust-dark: var(--accent-hover);
-  --rohi-brand-border: #E5E5E5;
-  --rohi-brand-muted: #8C8C8C;
-  --rohi-brand-success: #4C7A5C;
-  --rohi-brand-warning: #9A7B3F;
-  --rohi-brand-info: #5B7FA6;
-  --rohi-brand-danger: #B04A3A;
+  --rohi-brand-border: #000000;
+  --rohi-brand-muted: #000000;
+  --rohi-brand-success: #E2553C;
+  --rohi-brand-warning: #E2553C;
+  --rohi-brand-info: #E2553C;
+  --rohi-brand-danger: #E2553C;
   --rohi-brand-shadow: 0 10px 30px rgba(23, 22, 20, .08);
   --rohi-brand-shadow-sm: 0 4px 14px rgba(23, 22, 20, .06);
 }
