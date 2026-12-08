@@ -1,7 +1,6 @@
 import { useRouter } from "@tanstack/react-router";
-import { Facebook, Instagram, MapPin, MessageCircle, Phone, Radio, Star, Users } from "lucide-react";
+import { Facebook, Instagram, MapPin, Phone, Radio, Users } from "lucide-react";
 
-const PHONE = "0305 6622988";
 const WA_PHONE = "923056622988";
 const WA_LINK = `https://wa.me/${WA_PHONE}`;
 const WA2_DISPLAY = "0300 9670463";
@@ -55,7 +54,7 @@ export function SiteFooter() {
           </a>
         </aside>
 
-        <div className="grid grid-cols-2 gap-x-5 gap-y-8 px-5 py-6 sm:grid-cols-2 sm:px-5 lg:grid-cols-4 lg:gap-x-7 lg:px-[18px]">
+        <div className="min-w-0">\n        <div className="grid grid-cols-2 gap-x-5 gap-y-8 px-5 py-6 sm:grid-cols-2 sm:px-5 lg:grid-cols-4 lg:gap-x-7 lg:px-[18px]">
           <div className="space-y-7">
             <LinkGroup title="Travel Solutions" links={[
               { label: "Umrah packages", href: "/#live-fares" },
@@ -119,7 +118,7 @@ export function SiteFooter() {
       <div className="grid grid-cols-2 gap-x-6 gap-y-8 px-5 py-6 sm:grid-cols-4 sm:px-5 lg:gap-x-7 lg:py-7 lg:pl-[calc(25%+18px)]">
         <LinkGroup title="Support" links={[
           { label: "WhatsApp support", href: WA_LINK, external: true },
-          { label: "Call ${PHONE}", href: `tel:+${WA_PHONE}` },
+          { label: "Call 0305 6622988", href: `tel:+${WA_PHONE}` },
         ]} />
         <LinkGroup title="Community" links={[
           { label: "WhatsApp channel", href: "https://whatsapp.com/channel/0029VaDCohpDuMReHyrIgs1f", external: true },
