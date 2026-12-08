@@ -1,3 +1,4 @@
+import { neutralizeSpreadsheetCell } from "@/lib/file-signature";
 import React, { useState, useMemo } from "react";
 import {
   Search, Plus, Pencil, Trash2, Phone, Mail, MapPin,
@@ -246,16 +247,16 @@ export function AirlineContactDetailsTable({
     ];
     const rows = filtered.map((c, i) => [
       i + 1,
-      `"${(c.airline_name || "").replace(/"/g, '""')}"`,
-      `"${(c.contact_person || "").replace(/"/g, '""')}"`,
-      `"${(c.contact_number || "").replace(/"/g, '""')}"`,
-      `"${(c.sales_support || "").replace(/"/g, '""')}"`,
-      `"${(c.topup_email || "").replace(/"/g, '""')}"`,
-      `"${(c.otb_email || "").replace(/"/g, '""')}"`,
-      `"${(c.bank_name || "").replace(/"/g, '""')}"`,
-      `"${(c.account_title || "").replace(/"/g, '""')}"`,
-      `"${(c.iban || "").replace(/"/g, '""')}"`,
-      `"${(c.address || "").replace(/"/g, '""')}"`,
+      `"${neutralizeSpreadsheetCell(c.airline_name).replace(/"/g, '""')}"`,
+      `"${neutralizeSpreadsheetCell(c.contact_person).replace(/"/g, '""')}"`,
+      `"${neutralizeSpreadsheetCell(c.contact_number).replace(/"/g, '""')}"`,
+      `"${neutralizeSpreadsheetCell(c.sales_support).replace(/"/g, '""')}"`,
+      `"${neutralizeSpreadsheetCell(c.topup_email).replace(/"/g, '""')}"`,
+      `"${neutralizeSpreadsheetCell(c.otb_email).replace(/"/g, '""')}"`,
+      `"${neutralizeSpreadsheetCell(c.bank_name).replace(/"/g, '""')}"`,
+      `"${neutralizeSpreadsheetCell(c.account_title).replace(/"/g, '""')}"`,
+      `"${neutralizeSpreadsheetCell(c.iban).replace(/"/g, '""')}"`,
+      `"${neutralizeSpreadsheetCell(c.address).replace(/"/g, '""')}"`,
     ]);
     const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
     const encodedUri = encodeURI(csvContent);

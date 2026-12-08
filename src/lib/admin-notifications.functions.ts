@@ -57,7 +57,7 @@ export const collectAdminNotifications = createServerOnlyFn(
     const out: AdminNotification[] = [];
 
     const [bookingsR, slipsR, queriesR, agentsR, remindersR] = await Promise.all([
-      isAdminCaller
+      allows("bookings")
         ? supabaseAdmin
         .from("agent_bookings")
         .select("id, booking_ref, seats, passenger_names, agent_user_id, created_at")
@@ -65,7 +65,7 @@ export const collectAdminNotifications = createServerOnlyFn(
         .order("created_at", { ascending: false })
         .limit(LIMIT)
         : none,
-      isAdminCaller
+      allows("bookings")
         ? supabaseAdmin
         .from("agent_bookings")
         .select("id, booking_ref, seats, payment_slips, payment_status, agent_user_id, updated_at")
@@ -84,7 +84,7 @@ export const collectAdminNotifications = createServerOnlyFn(
         .order("created_at", { ascending: false })
         .limit(LIMIT)
         : none,
-      isAdminCaller
+      allows("agents")
         ? supabaseAdmin
         .from("agents")
         .select("user_id, agency_name, city, contact_person, cell_number, status, created_at")

@@ -1,3 +1,4 @@
+import { neutralizeSpreadsheetCell } from "@/lib/file-signature";
 import { toast } from "sonner";
 import { AirlineContactDetailsTable } from "@/components/airline-contacts-table";
 import React, { useState, useEffect, useMemo, useRef } from "react";
@@ -256,7 +257,7 @@ function rowsToCSV(rows: any[]) {
   rows.forEach((r, i) => {
     const vals = [i + 1, ...COLUMNS.map((c) => {
       const v = r[c.key] ?? "";
-      const s = String(v).replace(/"/g, '""');
+      const s = neutralizeSpreadsheetCell(v).replace(/"/g, '""');
       return /[",\n]/.test(s) ? `"${s}"` : s;
     })];
     lines.push(vals.join(","));

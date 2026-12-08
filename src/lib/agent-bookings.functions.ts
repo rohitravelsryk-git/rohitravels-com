@@ -606,10 +606,11 @@ export const listBookingsAdmin = createServerFn({ method: "GET" }).handler(async
 });
 
 export const countPendingBookings = createServerFn({ method: "GET" }).handler(async () => {
-  // Bookings are an administrator-only section: staff and visitors get 0 rather than a 401.
+  // Only administrators and staff allowed the bookings section get the count;
+  // everyone else gets 0 rather than a 401.
   const { getPanelCaller } = await import("./panel-gate");
   const caller = await getPanelCaller().catch(() => null);
-  if (caller?.role !== "admin") return { pending: 0 };
+  if (!caller || (caller.role === "staff" && !caller.tabs.includes("bookings"))) return { pending: 0 };
   
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data, count, error } = await supabaseAdmin
@@ -631,7 +632,7 @@ export const countPendingBookings = createServerFn({ method: "GET" }).handler(as
 export const countPaymentSlipsAwaiting = createServerFn({ method: "GET" }).handler(async () => {
   const { getPanelCaller } = await import("./panel-gate");
   const caller = await getPanelCaller().catch(() => null);
-  if (caller?.role !== "admin") return { awaiting: 0, refs: [] as string[] };
+  if (!caller || (caller.role === "staff" && !caller.tabs.includes("bookings"))) return { awaiting: 0, refs: [] as string[] };
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data, error } = await supabaseAdmin
     .from("agent_bookings")

@@ -14,6 +14,10 @@ describe("spreadsheet export cells", () => {
     expect(neutralizeSpreadsheetCell("=HYPERLINK(1)")).toBe("'=HYPERLINK(1)");
     expect(neutralizeSpreadsheetCell("ALI KHAN")).toBe("ALI KHAN");
   });
+  it("leaves amounts and phone numbers exactly as written", () => {
+    expect(neutralizeSpreadsheetCell(-500)).toBe("-500");
+    expect(neutralizeSpreadsheetCell("+92 300 1234567")).toBe("+92 300 1234567");
+  });
 });
 
 describe("canonical redirects", () => {

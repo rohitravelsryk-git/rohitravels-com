@@ -1,3 +1,4 @@
+import { neutralizeSpreadsheetCell } from "@/lib/file-signature";
 import { parseSaleDetails, formatSaleDescription, cleanSaleDescriptionDisplay, formatSaleDisplaySummary, normalizeSalesCategory } from "@/lib/accounts-book-sales";
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -1208,7 +1209,7 @@ export function AccountsBookClone({ initialTab }: { initialTab?: TabId } = {}) {
       ]),
     ];
     const csv = rows.map((row) => row.map((cell) => {
-      const value = String(cell ?? "");
+      const value = neutralizeSpreadsheetCell(cell);
       return /[",\r\n]/.test(value) ? '"' + value.replace(/"/g, '""') + '"' : value;
     }).join(",")).join("\r\n");
     const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8;" });

@@ -17,5 +17,8 @@ export function detectUploadType(bin: Uint8Array): "application/pdf" | "image/pn
 /** Stops a spreadsheet from running a cell as a formula when an export is opened. */
 export function neutralizeSpreadsheetCell(value: unknown): string {
   const s = String(value ?? "");
+  // Amounts and phone numbers ("-500", "+92 300 1234567") contain no letters, so
+  // they cannot call a spreadsheet function and are left exactly as written.
+  if (/^[+\-]?[\d\s().,\-]+$/.test(s)) return s;
   return /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
 }
