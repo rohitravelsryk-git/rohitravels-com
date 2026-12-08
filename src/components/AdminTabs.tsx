@@ -467,7 +467,7 @@ export function AdminTabs({
         <button type="button" onClick={() => setMobileOpen(true)} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--accent-ink)] px-3 text-sm font-medium text-white" aria-label="Open admin navigation"><Menu className="h-4 w-4" /> Admin menu</button>
       </div>
 
-      <nav ref={barRef} className="relative z-[70] hidden lg:block" aria-label="Admin portal">
+      <nav ref={barRef} className="relative z-[70] hidden border-b border-white/10 bg-black text-white shadow-sm lg:block" aria-label="Admin portal">
         <div className="relative z-[80] mx-auto flex max-w-[1600px] flex-wrap items-center gap-1 px-3 pb-2">
           {visibleGroups.map((group) => {
             const meta = groupMeta(group);
