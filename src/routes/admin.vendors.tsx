@@ -32,7 +32,7 @@ function AdminVendorsPage() {
 
   if (gate.isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#FAF9F5] p-10 text-center text-[#78716C]">
+      <div className="flex min-h-screen items-center justify-center bg-[#FFFFFF] p-10 text-center text-[#78716C]">
         Loading admin session…
       </div>
     );
@@ -40,16 +40,16 @@ function AdminVendorsPage() {
 
   if (!gate.data?.unlocked) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#FAF9F5] p-10 text-center animate-premium-fade">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#FFFFFF] p-10 text-center animate-premium-fade">
         <div className="max-w-md rounded-2xl border border-[#E7E5E4] bg-white p-8 shadow-sm">
-          <Store className="mx-auto mb-3 h-10 w-10 text-[#D97757]" />
+          <Store className="mx-auto mb-3 h-10 w-10 text-[#E2553C]" />
           <h2 className="text-lg font-bold text-[#1C1917]">Admin Authentication Required</h2>
           <p className="mt-1 text-xs text-[#78716C]">
             Please sign in or unlock the Rohi admin panel to manage vendors and suppliers.
           </p>
           <Link
             to="/admin"
-            className="mt-5 inline-block rounded-lg bg-[#D97757] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow hover:bg-[#c66849]"
+            className="mt-5 inline-block rounded-lg bg-[#E2553C] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow hover:bg-[#c66849]"
           >
             Go to Admin Login →
           </Link>
@@ -61,10 +61,10 @@ function AdminVendorsPage() {
   return (
     <div className="min-h-screen bg-[#F4EFEA] animate-premium-fade">
       {/* Top Admin Header Bar */}
-      <header className="border-b border-[#E7E5E4] bg-[#141413] text-white">
+      <header className="border-b border-[#E7E5E4] bg-[#000000] text-white">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#D97757] text-white shadow-sm">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#E2553C] text-white shadow-sm">
               <Store className="h-5 w-5" />
             </div>
             <div>
@@ -88,7 +88,7 @@ function AdminVendorsPage() {
             </a>
             <button
               onClick={onLogout}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#D97757] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#c66849]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#E2553C] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#c66849]"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>Logout</span>

@@ -196,19 +196,19 @@ function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF9F5] text-[#1C1917] flex flex-col font-sans selection:bg-[#D97757] selection:text-white">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#1C1917] flex flex-col font-sans selection:bg-[#E2553C] selection:text-white">
       {/* Header — subsesastatickets.com style with Rohi Warm Clay branding */}
       <header className="sticky top-0 z-30 w-full bg-white border-b border-[#E7E5E4] shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           {/* Left: Brand Logo & Navigation Links */}
           <div className="flex items-center gap-6 lg:gap-8">
             <Link to="/" className="flex items-center gap-3 group" aria-label="Rohi International Travels">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#D97757] text-white shadow-sm transition-transform group-hover:scale-105">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E2553C] text-white shadow-sm transition-transform group-hover:scale-105">
                 <Plane className="h-6 w-6 -rotate-12" />
               </span>
               <div className="leading-tight">
-                <span className="block font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#141413]">
-                  Rohi <span className="text-[#D97757]">Travels</span>
+                <span className="block font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#000000]">
+                  Rohi <span className="text-[#E2553C]">Travels</span>
                 </span>
                 <span className="block text-[9px] font-bold uppercase tracking-[.24em] text-[#78716C]">
                   B2B Agent Portal
@@ -218,13 +218,13 @@ function LoginPage() {
 
             {/* Desktop Navigation Links */}
             <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#1C1917]">
-              <Link to="/agent/fares" className="hover:text-[#D97757] transition-colors">
+              <Link to="/agent/fares" className="hover:text-[#E2553C] transition-colors">
                 Group Tickets
               </Link>
-              <a href="/#services" className="hover:text-[#D97757] transition-colors">
+              <a href="/#services" className="hover:text-[#E2553C] transition-colors">
                 Umrah & Hajj
               </a>
-              <Link to="/contact-us" className="hover:text-[#D97757] transition-colors">
+              <Link to="/contact-us" className="hover:text-[#E2553C] transition-colors">
                 Contact Us
               </Link>
             </nav>
@@ -235,7 +235,7 @@ function LoginPage() {
             {/* Home Link */}
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-[#1C1917] hover:text-[#D97757] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-[#1C1917] hover:text-[#E2553C] transition-colors"
               title="Return to Rohi Travels Homepage"
             >
               <Home className="h-4 w-4" />
@@ -261,12 +261,12 @@ function LoginPage() {
               className="hidden xl:inline-flex items-center gap-1.5 text-xs text-[#78716C] hover:text-[#1C1917] transition-colors"
               title="Rohi Travels Helpline"
             >
-              <Phone className="h-3.5 w-3.5 text-[#D97757]" />
+              <Phone className="h-3.5 w-3.5 text-[#E2553C]" />
               <span className="font-semibold text-[#1C1917]">{HOTLINE_PHONE}</span>
             </a>
 
             {/* Active Sign In Button */}
-            <span className="inline-flex items-center px-3.5 py-2 rounded-lg bg-[#FAF9F5] border border-[#E7E5E4] text-xs sm:text-sm font-semibold text-[#D97757]">
+            <span className="inline-flex items-center px-3.5 py-2 rounded-lg bg-[#FFFFFF] border border-[#E7E5E4] text-xs sm:text-sm font-semibold text-[#E2553C]">
               Sign In
             </span>
 
@@ -274,7 +274,7 @@ function LoginPage() {
             {!psfData?.registrationHidden ? (
               <Link
                 to="/agent/register"
-                className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg bg-[#141413] text-white hover:bg-[#D97757] text-xs sm:text-sm font-semibold transition-colors shadow-xs"
+                className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg bg-[#000000] text-white hover:bg-[#E2553C] text-xs sm:text-sm font-semibold transition-colors shadow-xs"
               >
                 <span>Register</span>
               </Link>
@@ -320,7 +320,7 @@ function LoginPage() {
                   <p className="mt-2 text-sm text-[#78716C]">
                     Don't have an account yet?{" "}
                     {!psfData?.registrationHidden ? (
-                      <Link to="/agent/register" className="text-[#D97757] font-semibold hover:underline">
+                      <Link to="/agent/register" className="text-[#E2553C] font-semibold hover:underline">
                         Sign up for free
                       </Link>
                     ) : (
@@ -328,7 +328,7 @@ function LoginPage() {
                         href="https://wa.me/923056622988?text=Hello%20Rohi%20Travels%2C%20I%20want%20to%20register%20my%20agency%20for%20the%20B2B%20Agent%20Portal"
                         target="_blank"
                         rel="noreferrer"
-                        className="text-[#D97757] font-semibold hover:underline"
+                        className="text-[#E2553C] font-semibold hover:underline"
                       >
                         Contact desk to register
                       </a>
@@ -355,7 +355,7 @@ function LoginPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@agency.com"
-                      className="rohi-login-input block w-full h-12 rounded-md border border-[#E7E5E4] bg-white px-4 text-sm text-[#1C1917] placeholder:text-[#A8A29E] outline-none shadow-none appearance-none focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20"
+                      className="rohi-login-input block w-full h-12 rounded-md border border-[#E7E5E4] bg-white px-4 text-sm text-[#1C1917] placeholder:text-[#A8A29E] outline-none shadow-none appearance-none focus:border-[#E2553C] focus:ring-2 focus:ring-[#E2553C]/20"
                     />
                   </div>
 
@@ -375,7 +375,7 @@ function LoginPage() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="Enter your password"
-                        className="rohi-login-input block w-full h-12 rounded-md border border-[#E7E5E4] bg-white pl-4 pr-12 text-sm text-[#1C1917] placeholder:text-[#A8A29E] outline-none shadow-none appearance-none focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20"
+                        className="rohi-login-input block w-full h-12 rounded-md border border-[#E7E5E4] bg-white pl-4 pr-12 text-sm text-[#1C1917] placeholder:text-[#A8A29E] outline-none shadow-none appearance-none focus:border-[#E2553C] focus:ring-2 focus:ring-[#E2553C]/20"
                       />
                       <button
                         type="button"
@@ -393,7 +393,7 @@ function LoginPage() {
                     <button
                       type="submit"
                       disabled={busy}
-                      className="w-full h-14 rounded-md bg-[#D97757] hover:bg-[#c66748] text-white font-medium text-base shadow-sm transition-colors flex items-center justify-center cursor-pointer disabled:opacity-60"
+                      className="w-full h-14 rounded-md bg-[#E2553C] hover:bg-[#c66748] text-white font-medium text-base shadow-sm transition-colors flex items-center justify-center cursor-pointer disabled:opacity-60"
                     >
                       {busy ? "Signing In..." : "Login"}
                     </button>
@@ -408,7 +408,7 @@ function LoginPage() {
                         setShowForgotModal(true);
                         setErr(null);
                       }}
-                      className="text-sm text-[#1C1917] hover:text-[#D97757] transition-colors font-normal cursor-pointer"
+                      className="text-sm text-[#1C1917] hover:text-[#E2553C] transition-colors font-normal cursor-pointer"
                     >
                       Forgot your password?
                     </button>
@@ -428,7 +428,7 @@ function LoginPage() {
                 </div>
 
                 <form onSubmit={submitCode} className="space-y-5">
-                  <div className="relative flex flex-col justify-center rounded-md border border-[#E7E5E4] bg-white transition-all focus-within:border-[#D97757] focus-within:ring-2 focus-within:ring-[#D97757]/20 min-h-[66px] px-4 py-2">
+                  <div className="relative flex flex-col justify-center rounded-md border border-[#E7E5E4] bg-white transition-all focus-within:border-[#E2553C] focus-within:ring-2 focus-within:ring-[#E2553C]/20 min-h-[66px] px-4 py-2">
                     <label htmlFor="agent-code" className="text-[11px] font-medium text-[#78716C]">
                       6-Digit Security Code
                     </label>
@@ -449,7 +449,7 @@ function LoginPage() {
                   <button
                     type="submit"
                     disabled={busy || code.length < 6}
-                    className="w-full h-14 rounded-md bg-[#141413] hover:bg-[#D97757] text-white font-medium text-base shadow-sm transition-colors flex items-center justify-center cursor-pointer disabled:opacity-50"
+                    className="w-full h-14 rounded-md bg-[#000000] hover:bg-[#E2553C] text-white font-medium text-base shadow-sm transition-colors flex items-center justify-center cursor-pointer disabled:opacity-50"
                   >
                     {busy ? "Verifying..." : "Verify & Enter Portal"}
                   </button>
@@ -486,7 +486,7 @@ function LoginPage() {
                           setBusy(false);
                         }
                       }}
-                      className="font-semibold text-[#D97757] hover:underline disabled:opacity-50"
+                      className="font-semibold text-[#E2553C] hover:underline disabled:opacity-50"
                     >
                       Resend code
                     </button>
@@ -511,9 +511,9 @@ function LoginPage() {
                 href={WA_SUPPORT_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-[#D97757] font-medium"
+                className="inline-flex items-center gap-1.5 hover:text-[#E2553C] font-medium"
               >
-                <MessageCircle className="h-4 w-4 text-[#D97757]" />
+                <MessageCircle className="h-4 w-4 text-[#E2553C]" />
                 <span>Helpline: {HOTLINE_PHONE}</span>
               </a>
             </div>
@@ -557,14 +557,14 @@ function LoginPage() {
                     value={resetEmail}
                     onChange={(e) => setResetEmail(e.target.value)}
                     placeholder="you@agency.com"
-                    className="rohi-login-input block w-full h-12 rounded-md border border-[#E7E5E4] bg-white px-4 text-sm text-[#1C1917] placeholder:text-[#A8A29E] outline-none shadow-none appearance-none focus:border-[#D97757] focus:ring-2 focus:ring-[#D97757]/20"
+                    className="rohi-login-input block w-full h-12 rounded-md border border-[#E7E5E4] bg-white px-4 text-sm text-[#1C1917] placeholder:text-[#A8A29E] outline-none shadow-none appearance-none focus:border-[#E2553C] focus:ring-2 focus:ring-[#E2553C]/20"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={busy}
-                  className="w-full h-14 rounded-md bg-[#D97757] hover:bg-[#c66748] text-white font-medium text-base shadow-sm transition-colors flex items-center justify-center cursor-pointer disabled:opacity-60"
+                  className="w-full h-14 rounded-md bg-[#E2553C] hover:bg-[#c66748] text-white font-medium text-base shadow-sm transition-colors flex items-center justify-center cursor-pointer disabled:opacity-60"
                 >
                   {busy ? "Sending..." : "Send Me Password"}
                 </button>
@@ -575,17 +575,17 @@ function LoginPage() {
       </section>
 
       {/* Footer — subsesastatickets.com style with Rohi Warm Clay branding */}
-      <footer className="w-full bg-[#141413] text-[#FAF9F5] pt-12 pb-8 border-t border-[#262624]">
+      <footer className="w-full bg-[#000000] text-[#FFFFFF] pt-12 pb-8 border-t border-[#262624]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-[#262624]">
             {/* Col 1: Brand Info */}
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D97757] text-white shadow-sm">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E2553C] text-white shadow-sm">
                   <Plane className="h-5 w-5 -rotate-12" />
                 </span>
                 <span className="font-serif text-xl font-bold text-white">
-                  Rohi <span className="text-[#D97757]">Travels</span>
+                  Rohi <span className="text-[#E2553C]">Travels</span>
                 </span>
               </div>
               <p className="text-xs text-[#A8A29E] leading-relaxed">
@@ -621,7 +621,7 @@ function LoginPage() {
             <div>
               <h4 className="text-sm font-semibold text-white mb-4">Support & Community</h4>
               <div className="space-y-3 text-xs text-[#A8A29E]">
-                <p>Helpline: <a href={HOTLINE_TEL} className="text-white hover:text-[#D97757] font-semibold">{HOTLINE_PHONE}</a></p>
+                <p>Helpline: <a href={HOTLINE_TEL} className="text-white hover:text-[#E2553C] font-semibold">{HOTLINE_PHONE}</a></p>
                 <a
                   href={WA_COMMUNITY_URL}
                   target="_blank"

@@ -47,8 +47,8 @@ function ResetAgentPasswordPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#F4EFEA] px-5 py-12 text-[#1C1917]">
-      <section className="w-full max-w-md overflow-hidden rounded-3xl border border-[#E7DED5] bg-[#FAF9F5] shadow-xl">
-        <div className="h-1.5 bg-gradient-to-r from-[#B85C40] via-[#D97757] to-[#E9B39B]" />
+      <section className="w-full max-w-md overflow-hidden rounded-3xl border border-[#E7DED5] bg-[#FFFFFF] shadow-xl">
+        <div className="h-1.5 bg-gradient-to-r from-[#B85C40] via-[#E2553C] to-[#E9B39B]" />
         <div className="p-7 sm:p-9">
           <p className="text-xs font-bold uppercase tracking-[.2em] text-[#B85C40]">Rohi International Travels</p>
           <h1 className="mt-3 font-serif text-3xl font-medium">Set a new password</h1>
@@ -56,15 +56,15 @@ function ResetAgentPasswordPage() {
           <form onSubmit={submit} className="mt-7 space-y-4">
             <label className="block text-xs font-bold uppercase tracking-wider text-[#57504A]">
               New password
-              <input required minLength={8} type="password" autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} className="mt-2 w-full rounded-xl border border-[#E7DED5] bg-white px-4 py-3.5 text-sm font-normal normal-case tracking-normal outline-none focus:border-[#D97757] focus:ring-4 focus:ring-[#D97757]/15" placeholder="At least 8 characters" />
+              <input required minLength={8} type="password" autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} className="mt-2 w-full rounded-xl border border-[#E7DED5] bg-white px-4 py-3.5 text-sm font-normal normal-case tracking-normal outline-none focus:border-[#E2553C] focus:ring-4 focus:ring-[#E2553C]/15" placeholder="At least 8 characters" />
             </label>
             <label className="block text-xs font-bold uppercase tracking-wider text-[#57504A]">
               Confirm new password
-              <input required minLength={8} type="password" autoComplete="new-password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} className="mt-2 w-full rounded-xl border border-[#E7DED5] bg-white px-4 py-3.5 text-sm font-normal normal-case tracking-normal outline-none focus:border-[#D97757] focus:ring-4 focus:ring-[#D97757]/15" placeholder="Enter it again" />
+              <input required minLength={8} type="password" autoComplete="new-password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} className="mt-2 w-full rounded-xl border border-[#E7DED5] bg-white px-4 py-3.5 text-sm font-normal normal-case tracking-normal outline-none focus:border-[#E2553C] focus:ring-4 focus:ring-[#E2553C]/15" placeholder="Enter it again" />
             </label>
             {error && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</div>}
             {message && <div role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{message}</div>}
-            <button disabled={busy} type="submit" className="w-full rounded-xl bg-[#141413] px-5 py-4 text-sm font-bold text-white disabled:opacity-60">{busy ? "Updating password…" : "Update password"}</button>
+            <button disabled={busy} type="submit" className="w-full rounded-xl bg-[#000000] px-5 py-4 text-sm font-bold text-white disabled:opacity-60">{busy ? "Updating password…" : "Update password"}</button>
           </form>
           <p className="mt-6 text-center text-sm text-[#766B62]"><Link to="/agent/login" className="font-bold text-[#B85C40] underline underline-offset-4">Back to Agent Login</Link></p>
         </div>
