@@ -18,7 +18,7 @@ type FooterLink = { label: string; href: string; external?: boolean };
 
 const linkCls =
   "group inline-flex w-fit items-center gap-1 text-[14px] leading-snug text-black transition-colors hover:text-black hover:underline underline-offset-4 decoration-1 focus-visible:outline-none focus-visible:underline";
-const headCls = "mb-5 text-[14px] font-bold tracking-[-0.005em] text-[#000000]";
+const headCls = "mb-5 text-[16px] leading-[1.2] font-bold tracking-[-0.01em] text-[#000000]";
 
 function LinkGroup({ title, links }: { title: string; links: FooterLink[] }) {
   return (
