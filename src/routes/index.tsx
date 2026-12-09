@@ -140,7 +140,6 @@ function TrendingCard({ index, city, code, count, low, onSelect }: { index: numb
         <div className="relative">
           <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/70">Group fares to</span>
           <div className="mt-1 font-sans text-2xl font-semibold leading-tight">{titleCase(city)}</div>
-          <span className="mt-2 inline-flex items-center gap-1.5 rounded-md bg-white/15 px-2.5 py-1 text-[11px] font-medium text-white/90">{count} live {count === 1 ? "fare" : "fares"}</span>
         </div>
         <div className="relative flex items-end justify-between gap-3">
           {low != null ? (
@@ -581,12 +580,12 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
         {filtered.length > 0 && (
           <div className="hidden bg-navy text-navy-foreground xl:block">
             <div className="grid xl:grid-cols-[112px_minmax(0,1.4fr)_minmax(0,1.8fr)_92px_minmax(0,0.95fr)_124px_168px] items-center gap-x-6 px-7 py-4 font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-white/70">
-              <span>Airline</span>
-              <span>Route</span>
-              <span>Flight Schedule</span>
+              <span className="text-center">Airline</span>
+              <span className="text-center">Route</span>
+              <span className="text-center">Flight Schedule</span>
               <span className="text-center">Baggage</span>
               <span className="text-center">Sector</span>
-              <span className="text-right">Fare</span>
+              <span className="text-center">Fare</span>
               <span className="text-center">Actions</span>
             </div>
             <div className="h-[2px] bg-gradient-to-r from-gold via-gold to-gold/30" aria-hidden="true" />
