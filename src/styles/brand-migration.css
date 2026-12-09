@@ -318,3 +318,74 @@ tbody tr:hover { background: rgb(226 85 60 / 4%); }
   .admin-portal button, .admin-portal a[role="button"],
   .agent-portal button, .agent-portal a[role="button"] { min-height: 40px; }
 }
+
+
+/* Sabre.com-inspired clean corporate finish, using Rohi's original identity.
+   This is a visual-only layer: no route, data, API, auth or booking behavior changes. */
+:root {
+  --rohi-canvas: #F7F6F1;
+  --rohi-canvas-soft: #F0EEE5;
+  --rohi-header-utility: #E4E2D8;
+  --rohi-header-main: #F3F0E6;
+  --rohi-panel: #FFFFFF;
+  --rohi-panel-muted: #F7F6F1;
+  --rohi-ink: #080808;
+  --rohi-ink-muted: #555650;
+  --rohi-line: #DCDAD1;
+  --rohi-brand: #E2553C;
+  --rohi-brand-hover: #C94B35;
+  --rohi-status-success: #26734D;
+  --rohi-status-warning: #986300;
+  --rohi-status-danger: #B93830;
+  --rohi-status-info: #3D596B;
+  --bg-primary: var(--rohi-canvas);
+  --bg-secondary: var(--rohi-panel);
+  --bg-tertiary: var(--rohi-canvas-soft);
+  --bg-accent-tint: #F7EAE6;
+  --text-primary: var(--rohi-ink);
+  --text-secondary: #33342F;
+  --text-muted: var(--rohi-ink-muted);
+  --text-inverse: #FFFFFF;
+  --border-default: var(--rohi-line);
+  --border-focus: var(--rohi-brand);
+  --success: var(--rohi-status-success);
+  --success-soft: #EAF3ED;
+  --warning: var(--rohi-status-warning);
+  --warning-soft: #FBF2DE;
+  --error: var(--rohi-status-danger);
+  --error-soft: #FBECEA;
+  --info: var(--rohi-status-info);
+  --info-soft: #EAF0F3;
+  --rohi-surface: #FFFFFF;
+  --rohi-surface-muted: var(--rohi-canvas-soft);
+  --rohi-brand-success: var(--rohi-status-success);
+  --rohi-brand-warning: var(--rohi-status-warning);
+  --rohi-brand-info: var(--rohi-status-info);
+  --rohi-brand-danger: var(--rohi-status-danger);
+  --rohi-radius-control: 6px;
+  --rohi-radius-card: 8px;
+  --rohi-radius-panel: 10px;
+  --rohi-shadow-card: 0 2px 10px rgb(0 0 0 / 4%);
+  --rohi-shadow-floating: 0 12px 32px rgb(0 0 0 / 12%);
+}
+html, body { background: var(--rohi-canvas); color: var(--rohi-ink); }
+#route-content { background: var(--rohi-canvas); }
+#route-content > * { min-width: 0; }
+[data-slot="card"], .rohi-surface, .rohi-surface-strong {
+  border-color: var(--rohi-line);
+  box-shadow: var(--rohi-shadow-card);
+}
+[data-slot="card"] { border-radius: var(--rohi-radius-card); }
+button, [role="button"] { letter-spacing: -.01em; }
+input, select, textarea {
+  border-radius: 6px;
+  background-color: #FFFFFF;
+}
+table { background: #FFFFFF; }
+thead th { background: var(--rohi-canvas-soft); color: #555650; }
+tbody tr:hover { background: #F8F4F0; }
+.admin-portal, .agent-portal { background: var(--rohi-canvas); }
+@media (max-width: 767px) {
+  #route-content { overflow-x: clip; }
+  [data-slot="card"] { border-radius: 7px; }
+}
