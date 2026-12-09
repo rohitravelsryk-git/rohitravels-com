@@ -105,36 +105,34 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur-xl transition-[box-shadow,border-color] duration-300 supports-[backdrop-filter]:bg-background/85 print:hidden ${
-        scrolled ? "border-border shadow-[0_8px_28px_-14px_rgba(15,23,42,0.28)]" : "border-transparent"
+      className={`sticky top-0 z-40 w-full bg-[#f2efe5] text-black transition-shadow duration-300 print:hidden ${
+        scrolled ? "shadow-[0_5px_18px_-10px_rgba(0,0,0,0.28)]" : ""
       }`}
     >
-      {/* Compact utility strip */}
-      <div className="hidden border-b border-border/70 bg-secondary/40 lg:block">
-        <div className="mx-auto flex h-9 max-w-[1440px] items-center justify-end gap-5 px-5 text-[11px] font-semibold text-muted-foreground">
-          <a href="/agent/login" className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground">
-            <UserRound className="h-3.5 w-3.5" /> Agent login
-          </a>
+      {/* Utility navigation inspired by the reference header */}
+      <div className="hidden border-b border-black/[0.04] bg-[#e5e3d9] lg:block">
+        <div className="mx-auto flex h-[27px] max-w-[1440px] items-center justify-end gap-10 px-6 text-[11px] font-normal text-[#55544f]">
+          <a href="/agent/login" className="transition-colors hover:text-black">Agent Login +</a>
+          <Link to="/contact-us" className="transition-colors hover:text-black">Support &amp; training +</Link>
+          <Link to="/our-services" className="transition-colors hover:text-black">Careers</Link>
         </div>
       </div>
 
-      <div className="mx-auto flex h-[68px] max-w-[1440px] items-center gap-4 px-4 sm:px-5">
+      <div className="mx-auto flex h-[76px] max-w-[1440px] items-center gap-4 px-4 sm:px-6">
         <div className="flex min-w-0 shrink-0 items-center gap-2">
-          <Link to="/" className="group flex min-w-0 items-center gap-2.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy/5 ring-1 ring-gold/40 transition duration-200 group-hover:scale-[1.03] group-hover:ring-gold">
-              <img
-                src="/favicon.png"
-                alt="Rohi International Travels"
-                width={512}
-                height={454}
-                loading="eager"
-                decoding="async"
-                fetchPriority="high"
-                className="h-7 w-7 object-contain"
-              />
-            </span>
-            <span className="hidden truncate text-[17px] font-bold leading-none tracking-[-0.02em] text-navy sm:block">
-              Rohi International Travels
+          <Link to="/" className="group flex min-w-0 items-center gap-3">
+            <img
+              src="/favicon.png"
+              alt="Rohi International Travels"
+              width={512}
+              height={454}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              className="h-10 w-10 shrink-0 object-contain sm:h-11 sm:w-11"
+            />
+            <span className="hidden truncate text-[19px] font-semibold leading-none tracking-[-0.035em] text-black sm:block">
+              Rohi Travels
             </span>
           </Link>
 
@@ -164,9 +162,8 @@ export function SiteHeader() {
                 onClick={() => setOpenGroup(openGroup === "All Menu" ? null : "All Menu")}
                 aria-expanded={openGroup === "All Menu"}
                 aria-haspopup="menu"
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[13px] font-semibold transition-colors ${openGroup === "All Menu" ? "bg-secondary text-navy" : "text-navy/70 hover:bg-secondary hover:text-navy"}`}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 text-[15px] font-normal tracking-[-0.02em] text-black transition-opacity hover:opacity-60 ${openGroup === "All Menu" ? "opacity-60" : ""}`}
               >
-                <Menu className="h-4 w-4" />
                 All Menu
                 <ChevronDown className={`h-3.5 w-3.5 transition-transform ${openGroup === "All Menu" ? "rotate-180" : ""}`} />
               </button>
@@ -269,11 +266,19 @@ export function SiteHeader() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Chat with Rohi International Travels on WhatsApp at ${PHONE_DISPLAY}`}
-            className="hidden items-center gap-1.5 rounded-lg px-2.5 py-2 text-[12px] font-bold text-whatsapp transition-colors hover:bg-secondary lg:inline-flex"
+            className="hidden items-center gap-1.5 px-2.5 py-2 text-[12px] font-medium text-black/75 transition-opacity hover:opacity-60 xl:inline-flex"
           >
             <Phone className="h-3.5 w-3.5" />
-            <span className="xl:inline">{PHONE_DISPLAY}</span>
+            <span>{PHONE_DISPLAY}</span>
           </a>
+
+          <Link
+            to="/contact-us"
+            className="hidden h-11 items-center gap-8 bg-black px-4 text-[14px] font-medium text-white transition-opacity hover:opacity-80 sm:inline-flex"
+            style={{ clipPath: "polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px))" }}
+          >
+            Contact Us <span aria-hidden="true" className="text-lg leading-none">→</span>
+          </Link>
 
           <LatestUpdatesButton key="latest-updates-btn" className="hidden xl:inline-flex" />
 
@@ -296,7 +301,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-border bg-background px-3 text-navy transition-colors hover:bg-secondary lg:hidden"
+            className="inline-flex h-10 items-center justify-center gap-1.5 border border-black/15 bg-transparent px-3 text-black transition-colors hover:bg-black/5 lg:hidden"
             aria-label="Open all menu"
             aria-expanded={mobileOpen}
           >
