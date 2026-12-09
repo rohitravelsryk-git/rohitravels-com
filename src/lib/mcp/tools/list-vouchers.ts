@@ -4,14 +4,16 @@ export default defineTool({
   name: "list_vouchers",
   title: "List public voucher inventory",
   description:
-    "Return the public discount voucher inventory (airline, expiry, passenger name). Does not include PNRs, agent names, voucher amounts, or notes.",
+    "Return voucher inventory to authorized Rohi administrators, permitted staff, or approved agents. Does not include passenger names, PNRs, agent names, voucher amounts, or notes.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: async () => {
+    const { requirePanelTabOrApprovedAgent } = await import("@/lib/panel-gate");
+    await requirePanelTabOrApprovedAgent(["vouchers"]);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data, error } = await supabaseAdmin
       .from("vouchers")
-      .select("id,sr,airline,expiry_date,passenger_name,created_at,updated_at")
+      .select("id,sr,airline,expiry_date,created_at,updated_at")
       .order("sr", { ascending: true })
       .order("created_at", { ascending: true });
     if (error) {
