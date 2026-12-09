@@ -84,7 +84,7 @@ function VouchersPage() {
           </div>
           <h1 className="mt-3 font-sans text-4xl font-black md:text-5xl">Discount Vouchers</h1>
           <p className="mt-3 max-w-2xl text-white/80">
-            Check current discount voucher availability, passenger details, expiry dates and status.
+            Check current voucher availability, airlines, expiry dates and status.
           </p>
         </div>
       </section>
