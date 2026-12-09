@@ -568,3 +568,67 @@
   caret-color: #000000;
   transition: background-color 9999s ease-in-out 0s;
 }
+
+
+/* Sabre-inspired homepage motion: restrained light, grid and travel-path movement. */
+.hero-home-motion {
+  background: #f3f0e6;
+  isolation: isolate;
+}
+.hero-home-motion .hero-mosaic-pattern {
+  background-image: linear-gradient(rgb(20 20 20 / .055) 1px, transparent 1px), linear-gradient(90deg, rgb(20 20 20 / .055) 1px, transparent 1px);
+  background-size: 72px 72px;
+  opacity: .42;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 90%);
+}
+.hero-ambient-glow {
+  z-index: -1;
+  filter: blur(2px);
+  opacity: .5;
+  animation: hero-glow-drift 12s ease-in-out infinite alternate;
+}
+.hero-ambient-glow-one {
+  background: radial-gradient(circle, rgb(226 85 60 / .15), transparent 68%);
+}
+.hero-ambient-glow-two {
+  background: radial-gradient(circle, rgb(20 20 20 / .075), transparent 70%);
+  animation-delay: -5s;
+}
+.hero-sweep {
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 0%, rgb(255 255 255 / .42) 48%, transparent 100%);
+  transform: translateX(-150%) skewX(-12deg);
+  animation: hero-light-sweep 11s ease-in-out infinite;
+}
+.hero-flight-line {
+  background: linear-gradient(90deg, transparent, rgb(226 85 60 / .5), transparent);
+  transform-origin: left center;
+  animation: hero-route-draw 4.8s ease-in-out infinite;
+}
+.hero-featured-card {
+  animation: hero-card-float 7s ease-in-out infinite;
+  box-shadow: 0 22px 55px -34px rgb(0 0 0 / .42);
+}
+@keyframes hero-glow-drift {
+  from { transform: translate3d(-12px, 0, 0) scale(.94); }
+  to { transform: translate3d(20px, 16px, 0) scale(1.08); }
+}
+@keyframes hero-light-sweep {
+  0%, 18% { transform: translateX(-150%) skewX(-12deg); opacity: 0; }
+  28% { opacity: .8; }
+  55%, 100% { transform: translateX(440%) skewX(-12deg); opacity: 0; }
+}
+@keyframes hero-route-draw {
+  0%, 100% { transform: scaleX(.22); opacity: .25; }
+  50% { transform: scaleX(1); opacity: .8; }
+}
+@keyframes hero-card-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-ambient-glow, .hero-sweep, .hero-flight-line, .hero-featured-card {
+    animation: none !important;
+    transform: none !important;
+  }
+}
