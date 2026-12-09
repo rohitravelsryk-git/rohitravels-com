@@ -359,7 +359,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
       {/* Hero */}
       <main>
       <section className="hero-premium hero-home-motion relative isolate overflow-hidden px-4 py-10 md:px-8 md:py-14">
-        <div className="hero-mosaic-pattern pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="hero-mosaic-pattern pointer-events-none absolute inset-0 opacity-0" aria-hidden="true" />
         <div className="hero-ambient-glow hero-ambient-glow-one pointer-events-none absolute -left-32 top-8 h-80 w-80 rounded-full" aria-hidden="true" />
         <div className="hero-ambient-glow hero-ambient-glow-two pointer-events-none absolute -right-24 top-20 h-96 w-96 rounded-full" aria-hidden="true" />
         <div className="hero-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3" aria-hidden="true" />
@@ -387,9 +387,9 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.45 }}
-                className="hero-featured-card relative mx-auto mt-8 grid max-w-5xl overflow-hidden rounded-sm bg-primary text-primary-foreground shadow-hero md:grid-cols-[0.9fr_1.1fr]"
+                className="hero-featured-card relative mx-auto mt-8 grid max-w-5xl overflow-hidden bg-transparent text-foreground shadow-none md:grid-cols-[0.9fr_1.1fr] border-t border-border"
               >
-                <div className="relative z-10 hidden flex-col justify-between p-5 md:flex md:p-7">
+                <div className="relative z-10 hidden flex-col justify-between p-5 text-foreground md:flex md:p-7">
                   <div>
                     <div className="flex items-center gap-2 text-xs font-semibold uppercase text-primary-foreground/60">
                       <span className="h-2 w-2 rounded-full bg-booking-green" /> Live group fare
@@ -403,24 +403,22 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                   </div>
                 </div>
 
-                <div className="relative flex items-center justify-center overflow-hidden bg-secondary p-4 md:p-5">
-                  <div className="hero-work-orbit absolute h-64 w-64 rounded-full border border-border md:h-80 md:w-80" aria-hidden="true" />
-                  <div className="hero-work-orbit-reverse absolute h-44 w-44 rounded-full border border-border" aria-hidden="true" />
-                  <div className="relative z-10 w-full max-w-md rounded-lg border border-border bg-card p-4 text-card-foreground shadow-lg md:p-5">
+                <div className="relative flex items-center justify-center overflow-hidden bg-transparent p-4 md:p-5">
+                  <div className="relative z-10 w-full max-w-md bg-transparent p-4 text-foreground md:p-5">
                     <div className="flex items-start justify-between gap-4 border-b border-border pb-3">
                       <div className="min-w-0">
                         <Text variant="small" className="text-xs font-semibold uppercase text-muted-foreground leading-[normal]">Featured live fare</Text>
                         <Text variant="body" className="mt-1 font-sans text-2xl font-semibold text-foreground leading-[normal]">{hero.origin} to {hero.destination}</Text>
                         {hero.airline && (
                           <div className="mt-2 flex items-center gap-3">
-                            <span className="flex h-11 min-w-[96px] max-w-[120px] shrink-0 items-center justify-center rounded-md border border-border bg-white px-2.5 shadow-xs">
+                            <span className="flex h-11 min-w-[96px] max-w-[120px] shrink-0 items-center justify-center bg-white px-2.5">
                               <AirlineLogo name={hero.airline} height={34} className="max-h-8 w-auto" />
                             </span>
                             <span className="truncate text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">{hero.airline}</span>
                           </div>
                         )}
                       </div>
-                      <span className="shrink-0 rounded-full bg-booking-blue-soft px-3 py-1 text-xs font-semibold text-booking-ink">{classifyRoute(hero) === "DIRECT" ? "Direct" : classifyRoute(hero) === "CONNECTING" ? "Connecting" : "Direct / Connecting"}</span>
+                      <span className="shrink-0 px-2 py-1 text-xs font-semibold text-muted-foreground">{classifyRoute(hero) === "DIRECT" ? "Direct" : classifyRoute(hero) === "CONNECTING" ? "Connecting" : "Direct / Connecting"}</span>
                     </div>
                     <div className="space-y-2 py-3 text-sm">
                       <div>
