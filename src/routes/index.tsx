@@ -460,13 +460,13 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
 
 
       {/* Airline logos — clean, unboxed ticker */}
-      <section id="airline-partners" aria-label="Airline logos" className="scroll-mt-24 relative overflow-hidden bg-transparent py-2">
-        <div className="group relative mx-auto max-w-7xl overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
-          <div className="flex w-max items-center gap-5 py-3 animate-[marquee-x_40s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
+      <section id="airline-partners" aria-label="Airline logos" className="scroll-mt-24 relative flex min-h-[88px] items-center overflow-hidden bg-transparent py-3 sm:min-h-[96px]">
+        <div className="group relative mx-auto flex h-full w-full max-w-7xl items-center overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
+          <div className="flex w-max items-center gap-5 py-2 animate-[marquee-x_40s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
             {[...PARTNER_AIRLINES, ...PARTNER_AIRLINES].map((a, i) => (
-              <div key={`${a.name}-${i}`} aria-hidden={i >= PARTNER_AIRLINES.length} className="flex h-14 shrink-0 items-center">
-                <span className="flex h-14 w-[132px] items-center justify-center px-3">
-                  <img src={a.src} alt={i < PARTNER_AIRLINES.length ? a.name : ""} loading="lazy" decoding="async" className="max-h-10 max-w-full object-contain" />
+              <div key={`${a.name}-${i}`} aria-hidden={i >= PARTNER_AIRLINES.length} className="flex h-16 shrink-0 items-center justify-center">
+                <span className="flex h-16 w-[132px] items-center justify-center px-3">
+                  <img src={a.src} alt={i < PARTNER_AIRLINES.length ? a.name : ""} loading="lazy" decoding="async" className="block max-h-10 max-w-full object-contain object-center" />
                 </span>
               </div>
             ))}
