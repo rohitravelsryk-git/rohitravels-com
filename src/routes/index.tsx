@@ -358,19 +358,25 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
 
       {/* Hero */}
       <main>
-      <section className="hero-premium relative overflow-hidden px-4 py-8 md:px-8 md:py-12">
+      <section className="hero-premium hero-home-motion relative isolate overflow-hidden px-4 py-10 md:px-8 md:py-14">
         <div className="hero-mosaic-pattern pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="hero-ambient-glow hero-ambient-glow-one pointer-events-none absolute -left-32 top-8 h-80 w-80 rounded-full" aria-hidden="true" />
+        <div className="hero-ambient-glow hero-ambient-glow-two pointer-events-none absolute -right-24 top-20 h-96 w-96 rounded-full" aria-hidden="true" />
+        <div className="hero-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3" aria-hidden="true" />
+        <div className="hero-flight-line pointer-events-none absolute left-[8%] right-[8%] top-[43%] hidden h-px md:block" aria-hidden="true" />
         <div className="mx-auto max-w-7xl">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }} className="relative mx-auto max-w-4xl text-center">
+          <motion.div initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.08 } } }} className="relative mx-auto max-w-4xl text-center">
+            <motion.div variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] } } }}>
             <Text variant="small" className="mb-3 text-sm font-semibold text-accent leading-[normal]">Travel expertise since 1991</Text>
             <Heading level={1} className="text-4xl font-medium uppercase leading-[1.02] text-foreground sm:text-5xl lg:text-7xl tracking-normal">
               Rohi <span className="text-accent">International</span> Travels
             </Heading>
             <Text variant="small" className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">Live group fares, B2B Ticketing, Travel Insurance, Appointments, Visit Visas—brought together all in one place.</Text>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            </motion.div>
+            <motion.div variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.6 } } }} className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Button asChild size="lg"><a href="#live-fares">Browse live fares</a></Button>
               {!psfData?.registrationHidden && <Button asChild size="lg" variant="outline"><Link to="/agent/register">Register your agency</Link></Button>}
-            </div>
+            </motion.div>
           </motion.div>
 
           {hero && (
@@ -381,7 +387,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.45 }}
-                className="relative mx-auto mt-7 grid max-w-5xl overflow-hidden rounded-lg bg-primary text-primary-foreground shadow-hero md:grid-cols-[0.9fr_1.1fr]"
+                className="hero-featured-card relative mx-auto mt-8 grid max-w-5xl overflow-hidden rounded-sm bg-primary text-primary-foreground shadow-hero md:grid-cols-[0.9fr_1.1fr]"
               >
                 <div className="relative z-10 hidden flex-col justify-between p-5 md:flex md:p-7">
                   <div>
