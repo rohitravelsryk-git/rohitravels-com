@@ -20,11 +20,13 @@ export type Voucher = {
   voucher_amount: string; airline: string; expiry_date: string; notes: string; name: string;
   alert_date: string; days_left: string; status: string; created_at: string; updated_at: string;
 };
-export type PublicVoucher = Pick<Voucher, "id" | "sr" | "airline" | "expiry_date" | "passenger_name" | "created_at" | "updated_at">;
+export type PublicVoucher = Pick<Voucher, "id" | "sr" | "airline" | "expiry_date" | "created_at" | "updated_at">;
 
 export const listVouchers = createServerFn({ method: "GET" }).handler(async () => {
+  const { requirePanelTabOrApprovedAgent } = await import("./panel-gate");
+  await requirePanelTabOrApprovedAgent(["vouchers"]);
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data, error } = await supabaseAdmin.from("vouchers").select("id,sr,airline,expiry_date,passenger_name,created_at,updated_at").order("sr", { ascending: true }).order("created_at", { ascending: true });
+  const { data, error } = await supabaseAdmin.from("vouchers").select("id,sr,airline,expiry_date,created_at,updated_at").order("sr", { ascending: true }).order("created_at", { ascending: true });
   if (error) {
     // Customers were shown Supabase's raw diagnostic ("Invalid API key") on a
     // public page; keep the cause in the server log and state it plainly here.
