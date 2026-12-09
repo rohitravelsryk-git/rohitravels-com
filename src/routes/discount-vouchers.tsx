@@ -52,19 +52,18 @@ function VouchersPage() {
     const t = q.trim().toLowerCase();
     if (!t) return vouchers;
     return vouchers.filter((v) =>
-      [v.expiry_date, v.airline, v.passenger_name].join(" ").toLowerCase().includes(t),
+      [v.expiry_date, v.airline].join(" ").toLowerCase().includes(t),
     );
   }, [vouchers, q]);
 
   function exportData() {
     return {
       title: "Discount Vouchers",
-      headers: ["Sr", "Passenger Name", "Airline", "PNR Expiry", "Days Left", "Status"],
+      headers: ["Sr", "Airline", "PNR Expiry", "Days Left", "Status"],
       rows: rows.map((v, i) => {
         const days = daysUntil(v.expiry_date);
         return [
           i + 1,
-          v.passenger_name || "",
           v.airline || "",
           displayExpiry(v.expiry_date),
           days == null ? "—" : days,
@@ -139,7 +138,6 @@ function VouchersPage() {
             <thead className="bg-navy text-[10px] font-bold uppercase tracking-widest text-navy-foreground">
               <tr>
                 <th className="whitespace-nowrap px-3 py-2.5 text-left">Sr</th>
-                <th className="whitespace-nowrap px-3 py-2.5 text-left">Passenger Name</th>
                 <th className="whitespace-nowrap px-3 py-2.5 text-left">Airline</th>
                 <th className="whitespace-nowrap px-3 py-2.5 text-left">PNR Expiry</th>
                 <th className="whitespace-nowrap px-3 py-2.5 text-center">Days Left</th>
@@ -162,8 +160,7 @@ function VouchersPage() {
                       className={`${i % 2 === 0 ? "bg-background" : "bg-secondary/40"} border-b border-border/60 transition-colors last:border-b-0 hover:bg-accent/5`}
                     >
                       <td className="whitespace-nowrap px-3 py-2 font-sans tabular-nums text-xs text-muted-foreground">{i + 1}</td>
-                      <td className="whitespace-nowrap px-3 py-2 text-xs font-bold text-navy">{v.passenger_name || "—"}</td>
-                      <td className="whitespace-nowrap px-3 py-2 text-xs">{v.airline || "Air Arabia / FlyJinnah"}</td>
+                              <td className="whitespace-nowrap px-3 py-2 text-xs">{v.airline || "Air Arabia / FlyJinnah"}</td>
                       <td className="whitespace-nowrap px-3 py-2 font-sans tabular-nums text-xs">{displayExpiry(v.expiry_date)}</td>
                       <td className="whitespace-nowrap px-3 py-2 text-center">
                         <span className={`inline-flex min-w-8 items-center justify-center rounded-md px-2 py-0.5 text-[11px] ${daysPill(days)}`}>
@@ -181,7 +178,7 @@ function VouchersPage() {
               </AnimatePresence>
               {rows.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-sm text-muted-foreground">
+                  <td colSpan={5} className="py-12 text-center text-sm text-muted-foreground">
                     {vouchers.length === 0 ? "No vouchers available." : "No vouchers match your search."}
                   </td>
                 </tr>
