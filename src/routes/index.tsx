@@ -493,12 +493,12 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
         <div className="mx-auto max-w-7xl px-4">
           <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Text variant="small" className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#E2553C] leading-[normal]">Live group fares</Text>
-              <Heading level={2} className="mt-2 font-sans text-3xl font-semibold tracking-tight text-[#000000] md:text-4xl">Trending Destinations</Heading>
+              <Text variant="small" className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E2553C] leading-[normal]">Live group fares</Text>
+              <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-2">
+                <Heading level={2} className="font-sans text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#111111] md:text-[36px]">Trending Destinations</Heading>
+                <span className="inline-flex items-center rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-semibold tabular-nums text-black/70">{fares.length} live fares</span>
+              </div>
             </div>
-            <Text variant="small" className="text-sm font-semibold text-[#000000] md:text-right">
-              {fares.length} live fares
-            </Text>
           </motion.div>
           <div className="mt-8 grid grid-cols-1 gap-5 [perspective:1200px] sm:grid-cols-2 lg:grid-cols-4">
             {dests.map((d, i) => (
@@ -624,7 +624,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
           <div className="mx-auto max-w-7xl px-4">
             <div className="mb-8 text-center">
               <Text variant="small" className="text-[11px] font-semibold uppercase tracking-[0.3em] text-gold leading-[normal]">What we offer</Text>
-              <Heading level={2} className="mt-1 font-sans text-3xl font-black text-navy md:text-4xl tracking-normal">Our Services</Heading>
+              <Heading level={2} className="mt-1 font-sans text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#111111] md:text-[36px]">Our Services</Heading>
               <div className="mx-auto mt-2 block h-0.5 w-16 rounded-full bg-gold" aria-hidden="true" />
               <Text variant="small" className="mx-auto mt-3 max-w-xl text-sm text-muted-foreground leading-[normal]">Tap any service to send an instant inquiry — we reply within minutes.</Text>
             </div>
