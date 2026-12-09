@@ -430,7 +430,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                         </div>
                       </div>
                       <div><Text variant="small" className="text-xs text-muted-foreground leading-[normal]">Baggage</Text><Text variant="body" className="mt-1 font-semibold text-[inherit] text-inherit leading-[normal]">{normalizeBaggageText(hero.baggage) || "Included"}</Text></div>
-                    </div>
+                    </motion.div>
                     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.4 }} className="flex items-end justify-between gap-4 border-t border-border pt-4">
                       <div><Text variant="small" className="text-xs text-muted-foreground leading-[normal]">Current fare</Text><Text variant="body" className="mt-1 text-xl font-bold text-foreground leading-[normal]">{formatFare(applyCommission(hero.price_text, commission))}</Text></div>
                       <Button
