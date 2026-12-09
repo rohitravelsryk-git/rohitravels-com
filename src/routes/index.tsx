@@ -397,8 +397,8 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                       {urduName(hero.origin, hero.origin_code)} {urduName(hero.destination, hero.destination_code)}
                     </Text>
                   </div>
-                  <div className="mt-5 flex flex-wrap gap-3">
-                    {!psfData?.registrationHidden && <Button asChild size="lg" variant="outline" className="border-primary-foreground/25 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"><Link to="/agent/register">Register your agency</Link></Button>}
+                  <div className="mt-5 hidden flex-wrap gap-3 md:flex">
+                    {!psfData?.registrationHidden && <Button asChild size="lg" variant="outline" className="border-border bg-transparent text-foreground hover:bg-secondary"><Link to="/agent/register">Register your agency</Link></Button>}
                   </div>
                 </motion.div>
 
