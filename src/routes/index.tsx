@@ -549,7 +549,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
               Live now
             </Text>
             <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <Heading level={2} className="font-sans text-3xl font-semibold tracking-tight text-[#000000] md:text-4xl">
+              <Heading level={2} className="font-sans text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#111111] md:text-[36px]">
                 {activeCat === "ALL" ? "All Live Fares" : titleCase(activeCat)}
               </Heading>
               <span className="rounded-full bg-[#000000] px-2.5 py-1 text-[11px] font-semibold tabular-nums text-white">
