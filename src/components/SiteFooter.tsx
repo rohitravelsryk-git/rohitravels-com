@@ -1,10 +1,11 @@
 import { useRouter } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Facebook, Instagram, MessageCircle } from "lucide-react";
 
-// Sabre-style footer in the Rohi Warm Clay palette.
+// Sabre-style footer using the sabre.com footer colours
+// (background #E2553C, black text and divider lines).
 // Every link and contact detail appears exactly once.
-const INK = "#141413";
-const CLAY = "#D97757";
+const INK = "#000000";
+const SABRE_RED = "#E2553C";
 const FONT = `"Hanken Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif`;
 
 const WA_LINK = "https://wa.me/923056622988";
@@ -16,8 +17,8 @@ const REVIEWS = "https://g.page/r/CU1NtsPDbGPiEAE/review";
 type FooterLink = { label: string; href: string; external?: boolean };
 
 const linkCls =
-  "group inline-flex w-fit items-center gap-1 text-[14px] leading-snug text-[#141413]/80 transition-colors hover:text-[#141413] hover:underline underline-offset-4 decoration-1 focus-visible:outline-none focus-visible:underline";
-const headCls = "mb-5 text-[14px] font-bold tracking-[-0.005em] text-[#141413]";
+  "group inline-flex w-fit items-center gap-1 text-[14px] leading-snug text-black transition-colors hover:text-black hover:underline underline-offset-4 decoration-1 focus-visible:outline-none focus-visible:underline";
+const headCls = "mb-5 text-[14px] font-bold tracking-[-0.005em] text-[#000000]";
 
 function LinkGroup({ title, links }: { title: string; links: FooterLink[] }) {
   return (
@@ -119,10 +120,10 @@ export function SiteFooter() {
   if (path === "/print-format" || path === "/testing" || path.startsWith("/admin") || path === "/agent/login" || (path.startsWith("/agent") && path !== "/agent/register")) return null;
 
   return (
-    <footer className="print:hidden text-[#141413]" style={{ backgroundColor: CLAY, fontFamily: FONT }}>
+    <footer className="print:hidden text-[#000000]" style={{ backgroundColor: SABRE_RED, fontFamily: FONT }}>
       <div className="grid grid-cols-1 md:grid-cols-[minmax(240px,1fr)_3fr]">
         {/* Left rail: socials on top, brand at the bottom (Sabre layout) */}
-        <aside className="flex flex-col justify-between gap-12 border-b border-[#141413]/25 px-6 py-10 md:border-b-0 md:border-r md:px-8 md:py-12">
+        <aside className="flex flex-col justify-between gap-12 border-b border-black px-6 py-10 md:border-b-0 md:border-r md:px-8 md:py-12">
           <div>
             <h2 className={headCls}>Our socials</h2>
             <div className="flex items-center gap-2">
@@ -133,23 +134,23 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-md transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141413] focus-visible:ring-offset-2 focus-visible:ring-offset-[#D97757]"
-                  style={{ backgroundColor: INK, color: CLAY }}
+                  className="flex h-9 w-9 items-center justify-center rounded-md transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#000000] focus-visible:ring-offset-2 focus-visible:ring-offset-[#E2553C]"
+                  style={{ backgroundColor: INK, color: SABRE_RED }}
                 >
                   {s.icon}
                 </a>
               ))}
             </div>
           </div>
-          <a href="/" aria-label="Rohi International Travels home" className="w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141413]">
+          <a href="/" aria-label="Rohi International Travels home" className="w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#000000]">
             <img src="/favicon.png" alt="" width={512} height={454} loading="lazy" decoding="async" className="h-12 w-auto object-contain" />
             <span className="mt-3 block text-[22px] font-bold leading-tight tracking-[-0.02em]">Rohi International Travels</span>
-            <span className="mt-1 block text-[12px] font-semibold uppercase tracking-[0.2em] text-[#141413]/70">Trusted since 1991</span>
+            <span className="mt-1 block text-[12px] font-semibold uppercase tracking-[0.2em] text-black/80">Trusted since 1991</span>
           </a>
         </aside>
 
         <div className="min-w-0">
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-[#141413]/25 px-6 py-10 md:px-8 md:py-12 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-black px-6 py-10 md:px-8 md:py-12 lg:grid-cols-4">
             {ROW_ONE.map((g) => (
               <LinkGroup key={g.title} title={g.title} links={g.links} />
             ))}
@@ -162,7 +163,7 @@ export function SiteFooter() {
               <h2 className={headCls}>Plan a trip</h2>
               <a
                 href="/contact-us"
-                className="inline-flex h-11 items-center gap-3 rounded-md px-5 text-[14px] font-semibold text-[#FAF9F5] transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAF9F5]"
+                className="inline-flex h-11 items-center gap-3 rounded-md px-5 text-[14px] font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 style={{ backgroundColor: INK }}
               >
                 Get in touch <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -172,7 +173,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-1 border-t border-[#141413]/25 px-6 py-5 text-[13px] text-[#141413]/80 sm:flex-row sm:items-center sm:justify-between md:px-8">
+      <div className="flex flex-col gap-1 border-t border-black px-6 py-5 text-[13px] text-black sm:flex-row sm:items-center sm:justify-between md:px-8">
         <p>© 1991–{new Date().getFullYear()} Rohi International Travels. All rights reserved.</p>
         <p className="font-medium">www.rohitravels.com</p>
       </div>
