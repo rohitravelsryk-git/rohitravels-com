@@ -577,10 +577,10 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
             </button>
           </div>
         )}
-        <div className={`mt-6 ${filtered.length > 0 ? "xl:overflow-hidden xl:rounded-2xl xl:bg-card xl:shadow-[var(--shadow-card)] xl:ring-1 xl:ring-border" : ""}`}>
+        <div className={`mt-6 ${filtered.length > 0 ? "xl:overflow-hidden xl:rounded-[20px] xl:bg-card xl:shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_40px_-18px_rgba(0,0,0,0.18)] xl:ring-1 xl:ring-black/[0.06]" : ""}`}>
         {filtered.length > 0 && (
           <div className="hidden bg-navy text-navy-foreground xl:block">
-            <div className="grid xl:grid-cols-[132px_minmax(0,1.25fr)_minmax(0,1.7fr)_100px_minmax(0,1fr)_124px_172px] items-center gap-x-5 px-6 py-3.5 font-sans text-[10.5px] font-semibold uppercase tracking-[0.2em] text-white/80">
+            <div className="grid xl:grid-cols-[112px_minmax(0,1.4fr)_minmax(0,1.8fr)_92px_minmax(0,0.95fr)_124px_168px] items-center gap-x-6 px-7 py-4 font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-white/70">
               <span>Airline</span>
               <span>Route</span>
               <span>Flight Schedule</span>
@@ -589,12 +589,12 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
               <span className="text-right">Fare</span>
               <span className="text-center">Actions</span>
             </div>
-            <div className="h-[2px] bg-gold" aria-hidden="true" />
+            <div className="h-[2px] bg-gradient-to-r from-gold via-gold to-gold/30" aria-hidden="true" />
           </div>
         )}
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-1 xl:gap-0">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-1 xl:gap-0">
           {filtered.map((f, i) => (
-            <div key={f.id} className="animate-premium-fade-up xl:border-b xl:border-border xl:last:border-b-0 xl:even:bg-[#FAFAFA]" style={{ animationDelay: `${Math.min(i, 6) * 45}ms` }}>
+            <div key={f.id} className="animate-premium-fade-up xl:border-b xl:border-black/[0.06] xl:last:border-b-0" style={{ animationDelay: `${Math.min(i, 6) * 45}ms` }}>
               <FareCard f={f} commission={commission} />
             </div>
           ))}
@@ -960,84 +960,93 @@ Fare: *${displayPrice}*`;
 
   return (
     <article
-      className="group relative h-full overflow-hidden rounded-2xl bg-card font-sans ring-1 ring-border transition-colors duration-[var(--duration-base)] hover:ring-gold/40 xl:rounded-none xl:bg-transparent xl:ring-0 xl:hover:bg-[var(--accent-subtle)]"
+      className="group relative h-full overflow-hidden rounded-[18px] bg-card font-sans shadow-[0_1px_2px_rgba(0,0,0,0.04),0_10px_28px_-16px_rgba(0,0,0,0.18)] ring-1 ring-black/[0.07] transition-all duration-[var(--duration-base)] hover:-translate-y-0.5 hover:shadow-[0_2px_4px_rgba(0,0,0,0.04),0_18px_36px_-18px_rgba(0,0,0,0.25)] xl:rounded-none xl:bg-transparent xl:shadow-none xl:ring-0 xl:hover:translate-y-0 xl:hover:bg-[#FCF7F5] xl:hover:shadow-none"
       style={{ fontFeatureSettings: '"cv11", "ss01", "tnum"' }}
     >
       <span className="pointer-events-none absolute inset-y-0 left-0 hidden w-[3px] bg-gold opacity-0 transition-opacity group-hover:opacity-100 xl:block" aria-hidden="true" />
-      <div className="grid grid-cols-[76px_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 p-4 xl:grid-cols-[132px_minmax(0,1.25fr)_minmax(0,1.7fr)_100px_minmax(0,1fr)_124px_172px] xl:gap-x-5 xl:px-6 xl:py-4">
+      <div className="grid grid-cols-[72px_minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-4 p-5 xl:grid-cols-[112px_minmax(0,1.4fr)_minmax(0,1.8fr)_92px_minmax(0,0.95fr)_124px_168px] xl:gap-x-6 xl:px-7 xl:py-5">
         {/* Airline */}
         <div className="order-1 min-w-0 xl:order-none">
-          <div className="flex h-11 w-full items-center justify-center rounded-xl border border-border bg-white px-2">
-            <AirlineLogo name={f.airline} height={28} className="max-h-7 w-auto" />
+          <div className="flex h-12 w-full items-center justify-center rounded-xl bg-white px-2 ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+            <AirlineLogo name={f.airline} height={30} className="max-h-[30px] w-auto" />
           </div>
-          <div className="mt-1.5 hidden truncate text-center text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground xl:block" title={f.airline}>{f.airline}</div>
+          <div className="mt-2 hidden truncate text-center text-[10px] font-semibold uppercase tracking-[0.16em] text-black/45 xl:block" title={f.airline}>{f.airline}</div>
         </div>
 
         {/* Route + type */}
         <div className="order-2 min-w-0 xl:order-none">
-          <h4 className="flex flex-wrap items-center gap-x-1.5 text-[14.5px] font-extrabold uppercase leading-tight tracking-[0.01em] text-navy">
+          <h4 className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[15px] font-bold uppercase leading-tight tracking-[0.005em] text-navy">
             <span className="whitespace-nowrap">{f.origin}</span>
-            <span className="text-[12px] font-bold text-gold" aria-hidden="true">→</span>
-            <span className="whitespace-nowrap">{f.destination}</span>
+            <span className="whitespace-nowrap"><span className="me-1.5 text-[12px] font-bold text-gold" aria-hidden="true">→</span>{f.destination}</span>
             {isReturn && (
-              <>
-                <span className="text-[12px] font-bold text-gold" aria-hidden="true">→</span>
-                <span className="whitespace-nowrap">{f.origin}</span>
-              </>
+              <span className="whitespace-nowrap"><span className="me-1.5 text-[12px] font-bold text-gold" aria-hidden="true">→</span>{f.origin}</span>
             )}
           </h4>
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="text-[10.5px] font-semibold tracking-[0.14em] text-muted-foreground">
-              {f.origin_code} – {f.destination_code}{isReturn ? ` – ${f.origin_code}` : ""}
-              {f.flight_number ? ` · ${f.flight_number}` : ""}
-            </span>
-            <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-[2px] text-[9.5px] font-bold uppercase tracking-[0.12em] ring-1 ring-inset ${typeClass}`}>
-              <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
-              {isReturn ? `Return · ${typeLabel}` : typeLabel}
-            </span>
+          <div className="mt-1 text-[10.5px] font-medium tracking-[0.14em] text-black/45">
+            {f.origin_code} · {f.destination_code}{isReturn ? ` · ${f.origin_code}` : ""}
+            {f.flight_number && <span className="whitespace-nowrap">{`  |  ${f.flight_number}`}</span>}
           </div>
+          <span className={`mt-2 inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-[3px] text-[9.5px] font-bold uppercase tracking-[0.14em] ring-1 ring-inset ${typeClass}`}>
+            <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
+            {isReturn ? `Return · ${typeLabel}` : typeLabel}
+          </span>
         </div>
 
         {/* Fare (top-right on cards, own column in the table) */}
-        <div className="order-3 flex flex-col items-end justify-center gap-1 text-right xl:order-6">
+        <div className="order-3 flex flex-col items-end justify-center text-right xl:order-6">
+          <span className="text-[9.5px] font-semibold uppercase tracking-[0.2em] text-black/40">Group fare</span>
           {priceMatch ? (
-            <div className="whitespace-nowrap leading-none" title={displayPrice}>
-              <span className="text-[19px] font-extrabold tracking-[-0.015em] text-navy xl:text-[20px]">{priceMatch[1]}</span>
-              <span className="ms-1 text-[10px] font-bold tracking-[0.14em] text-muted-foreground">{priceMatch[2]}</span>
+            <div className="mt-1 whitespace-nowrap leading-none" title={displayPrice}>
+              <span className="text-[21px] font-extrabold tracking-[-0.02em] text-navy xl:text-[22px]">{priceMatch[1]}</span>
+              <span className="ms-1 text-[10px] font-bold tracking-[0.14em] text-gold">{priceMatch[2]}</span>
             </div>
           ) : (
-            <div className="max-w-[120px] truncate text-[11px] font-bold uppercase tracking-[0.12em] text-navy" title={displayPrice}>{priceShown}</div>
+            <div className="mt-1 max-w-[124px] truncate text-[11px] font-bold uppercase tracking-[0.12em] text-navy" title={displayPrice}>{priceShown}</div>
           )}
           {soldOut && (
-            <span className="rounded-full bg-gold px-2 py-[2px] text-[9px] font-extrabold uppercase tracking-[0.16em] text-gold-foreground">Sold</span>
+            <span className="mt-1.5 rounded-full bg-navy px-2 py-[2px] text-[9px] font-extrabold uppercase tracking-[0.16em] text-white">Sold out</span>
           )}
         </div>
 
-        {/* Flight schedule: one line per leg */}
-        <div className="order-4 col-span-3 min-w-0 space-y-1.5 border-t border-dashed border-border pt-3 text-[12.5px] tabular-nums text-navy xl:order-3 xl:col-span-1 xl:border-t-0 xl:pt-0">
+        {/* Flight schedule: one timeline per leg */}
+        <div className="order-4 col-span-3 min-w-0 space-y-2.5 rounded-xl bg-[#FAFAFA] p-3 tabular-nums text-navy ring-1 ring-black/[0.04] xl:order-3 xl:col-span-1 xl:space-y-2 xl:bg-transparent xl:p-0 xl:ring-0">
           {scheduleLines.length > 0 ? (
             scheduleLines.map((line, i) => {
               const inf = lineInfo(line);
               if (inf.codes.length < 2 || inf.times.length < 2) {
-                return <div key={i} className="font-medium">{line}</div>;
+                return <div key={i} className="text-[12.5px] font-medium">{line}</div>;
               }
+              const from = inf.codes[0];
+              const to = inf.codes[inf.codes.length - 1];
+              const via = inf.codes.slice(1, -1);
               return (
-                <div key={i} className="grid grid-cols-[58px_minmax(0,auto)_1fr] items-center gap-x-3">
-                  <span className="inline-flex justify-center rounded-md bg-[#F4F4F4] px-1.5 py-[3px] text-[11px] font-bold tracking-[0.03em]">{inf.date || "—"}</span>
-                  <span className="whitespace-nowrap font-semibold tracking-[0.05em]">{inf.codes.join(" → ")}</span>
-                  <span className="whitespace-nowrap font-medium text-muted-foreground">{hhmm(inf.times[0])} – {hhmm(inf.times[inf.times.length - 1])}</span>
+                <div key={i} className="grid grid-cols-[50px_auto_minmax(28px,1fr)_auto] items-center gap-x-3">
+                  <span className="inline-flex justify-center rounded-md bg-white px-1 py-[3px] text-[10.5px] font-bold uppercase tracking-[0.04em] text-navy ring-1 ring-black/[0.08] xl:bg-[#F5F5F5] xl:ring-0">{inf.date || "—"}</span>
+                  <span className="flex flex-col leading-none">
+                    <span className="text-[14px] font-bold tracking-[-0.01em]">{hhmm(inf.times[0])}</span>
+                    <span className="mt-1 text-[10px] font-semibold tracking-[0.14em] text-black/45">{from}</span>
+                  </span>
+                  <span className="relative flex items-center" aria-hidden="true">
+                    <span className="h-px w-full border-t border-dashed border-black/20" />
+                    <Plane className="absolute left-1/2 h-3.5 w-3.5 -translate-x-1/2 rotate-45 bg-transparent text-gold" />
+                    {via.length > 0 && <span className="absolute left-1/2 top-2 -translate-x-1/2 whitespace-nowrap text-[9px] font-semibold tracking-[0.1em] text-black/40">via {via.join(", ")}</span>}
+                  </span>
+                  <span className="flex flex-col items-end leading-none">
+                    <span className="text-[14px] font-bold tracking-[-0.01em]">{hhmm(inf.times[inf.times.length - 1])}</span>
+                    <span className="mt-1 text-[10px] font-semibold tracking-[0.14em] text-black/45">{to}</span>
+                  </span>
                 </div>
               );
             })
           ) : (
-            <span className="text-muted-foreground">—</span>
+            <span className="text-black/40">—</span>
           )}
         </div>
 
         {/* Baggage */}
         <div className="order-5 col-span-2 flex items-center xl:order-4 xl:col-span-1 xl:justify-center">
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-white px-2.5 py-1 text-[12px] font-bold tabular-nums text-navy">
-            <Luggage className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#F5F5F5] px-2.5 py-1.5 text-[12px] font-bold tabular-nums text-navy">
+            <Luggage className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
             {f.baggage ? normalizeBaggageText(f.baggage) : "—"}
           </span>
         </div>
@@ -1045,7 +1054,7 @@ Fare: *${displayPrice}*`;
         {/* Sector (Urdu) */}
         <div className="order-6 flex min-w-0 items-center justify-end xl:order-5 xl:justify-center">
           <span
-            className="font-urdu max-w-full overflow-hidden text-ellipsis text-[19px] leading-[2.1] !text-black xl:text-[20px]"
+            className="font-urdu max-w-full flex-wrap text-[19px] leading-[2.1] !text-black xl:!whitespace-normal xl:text-center xl:text-[19px] xl:leading-[2]"
             lang="ur"
             dir="rtl"
             title={`${f.origin} – ${f.destination}`}
@@ -1056,11 +1065,11 @@ Fare: *${displayPrice}*`;
         </div>
 
         {/* Actions */}
-        <div className="order-7 col-span-3 flex items-center gap-2 xl:col-span-1 xl:justify-center">
+        <div className="order-7 col-span-3 flex items-center gap-2 border-t border-black/[0.06] pt-4 xl:col-span-1 xl:justify-center xl:border-t-0 xl:pt-0">
           <button
             type="button"
             onClick={onBook}
-            className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-gold px-4 text-[11.5px] font-bold uppercase tracking-[0.08em] text-gold-foreground transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 xl:h-9 xl:flex-none xl:px-4"
+            className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-gold px-5 text-[11.5px] font-bold uppercase tracking-[0.1em] text-gold-foreground shadow-[0_8px_18px_-8px_rgba(226,85,60,0.75)] transition hover:-translate-y-px hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 xl:h-10 xl:flex-none xl:px-4"
             title="Instant WhatsApp booking"
           >
             <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" /> Book Now
@@ -1070,7 +1079,7 @@ Fare: *${displayPrice}*`;
             onClick={onCopy}
             aria-label={copied ? "Copied" : "Copy fare details"}
             title={copied ? "Copied" : "Copy fare details"}
-            className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold xl:h-9 xl:w-9 ${copied ? "border-success/40 bg-success-soft text-success" : "border-border bg-white text-muted-foreground hover:border-navy/30 hover:text-navy"}`}
+            className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full ring-1 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold xl:h-10 xl:w-10 ${copied ? "bg-success-soft text-success ring-success/40" : "bg-white text-black/55 ring-black/10 hover:text-navy hover:ring-black/25"}`}
           >
             {copied ? <Check className="h-3.5 w-3.5" /> : <CopyIcon className="h-3.5 w-3.5" />}
           </button>
