@@ -114,7 +114,7 @@ export function SiteHeader() {
         <div className="mx-auto flex h-[27px] max-w-[1440px] items-center justify-end gap-10 px-6 text-[11px] font-normal text-[#55544f]">
           <a href="/agent/login" className="transition-colors hover:text-black">Agent Login +</a>
           <Link to="/contact-us" className="transition-colors hover:text-black">Support &amp; training +</Link>
-          <Link to="/our-services" className="transition-colors hover:text-black">Careers</Link>
+          <Link to="/our-services" className="transition-colors hover:text-black">Our Services</Link>
         </div>
       </div>
 
