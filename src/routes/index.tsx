@@ -457,7 +457,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
 
 
       {/* Airline logos — clean, unboxed ticker */}
-      <section aria-label="Airline logos" className="relative overflow-hidden bg-transparent py-2">
+      <section id="airline-partners" aria-label="Airline logos" className="scroll-mt-24 relative overflow-hidden bg-transparent py-2">
         <div className="group relative mx-auto max-w-7xl overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
           <div className="flex w-max items-center gap-5 py-3 animate-[marquee-x_40s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
             {[...PARTNER_AIRLINES, ...PARTNER_AIRLINES].map((a, i) => (
@@ -486,7 +486,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
         });
         const dests = Array.from(m.values()).sort((a, b) => b.count - a.count).slice(0, 8);
         return (
-      <section className="mt-12 bg-[#F7F7F7] py-14">
+      <section id="trending-destinations" className="mt-12 scroll-mt-24 bg-[#F7F7F7] py-14">
         <div className="mx-auto max-w-7xl px-4">
           <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} className="flex flex-wrap items-end justify-between gap-4">
             <div>
