@@ -435,7 +435,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                     <div className="flex items-start justify-between gap-3 border-b border-border pb-2.5">
                       <div className="min-w-0">
                         <Text variant="small" className="text-xs font-semibold uppercase text-[#777] leading-[normal]">Featured live fare</Text>
-                        <Text variant="body" className="mt-1 font-sans text-[21px] font-semibold leading-[1.1] tracking-[-0.035em] !text-black sm:text-[25px]">{hero.origin} to {hero.destination}</Text>
+                        <Text variant="body" className="mt-1 font-sans text-[21px] font-semibold leading-[1.1] tracking-[-0.035em] !text-black sm:text-[25px]">{hero.origin} <span className="text-[#E2553C]">→</span> {hero.destination}</Text>
                         {hero.airline && (
                           <div className="mt-1.5 flex items-center gap-2">
                             <span className="flex h-8 min-w-[76px] max-w-[100px] shrink-0 items-center justify-center bg-white px-2">
