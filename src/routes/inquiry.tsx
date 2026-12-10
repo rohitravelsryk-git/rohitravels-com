@@ -6,22 +6,16 @@ import { z } from "zod";
 import { submitQuery } from "@/lib/queries.functions";
 import { listServices } from "@/lib/fares.functions";
 import {
-  MessageCircle,
-  Phone,
   Send,
   CheckCircle2,
   AlertCircle,
   Paperclip,
   X,
   ArrowRight,
-  ArrowUpRight,
   ChevronRight,
 } from "lucide-react";
 
-const PHONE_DISPLAY = "0305 6622988";
-const PHONE_TEL = "+923056622988";
 const WA_PHONE = "923056622988";
-const WA_LINK = `https://wa.me/${WA_PHONE}`;
 
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "application/pdf"];
 const MAX_BYTES = 8 * 1024 * 1024;
@@ -354,14 +348,7 @@ function SendQueryPage() {
           </div>
 
           {/* Side help */}
-          <aside className="flex flex-col gap-5">
-            <div>
-              <div className="mb-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-black/70">Prefer to talk?</div>
-              <div className="bg-white px-6 py-2 md:px-8">
-                <ContactRow icon={<MessageCircle className="h-4 w-4" />} label="WhatsApp" value={PHONE_DISPLAY} href={WA_LINK} external />
-                <ContactRow icon={<Phone className="h-4 w-4" />} label="Call us" value={PHONE_DISPLAY} href={`tel:${PHONE_TEL}`} />
-              </div>
-            </div>
+          <aside className="flex flex-col gap-5 lg:sticky lg:top-24 lg:self-start">
             <div className="bg-[#141413] p-6 text-white md:p-8">
               <div className="text-[12px] font-semibold uppercase tracking-[0.08em] text-white/60">Tips for a fast reply</div>
               <ul className="mt-4 space-y-3 text-[14px] leading-[1.5] text-white/85">
@@ -369,40 +356,11 @@ function SendQueryPage() {
                 <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#E2553C]" /> Add number of passengers</li>
                 <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#E2553C]" /> Attach passport or visa copy if needed</li>
               </ul>
-              <Link to="/contact-us" className="group mt-6 inline-flex items-center gap-2 text-[14px] font-medium text-white underline-offset-4 hover:underline">
-                All contact details <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
-              </Link>
             </div>
           </aside>
         </div>
       </section>
     </div>
-  );
-}
-
-function ContactRow({
-  icon, label, value, href, external,
-}: {
-  icon: React.ReactNode; label: string; value: string; href: string; external?: boolean;
-}) {
-  return (
-    <a
-      href={href}
-      target={external ? "_blank" : undefined}
-      rel={external ? "noopener noreferrer" : undefined}
-      className="group flex items-center justify-between gap-4 border-b border-black/10 py-5 last:border-b-0"
-    >
-      <span className="flex min-w-0 items-center gap-4">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#F3EFE4] text-black transition group-hover:bg-[#141413] group-hover:text-white">
-          {icon}
-        </span>
-        <span className="min-w-0">
-          <span className="block text-[12px] font-semibold uppercase tracking-[0.08em] text-black/50">{label}</span>
-          <span className="block truncate text-[17px] font-medium text-black">{value}</span>
-        </span>
-      </span>
-      <ArrowUpRight className="h-5 w-5 shrink-0 text-black/40 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-black" />
-    </a>
   );
 }
 
