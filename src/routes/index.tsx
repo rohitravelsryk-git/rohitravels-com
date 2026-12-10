@@ -709,24 +709,23 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
             </button>
           </div>
         )}
-        <div className={`mt-6 ${filtered.length > 0 ? "xl:overflow-hidden xl:rounded-[20px] xl:bg-card xl:shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_40px_-18px_rgba(0,0,0,0.18)] xl:ring-1 xl:ring-black/[0.06]" : ""}`}>
+        <div className={`mt-6 ${filtered.length > 0 ? "xl:overflow-hidden xl:rounded-[20px] xl:bg-white xl:p-2 xl:shadow-[0_10px_30px_rgba(20,20,19,0.07)]" : ""}`}>
         {filtered.length > 0 && (
-          <div className="hidden bg-navy text-navy-foreground xl:block">
-            <div className="grid xl:grid-cols-[112px_minmax(0,1.4fr)_minmax(0,1.8fr)_92px_minmax(0,0.95fr)_124px_168px] items-center gap-x-6 px-7 py-4 font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-white/70">
+          <div className="hidden rounded-xl bg-[#F4EFEA] xl:block">
+            <div className="grid xl:grid-cols-[112px_minmax(0,1.3fr)_minmax(0,1.7fr)_88px_minmax(0,1fr)_132px_200px] items-center gap-x-6 px-7 py-3.5 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-[#57534e]">
               <span className="text-center">Airline</span>
               <span className="text-center">Route</span>
-              <span className="text-center">Flight Schedule</span>
-              <span className="text-center">Baggage</span>
+              <span className="text-center">Schedule</span>
+              <span className="text-center">Bag</span>
               <span className="text-center">Sector</span>
               <span className="text-center">Fare</span>
               <span className="text-center">Actions</span>
             </div>
-            <div className="h-[2px] bg-gradient-to-r from-gold via-gold to-gold/30" aria-hidden="true" />
           </div>
         )}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-1 xl:gap-0">
           {filtered.map((f, i) => (
-            <div key={f.id} className="animate-premium-fade-up xl:border-b xl:border-black/[0.06] xl:last:border-b-0" style={{ animationDelay: `${Math.min(i, 6) * 45}ms` }}>
+            <div key={f.id} className="animate-premium-fade-up xl:border-b xl:border-[#F4EFEA] xl:last:border-b-0" style={{ animationDelay: `${Math.min(i, 6) * 45}ms` }}>
               <FareCard f={f} commission={commission} />
             </div>
           ))}
@@ -1092,11 +1091,10 @@ Fare: *${displayPrice}*`;
 
   return (
     <article
-      className="group relative h-full overflow-hidden rounded-[18px] bg-card font-sans shadow-[0_1px_2px_rgba(0,0,0,0.04),0_10px_28px_-16px_rgba(0,0,0,0.18)] ring-1 ring-black/[0.07] transition-all duration-[var(--duration-base)] hover:-translate-y-0.5 hover:shadow-[0_2px_4px_rgba(0,0,0,0.04),0_18px_36px_-18px_rgba(0,0,0,0.25)] xl:rounded-none xl:bg-transparent xl:shadow-none xl:ring-0 xl:hover:translate-y-0 xl:hover:bg-[#FCF7F5] xl:hover:shadow-none"
+      className="group relative h-full overflow-hidden rounded-[18px] bg-card font-sans shadow-[0_1px_2px_rgba(0,0,0,0.04),0_10px_28px_-16px_rgba(0,0,0,0.18)] ring-1 ring-black/[0.07] transition-all duration-[var(--duration-base)] hover:-translate-y-0.5 hover:shadow-[0_2px_4px_rgba(0,0,0,0.04),0_18px_36px_-18px_rgba(0,0,0,0.25)] xl:rounded-none xl:bg-transparent xl:shadow-none xl:ring-0 xl:hover:translate-y-0 xl:hover:bg-[#FAF9F5] xl:hover:shadow-none"
       style={{ fontFeatureSettings: '"cv11", "ss01", "tnum"' }}
     >
-      <span className="pointer-events-none absolute inset-y-0 left-0 hidden w-[3px] bg-gold opacity-0 transition-opacity group-hover:opacity-100 xl:block" aria-hidden="true" />
-      <div className="grid grid-cols-[72px_minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-4 p-5 xl:grid-cols-[112px_minmax(0,1.4fr)_minmax(0,1.8fr)_92px_minmax(0,0.95fr)_124px_168px] xl:gap-x-6 xl:px-7 xl:py-5">
+      <div className="grid grid-cols-[72px_minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-4 p-5 xl:grid-cols-[112px_minmax(0,1.3fr)_minmax(0,1.7fr)_88px_minmax(0,1fr)_132px_200px] xl:gap-x-6 xl:px-7 xl:py-4">
         {/* Airline */}
         <div className="order-1 min-w-0 xl:order-none">
           <div className="flex h-12 w-full items-center justify-center rounded-xl bg-white px-2 ring-1 ring-black/[0.06] shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
@@ -1125,8 +1123,8 @@ Fare: *${displayPrice}*`;
         </div>
 
         {/* Fare (top-right on cards, own column in the table) */}
-        <div className="order-3 flex flex-col items-end justify-center text-right xl:order-6">
-          <span className="text-[9.5px] font-semibold uppercase tracking-[0.2em] text-black/40">Group fare</span>
+        <div className="order-3 flex flex-col items-end justify-center text-right xl:order-6 xl:items-center xl:text-center">
+          <span className="text-[9.5px] font-semibold uppercase tracking-[0.2em] text-black/40 xl:hidden">Group fare</span>
           {priceMatch ? (
             <div className="mt-1 whitespace-nowrap leading-none" title={displayPrice}>
               <span className="text-[21px] font-extrabold tracking-[-0.02em] text-navy xl:text-[22px]">{priceMatch[1]}</span>
@@ -1140,36 +1138,14 @@ Fare: *${displayPrice}*`;
           )}
         </div>
 
-        {/* Flight schedule: one timeline per leg */}
-        <div className="order-4 col-span-3 min-w-0 space-y-2.5 rounded-xl bg-[#FAFAFA] p-3 tabular-nums text-navy ring-1 ring-black/[0.04] xl:order-3 xl:col-span-1 xl:space-y-2 xl:bg-transparent xl:p-0 xl:ring-0">
+        {/* Flight schedule: one plain line per leg, e.g. "12 JAN LHE JED 0425 0740" */}
+        <div className="order-4 col-span-3 min-w-0 space-y-1 rounded-xl bg-[#FAF9F5] p-3 tabular-nums text-[#141413] xl:order-3 xl:col-span-1 xl:bg-transparent xl:p-0 xl:text-center">
           {scheduleLines.length > 0 ? (
-            scheduleLines.map((line, i) => {
-              const inf = lineInfo(line);
-              if (inf.codes.length < 2 || inf.times.length < 2) {
-                return <div key={i} className="text-[12.5px] font-medium">{line}</div>;
-              }
-              const from = inf.codes[0];
-              const to = inf.codes[inf.codes.length - 1];
-              const via = inf.codes.slice(1, -1);
-              return (
-                <div key={i} className="grid grid-cols-[50px_auto_minmax(28px,1fr)_auto] items-center gap-x-3">
-                  <span className="inline-flex justify-center rounded-md bg-white px-1 py-[3px] text-[10.5px] font-bold uppercase tracking-[0.04em] text-navy ring-1 ring-black/[0.08] xl:bg-[#F5F5F5] xl:ring-0">{inf.date || "—"}</span>
-                  <span className="flex flex-col leading-none">
-                    <span className="text-[14px] font-bold tracking-[-0.01em]">{hhmm(inf.times[0])}</span>
-                    <span className="mt-1 text-[10px] font-semibold tracking-[0.14em] text-black/45">{from}</span>
-                  </span>
-                  <span className="relative flex items-center" aria-hidden="true">
-                    <span className="h-px w-full border-t border-dashed border-black/20" />
-                    <Plane className="absolute left-1/2 h-3.5 w-3.5 -translate-x-1/2 rotate-45 bg-transparent text-gold" />
-                    {via.length > 0 && <span className="absolute left-1/2 top-2 -translate-x-1/2 whitespace-nowrap text-[9px] font-semibold tracking-[0.1em] text-black/40">via {via.join(", ")}</span>}
-                  </span>
-                  <span className="flex flex-col items-end leading-none">
-                    <span className="text-[14px] font-bold tracking-[-0.01em]">{hhmm(inf.times[inf.times.length - 1])}</span>
-                    <span className="mt-1 text-[10px] font-semibold tracking-[0.14em] text-black/45">{to}</span>
-                  </span>
-                </div>
-              );
-            })
+            scheduleLines.map((line, i) => (
+              <div key={i} className="whitespace-nowrap text-[13px] font-semibold uppercase tracking-[0.02em] xl:text-[13.5px]">
+                {line.toUpperCase().replace(/^(\d{1,2})\s*([A-Z]{3})\b/, "$1 $2").replace(/\s+/g, " ")}
+              </div>
+            ))
           ) : (
             <span className="text-black/40">—</span>
           )}
@@ -1177,8 +1153,8 @@ Fare: *${displayPrice}*`;
 
         {/* Baggage */}
         <div className="order-5 col-span-2 flex items-center xl:order-4 xl:col-span-1 xl:justify-center">
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#F5F5F5] px-2.5 py-1.5 text-[12px] font-bold tabular-nums text-navy">
-            <Luggage className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#F4EFEA] px-2.5 py-1.5 text-[12px] font-bold tabular-nums text-[#141413] xl:bg-transparent xl:px-0 xl:text-[14px] xl:font-medium">
+            <Luggage className="h-3.5 w-3.5 text-gold xl:hidden" aria-hidden="true" />
             {f.baggage ? normalizeBaggageText(f.baggage) : "—"}
           </span>
         </div>
@@ -1211,9 +1187,10 @@ Fare: *${displayPrice}*`;
             onClick={onCopy}
             aria-label={copied ? "Copied" : "Copy fare details"}
             title={copied ? "Copied" : "Copy fare details"}
-            className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full ring-1 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold xl:h-10 xl:w-10 ${copied ? "bg-success-soft text-success ring-success/40" : "bg-white text-black/55 ring-black/10 hover:text-navy hover:ring-black/25"}`}
+            className={`inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-full px-4 text-[11.5px] font-bold uppercase tracking-[0.08em] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold xl:h-10 ${copied ? "bg-success-soft text-success" : "bg-[#F4EFEA] text-[#141413] hover:bg-[#ebe3db]"}`}
           >
             {copied ? <Check className="h-3.5 w-3.5" /> : <CopyIcon className="h-3.5 w-3.5" />}
+            {copied ? "Copied" : "Copy"}
           </button>
         </div>
       </div>
