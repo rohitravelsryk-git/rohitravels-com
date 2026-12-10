@@ -376,6 +376,14 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
         <motion.div className="hero-ambient-glow hero-ambient-glow-two pointer-events-none absolute -right-24 top-20 h-96 w-96 rounded-full" aria-hidden="true" animate={shouldReduceMotion ? undefined : { x: [0, -12, 0], y: [0, 12, 0], scale: [1, 1.04, 1] }} transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }} />
         <div className="hero-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3" aria-hidden="true" />
         <div className="hero-flight-line pointer-events-none absolute left-[8%] right-[8%] top-[43%] hidden h-px md:block" aria-hidden="true" />
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-[38%] z-[1] hidden text-white/80 md:block"
+          animate={shouldReduceMotion ? undefined : { x: ["-5vw", "105vw"], y: [0, -14, 0] }}
+          transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
+        >
+          <Plane className="h-5 w-5 rotate-12 drop-shadow-[0_2px_8px_rgba(0,0,0,.7)]" />
+        </motion.div>
         <div className="mx-auto max-w-7xl">
           <motion.div initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.08 } } }} className="relative mx-auto max-w-7xl text-left">
             <motion.div variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } } }} className="max-w-3xl">
@@ -419,9 +427,6 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                     <Text variant="small" className="font-urdu mt-4 text-[34px] leading-[1.7] !text-white sm:text-[42px] md:text-[52px]" lang="ur" dir="rtl">
                       {urduName(hero.origin, hero.origin_code)} {urduName(hero.destination, hero.destination_code)}
                     </Text>
-                  </div>
-                  <div className="mt-5 hidden flex-wrap gap-3 md:flex">
-                    {!psfData?.registrationHidden && <Button asChild size="lg" variant="outline" className="border-border bg-transparent text-foreground hover:bg-secondary"><Link to="/agent/register">Register your agency</Link></Button>}
                   </div>
                 </motion.div>
 
