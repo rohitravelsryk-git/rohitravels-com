@@ -119,7 +119,7 @@ export function SiteHeader() {
         </div>
 
         {/* Desktop navigation: show every public destination directly, without an All Menu dropdown */}
-        <nav aria-label="Main" className="hidden min-w-0 flex-1 items-center justify-center xl:flex">
+        <nav aria-label="Main" className="hidden min-w-0 flex-1 items-center justify-center 2xl:flex">
           <div className="flex flex-wrap items-center justify-center gap-x-0.5 gap-y-0">
             <Link to="/" className={`px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] transition-colors hover:text-[#E2553C] ${isActive("/") ? "text-black" : "text-black/70"}`}>Home</Link>
             <Link to="/our-services" className={`px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] transition-colors hover:text-[#E2553C] ${isActive("/our-services") ? "text-black" : "text-black/70"}`}>Our Services</Link>
@@ -158,7 +158,7 @@ export function SiteHeader() {
             +92-0305-6622988 <span aria-hidden="true" className="text-lg leading-none">↗</span>
           </a>
 
-          <LatestUpdatesButton key="latest-updates-btn" className="hidden xl:inline-flex" />
+          <LatestUpdatesButton key="latest-updates-btn" className="hidden 2xl:inline-flex" />
 
           <Link
             to="/agent/login"
@@ -179,7 +179,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="inline-flex h-10 items-center justify-center gap-1.5 border border-black/15 bg-transparent px-3 text-black transition-colors hover:bg-black/5 lg:hidden"
+            className="inline-flex h-10 items-center justify-center gap-1.5 border border-black/15 bg-transparent px-3 text-black transition-colors hover:bg-black/5 2xl:hidden"
             aria-label="Open navigation"
             aria-expanded={mobileOpen}
           >
@@ -191,7 +191,7 @@ export function SiteHeader() {
 
       {/* Mobile / tablet navigation drawer */}
       <div
-        className={`fixed inset-0 z-[60] lg:hidden ${mobileOpen ? "pointer-events-auto" : "pointer-events-none"}`}
+        className={`fixed inset-0 z-[60] 2xl:hidden ${mobileOpen ? "pointer-events-auto" : "pointer-events-none"}`}
         aria-hidden={!mobileOpen}
       >
         <button
