@@ -99,8 +99,8 @@ const ROW_TWO: { title: string; links: FooterLink[] }[] = [
 ];
 
 const SOCIALS = [
-  { label: "Facebook", href: "https://www.facebook.com/rohitravelsryk", icon: <Facebook className="h-4 w-4" /> },
-  { label: "Instagram", href: "https://www.instagram.com/rohitravels/", icon: <Instagram className="h-4 w-4" /> },
+  { label: "Facebook", href: "https://facebook.com/rohitravelsryk", icon: <Facebook className="h-4 w-4" /> },
+  { label: "Instagram", href: "https://instagram.com/rohitravels/", icon: <Instagram className="h-4 w-4" /> },
   {
     label: "TikTok",
     href: "https://www.tiktok.com/@rohitravelsryk",
