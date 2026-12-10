@@ -384,7 +384,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
         >
           <Plane className="h-5 w-5 rotate-12 drop-shadow-[0_2px_8px_rgba(0,0,0,.7)]" />
         </motion.div>
-        <div className="relative mx-auto grid max-w-7xl items-start gap-4 lg:-mt-5 lg:grid-cols-[0.88fr_1.12fr] lg:gap-7">
+        <div className="relative mx-auto grid max-w-7xl items-start gap-3 lg:-mt-10 lg:grid-cols-[0.88fr_1.12fr] lg:gap-7">
           <motion.div initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.08 } } }} className="relative mx-auto w-full max-w-2xl text-left">
             <motion.div variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } } }} className="max-w-3xl">
               <div className="mb-3 inline-flex items-center gap-2 border border-[#E2553C]/20 bg-[#E2553C]/[0.07] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B94330]">
@@ -417,7 +417,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.45 }}
-                className="hero-featured-card relative mx-auto mt-0 grid w-full max-w-3xl overflow-hidden rounded-2xl border border-black/10 bg-white text-black shadow-[0_22px_65px_-38px_rgba(0,0,0,.35)]"
+                className="hero-featured-card relative mx-auto mt-0 grid w-full max-w-3xl self-start lg:-mt-2 overflow-hidden rounded-2xl border border-black/10 bg-white text-black shadow-[0_22px_65px_-38px_rgba(0,0,0,.35)]"
               >
                 <motion.div initial={{ opacity: 0, x: -18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.65, delay: 0.12, ease: [0.16, 1, 0.3, 1] }} className="hidden">
                   <div>
@@ -471,8 +471,8 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                         <CopyIcon className="h-3.5 w-3.5" /> {heroCopied ? "Copied" : "Copy fare"}
                       </Button>
                     </motion.div>
-                    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.48 }} className="mt-2 flex gap-2">
-                      <Button className="h-8 flex-1 rounded-md px-3 text-[12px] font-semibold tracking-[0.015em] shadow-none transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm" onClick={() => openWhatsApp(buildBookNowText(hero, heroLines))}>Book this fare</Button>
+                    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.48 }} className="mt-1.5 flex gap-2">
+                      <Button size="sm" className="h-7 min-h-7 flex-1 rounded-md px-3 text-[11px] font-medium tracking-normal shadow-none" onClick={() => openWhatsApp(buildBookNowText(hero, heroLines))}>Book this fare</Button>
                       {!psfData?.registrationHidden && <Button asChild variant="outline" className="flex-1 md:hidden"><Link to="/agent/register">Register</Link></Button>}
                     </motion.div>
                   </motion.div>
