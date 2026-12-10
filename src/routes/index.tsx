@@ -502,7 +502,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                         variants={{ hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.9, delay: shouldReduceMotion ? 0 : 0.35, ease: [0.16, 1, 0.3, 1], staggerChildren: shouldReduceMotion ? 0 : 0.2, delayChildren: shouldReduceMotion ? 0 : 0.6 } } }}
                         className="mt-3 rounded-xl bg-white p-4 text-black sm:p-5"
                       >
-                        <motion.div variants={{ hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } } }} className="flex items-start justify-between gap-3 border-b border-border pb-3">
+                        <motion.div variants={{ hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } } }} className="flex items-start justify-between gap-3 pb-3">
                           <div className="min-w-0">
                             <Text variant="small" className="text-xs font-medium text-[#666] leading-[normal]">Featured live fare</Text>
                             <Text variant="body" className="mt-1 font-sans text-[22px] font-semibold uppercase leading-[1.1] tracking-[-0.02em] !text-black sm:text-[26px]">{hero.origin} <span className="text-[#E2553C]">→</span> {hero.destination}</Text>
@@ -517,7 +517,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                           </div>
                           <span className="shrink-0 pt-5 text-xs font-semibold text-[#555]">{classifyRoute(hero) === "DIRECT" ? "Direct" : classifyRoute(hero) === "CONNECTING" ? "Connecting" : "Direct / Connecting"}</span>
                         </motion.div>
-                        <motion.div variants={{ hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } } }} className="space-y-2.5 border-b border-border py-3 text-sm">
+                        <motion.div variants={{ hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } } }} className="space-y-2.5 py-3 text-sm">
                           <div>
                             <Text variant="small" className="text-xs text-[#777] leading-[normal]">Flight details</Text>
                             <div className="mt-1 space-y-0.5 font-sans tabular-nums text-[15px] font-medium uppercase leading-snug tracking-wide">
@@ -546,9 +546,9 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                               whileHover={shouldReduceMotion ? undefined : { y: -2 }}
                               whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
                               onClick={() => openWhatsApp(buildBookNowText(hero, heroLines))}
-                              className="mt-3 inline-flex items-center gap-1.5 rounded-sm bg-[#E2553C] px-3.5 py-2 text-xs font-semibold text-white shadow-[0_2px_6px_rgba(226,85,60,.18)] transition-colors hover:bg-[#C94B35]"
+                              className="mt-3 inline-flex items-center gap-2 rounded-md bg-[#E2553C] px-6 py-3 text-sm font-semibold text-white shadow-[0_2px_6px_rgba(226,85,60,.18)] transition-colors hover:bg-[#C94B35]"
                             >
-                              Book this fare <ArrowUpRight className="h-3.5 w-3.5" />
+                              Book this fare <ArrowUpRight className="h-4 w-4" />
                             </motion.button>
                           </div>
                           <Button
@@ -557,7 +557,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                             size="sm"
                             onClick={() => void onHeroCopy(buildHeroCopyText(hero, heroLines))}
                             title="Copy this fare in WhatsApp format"
-                            className="shrink-0 !normal-case"
+                            className="shrink-0 !normal-case border-transparent bg-[#F4EFEA] text-black hover:bg-[#E2553C]/10"
                           >
                             <CopyIcon className="h-3.5 w-3.5" /> {heroCopied ? "Copied" : "Copy fare"}
                           </Button>
