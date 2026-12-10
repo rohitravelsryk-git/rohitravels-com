@@ -188,7 +188,7 @@ function SendQueryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F4EFEA] font-sans text-[#141413] animate-premium-fade">
+    <div className="min-h-screen bg-[#F3EFE4] font-sans text-[#141413] animate-premium-fade">
       {/* Breadcrumb */}
       <div className="border-b border-black/10">
         <nav aria-label="Breadcrumb" className="mx-auto flex max-w-7xl items-center gap-1.5 px-4 py-4 text-[13px] text-black/55 md:px-6">
@@ -393,7 +393,7 @@ function ContactRow({
       className="group flex items-center justify-between gap-4 border-b border-black/10 py-5 last:border-b-0"
     >
       <span className="flex min-w-0 items-center gap-4">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#F4EFEA] text-black transition group-hover:bg-[#141413] group-hover:text-white">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#F3EFE4] text-black transition group-hover:bg-[#141413] group-hover:text-white">
           {icon}
         </span>
         <span className="min-w-0">

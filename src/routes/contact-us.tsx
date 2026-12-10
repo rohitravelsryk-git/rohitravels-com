@@ -63,7 +63,7 @@ function ContactUsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F4EFEA] font-sans text-[#141413] animate-premium-fade">
+    <div className="min-h-screen bg-[#F3EFE4] font-sans text-[#141413] animate-premium-fade">
       {/* Breadcrumb */}
       <div className="border-b border-black/10">
         <nav aria-label="Breadcrumb" className="mx-auto flex max-w-7xl items-center gap-1.5 px-4 py-4 text-[13px] text-black/55 md:px-6">
@@ -216,7 +216,7 @@ function ReachCard({
       className="group flex min-h-[190px] flex-col justify-between bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-18px_rgba(20,20,19,0.35)]"
     >
       <div className="flex items-center justify-between">
-        <span className="flex h-11 w-11 items-center justify-center bg-[#F4EFEA] text-black transition group-hover:bg-[#141413] group-hover:text-white">
+        <span className="flex h-11 w-11 items-center justify-center bg-[#F3EFE4] text-black transition group-hover:bg-[#141413] group-hover:text-white">
           {icon}
         </span>
         <ArrowUpRight className="h-5 w-5 text-black/35 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-black" />
