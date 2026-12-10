@@ -8,10 +8,10 @@ const PHONE = "923056622988";
 const AGENT = "Rohi International Travels";
 
 const STARTERS = [
-  "Dubai group fare",
-  "Umrah group this winter",
-  "Verify my visa",
-  "Any discount vouchers?",
+  "Find flights to Dubai",
+  "Explore Umrah packages",
+  "Check visa requirements",
+  "Ask about discounts",
 ];
 
 type Turn = { role: "user" | "assistant"; content: string; failed?: boolean };
@@ -97,21 +97,21 @@ export function WhatsAppWidget() {
   }
 
   const bubble =
-    "max-w-[85%] rounded-lg px-3 py-2 text-[13px] leading-snug text-gray-800 shadow-sm";
+    "max-w-[88%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed text-gray-800 shadow-sm";
 
   return (
     <div className="fixed bottom-5 left-5 z-[9999] flex flex-col items-start gap-3 print:hidden">
       {open && (
-        <div className="w-[330px] max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/10 animate-in fade-in slide-in-from-bottom-4 duration-200">
-          <div className="flex items-center justify-between bg-[#075E54] px-4 py-3 text-white">
+        <div className="w-[360px] max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/10 animate-in fade-in slide-in-from-bottom-4 duration-200">
+          <div className="flex items-center justify-between bg-[#25D366] px-4 py-3 text-white">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/20 ring-1 ring-white/30">
                 <MessageCircle className="h-5 w-5" />
               </div>
               <div>
                 <p className="text-sm font-bold leading-tight">{AGENT}</p>
-                <p className="text-[11px] text-white/80">
-                  {busy ? "typing…" : "Online · answers from live fares"}
+                <p className="text-[11px] text-white/90">
+                  {busy ? "Preparing your answer…" : "Travel help · Instant fare assistance"}
                 </p>
               </div>
             </div>
@@ -126,17 +126,18 @@ export function WhatsAppWidget() {
 
           <div
             ref={scroller}
-            className="flex max-h-[46vh] min-h-[150px] flex-col gap-2 overflow-y-auto bg-[#ECE5DD] px-4 py-4"
+            className="flex max-h-[52vh] min-h-[180px] flex-col gap-2.5 overflow-y-auto bg-[#F3F7F4] px-4 py-4"
           >
             {!turns.length && (
               <>
                 <div className={`${bubble} self-start rounded-tl-none bg-white font-semibold`}>
-                  Welcome to Rohi International Travels
+                  Welcome! 👋 How can we help with your trip?
                 </div>
                 <div className={`${bubble} self-start rounded-tl-none bg-white`}>
-                  👋 Ask me about group fares, Umrah, vouchers or visas — I check our live list and
-                  a person finishes the booking on WhatsApp.
+                  Ask about flight fares, Umrah travel, visas or special offers. I can help you find
+                  the right information, then connect you with our team to complete your booking.
                 </div>
+                <p className="px-1 pt-1 text-[10px] font-semibold uppercase tracking-wide text-gray-500">Popular questions</p>
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {STARTERS.map((s) => (
                     <button
@@ -144,7 +145,7 @@ export function WhatsAppWidget() {
                       type="button"
                       disabled={busy}
                       onClick={() => void send(s)}
-                      className="rounded-full border border-[#075E54]/25 bg-white px-2.5 py-1 text-[11px] font-medium text-[#075E54] transition hover:bg-[#075E54] hover:text-white disabled:opacity-50"
+                      className="rounded-full border border-[#25D366]/40 bg-white px-3 py-2 text-[11px] font-semibold text-[#075E54] shadow-sm transition hover:border-[#25D366] hover:bg-[#E8F9EF] disabled:opacity-50"
                     >
                       {s}
                     </button>
@@ -184,7 +185,7 @@ export function WhatsAppWidget() {
             <button
               type="button"
               onClick={handoff}
-              className="flex w-full items-center justify-center gap-2 border-t border-gray-200 bg-[#F0F4C3] px-4 py-2 text-[12px] font-semibold text-[#075E54] transition hover:bg-[#E8EEB4]"
+              className="flex w-full items-center justify-center gap-2 border-t border-gray-200 bg-[#E8F9EF] px-4 py-3 text-[12px] font-semibold text-[#075E54] transition hover:bg-[#D5F5E1]"
             >
               <Phone className="h-3.5 w-3.5" />
               Continue with a person on WhatsApp
@@ -198,13 +199,13 @@ export function WhatsAppWidget() {
               onChange={(e) => setMsg(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && void send(msg)}
               maxLength={500}
-              placeholder="Ask about fares, Umrah, visas…"
-              className="flex-1 rounded-full bg-gray-100 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#25D366]"
+              placeholder="Type your question here…"
+              className="min-w-0 flex-1 rounded-full bg-gray-100 px-4 py-3 text-sm outline-none transition focus:bg-white focus:ring-2 focus:ring-[#25D366]"
             />
             <button
               onClick={() => void send(msg)}
               disabled={busy || !msg.trim()}
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-white transition hover:brightness-105 disabled:opacity-50"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm transition hover:brightness-95 disabled:opacity-50"
               aria-label="Send message"
             >
               <Send className="h-4 w-4" />
@@ -219,7 +220,7 @@ export function WhatsAppWidget() {
       )}
       <button
         onClick={() => setOpen((v) => !v)}
-        className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-2xl transition hover:scale-105"
+        className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl ring-4 ring-[#25D366]/15 transition duration-200 hover:scale-105 hover:shadow-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366]/35"
         aria-label="Chat with Rohi assistant"
       >
         {!open && (
