@@ -12,7 +12,7 @@ export function InquiryFab() {
   return (
     <div className="fixed bottom-5 right-5 z-[9990] print:hidden">
       <Link
-        to="/contact-us"
+        to="/inquiry"
         className="group relative inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#E2553C] px-5 text-sm font-semibold text-white shadow-xl ring-1 ring-[#E2553C]/30 transition hover:scale-[1.03] hover:bg-[#c94732] hover:shadow-2xl active:scale-[0.98]"
         aria-label="Send your query"
       >
