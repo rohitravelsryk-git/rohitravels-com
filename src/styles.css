@@ -572,7 +572,7 @@
 
 /* Sabre-inspired homepage motion: restrained light, grid and travel-path movement. */
 .hero-home-motion {
-  background: #f3f0e6;
+  background: #FFFFFF;
   isolation: isolate;
 }
 .hero-home-motion .hero-mosaic-pattern {
