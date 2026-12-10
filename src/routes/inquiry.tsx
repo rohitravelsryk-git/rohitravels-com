@@ -117,6 +117,11 @@ function SendQueryPage() {
     setFiles(merged);
   }
 
+  const selectedService = serviceOptions.find((s) => s.label === service) ?? (service ? { label: service } : null);
+  const selectedImage = selectedService
+    ? (selectedService as { photo_url?: string | null }).photo_url || serviceImageFor(selectedService.label)
+    : "";
+
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     const nextErrors: { name?: string; phone?: string; message?: string } = {};
@@ -262,50 +267,18 @@ function SendQueryPage() {
                 </div>
 
                 <div>
-                  <div className="mb-3 block text-[12px] font-semibold uppercase tracking-[0.08em] text-black/60">
-                    Service / product <span className="font-normal normal-case tracking-normal text-black/45">— tap the one you need</span>
-                  </div>
-                  <div role="radiogroup" aria-label="Service / product" className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
-                    {serviceOptions.map((s) => {
-                      const selected = service === s.label;
-                      const img = (s as { photo_url?: string | null }).photo_url || serviceImageFor(s.label);
-                      return (
-                        <button
-                          key={s.id}
-                          type="button"
-                          role="radio"
-                          aria-checked={selected}
-                          onClick={() => { setService(s.label); setUserSelectedService(true); }}
-                          className={`group relative overflow-hidden bg-white text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#141413] focus-visible:ring-offset-2 ${selected ? "ring-2 ring-[#141413]" : "ring-1 ring-black/10 hover:ring-black/40"}`}
-                        >
-                          <span className="block aspect-[4/3] overflow-hidden bg-[#F3EFE4]">
-                            <img
-                              src={img}
-                              alt=""
-                              loading="lazy"
-                              decoding="async"
-                              width={400}
-                              height={300}
-                              onError={(e) => {
-                                const el = e.currentTarget;
-                                const fallback = serviceImageFor("");
-                                if (el.src !== fallback) el.src = fallback;
-                              }}
-                              className={`h-full w-full object-cover transition duration-500 group-hover:scale-105 ${selected ? "" : "opacity-90 group-hover:opacity-100"}`}
-                            />
-                          </span>
-                          <span className={`flex min-h-[48px] items-center px-3 py-2.5 text-[14px] font-medium leading-tight ${selected ? "bg-[#141413] text-white" : "text-black"}`}>
-                            {s.label}
-                          </span>
-                          {selected && (
-                            <span className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-[#141413] text-white shadow">
-                              <CheckCircle2 className="h-4 w-4" />
-                            </span>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
+                  <label className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.08em] text-black/60">
+                    Service / product
+                  </label>
+                  <select
+                    value={service}
+                    onChange={(e) => { setService(e.target.value); setUserSelectedService(true); }}
+                    className="w-full rounded-none border-0 border-b border-black/25 bg-transparent px-0 py-2.5 text-[16px] text-black outline-none transition focus:border-black"
+                  >
+                    {serviceOptions.map((s) => (
+                      <option key={s.id} value={s.label}>{s.label}</option>
+                    ))}
+                  </select>
                   {servicesFailed && (
                     <p className="mt-2 text-xs text-black/55">
                       The full service list could not be loaded right now. Choose General enquiry and describe
@@ -390,6 +363,31 @@ function SendQueryPage() {
                 <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#E2553C]" /> Attach passport or visa copy if needed</li>
               </ul>
             </div>
+
+            {selectedService && (
+              <div key={selectedService.label} className="animate-premium-fade overflow-hidden bg-white">
+                <div className="aspect-[4/3] overflow-hidden bg-[#F3EFE4]">
+                  <img
+                    src={selectedImage}
+                    alt={`Travel service: ${selectedService.label}`}
+                    loading="lazy"
+                    decoding="async"
+                    width={800}
+                    height={600}
+                    onError={(e) => {
+                      const el = e.currentTarget;
+                      const fallback = serviceImageFor("");
+                      if (el.src !== fallback) el.src = fallback;
+                    }}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="px-6 py-4 md:px-8">
+                  <div className="text-[12px] font-semibold uppercase tracking-[0.08em] text-black/50">Your selected service</div>
+                  <div className="mt-1 text-[18px] font-medium leading-snug text-black">{selectedService.label}</div>
+                </div>
+              </div>
+            )}
           </aside>
         </div>
       </section>
