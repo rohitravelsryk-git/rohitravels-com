@@ -657,6 +657,8 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
+/* Prefer sentence case across UI labels; do not force all-caps styling. */
+:where(body *) { text-transform: none; }
 button, a[role="button"], input[type="button"], input[type="submit"] {
   text-transform: none !important;
 }
