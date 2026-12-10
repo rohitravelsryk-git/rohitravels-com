@@ -58,7 +58,7 @@ const ROW_ONE: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "Agent login", href: "/agent/login" },
       { label: "Become an agent", href: "/agent/register" },
-      { label: "Fare calculators", href: "/calculators" },
+      { label: "Calculators", href: "/calculators" },
     ],
   },
   {
