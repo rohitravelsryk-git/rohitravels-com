@@ -374,9 +374,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
         />
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,.96)_0%,rgba(255,255,255,.88)_55%,rgba(255,255,255,.72)_100%)]" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white/90 via-white/10 to-white/70" aria-hidden="true" />
-        <div className="hero-mosaic-pattern pointer-events-none absolute inset-0 opacity-0" aria-hidden="true" />
         <motion.div className="hero-ambient-glow hero-ambient-glow-one pointer-events-none absolute -left-32 top-8 h-80 w-80 rounded-full" aria-hidden="true" animate={shouldReduceMotion ? undefined : { x: [0, 14, 0], y: [0, -9, 0], scale: [1, 1.06, 1] }} transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }} />
-        <motion.div className="hero-ambient-glow hero-ambient-glow-two pointer-events-none absolute -right-24 top-20 h-96 w-96 rounded-full" aria-hidden="true" animate={shouldReduceMotion ? undefined : { x: [0, -12, 0], y: [0, 12, 0], scale: [1, 1.04, 1] }} transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }} />
         <div className="hero-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3" aria-hidden="true" />
         <div className="hero-flight-line pointer-events-none absolute left-[8%] right-[8%] top-[43%] hidden h-px md:block" aria-hidden="true" />
         <motion.div
@@ -436,7 +434,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                 onMouseLeave={() => setHeroPaused(false)}
                 onFocusCapture={() => setHeroPaused(true)}
                 onBlurCapture={() => setHeroPaused(false)}
-                className="relative mx-auto w-full max-w-xl overflow-hidden rounded-[26px] bg-[#141413] p-3 text-[#FAF9F5] shadow-[0_40px_80px_-30px_rgba(20,20,19,.55)] sm:p-4"
+                className="relative mx-auto w-full max-w-xl overflow-hidden rounded-[26px] bg-[#141413] p-3 text-[#FAF9F5] sm:p-4"
               >
 
                 {/* Header */}
