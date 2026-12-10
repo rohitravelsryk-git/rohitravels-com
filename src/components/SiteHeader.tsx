@@ -135,7 +135,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex shrink-0 items-center gap-2.5">
-          <LatestUpdatesButton key="latest-updates-btn" className="hidden xl:inline-flex" />
+          <LatestUpdatesButton key="latest-updates-btn" className="inline-flex" />
 
           <a
             href={WA_LINK}
