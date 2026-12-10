@@ -389,3 +389,62 @@ tbody tr:hover { background: #F8F4F0; }
   #route-content { overflow-x: clip; }
   [data-slot="card"] { border-radius: 7px; }
 }
+
+/* APK Galeria typography system — global Layer 2 tokens + Layer 1 styles.
+   The font family is declared here; the licensed font file must be supplied
+   separately before browsers can render APK Galeria rather than the fallback. */
+:root {
+  --font-apk-galeria: "APK Galeria", sans-serif;
+  --font-sans: var(--font-apk-galeria);
+  --font-booking: var(--font-apk-galeria);
+  --text-13: 13px;
+  --text-14: 14px;
+  --text-16: 16px;
+  --text-20: 20px;
+  --text-24: 24px;
+  --text-31: 31px;
+  --text-39: 39px;
+  --text-76: 76px;
+  --tracking-0-2816: 0.2816px;
+}
+
+/* Apply one font stack consistently to public pages, agent portal and admin. */
+html, body,
+#app, #route-root, #route-content,
+button, input, select, textarea,
+[role="button"], [role="menu"], [role="menuitem"],
+[role="dialog"], table, th, td {
+  font-family: var(--font-apk-galeria);
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-apk-galeria);
+}
+
+/* Semantic type styles copied from the supplied Peek typography specification. */
+.type-h1 { font-family: var(--font-apk-galeria); font-size: var(--text-76); font-weight: 400; line-height: 1.08; }
+.type-h3 { font-family: var(--font-apk-galeria); font-size: var(--text-39); font-weight: 400; line-height: 1.20; }
+.type-h4 { font-family: var(--font-apk-galeria); font-size: var(--text-31); font-weight: 400; line-height: 1.21; }
+.type-h3-24 { font-family: var(--font-apk-galeria); font-size: var(--text-24); font-weight: 400; line-height: 1.25; }
+.type-subheading { font-family: var(--font-apk-galeria); font-size: var(--text-20); font-weight: 400; line-height: normal; }
+.type-subheading-20 { font-family: var(--font-apk-galeria); font-size: var(--text-20); font-weight: 400; line-height: 1.24; }
+.type-body { font-family: var(--font-apk-galeria); font-size: var(--text-20); font-weight: 400; line-height: 1.24; }
+.type-link { font-family: var(--font-apk-galeria); font-size: var(--text-16); font-weight: 400; line-height: 1.24; }
+.type-link-16 { font-family: var(--font-apk-galeria); font-size: var(--text-16); font-weight: 400; line-height: normal; }
+.type-link-16-400 { font-family: var(--font-apk-galeria); font-size: var(--text-16); font-weight: 400; line-height: 1.24; }
+.type-link-14 { font-family: var(--font-apk-galeria); font-size: var(--text-14); font-weight: 700; line-height: normal; }
+.type-subheading-14 { font-family: var(--font-apk-galeria); font-size: var(--text-14); font-weight: 600; line-height: 1.25; letter-spacing: var(--tracking-0-2816); }
+.type-small-body { font-family: var(--font-apk-galeria); font-size: var(--text-14); font-weight: 400; line-height: 1.25; letter-spacing: var(--tracking-0-2816); }
+.type-link-14-400 { font-family: var(--font-apk-galeria); font-size: var(--text-14); font-weight: 400; line-height: 1.25; letter-spacing: var(--tracking-0-2816); }
+.type-h5 { font-family: var(--font-apk-galeria); font-size: var(--text-13); font-weight: 700; line-height: 1.20; }
+.type-link-13 { font-family: var(--font-apk-galeria); font-size: var(--text-13); font-weight: 500; line-height: normal; }
+.type-link-13-500 { font-family: var(--font-apk-galeria); font-size: var(--text-13); font-weight: 500; line-height: 1.00; }
+.type-body-13 { font-family: var(--font-apk-galeria); font-size: var(--text-13); font-weight: 500; line-height: 1.24; }
+
+/* Responsive guard for the large display token on small screens. */
+@media (max-width: 767px) {
+  .type-h1 { font-size: clamp(39px, 10vw, var(--text-76)); }
+  .type-h3 { font-size: clamp(24px, 6vw, var(--text-39)); }
+  .type-h4 { font-size: clamp(20px, 5vw, var(--text-31)); }
+  .type-body { font-size: var(--text-16); }
+}
+
