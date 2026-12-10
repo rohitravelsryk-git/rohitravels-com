@@ -417,7 +417,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.45 }}
-                className="hero-featured-card relative mx-auto mt-8 grid max-w-7xl overflow-hidden border-0 bg-transparent text-white shadow-none md:grid-cols-[0.82fr_1.18fr] md:items-stretch"
+                className="hero-featured-card relative mx-auto mt-4 grid max-w-7xl overflow-hidden border-0 bg-transparent text-white shadow-none md:mt-3 md:grid-cols-[0.82fr_1.18fr] md:items-stretch"
               >
                 <motion.div initial={{ opacity: 0, x: -18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.65, delay: 0.12, ease: [0.16, 1, 0.3, 1] }} className="relative z-10 flex min-h-[170px] flex-col justify-between p-4 !text-white sm:p-6 md:min-h-[330px] md:p-9">
                   <div>
