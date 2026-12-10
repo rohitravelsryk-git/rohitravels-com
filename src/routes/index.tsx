@@ -410,75 +410,150 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
           </motion.div>
 
           {hero && (
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={hero.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.45 }}
-                className="hero-featured-card relative mx-auto mt-8 grid max-w-7xl overflow-hidden border border-[#E2553C]/20 bg-white text-black shadow-[0_18px_55px_-32px_rgba(0,0,0,.28)] md:grid-cols-[0.82fr_1.18fr] md:items-stretch"
-              >
-                <motion.div initial={{ opacity: 0, x: -18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.65, delay: 0.12, ease: [0.16, 1, 0.3, 1] }} className="relative z-10 flex min-h-[170px] flex-col justify-between p-4 !text-black sm:p-6 md:min-h-[330px] md:p-9">
-                  <div>
-                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] !text-black/65">
-                      <span className="h-2 w-2 rounded-full bg-booking-green" /> Live group fare
-                    </div>
-                    <Text variant="small" className="font-urdu mt-4 text-[34px] leading-[1.7] !text-black sm:text-[42px] md:text-[52px]" lang="ur" dir="rtl">
-                      {urduName(hero.origin, hero.origin_code)} {urduName(hero.destination, hero.destination_code)}
-                    </Text>
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="hero-featured-card relative mx-auto mt-8 grid max-w-7xl overflow-hidden border border-[#E2553C]/20 bg-white text-black shadow-[0_18px_55px_-32px_rgba(0,0,0,.28)] md:grid-cols-[0.82fr_1.18fr] md:items-stretch"
+            >
+              <div className="relative z-10 flex min-h-[170px] flex-col justify-between p-4 !text-black sm:p-6 md:min-h-[330px] md:p-9">
+                <div>
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] !text-black/65">
+                    <span className="h-2 w-2 rounded-full bg-booking-green" /> Live group fare
                   </div>
-                </motion.div>
-
-                <div className="relative flex items-center justify-center overflow-hidden rounded-xl bg-white p-2.5 text-black shadow-[0_18px_50px_-28px_rgba(226,85,60,.32)] sm:p-3 md:p-4">
-                  <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }} className="relative z-10 w-full max-w-xl bg-white p-2 text-black sm:p-3 md:p-3">
-                    <div className="flex items-start justify-between gap-3 border-b border-border pb-2.5">
-                      <div className="min-w-0">
-                        <Text variant="small" className="text-xs font-semibold uppercase text-[#777] leading-[normal]">Featured live fare</Text>
-                        <Text variant="body" className="mt-1 font-sans text-[21px] font-semibold leading-[1.1] tracking-[-0.035em] !text-black sm:text-[25px]">{hero.origin} <span className="text-[#E2553C]">→</span> {hero.destination}</Text>
-                        {hero.airline && (
-                          <div className="mt-1.5 flex items-center gap-2">
-                            <span className="flex h-8 min-w-[76px] max-w-[100px] shrink-0 items-center justify-center bg-white px-2">
-                              <AirlineLogo name={hero.airline} height={26} className="max-h-6 w-auto" />
-                            </span>
-                            <span className="truncate text-[11px] font-semibold uppercase tracking-widest text-[#555]">{hero.airline}</span>
-                          </div>
-                        )}
-                      </div>
-                      <span className="shrink-0 px-2 py-1 text-xs font-semibold text-[#555]">{classifyRoute(hero) === "DIRECT" ? "Direct" : classifyRoute(hero) === "CONNECTING" ? "Connecting" : "Direct / Connecting"}</span>
-                    </div>
-                    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.32 }} className="space-y-2 py-2.5 text-sm">
-                      <div>
-                        <Text variant="small" className="text-xs text-[#777] leading-[normal]">Flight details</Text>
-                        <div className="mt-1 space-y-0.5 font-sans tabular-nums text-[11px] font-semibold uppercase leading-snug">
-                          {heroLines.map((line) => (
-                            <Text variant="body" key={line} className="text-[inherit] leading-[inherit] text-inherit">{line}</Text>
-                          ))}
-                        </div>
-                      </div>
-                      <div><Text variant="small" className="text-xs text-[#777] leading-[normal]">Baggage</Text><Text variant="body" className="mt-1 font-semibold text-[inherit] !text-black leading-[normal]">{normalizeBaggageText(hero.baggage) || "Included"}</Text></div>
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={hero.id}
+                      initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: -18 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: 18 }}
+                      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                      <Text variant="small" className="font-urdu mt-4 text-[34px] leading-[1.7] !text-black sm:text-[42px] md:text-[52px]" lang="ur" dir="rtl">
+                        {urduName(hero.origin, hero.origin_code)} {urduName(hero.destination, hero.destination_code)}
+                      </Text>
                     </motion.div>
-                    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.4 }} className="flex items-end justify-between gap-4 border-t border-border pt-2.5">
-                      <div><Text variant="small" className="text-xs text-muted-foreground leading-[normal]">Current fare</Text><Text variant="body" className="mt-0.5 text-lg font-bold !text-black leading-[normal]">{formatFare(applyCommission(hero.price_text, commission))}</Text></div>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => void onHeroCopy(buildHeroCopyText(hero, heroLines))}
-                        title="Copy this fare in WhatsApp format"
-                        className="shrink-0"
-                      >
-                        <CopyIcon className="h-3.5 w-3.5" /> {heroCopied ? "Copied" : "Copy fare"}
-                      </Button>
-                    </motion.div>
-                    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.48 }} className="mt-3 flex gap-2">
-                      <motion.div className="inline-flex w-fit shrink-0" whileHover={shouldReduceMotion ? undefined : { y: -2 }} whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}><Button size="sm" className="!h-8 !min-h-8 !w-auto !normal-case rounded-sm bg-[#E2553C] !px-3.5 !py-0 text-xs leading-none font-semibold tracking-normal text-white shadow-[0_2px_6px_rgba(226,85,60,.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C94B35] hover:shadow-[0_4px_10px_rgba(226,85,60,.24)] [&_svg]:!size-3.5" onClick={() => openWhatsApp(buildBookNowText(hero, heroLines))}>Book this fare <ArrowUpRight className="ml-1 !size-3.5" /></Button></motion.div>
-                      {!psfData?.registrationHidden && <Button asChild variant="outline" className="flex-1 md:hidden"><Link to="/agent/register">Register</Link></Button>}
-                    </motion.div>
-                  </motion.div>
+                  </AnimatePresence>
                 </div>
-              </motion.div>
-            </AnimatePresence>
+              </div>
+
+              {/* Right: dark live board — one real fare at a time, auto-rotating */}
+              <div className="relative flex items-center justify-center p-3 sm:p-4 md:p-6">
+                <motion.div
+                  animate={shouldReduceMotion ? undefined : { y: [0, -6, 0] }}
+                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                  className="relative w-full max-w-xl overflow-hidden rounded-[24px] bg-[#141413] p-4 text-[#FAF9F5] shadow-[0_36px_70px_-30px_rgba(20,20,19,.6)] sm:p-5"
+                >
+                  <div className="mb-3 flex items-center justify-between">
+                    <span className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#F0A487]">
+                      <span className="relative flex h-2 w-2">
+                        {!shouldReduceMotion && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4ade80] opacity-70" />}
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-[#4ade80]" />
+                      </span>
+                      Live fares
+                    </span>
+                    <span className="text-[12px] tabular-nums text-[#a8a29e]">
+                      {isFetching ? "Updating…" : heroFares.length > 1 ? `${heroIdx + 1} / ${heroFares.length}` : "Updated live"}
+                    </span>
+                  </div>
+
+                  <div className="relative [perspective:900px]">
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.button
+                        key={hero.id}
+                        type="button"
+                        onClick={() => openWhatsApp(buildBookNowText(hero, heroLines))}
+                        aria-label={`Book ${hero.origin} to ${hero.destination} with ${hero.airline} on WhatsApp`}
+                        initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, rotateX: -80, y: 22, filter: "blur(6px)" }}
+                        animate={{ opacity: 1, rotateX: 0, y: 0, filter: "blur(0px)" }}
+                        exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, rotateX: 80, y: -22, filter: "blur(6px)" }}
+                        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                        style={{ transformOrigin: "50% 50%" }}
+                        className="relative grid w-full grid-cols-[44px_minmax(0,1fr)_auto] items-center gap-3.5 overflow-hidden rounded-2xl bg-[#E2553C] px-3.5 py-3.5 text-left text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0A487]"
+                      >
+                        {!shouldReduceMotion && (
+                          <motion.span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 skew-x-[-20deg] bg-white/20"
+                            initial={{ x: "0%" }}
+                            animate={{ x: "450%" }}
+                            transition={{ duration: 1.1, delay: 0.35, ease: "easeOut" }}
+                          />
+                        )}
+                        <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl bg-[#FAF9F5] p-1.5">
+                          <AirlineLogo name={hero.airline} height={24} className="max-h-6 w-auto" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block truncate text-[17px] font-bold">
+                            {hero.origin_code || hero.origin} <span className="opacity-80">→</span> {hero.destination_code || hero.destination}
+                          </span>
+                          <span className="mt-0.5 block truncate text-xs text-[#fde4da]">
+                            {[hero.airline, hero.flight_date ? formatFlightDate(hero.flight_date) : "", classifyRoute(hero) === "DIRECT" ? "Direct" : classifyRoute(hero) === "CONNECTING" ? "Connecting" : "", normalizeBaggageText(hero.baggage)].filter(Boolean).join(" · ")}
+                          </span>
+                        </span>
+                        <span className="text-right">
+                          <span className="block text-[10px] tracking-[0.12em] text-[#fde4da]">FARE</span>
+                          <span className="block whitespace-nowrap text-lg font-extrabold tabular-nums sm:text-xl">{formatFare(applyCommission(hero.price_text, commission))}</span>
+                        </span>
+                      </motion.button>
+                    </AnimatePresence>
+                  </div>
+
+                  {heroFares.length > 1 && (
+                    <div className="mt-3 flex items-center gap-3">
+                      <div className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-[#2a2522]">
+                        <motion.div
+                          key={hero.id}
+                          className="absolute inset-y-0 left-0 rounded-full bg-[#F0A487]"
+                          initial={{ width: "0%" }}
+                          animate={{ width: "100%" }}
+                          transition={{ duration: shouldReduceMotion ? 0 : 4.5, ease: "linear" }}
+                        />
+                      </div>
+                      <div className="flex items-center gap-1.5" role="tablist" aria-label="Choose fare">
+                        {heroFares.slice(0, 8).map((f, i) => (
+                          <button
+                            key={f.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={i === heroIdx}
+                            aria-label={`Show fare ${i + 1}`}
+                            onClick={() => setHeroIdx(i)}
+                            className={`h-1.5 rounded-full transition-all duration-300 ${i === heroIdx ? "w-4 bg-[#F0A487]" : "w-1.5 bg-[#57534e] hover:bg-[#a8a29e]"}`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => void onHeroCopy(buildHeroCopyText(hero, heroLines))}
+                      title="Copy this fare in WhatsApp format"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#57534e] px-3 py-1.5 text-xs font-semibold text-[#FAF9F5] transition-colors hover:border-[#F0A487] hover:text-[#F0A487]"
+                    >
+                      <CopyIcon className="h-3.5 w-3.5" /> {heroCopied ? "Copied" : "Copy fare"}
+                    </button>
+                    <div className="flex items-center gap-3">
+                      <a href="#live-fares" className="text-[13px] font-bold text-[#F0A487] hover:underline">See all fares →</a>
+                      <motion.button
+                        type="button"
+                        whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+                        whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+                        onClick={() => openWhatsApp(buildBookNowText(hero, heroLines))}
+                        className="inline-flex items-center gap-1 rounded-full bg-[#E2553C] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#C94B35]"
+                      >
+                        Book this fare <ArrowUpRight className="h-3.5 w-3.5" />
+                      </motion.button>
+                    </div>
+                  </div>
+                  {!psfData?.registrationHidden && (
+                    <Button asChild variant="outline" className="mt-3 w-full border-[#57534e] bg-transparent text-[#FAF9F5] hover:bg-white/10 md:hidden"><Link to="/agent/register">Register</Link></Button>
+                  )}
+                </motion.div>
+              </div>
+            </motion.div>
           )}
         </div>
 
