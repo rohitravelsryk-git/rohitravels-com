@@ -19,7 +19,6 @@ import { LatestUpdatesButton } from "./LatestUpdatesButton";
 import { useQuery } from "@tanstack/react-query";
 import { getPsf } from "@/lib/fares.functions";
 
-const PHONE_DISPLAY = "+92-0305-6622988";
 const WA_PHONE = "923056622988";
 const WA_LINK = `https://wa.me/${WA_PHONE}`;
 
@@ -119,46 +118,35 @@ export function SiteHeader() {
         </div>
 
         {/* Desktop navigation: show every public destination directly, without an All Menu dropdown */}
-        <nav aria-label="Main" className="hidden min-w-0 flex-1 items-center justify-center 2xl:flex">
+        <nav aria-label="Main" className="hidden min-w-0 flex-1 items-center justify-center xl:flex">
           <div className="flex flex-wrap items-center justify-center gap-x-0.5 gap-y-0">
-            <Link to="/" className={`px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] transition-colors hover:text-[#E2553C] ${isActive("/") ? "text-black" : "text-black/70"}`}>Home</Link>
-            <Link to="/our-services" className={`px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] transition-colors hover:text-[#E2553C] ${isActive("/our-services") ? "text-black" : "text-black/70"}`}>Our Services</Link>
-            <a href="/#live-fares" className="px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] text-black/70 transition-colors hover:text-[#E2553C]">Group Fares</a>
-            <Link to="/verify-visa" className={`px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] transition-colors hover:text-[#E2553C] ${isActive("/verify-visa") ? "text-black" : "text-black/70"}`}>Verify Visa</Link>
-            <Link to="/calculators" className={`px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] transition-colors hover:text-[#E2553C] ${isActive("/calculators") ? "text-black" : "text-black/70"}`}>Calculators</Link>
-            <Link to="/pdf-tools" search={{ portal: undefined }} className={`px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] transition-colors hover:text-[#E2553C] ${isActive("/pdf-tools") ? "text-black" : "text-black/70"}`}>PDF Tools</Link>
-            <Link to="/discount-vouchers" className={`px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] transition-colors hover:text-[#E2553C] ${isActive("/discount-vouchers") ? "text-black" : "text-black/70"}`}>Vouchers</Link>
-            <Link to="/latest-updates" className={`px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] transition-colors hover:text-[#E2553C] ${isActive("/latest-updates") ? "text-black" : "text-black/70"}`}>Updates</Link>
-            <Link to="/inquiry" className={`px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] transition-colors hover:text-[#E2553C] ${isActive("/inquiry") ? "text-black" : "text-black/70"}`}>Inquiry</Link>
-            <Link to="/contact-us" className={`px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] transition-colors hover:text-[#E2553C] ${isActive("/contact-us") ? "text-black" : "text-black/70"}`}>Contact</Link>
-            <Link to="/agent/login" className={`px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] transition-colors hover:text-[#E2553C] ${isActive("/agent/login") ? "text-black" : "text-black/70"}`}>Agent Login</Link>
+            <Link to="/" className={`px-1.5 py-2 text-[10px] font-semibold tracking-[-0.025em] transition-colors hover:text-[#E2553C] ${isActive("/") ? "text-black" : "text-black/70"}`}>Home</Link>
+            <Link to="/our-services" className={`px-1.5 py-2 text-[10px] font-semibold tracking-[-0.025em] transition-colors hover:text-[#E2553C] ${isActive("/our-services") ? "text-black" : "text-black/70"}`}>Our Services</Link>
+            <a href="/#live-fares" className="px-1.5 py-2 text-[10px] font-semibold tracking-[-0.025em] text-black/70 transition-colors hover:text-[#E2553C]">Group Fares</a>
+            <Link to="/verify-visa" className={`px-1.5 py-2 text-[10px] font-semibold tracking-[-0.025em] transition-colors hover:text-[#E2553C] ${isActive("/verify-visa") ? "text-black" : "text-black/70"}`}>Verify Visa</Link>
+            <Link to="/calculators" className={`px-1.5 py-2 text-[10px] font-semibold tracking-[-0.025em] transition-colors hover:text-[#E2553C] ${isActive("/calculators") ? "text-black" : "text-black/70"}`}>Calculators</Link>
+            <Link to="/pdf-tools" search={{ portal: undefined }} className={`px-1.5 py-2 text-[10px] font-semibold tracking-[-0.025em] transition-colors hover:text-[#E2553C] ${isActive("/pdf-tools") ? "text-black" : "text-black/70"}`}>PDF Tools</Link>
+            <Link to="/discount-vouchers" className={`px-1.5 py-2 text-[10px] font-semibold tracking-[-0.025em] transition-colors hover:text-[#E2553C] ${isActive("/discount-vouchers") ? "text-black" : "text-black/70"}`}>Vouchers</Link>
+            <Link to="/latest-updates" className={`px-1.5 py-2 text-[10px] font-semibold tracking-[-0.025em] transition-colors hover:text-[#E2553C] ${isActive("/latest-updates") ? "text-black" : "text-black/70"}`}>Updates</Link>
+            <Link to="/inquiry" className={`px-1.5 py-2 text-[10px] font-semibold tracking-[-0.025em] transition-colors hover:text-[#E2553C] ${isActive("/inquiry") ? "text-black" : "text-black/70"}`}>Inquiry</Link>
+            <Link to="/contact-us" className={`px-1.5 py-2 text-[10px] font-semibold tracking-[-0.025em] transition-colors hover:text-[#E2553C] ${isActive("/contact-us") ? "text-black" : "text-black/70"}`}>Contact</Link>
+            <Link to="/agent/login" className={`px-1.5 py-2 text-[10px] font-semibold tracking-[-0.025em] transition-colors hover:text-[#E2553C] ${isActive("/agent/login") ? "text-black" : "text-black/70"}`}>Agent Login</Link>
           </div>
         </nav>
 
         <div className="ml-auto flex shrink-0 items-center gap-2.5">
-          <a
-            href={WA_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Chat with Rohi International Travels on WhatsApp at ${PHONE_DISPLAY}`}
-            className="hidden items-center gap-1.5 px-2.5 py-2 text-[12px] font-medium text-black/75 transition-opacity hover:opacity-60 xl:inline-flex"
-          >
-            <Phone className="h-3.5 w-3.5" />
-            <span>{PHONE_DISPLAY}</span>
-          </a>
+          <LatestUpdatesButton key="latest-updates-btn" className="hidden xl:inline-flex" />
 
           <a
             href={WA_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Chat with Rohi International Travels on WhatsApp at +92-0305-6622988"
-            className="hidden h-11 items-center gap-2 bg-[#25D366] px-4 text-[14px] font-semibold text-white transition-opacity hover:opacity-90 sm:inline-flex"
-            style={{ clipPath: "polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px))" }}
+            aria-label="Chat with Rohi International Travels on WhatsApp"
+            className="hidden h-10 items-center gap-2 bg-[#25D366] px-3 text-[12px] font-semibold text-white transition-opacity hover:opacity-90 sm:inline-flex"
+            style={{ clipPath: "polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px))" }}
           >
-            +92-0305-6622988 <span aria-hidden="true" className="text-lg leading-none">↗</span>
+            <Phone className="h-4 w-4" aria-hidden="true" /> WhatsApp
           </a>
-
-          <LatestUpdatesButton key="latest-updates-btn" className="hidden 2xl:inline-flex" />
 
           <Link
             to="/agent/login"
@@ -179,7 +167,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="inline-flex h-10 items-center justify-center gap-1.5 border border-black/15 bg-transparent px-3 text-black transition-colors hover:bg-black/5 2xl:hidden"
+            className="inline-flex h-10 items-center justify-center gap-1.5 border border-black/15 bg-transparent px-3 text-black transition-colors hover:bg-black/5 xl:hidden"
             aria-label="Open navigation"
             aria-expanded={mobileOpen}
           >
