@@ -269,13 +269,16 @@ export function SiteHeader() {
             <span>{PHONE_DISPLAY}</span>
           </a>
 
-          <Link
-            to="/contact-us"
-            className="hidden h-11 items-center gap-8 bg-black px-4 text-[14px] font-medium text-white transition-opacity hover:opacity-80 sm:inline-flex"
+          <a
+            href={WA_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with Rohi International Travels on WhatsApp at +92-0305-6622988"
+            className="hidden h-11 items-center gap-2 bg-[#25D366] px-4 text-[14px] font-semibold text-white transition-opacity hover:opacity-90 sm:inline-flex"
             style={{ clipPath: "polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px))" }}
           >
-            Contact Us <span aria-hidden="true" className="text-lg leading-none">→</span>
-          </Link>
+            +92-0305-6622988 <span aria-hidden="true" className="text-lg leading-none">↗</span>
+          </a>
 
           <LatestUpdatesButton key="latest-updates-btn" className="hidden xl:inline-flex" />
 
