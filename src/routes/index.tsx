@@ -802,7 +802,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
               <Text variant="small" className="text-xs text-muted-foreground leading-[normal]">Need one of these?</Text>
               <Link
                 to="/inquiry"
-                className="mt-3 inline-flex h-[38px] items-center gap-2 rounded-full bg-gold px-4 text-[11px] font-black uppercase tracking-widest text-gold-foreground shadow-sm transition-all hover:scale-105 hover:opacity-90 active:scale-95"
+                className="mt-3 inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[#E2553C] px-5 text-xs font-semibold normal-case tracking-normal text-white shadow-[0_4px_12px_rgba(226,85,60,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C94B35] hover:shadow-[0_6px_16px_rgba(226,85,60,0.28)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2553C] focus-visible:ring-offset-2"
               >
                 Send Your Query
               </Link>
