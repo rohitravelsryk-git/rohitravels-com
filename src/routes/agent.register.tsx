@@ -139,7 +139,7 @@ function RegisterPage() {
               <button
                 type="submit"
                 disabled={busy}
-                className="md:col-span-2 rounded-full bg-gold px-8 py-4 text-base font-black uppercase tracking-wider text-gold-foreground shadow-lg transition hover:opacity-90 disabled:opacity-50"
+                className="md:col-span-2 inline-flex h-10 w-full items-center justify-center rounded-md bg-[#E2553C] px-6 text-sm font-semibold normal-case tracking-normal text-white shadow-sm transition-colors duration-200 hover:bg-[#C94B35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2553C] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {busy ? "Registering…" : "Register Now →"}
               </button>
