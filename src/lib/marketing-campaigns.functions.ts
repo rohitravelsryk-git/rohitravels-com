@@ -28,7 +28,7 @@ function cleanCampaign(value: Record<string, unknown>) {
 export const listMarketingCampaigns = createServerFn({ method: "GET" }).handler(async () => {
   await requireMarketingAccess();
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data, error } = await supabaseAdmin
+  const { data, error } = await (supabaseAdmin as unknown as import("@supabase/supabase-js").SupabaseClient)
     .from("marketing_campaigns")
     .select("id,payload,created_at")
     .order("created_at", { ascending: false });
@@ -62,7 +62,7 @@ export const upsertMarketingCampaigns = createServerFn({ method: "POST" })
       };
     });
     if (!rows.length) return { saved: 0 };
-    const { error } = await supabaseAdmin.from("marketing_campaigns").upsert(rows, { onConflict: "id" });
+    const { error } = await (supabaseAdmin as unknown as import("@supabase/supabase-js").SupabaseClient).from("marketing_campaigns").upsert(rows, { onConflict: "id" });
     if (error) throw new Error("Could not save campaigns to the website: " + error.message);
     return { saved: rows.length };
   });
@@ -72,7 +72,7 @@ export const deleteMarketingCampaign = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     await requireMarketingAccess();
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("marketing_campaigns").delete().eq("id", data.id);
+    const { error } = await (supabaseAdmin as unknown as import("@supabase/supabase-js").SupabaseClient).from("marketing_campaigns").delete().eq("id", data.id);
     if (error) throw new Error("Could not delete campaign: " + error.message);
     return { ok: true as const };
   });

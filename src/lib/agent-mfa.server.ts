@@ -20,7 +20,7 @@ export async function registerAgentMfaSession(accessToken: string, expectedUserI
 
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
-  const { error } = await supabaseAdmin.from("agent_mfa_sessions").upsert(
+  const { error } = await (supabaseAdmin as unknown as import("@supabase/supabase-js").SupabaseClient).from("agent_mfa_sessions").upsert(
     {
       session_id: claims.session_id,
       user_id: claims.sub,
@@ -31,7 +31,7 @@ export async function registerAgentMfaSession(accessToken: string, expectedUserI
   if (error) throw new Error("Could not register verified login session");
 
   // Opportunistic cleanup of expired MFA session grants.
-  await supabaseAdmin
+  await (supabaseAdmin as unknown as import("@supabase/supabase-js").SupabaseClient)
     .from("agent_mfa_sessions")
     .delete()
     .lt("expires_at", new Date().toISOString());
@@ -57,7 +57,7 @@ export async function assertAgentMfaSession(userId: string, sessionId: unknown) 
   if (typeof sessionId !== "string" || !sessionId) {
     throw new Error("Email verification is required. Please sign in again.");
   }
-  const { data, error } = await supabaseAdmin
+  const { data, error } = await (supabaseAdmin as unknown as import("@supabase/supabase-js").SupabaseClient)
     .from("agent_mfa_sessions")
     .select("session_id")
     .eq("user_id", userId)
@@ -71,7 +71,7 @@ export async function assertAgentMfaSession(userId: string, sessionId: unknown) 
 
 export async function revokeAgentMfaSession(userId: string, sessionId: string) {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  await supabaseAdmin
+  await (supabaseAdmin as unknown as import("@supabase/supabase-js").SupabaseClient)
     .from("agent_mfa_sessions")
     .delete()
     .eq("user_id", userId)

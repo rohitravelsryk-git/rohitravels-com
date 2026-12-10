@@ -103,7 +103,7 @@ export const listFares = createServerFn({ method: "GET" }).handler(async () => {
     // 1. Primary: query via supabaseAdmin
     try {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const res = await supabaseAdmin
+      const res = await (supabaseAdmin as unknown as import("@supabase/supabase-js").SupabaseClient)
         .from("public_fares")
         .select(PUBLIC_FARE_COLUMNS)
         .order("is_featured", { ascending: false })
@@ -183,7 +183,7 @@ export const listFaresAdmin = createServerFn({ method: "GET" })
     if (!faresList.length) {
       try {
         const { supabase } = await import("@/integrations/supabase/client");
-        const { data: fares } = await supabase
+        const { data: fares } = await (supabase as unknown as import("@supabase/supabase-js").SupabaseClient)
           .from("public_fares")
           .select(PUBLIC_FARE_COLUMNS)
           .order("is_featured", { ascending: false })
