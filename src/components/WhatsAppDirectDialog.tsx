@@ -20,12 +20,10 @@ const COUNTRY_CODES = [
 
 function buildUrl(code: string, number: string, text: string, type: "wa" | "business") {
   const phone = `${code}${number}`.replace(/\D/g, "");
-  const query = text.trim() ? `&text=${encodeURIComponent(text.trim())}` : "";
-  
-  if (type === "business") {
-    return `https://api.whatsapp.com/send?phone=${phone}${query}`;
-  }
-  return `https://wa.me/${phone}?text=${encodeURIComponent(text.trim())}`;
+  const query = text.trim() ? `?text=${encodeURIComponent(text.trim())}` : "";
+  // Use the short wa.me click-to-chat URL for both modes. The api.whatsapp.com
+  // endpoint is blocked on some networks and is not needed for Business chats.
+  return `https://wa.me/${phone}${query}`;
 }
 
 export function WhatsAppDirectDialog({ onClose, defaultText = "" }: { onClose: () => void; defaultText?: string }) {
