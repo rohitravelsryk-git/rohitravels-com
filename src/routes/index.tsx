@@ -358,7 +358,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
 
       {/* Hero */}
       <main>
-      <section className="hero-premium hero-home-motion relative isolate overflow-hidden bg-white px-4 py-5 text-black sm:px-6 md:px-8 md:py-7">
+      <section className="hero-premium hero-home-motion relative isolate overflow-hidden bg-black px-4 py-8 text-white sm:px-6 md:px-8 md:py-12">
         <motion.img
           key={hero?.destination ?? "group-fares"}
           src={hero ? heroImageFor(hero) : KAABA_HERO}
@@ -367,10 +367,10 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
           initial={false}
           animate={shouldReduceMotion ? { scale: 1 } : { scale: [1.02, 1.08, 1.02], x: [0, -10, 0] }}
           transition={{ duration: 28, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute inset-y-0 right-0 h-full w-full object-cover object-center opacity-[0.09] md:w-1/2"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-45"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white via-white/95 to-white/70" aria-hidden="true" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white/70 via-transparent to-white/20" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,.88)_0%,rgba(0,0,0,.68)_45%,rgba(0,0,0,.32)_100%)]" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/15" aria-hidden="true" />
         <div className="hero-mosaic-pattern pointer-events-none absolute inset-0 opacity-0" aria-hidden="true" />
         <motion.div className="hero-ambient-glow hero-ambient-glow-one pointer-events-none absolute -left-32 top-8 h-80 w-80 rounded-full" aria-hidden="true" animate={shouldReduceMotion ? undefined : { x: [0, 14, 0], y: [0, -9, 0], scale: [1, 1.06, 1] }} transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }} />
         <motion.div className="hero-ambient-glow hero-ambient-glow-two pointer-events-none absolute -right-24 top-20 h-96 w-96 rounded-full" aria-hidden="true" animate={shouldReduceMotion ? undefined : { x: [0, -12, 0], y: [0, 12, 0], scale: [1, 1.04, 1] }} transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }} />
@@ -378,34 +378,34 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
         <div className="hero-flight-line pointer-events-none absolute left-[8%] right-[8%] top-[43%] hidden h-px md:block" aria-hidden="true" />
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-[18%] z-[1] hidden text-[#E2553C]/70 md:block"
+          className="pointer-events-none absolute left-0 top-[38%] z-[1] hidden text-white/80 md:block"
           animate={shouldReduceMotion ? undefined : { x: ["-5vw", "105vw"], y: [0, -14, 0] }}
           transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
         >
           <Plane className="h-5 w-5 rotate-12 drop-shadow-[0_2px_8px_rgba(0,0,0,.7)]" />
         </motion.div>
-        <div className="relative mx-auto grid max-w-7xl items-start gap-3 lg:-mt-10 lg:grid-cols-[0.88fr_1.12fr] lg:gap-7">
-          <motion.div initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.08 } } }} className="relative mx-auto w-full max-w-2xl text-left">
+        <div className="mx-auto max-w-7xl">
+          <motion.div initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.08 } } }} className="relative mx-auto max-w-7xl text-left">
             <motion.div variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } } }} className="max-w-3xl">
-              <div className="mb-3 inline-flex items-center gap-2 border border-[#E2553C]/20 bg-[#E2553C]/[0.07] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B94330]">
+              <div className="mb-4 inline-flex items-center gap-2 border border-white/25 bg-black/25 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/90 backdrop-blur-sm">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-[#E2553C]" /> Live group fares
               </div>
-              <Heading level={1} className="max-w-3xl text-4xl font-semibold uppercase leading-[.98] tracking-[-.045em] !text-black sm:text-5xl md:text-6xl lg:text-7xl">
+              <Heading level={1} className="max-w-3xl text-4xl font-semibold uppercase leading-[.98] tracking-[-.045em] !text-white sm:text-5xl md:text-6xl lg:text-7xl">
                 Your journey. <span className="text-[#E2553C]">Our best</span> group fares.
               </Heading>
-              <Text variant="small" className="mt-4 max-w-xl text-sm leading-relaxed !text-black/65 sm:text-base">
+              <Text variant="small" className="mt-4 max-w-xl text-sm leading-relaxed !text-white/75 sm:text-base">
                 Discover live airline group fares, current flight schedules and direct WhatsApp booking from Rohi Travels.
               </Text>
               {hero && (
-                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold !text-black/80">
+                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium !text-white/90">
                   <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-[#E2553C]" /> {hero.origin} <span className="text-[#E2553C]">→</span> {hero.destination}</span>
                   <span className="font-urdu text-lg" lang="ur" dir="rtl">{urduName(hero.origin, hero.origin_code)} {urduName(hero.destination, hero.destination_code)}</span>
                 </div>
               )}
             </motion.div>
-            <motion.div variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.6 } } }} className="mt-5 flex flex-wrap items-center gap-3">
+            <motion.div variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.6 } } }} className="mt-6 flex flex-wrap items-center gap-3">
               <Button asChild size="lg" className="bg-[#E2553C] text-white hover:bg-[#C94B35]"><a href="#live-fares">Explore live fares <ArrowUpRight className="ml-1 h-4 w-4" /></a></Button>
-              {!psfData?.registrationHidden && <Button asChild size="lg" variant="outline" className="border-black/20 bg-white text-black hover:bg-black/5"><Link to="/agent/register">Register your agency</Link></Button>}
+              {!psfData?.registrationHidden && <Button asChild size="lg" variant="outline" className="border-white/60 bg-white/10 text-white hover:bg-white/20"><Link to="/agent/register">Register your agency</Link></Button>}
             </motion.div>
           </motion.div>
 
@@ -417,9 +417,9 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.45 }}
-                className="hero-featured-card relative mx-auto mt-0 grid w-full max-w-3xl self-start lg:-mt-2 overflow-hidden rounded-2xl border border-black/10 bg-white text-black shadow-[0_22px_65px_-38px_rgba(0,0,0,.35)]"
+                className="hero-featured-card relative mx-auto mt-8 grid max-w-7xl overflow-hidden border-0 bg-transparent text-white shadow-none md:grid-cols-[0.82fr_1.18fr] md:items-stretch"
               >
-                <motion.div initial={{ opacity: 0, x: -18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.65, delay: 0.12, ease: [0.16, 1, 0.3, 1] }} className="hidden">
+                <motion.div initial={{ opacity: 0, x: -18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.65, delay: 0.12, ease: [0.16, 1, 0.3, 1] }} className="relative z-10 flex min-h-[170px] flex-col justify-between p-4 !text-white sm:p-6 md:min-h-[330px] md:p-9">
                   <div>
                     <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] !text-white/75">
                       <span className="h-2 w-2 rounded-full bg-booking-green" /> Live group fare
@@ -430,8 +430,8 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                   </div>
                 </motion.div>
 
-                <div className="relative flex items-center justify-center overflow-hidden bg-white p-3 text-black sm:p-4 md:p-5">
-                  <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }} className="relative z-10 w-full bg-white p-2 text-black sm:p-3 md:p-4">
+                <div className="relative flex items-center justify-center overflow-hidden rounded-xl bg-white p-3 text-black shadow-[0_24px_70px_-28px_rgba(0,0,0,.75)] sm:p-4 md:p-5">
+                  <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }} className="relative z-10 w-full max-w-xl bg-white p-3 text-black sm:p-4 md:p-5">
                     <div className="flex items-start justify-between gap-4 border-b border-border pb-4">
                       <div className="min-w-0">
                         <Text variant="small" className="text-xs font-semibold uppercase text-[#777] leading-[normal]">Featured live fare</Text>
@@ -447,10 +447,10 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                       </div>
                       <span className="shrink-0 px-2 py-1 text-xs font-semibold text-[#555]">{classifyRoute(hero) === "DIRECT" ? "Direct" : classifyRoute(hero) === "CONNECTING" ? "Connecting" : "Direct / Connecting"}</span>
                     </div>
-                    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.32 }} className="space-y-2.5 py-3 text-sm">
+                    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.32 }} className="space-y-3 py-4 text-sm">
                       <div>
                         <Text variant="small" className="text-xs text-[#777] leading-[normal]">Flight details</Text>
-                        <div className="mt-1 space-y-0.5 font-sans tabular-nums text-[11px] font-semibold uppercase leading-snug sm:text-xs">
+                        <div className="mt-1 space-y-0.5 font-sans tabular-nums text-[12px] font-semibold uppercase leading-snug">
                           {heroLines.map((line) => (
                             <Text variant="body" key={line} className="text-[inherit] leading-[inherit] text-inherit">{line}</Text>
                           ))}
@@ -471,8 +471,8 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                         <CopyIcon className="h-3.5 w-3.5" /> {heroCopied ? "Copied" : "Copy fare"}
                       </Button>
                     </motion.div>
-                    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.48 }} className="mt-1.5 flex gap-2">
-                      <Button size="sm" className="h-7 min-h-7 flex-1 rounded-md px-3 text-[11px] font-medium tracking-normal shadow-none" onClick={() => openWhatsApp(buildBookNowText(hero, heroLines))}>Book this fare</Button>
+                    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.48 }} className="mt-5 flex gap-2">
+                      <Button className="flex-1" onClick={() => openWhatsApp(buildBookNowText(hero, heroLines))}>Book this fare</Button>
                       {!psfData?.registrationHidden && <Button asChild variant="outline" className="flex-1 md:hidden"><Link to="/agent/register">Register</Link></Button>}
                     </motion.div>
                   </motion.div>
