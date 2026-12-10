@@ -83,14 +83,14 @@ export function SiteHeader() {
     >
       {/* Slim utility bar */}
       <div className="hidden border-b border-white/10 bg-[#242424] lg:block">
-        <div className="mx-auto flex h-[27px] max-w-[1440px] items-center justify-end gap-8 px-6 text-[11px] font-semibold text-white/65">
+        <div className="mx-auto flex h-[32px] max-w-[1440px] items-center justify-end gap-9 px-6 text-[12px] font-semibold text-white/65">
           <Link to="/agent/login" className="text-white transition-colors hover:text-[#E2553C]">Agent Login +</Link>
           <Link to="/contact-us" className="transition-colors hover:text-white">Support &amp; training +</Link>
           <Link to="/contact-us" className="transition-colors hover:text-white">Contact</Link>
         </div>
       </div>
 
-      <div className="mx-auto flex h-[76px] max-w-[1440px] items-center gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-[80px] max-w-[1440px] items-center gap-5 px-4 sm:px-6">
         <div className="flex min-w-0 shrink-0 items-center gap-2">
           <Link to="/" className="group flex min-w-0 items-center gap-3">
             <img
@@ -101,9 +101,9 @@ export function SiteHeader() {
               loading="eager"
               decoding="async"
               fetchPriority="high"
-              className="h-10 w-10 shrink-0 object-contain sm:h-11 sm:w-11"
+              className="h-11 w-11 shrink-0 object-contain sm:h-12 sm:w-12"
             />
-            <span className="hidden truncate text-[19px] font-semibold leading-none tracking-[-0.035em] text-white sm:block">
+            <span className="hidden truncate text-[20px] font-semibold leading-none tracking-[-0.035em] text-white sm:block">
               Rohi Travels
             </span>
           </Link>
@@ -120,7 +120,7 @@ export function SiteHeader() {
 
         {/* Desktop category navigation with wide dropdown panels */}
         <nav aria-label="Main" className="relative hidden min-w-0 flex-1 items-center justify-center xl:flex">
-          <div className="flex h-full items-center gap-1">
+          <div className="flex h-full items-center gap-0.5">
             {[
               { id: "travel", label: "Travel", items: [{ label: "Group Fares", to: "/#live-fares", desc: "Live group fare inventory and booking" }, { label: "Our Services", to: "/our-services", desc: "Flights, visas and travel support" }, { label: "Discount Vouchers", to: "/discount-vouchers", desc: "Explore available travel savings" }] },
               { id: "tools", label: "Travel tools", items: [{ label: "Verify Visa", to: "/verify-visa", desc: "Check visa information and documents" }, { label: "Calculators", to: "/calculators", desc: "Useful travel calculations" }, { label: "PDF Tools", to: "/pdf-tools", desc: "Manage travel documents" }] },
@@ -135,8 +135,8 @@ export function SiteHeader() {
                   {menu.label}<span className="text-[10px] text-white/55">{openMenu === menu.id ? "−" : "+"}</span>
                 </button>
                 {openMenu === menu.id && (
-                  <div className="absolute left-0 right-0 top-full z-50 border-t border-black/10 bg-white text-black shadow-[0_18px_35px_-18px_rgba(0,0,0,0.45)]" onMouseLeave={() => setOpenMenu(null)}>
-                    <div className="mx-auto grid max-w-[1440px] grid-cols-3 gap-8 px-8 py-7">
+                  <div className="absolute left-0 right-0 top-full z-50 border-t-[3px] border-[#E2553C] bg-white text-black shadow-[0_18px_35px_-18px_rgba(0,0,0,0.45)]" onMouseLeave={() => setOpenMenu(null)}>
+                    <div className="mx-auto grid max-w-[1440px] grid-cols-3 gap-8 px-8 py-8">
                       <div className="col-span-1 border-r border-black/10 pr-8">
                         <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#777]">Explore Rohi</p>
                         <h3 className="mt-3 text-[25px] font-semibold leading-tight tracking-[-0.04em]">{menu.label}</h3>
@@ -158,7 +158,7 @@ export function SiteHeader() {
           </div>
         </nav>
 
-        <div className="ml-auto flex shrink-0 items-center gap-2.5">
+        <div className="ml-auto flex shrink-0 items-center gap-3">
           <LatestUpdatesButton key="latest-updates-btn" className="inline-flex" />
 
           <a
@@ -166,7 +166,7 @@ export function SiteHeader() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with Rohi International Travels on WhatsApp"
-            className="hidden h-10 items-center gap-2 bg-[#25D366] px-3 text-[12px] font-semibold text-white transition-opacity hover:opacity-90 sm:inline-flex"
+            className="hidden h-11 items-center gap-2 bg-[#25D366] px-4 text-[13px] font-semibold text-white transition-opacity hover:opacity-90 sm:inline-flex"
             style={{ clipPath: "polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px))" }}
           >
             <Phone className="h-4 w-4" aria-hidden="true" /> WhatsApp
@@ -191,7 +191,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => { setOpenMenu(null); setMobileOpen(true); }}
-            className="inline-flex h-10 items-center justify-center gap-1.5 border border-white/30 bg-transparent px-3 text-white transition-colors hover:bg-white/10 xl:hidden"
+            className="inline-flex h-11 items-center justify-center gap-1.5 border border-white/35 bg-transparent px-3.5 text-white transition-colors hover:bg-white/10 xl:hidden"
             aria-label="Open navigation"
             aria-expanded={mobileOpen}
           >
