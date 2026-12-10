@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useRouter } from "@tanstack/react-router";
 import {
   BriefcaseBusiness,
-  ChevronDown,
   BadgePercent,
   Calculator,
   CircleHelp,
@@ -30,8 +29,6 @@ export function SiteHeader() {
   const [hydrated, setHydrated] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openGroup, setOpenGroup] = useState<string | null>(null);
-  const desktopMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setHydrated(true);
@@ -43,7 +40,6 @@ export function SiteHeader() {
 
   useEffect(() => {
     setMobileOpen(false);
-    setOpenGroup(null);
   }, [path]);
 
   useEffect(() => {
@@ -59,31 +55,7 @@ export function SiteHeader() {
     };
   }, [mobileOpen]);
 
-  useEffect(() => {
-    if (openGroup !== "Explore") return;
 
-    const closeMenu = (event: MouseEvent) => {
-      if (desktopMenuRef.current && !desktopMenuRef.current.contains(event.target as Node)) {
-        setOpenGroup(null);
-      }
-    };
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpenGroup(null);
-    };
-
-    const onScroll = () => setOpenGroup(null);
-
-    document.addEventListener("mousedown", closeMenu);
-    document.addEventListener("keydown", onKeyDown);
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    return () => {
-      document.removeEventListener("mousedown", closeMenu);
-      document.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, [openGroup]);
 
   const { data: psfData } = useQuery({
     queryKey: ["site-settings", "psf"],
@@ -146,114 +118,20 @@ export function SiteHeader() {
           </Link>
         </div>
 
-        {/* Desktop: one clear mega menu so every public destination is visible in one place */}
-        <nav aria-label="Main" className="hidden min-w-0 flex-1 items-center justify-center lg:flex">
-          <div className="flex items-center gap-1">
-            <Link to="/" className={`px-3 py-3 text-[13px] font-medium tracking-[-0.01em] transition-colors hover:text-[#E2553C] ${isActive("/") ? "text-black" : "text-black/70"}`}>Home</Link>
-            <Link to="/our-services" className={`px-3 py-3 text-[13px] font-medium tracking-[-0.01em] transition-colors hover:text-[#E2553C] ${isActive("/our-services") ? "text-black" : "text-black/70"}`}>Our Services</Link>
-            <a href="/#live-fares" className="px-3 py-3 text-[13px] font-medium tracking-[-0.01em] text-black/70 transition-colors hover:text-[#E2553C]">Group Fares</a>
-
-            <div ref={desktopMenuRef} className="relative">
-              <button
-                type="button"
-                onClick={() => setOpenGroup(openGroup === "All Menu" ? null : "All Menu")}
-                aria-expanded={openGroup === "All Menu"}
-                aria-haspopup="menu"
-                className={`inline-flex items-center gap-1.5 px-4 py-2 text-[15px] font-normal tracking-[-0.02em] text-black transition-opacity hover:opacity-60 ${openGroup === "All Menu" ? "opacity-60" : ""}`}
-              >
-                All Menu
-                <ChevronDown className={`h-3.5 w-3.5 transition-transform ${openGroup === "All Menu" ? "rotate-180" : ""}`} />
-              </button>
-
-              {openGroup === "All Menu" && (
-                <div
-                  role="menu"
-                  aria-label="All public website pages"
-                  className="absolute left-1/2 top-full z-[70] mt-0 w-[min(960px,calc(100vw-32px))] -translate-x-1/2 border-t-2 border-[#E2553C] bg-[#F3F0E6] p-6 text-black shadow-[0_18px_42px_-24px_rgba(0,0,0,.28)]"
-                >
-                  <div className="mb-4 flex items-center justify-between border-b border-black/15 pb-4">
-                    <div>
-                      <p className="text-sm font-black text-navy">All Menu</p>
-                      <p className="mt-0.5 text-[11px] text-muted-foreground">All public website pages in one place.</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setOpenGroup(null)}
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-none text-muted-foreground hover:bg-secondary hover:text-foreground"
-                      aria-label="Close all menu"
-                    >
-                      <X className="h-4 w-4" />
-                    </button>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-0 sm:grid-cols-3 sm:divide-x sm:divide-black/10">
-                    <div className="bg-transparent p-3 sm:px-4">
-                      <p className="px-2 pb-1.5 pt-1 text-[10px] font-black uppercase tracking-[0.16em] text-black/55">Travel</p>
-                      <div className="space-y-0.5">
-                        <Link to="/our-services" onClick={() => setOpenGroup(null)} className={`flex items-start gap-2.5 px-2 py-2.5 hover:bg-black/[0.04] ${isActive("/our-services") ? "bg-background" : ""}`}>
-                          <Plane className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                          <span><span className="block text-[12px] font-bold text-foreground">Our Services</span><span className="block text-[10px] leading-4 text-muted-foreground">Flights, visas and travel support</span></span>
-                        </Link>
-                        <Link to="/verify-visa" onClick={() => setOpenGroup(null)} className={`flex items-start gap-2.5 px-2 py-2.5 hover:bg-black/[0.04] ${isActive("/verify-visa") ? "bg-background" : ""}`}>
-                          <FileCheck2 className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                          <span><span className="block text-[12px] font-bold text-foreground">Verify Visa</span><span className="block text-[10px] leading-4 text-muted-foreground">Check visa information</span></span>
-                        </Link>
-                        <Link to="/calculators" onClick={() => setOpenGroup(null)} className={`flex items-start gap-2.5 px-2 py-2.5 hover:bg-black/[0.04] ${isActive("/calculators") ? "bg-background" : ""}`}>
-                          <Calculator className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                          <span><span className="block text-[12px] font-bold text-foreground">Travel Calculators</span><span className="block text-[10px] leading-4 text-muted-foreground">Useful travel calculations</span></span>
-                        </Link>
-                        <Link to="/pdf-tools" search={{ portal: undefined }} onClick={() => setOpenGroup(null)} className={`flex items-start gap-2.5 px-2 py-2.5 hover:bg-black/[0.04] ${isActive("/pdf-tools") ? "bg-background" : ""}`}>
-                          <FileCheck2 className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                          <span><span className="block text-[12px] font-bold text-foreground">PDF Tools</span><span className="block text-[10px] leading-4 text-muted-foreground">Useful document tools</span></span>
-                        </Link>
-                      </div>
-                    </div>
-
-                    <div className="bg-transparent p-3 sm:px-4">
-                      <p className="px-2 pb-1.5 pt-1 text-[10px] font-black uppercase tracking-[0.16em] text-black/55">Offers & Updates</p>
-                      <div className="space-y-0.5">
-                        <Link to="/discount-vouchers" onClick={() => setOpenGroup(null)} className={`flex items-start gap-2.5 px-2 py-2.5 hover:bg-black/[0.04] ${isActive("/discount-vouchers") ? "bg-background" : ""}`}>
-                          <BadgePercent className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                          <span><span className="block text-[12px] font-bold text-foreground">Discount Vouchers</span><span className="block text-[10px] leading-4 text-muted-foreground">View available voucher offers</span></span>
-                        </Link>
-                        <Link to="/latest-updates" onClick={() => setOpenGroup(null)} className={`flex items-start gap-2.5 px-2 py-2.5 hover:bg-black/[0.04] ${isActive("/latest-updates") ? "bg-background" : ""}`}>
-                          <Newspaper className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                          <span><span className="block text-[12px] font-bold text-foreground">Latest Updates</span><span className="block text-[10px] leading-4 text-muted-foreground">News and travel announcements</span></span>
-                        </Link>
-                        <Link to="/inquiry" onClick={() => setOpenGroup(null)} className={`flex items-start gap-2.5 px-2 py-2.5 hover:bg-black/[0.04] ${isActive("/inquiry") ? "bg-background" : ""}`}>
-                          <MessageSquareText className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                          <span><span className="block text-[12px] font-bold text-foreground">Travel Inquiry</span><span className="block text-[10px] leading-4 text-muted-foreground">Send a booking or travel request</span></span>
-                        </Link>
-                      </div>
-                    </div>
-
-                    <div className="bg-transparent p-3 sm:px-4">
-                      <p className="px-2 pb-1.5 pt-1 text-[10px] font-black uppercase tracking-[0.16em] text-black/55">Support & Agency</p>
-                      <div className="space-y-0.5">
-                        <Link to="/contact-us" onClick={() => setOpenGroup(null)} className={`flex items-start gap-2.5 px-2 py-2.5 hover:bg-black/[0.04] ${isActive("/contact-us") ? "bg-background" : ""}`}>
-                          <CircleHelp className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                          <span><span className="block text-[12px] font-bold text-foreground">Contact Us</span><span className="block text-[10px] leading-4 text-muted-foreground">Get help from Rohi</span></span>
-                        </Link>
-                        <Link to="/agent/login" onClick={() => setOpenGroup(null)} className={`flex items-start gap-2.5 px-2 py-2.5 hover:bg-black/[0.04] ${isActive("/agent/login") ? "bg-background" : ""}`}>
-                          <UserRound className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                          <span><span className="block text-[12px] font-bold text-foreground">Agent Login</span><span className="block text-[10px] leading-4 text-muted-foreground">Access your agency account</span></span>
-                        </Link>
-                        {!psfData?.registrationHidden && (
-                          <Link to="/agent/register" onClick={() => setOpenGroup(null)} className="flex items-start gap-2.5 rounded-none bg-gold/10 px-2 py-2.5 hover:bg-gold/15">
-                            <UserRound className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                            <span><span className="block text-[12px] font-black text-navy">Register Agency</span><span className="block text-[10px] leading-4 text-navy/65">Join the Rohi agent network</span></span>
-                          </Link>
-                        )}
-                        <a href={WA_LINK} target="_blank" rel="noopener noreferrer" onClick={() => setOpenGroup(null)} className="flex items-start gap-2.5 px-2 py-2.5 hover:bg-black/[0.04]">
-                          <Phone className="mt-0.5 h-4 w-4 shrink-0 text-whatsapp" />
-                          <span><span className="block text-[12px] font-bold text-foreground">WhatsApp</span><span className="block text-[10px] leading-4 text-muted-foreground">{PHONE_DISPLAY}</span></span>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
+        {/* Desktop navigation: show every public destination directly, without an All Menu dropdown */}
+        <nav aria-label="Main" className="hidden min-w-0 flex-1 items-center justify-center xl:flex">
+          <div className="flex flex-wrap items-center justify-center gap-x-0.5 gap-y-0">
+            <Link to="/" className={`px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] transition-colors hover:text-[#E2553C] ${isActive("/") ? "text-black" : "text-black/70"}`}>Home</Link>
+            <Link to="/our-services" className={`px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] transition-colors hover:text-[#E2553C] ${isActive("/our-services") ? "text-black" : "text-black/70"}`}>Our Services</Link>
+            <a href="/#live-fares" className="px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] text-black/70 transition-colors hover:text-[#E2553C]">Group Fares</a>
+            <Link to="/verify-visa" className={`px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] transition-colors hover:text-[#E2553C] ${isActive("/verify-visa") ? "text-black" : "text-black/70"}`}>Verify Visa</Link>
+            <Link to="/calculators" className={`px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] transition-colors hover:text-[#E2553C] ${isActive("/calculators") ? "text-black" : "text-black/70"}`}>Calculators</Link>
+            <Link to="/pdf-tools" search={{ portal: undefined }} className={`px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] transition-colors hover:text-[#E2553C] ${isActive("/pdf-tools") ? "text-black" : "text-black/70"}`}>PDF Tools</Link>
+            <Link to="/discount-vouchers" className={`px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] transition-colors hover:text-[#E2553C] ${isActive("/discount-vouchers") ? "text-black" : "text-black/70"}`}>Vouchers</Link>
+            <Link to="/latest-updates" className={`px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] transition-colors hover:text-[#E2553C] ${isActive("/latest-updates") ? "text-black" : "text-black/70"}`}>Updates</Link>
+            <Link to="/inquiry" className={`px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] transition-colors hover:text-[#E2553C] ${isActive("/inquiry") ? "text-black" : "text-black/70"}`}>Inquiry</Link>
+            <Link to="/contact-us" className={`px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] transition-colors hover:text-[#E2553C] ${isActive("/contact-us") ? "text-black" : "text-black/70"}`}>Contact</Link>
+            <Link to="/agent/login" className={`px-2 py-2 text-[11px] font-semibold tracking-[-0.02em] transition-colors hover:text-[#E2553C] ${isActive("/agent/login") ? "text-black" : "text-black/70"}`}>Agent Login</Link>
           </div>
         </nav>
 
@@ -302,7 +180,7 @@ export function SiteHeader() {
             type="button"
             onClick={() => setMobileOpen(true)}
             className="inline-flex h-10 items-center justify-center gap-1.5 border border-black/15 bg-transparent px-3 text-black transition-colors hover:bg-black/5 lg:hidden"
-            aria-label="Open all menu"
+            aria-label="Open navigation"
             aria-expanded={mobileOpen}
           >
             <Menu className="h-5 w-5" />
@@ -358,14 +236,14 @@ export function SiteHeader() {
             <div className="space-y-2">
               <div className="mb-2 flex items-center justify-between px-1">
                 <div>
-                  <p className="text-base font-black text-navy">All Menu</p>
+                  <p className="text-base font-black text-navy">Navigation</p>
                   <p className="text-[11px] text-muted-foreground">Everything on Rohi, one easy list.</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setMobileOpen(false)}
                   className="inline-flex h-9 w-9 items-center justify-center rounded-none border border-border text-muted-foreground hover:bg-secondary hover:text-foreground"
-                  aria-label="Close all menu"
+                  aria-label="Close navigation"
                 >
                   <X className="h-4 w-4" />
                 </button>
