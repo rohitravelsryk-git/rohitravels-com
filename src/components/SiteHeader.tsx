@@ -121,7 +121,7 @@ export function SiteHeader() {
         <nav aria-label="Main" className="relative hidden min-w-0 flex-1 items-center justify-center xl:flex">
           <div className="flex h-full items-center gap-0.5">
             {[
-              { id: "travel", label: "Travel", items: [{ label: "Group Fares", to: "/#live-fares", desc: "Live group fare inventory and booking" }, { label: "Our Services", to: "/our-services", desc: "Flights, visas and travel support" }, { label: "Discount Vouchers", to: "/discount-vouchers", desc: "Explore available travel savings" }] },
+              { id: "travel", label: "Our Services", items: [{ label: "Group Fares", to: "/#live-fares", desc: "Live group fare inventory and booking" }, { label: "Our Services", to: "/our-services", desc: "Flights, visas and travel support" }, { label: "Discount Vouchers", to: "/discount-vouchers", desc: "Explore available travel savings" }] },
               { id: "tools", label: "Travel tools", items: [{ label: "Verify Visa", to: "/verify-visa", desc: "Check visa information and documents" }, { label: "Calculators", to: "/calculators", desc: "Useful travel calculations" }, { label: "PDF Tools", to: "/pdf-tools", desc: "Manage travel documents" }] },
               { id: "resources", label: "Resources", items: [{ label: "Latest Updates", to: "/latest-updates", desc: "New fares and announcements" }, { label: "Send Your Query", to: "/inquiry", desc: "Fill in a short form — we reply on WhatsApp" }] },
               { id: "company", label: "Company", items: [{ label: "About & Services", to: "/our-services", desc: "Discover Rohi International Travels" }, { label: "Contact Us", to: "/contact-us", desc: "Speak with our travel team" }, { label: "Agent Login", to: "/agent/login", desc: "Access your B2B agent portal" }] },
@@ -269,7 +269,7 @@ export function SiteHeader() {
               </Link>
 
               <div className="border-t border-black/10 py-3">
-                <p className="px-2 pb-1 pt-1 text-[10px] font-black uppercase tracking-[0.16em] text-black/55">Travel</p>
+                <p className="px-2 pb-1 pt-1 text-[10px] font-black uppercase tracking-[0.16em] text-black/55">Our Services</p>
                 <Link to="/our-services" onClick={() => setMobileOpen(false)} className={`flex items-start gap-3 rounded-none px-2 py-3 hover:bg-secondary ${isActive("/our-services") ? "bg-secondary" : ""}`}>
                   <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-none bg-gold/10 text-gold"><BriefcaseBusiness className="h-4 w-4" /></span>
                   <span><span className="block text-sm font-semibold text-foreground">Our Services</span><span className="block text-[11px] leading-4 text-muted-foreground">Flights, visas and travel support.</span></span>
