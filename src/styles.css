@@ -632,3 +632,63 @@
     transform: none !important;
   }
 }
+
+
+/* Shared Sabre-inspired site-wide finish: clear hierarchy, sentence-case UI,
+   consistent controls, and restrained interaction feedback. */
+:root {
+  --font-sans: "Inter", "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
+  --duration-fast: 140ms;
+  --duration-base: 200ms;
+  --duration-slow: 360ms;
+  --ease-premium: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --rohi-brand: #E2553C;
+  --rohi-text: #000000;
+  --rohi-text-inverse: #FFFFFF;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "kern" 1, "liga" 1;
+  letter-spacing: -0.005em;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+button, a[role="button"], input[type="button"], input[type="submit"] {
+  text-transform: none !important;
+}
+button:not(:disabled):hover,
+a[role="button"]:not([aria-disabled="true"]):hover,
+input[type="button"]:not(:disabled):hover,
+input[type="submit"]:not(:disabled):hover {
+  filter: brightness(0.98);
+}
+button:not(:disabled):active,
+a[role="button"]:not([aria-disabled="true"]):active,
+input[type="button"]:not(:disabled):active,
+input[type="submit"]:not(:disabled):active {
+  transform: translateY(0) scale(0.99);
+}
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--rohi-brand);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(button, a[role="button"], input[type="button"], input[type="submit"]) {
+    transition:
+      color var(--duration-fast) var(--ease-premium),
+      background-color var(--duration-fast) var(--ease-premium),
+      border-color var(--duration-fast) var(--ease-premium),
+      box-shadow var(--duration-fast) var(--ease-premium),
+      opacity var(--duration-fast) var(--ease-premium),
+      transform var(--duration-fast) var(--ease-premium),
+      filter var(--duration-fast) var(--ease-premium);
+  }
+  button:not(:disabled):hover,
+  a[role="button"]:not([aria-disabled="true"]):hover {
+    transform: translateY(-1px);
+  }
+}
