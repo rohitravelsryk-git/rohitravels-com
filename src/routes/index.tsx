@@ -384,8 +384,8 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
         >
           <Plane className="h-5 w-5 rotate-12 drop-shadow-[0_2px_8px_rgba(0,0,0,.7)]" />
         </motion.div>
-        <div className="mx-auto grid max-w-7xl items-center gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
-          <motion.div initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.08 } } }} className="relative mx-auto max-w-7xl text-left lg:col-start-1 lg:row-start-1">
+        <div className="mx-auto max-w-7xl">
+          <motion.div initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.08 } } }} className="relative mx-auto max-w-7xl text-left">
             <motion.div variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } } }} className="max-w-3xl">
               <div className="mb-4 inline-flex items-center gap-2 border border-white/25 bg-black/25 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/90 backdrop-blur-sm">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-[#E2553C]" /> Live group fares
@@ -417,9 +417,9 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.45 }}
-                className="hero-featured-card relative mx-auto mt-2 grid w-full max-w-2xl grid-cols-1 overflow-hidden border-0 bg-transparent text-white shadow-none lg:col-start-2 lg:row-start-1 lg:mt-0"
+                className="hero-featured-card relative mx-auto mt-8 grid max-w-7xl overflow-hidden border-0 bg-transparent text-white shadow-none md:grid-cols-[0.82fr_1.18fr] md:items-stretch"
               >
-                <motion.div initial={{ opacity: 0, x: -18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.65, delay: 0.12, ease: [0.16, 1, 0.3, 1] }} className="hidden">
+                <motion.div initial={{ opacity: 0, x: -18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.65, delay: 0.12, ease: [0.16, 1, 0.3, 1] }} className="relative z-10 flex min-h-[170px] flex-col justify-between p-4 !text-white sm:p-6 md:min-h-[330px] md:p-9">
                   <div>
                     <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] !text-white/75">
                       <span className="h-2 w-2 rounded-full bg-booking-green" /> Live group fare
@@ -472,7 +472,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                       </Button>
                     </motion.div>
                     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.48 }} className="mt-3 flex gap-2">
-                      <motion.div className="flex-1" whileHover={shouldReduceMotion ? undefined : { y: -2 }} whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}><Button className="h-10 w-full rounded-md bg-[#E2553C] px-4 text-sm font-semibold tracking-[0.01em] text-white shadow-[0_6px_18px_rgba(226,85,60,.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#C94B35] hover:shadow-[0_9px_24px_rgba(226,85,60,.32)]" onClick={() => openWhatsApp(buildBookNowText(hero, heroLines))}>Book this fare <ArrowUpRight className="ml-1 h-4 w-4" /></Button></motion.div>
+                      <motion.div className="flex-1" whileHover={shouldReduceMotion ? undefined : { y: -2 }} whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}><Button size="sm" className="!h-8 !min-h-8 w-full rounded-md bg-[#E2553C] !px-3 !py-0 text-xs font-semibold tracking-normal text-white shadow-[0_4px_12px_rgba(226,85,60,.2)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#C94B35] hover:shadow-[0_7px_18px_rgba(226,85,60,.3)]" onClick={() => openWhatsApp(buildBookNowText(hero, heroLines))}>Book this fare <ArrowUpRight className="ml-1 h-3.5 w-3.5" /></Button></motion.div>
                       {!psfData?.registrationHidden && <Button asChild variant="outline" className="flex-1 md:hidden"><Link to="/agent/register">Register</Link></Button>}
                     </motion.div>
                   </motion.div>
