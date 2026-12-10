@@ -471,8 +471,8 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                         <CopyIcon className="h-3.5 w-3.5" /> {heroCopied ? "Copied" : "Copy fare"}
                       </Button>
                     </motion.div>
-                    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.48 }} className="mt-3 flex gap-2">
-                      <Button className="flex-1" onClick={() => openWhatsApp(buildBookNowText(hero, heroLines))}>Book this fare</Button>
+                    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.48 }} className="mt-2.5 flex gap-2">
+                      <Button className="h-9 flex-1 rounded-md px-3 text-[13px] font-semibold tracking-[0.01em] shadow-sm" onClick={() => openWhatsApp(buildBookNowText(hero, heroLines))}>Book this fare</Button>
                       {!psfData?.registrationHidden && <Button asChild variant="outline" className="flex-1 md:hidden"><Link to="/agent/register">Register</Link></Button>}
                     </motion.div>
                   </motion.div>
