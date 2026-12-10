@@ -168,7 +168,7 @@ export function SiteHeader() {
             className="hidden h-11 items-center gap-2 bg-[#25D366] px-4 text-[13px] font-semibold text-white transition-opacity hover:opacity-90 sm:inline-flex"
             style={{ clipPath: "polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px))" }}
           >
-            <Phone className="h-4 w-4" aria-hidden="true" /> WhatsApp
+            <Phone className="h-4 w-4" aria-hidden="true" /> +92 305 6622988
           </a>
 
           <Link
@@ -311,7 +311,7 @@ export function SiteHeader() {
                 {!psfData?.registrationHidden && (
                   <Link to="/agent/register" onClick={() => setMobileOpen(false)} className="flex min-h-12 items-center gap-2 rounded-none bg-gold/10 px-2 text-sm font-black text-navy hover:bg-gold/15"><UserRound className="h-4 w-4 text-gold" /> Register Agency</Link>
                 )}
-                <a href={WA_LINK} target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)} className="flex min-h-12 items-center gap-2 rounded-none px-2 text-sm font-bold text-whatsapp hover:bg-secondary"><Phone className="h-4 w-4" /> WhatsApp</a>
+                <a href={WA_LINK} target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)} className="flex min-h-12 items-center gap-2 rounded-none px-2 text-sm font-bold text-whatsapp hover:bg-secondary"><Phone className="h-4 w-4" /> +92 305 6622988</a>
               </div>
             </div>
           </div>
