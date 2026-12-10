@@ -28,6 +28,7 @@ export function SiteHeader() {
   const [hydrated, setHydrated] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
 
   useEffect(() => {
     setHydrated(true);
@@ -76,16 +77,16 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full bg-[#F3F0E6] text-black transition-shadow duration-300 print:hidden ${
+      className={`sticky top-0 z-40 w-full bg-black text-white transition-shadow duration-300 print:hidden ${
         scrolled ? "shadow-[0_5px_18px_-10px_rgba(0,0,0,0.28)]" : ""
       }`}
     >
-      {/* Utility navigation inspired by the reference header */}
-      <div className="hidden border-b border-black/[0.04] bg-[#E4E2D8] lg:block">
-        <div className="mx-auto flex h-[27px] max-w-[1440px] items-center justify-end gap-10 px-6 text-[11px] font-normal text-[#55544f]">
-          <a href="/agent/login" className="transition-colors hover:text-black">Agent Login +</a>
-          <Link to="/contact-us" className="transition-colors hover:text-black">Support &amp; training +</Link>
-          <Link to="/our-services" className="transition-colors hover:text-black">Our Services</Link>
+      {/* Slim utility bar */}
+      <div className="hidden border-b border-white/10 bg-[#242424] lg:block">
+        <div className="mx-auto flex h-[27px] max-w-[1440px] items-center justify-end gap-8 px-6 text-[11px] font-semibold text-white/65">
+          <Link to="/agent/login" className="text-white transition-colors hover:text-[#E2553C]">Agent Login +</Link>
+          <Link to="/contact-us" className="transition-colors hover:text-white">Support &amp; training +</Link>
+          <Link to="/contact-us" className="transition-colors hover:text-white">Contact</Link>
         </div>
       </div>
 
@@ -102,7 +103,7 @@ export function SiteHeader() {
               fetchPriority="high"
               className="h-10 w-10 shrink-0 object-contain sm:h-11 sm:w-11"
             />
-            <span className="hidden truncate text-[19px] font-semibold leading-none tracking-[-0.035em] text-black sm:block">
+            <span className="hidden truncate text-[19px] font-semibold leading-none tracking-[-0.035em] text-white sm:block">
               Rohi Travels
             </span>
           </Link>
@@ -117,20 +118,43 @@ export function SiteHeader() {
           </Link>
         </div>
 
-        {/* Desktop navigation: show every public destination directly, without an All Menu dropdown */}
-        <nav aria-label="Main" className="hidden min-w-0 flex-1 items-center justify-center xl:flex">
-          <div className="flex flex-wrap items-center justify-center gap-x-0.5 gap-y-0">
-            <Link to="/" className={`px-1.5 py-2 text-[10px] font-semibold tracking-[-0.025em] transition-colors hover:text-[#E2553C] ${isActive("/") ? "text-black" : "text-black/70"}`}>Home</Link>
-            <Link to="/our-services" className={`px-1.5 py-2 text-[10px] font-semibold tracking-[-0.025em] transition-colors hover:text-[#E2553C] ${isActive("/our-services") ? "text-black" : "text-black/70"}`}>Our Services</Link>
-            <a href="/#live-fares" className="px-1.5 py-2 text-[10px] font-semibold tracking-[-0.025em] text-black/70 transition-colors hover:text-[#E2553C]">Group Fares</a>
-            <Link to="/verify-visa" className={`px-1.5 py-2 text-[10px] font-semibold tracking-[-0.025em] transition-colors hover:text-[#E2553C] ${isActive("/verify-visa") ? "text-black" : "text-black/70"}`}>Verify Visa</Link>
-            <Link to="/calculators" className={`px-1.5 py-2 text-[10px] font-semibold tracking-[-0.025em] transition-colors hover:text-[#E2553C] ${isActive("/calculators") ? "text-black" : "text-black/70"}`}>Calculators</Link>
-            <Link to="/pdf-tools" search={{ portal: undefined }} className={`px-1.5 py-2 text-[10px] font-semibold tracking-[-0.025em] transition-colors hover:text-[#E2553C] ${isActive("/pdf-tools") ? "text-black" : "text-black/70"}`}>PDF Tools</Link>
-            <Link to="/discount-vouchers" className={`px-1.5 py-2 text-[10px] font-semibold tracking-[-0.025em] transition-colors hover:text-[#E2553C] ${isActive("/discount-vouchers") ? "text-black" : "text-black/70"}`}>Vouchers</Link>
-            <Link to="/latest-updates" className={`px-1.5 py-2 text-[10px] font-semibold tracking-[-0.025em] transition-colors hover:text-[#E2553C] ${isActive("/latest-updates") ? "text-black" : "text-black/70"}`}>Updates</Link>
-            <Link to="/inquiry" className={`px-1.5 py-2 text-[10px] font-semibold tracking-[-0.025em] transition-colors hover:text-[#E2553C] ${isActive("/inquiry") ? "text-black" : "text-black/70"}`}>Inquiry</Link>
-            <Link to="/contact-us" className={`px-1.5 py-2 text-[10px] font-semibold tracking-[-0.025em] transition-colors hover:text-[#E2553C] ${isActive("/contact-us") ? "text-black" : "text-black/70"}`}>Contact</Link>
-            <Link to="/agent/login" className={`px-1.5 py-2 text-[10px] font-semibold tracking-[-0.025em] transition-colors hover:text-[#E2553C] ${isActive("/agent/login") ? "text-black" : "text-black/70"}`}>Agent Login</Link>
+        {/* Desktop category navigation with wide dropdown panels */}
+        <nav aria-label="Main" className="relative hidden min-w-0 flex-1 items-center justify-center xl:flex">
+          <div className="flex h-full items-center gap-1">
+            {[
+              { id: "travel", label: "Travel", items: [{ label: "Group Fares", to: "/#live-fares", desc: "Live group fare inventory and booking" }, { label: "Our Services", to: "/our-services", desc: "Flights, visas and travel support" }, { label: "Discount Vouchers", to: "/discount-vouchers", desc: "Explore available travel savings" }] },
+              { id: "tools", label: "Travel tools", items: [{ label: "Verify Visa", to: "/verify-visa", desc: "Check visa information and documents" }, { label: "Calculators", to: "/calculators", desc: "Useful travel calculations" }, { label: "PDF Tools", to: "/pdf-tools", desc: "Manage travel documents" }] },
+              { id: "resources", label: "Resources", items: [{ label: "Latest Updates", to: "/latest-updates", desc: "New fares and announcements" }, { label: "Travel Inquiry", to: "/inquiry", desc: "Send a booking or travel request" }] },
+              { id: "company", label: "Company", items: [{ label: "About & Services", to: "/our-services", desc: "Discover Rohi International Travels" }, { label: "Contact Us", to: "/contact-us", desc: "Speak with our travel team" }, { label: "Agent Login", to: "/agent/login", desc: "Access your B2B agent portal" }] },
+            ].map((menu) => (
+              <div key={menu.id} className="static">
+                <button type="button" aria-expanded={openMenu === menu.id}
+                  onClick={() => setOpenMenu(openMenu === menu.id ? null : menu.id)}
+                  onMouseEnter={() => setOpenMenu(menu.id)}
+                  className={"flex h-[76px] items-center gap-1 px-3 text-[13px] font-semibold tracking-[-0.01em] transition-colors hover:text-[#E2553C] " + (openMenu === menu.id ? "text-white" : "text-white/85")}>
+                  {menu.label}<span className="text-[10px] text-white/55">{openMenu === menu.id ? "−" : "+"}</span>
+                </button>
+                {openMenu === menu.id && (
+                  <div className="absolute left-0 right-0 top-full z-50 border-t border-black/10 bg-white text-black shadow-[0_18px_35px_-18px_rgba(0,0,0,0.45)]" onMouseLeave={() => setOpenMenu(null)}>
+                    <div className="mx-auto grid max-w-[1440px] grid-cols-3 gap-8 px-8 py-7">
+                      <div className="col-span-1 border-r border-black/10 pr-8">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#777]">Explore Rohi</p>
+                        <h3 className="mt-3 text-[25px] font-semibold leading-tight tracking-[-0.04em]">{menu.label}</h3>
+                        <p className="mt-2 max-w-[250px] text-[13px] leading-5 text-black/60">Travel services, tools and support for a smoother journey.</p>
+                      </div>
+                      <div className="col-span-2 grid grid-cols-2 gap-x-8">
+                        {menu.items.map((item) => (
+                          <Link key={item.label} to={item.to as any} search={item.to === "/pdf-tools" ? { portal: undefined } : undefined as any} onClick={() => setOpenMenu(null)} className="group border-b border-black/10 px-2 py-3 transition-colors hover:bg-[#F7F7F7]">
+                            <span className="block text-[14px] font-semibold group-hover:text-[#E2553C]">{item.label}<span className="float-right">→</span></span>
+                            <span className="mt-1 block text-[11px] leading-4 text-black/55">{item.desc}</span>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
         </nav>
 
@@ -166,8 +190,8 @@ export function SiteHeader() {
 
           <button
             type="button"
-            onClick={() => setMobileOpen(true)}
-            className="inline-flex h-10 items-center justify-center gap-1.5 border border-black/15 bg-transparent px-3 text-black transition-colors hover:bg-black/5 xl:hidden"
+            onClick={() => { setOpenMenu(null); setMobileOpen(true); }}
+            className="inline-flex h-10 items-center justify-center gap-1.5 border border-white/30 bg-transparent px-3 text-white transition-colors hover:bg-white/10 xl:hidden"
             aria-label="Open navigation"
             aria-expanded={mobileOpen}
           >
