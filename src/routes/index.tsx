@@ -384,7 +384,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
         >
           <Plane className="h-5 w-5 rotate-12 drop-shadow-[0_2px_8px_rgba(0,0,0,.7)]" />
         </motion.div>
-        <div className="relative mx-auto grid max-w-7xl items-center gap-6 lg:grid-cols-[0.88fr_1.12fr] lg:gap-8">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-4 lg:-mt-3 lg:grid-cols-[0.88fr_1.12fr] lg:gap-7">
           <motion.div initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.08 } } }} className="relative mx-auto w-full max-w-2xl text-left">
             <motion.div variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } } }} className="max-w-3xl">
               <div className="mb-3 inline-flex items-center gap-2 border border-[#E2553C]/20 bg-[#E2553C]/[0.07] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B94330]">
