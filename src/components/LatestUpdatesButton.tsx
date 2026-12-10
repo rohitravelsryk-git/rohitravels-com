@@ -18,7 +18,7 @@ export function LatestUpdatesButton({ variant = "header", tone = "light", classN
   // Icon-only, like a chat-widget notification bell — no label.
   const toneCls = tone === "dark"
     ? "text-navy-foreground/60 hover:bg-white/10 hover:text-gold"
-    : "text-navy/60 hover:bg-navy/5 hover:text-gold";
+    : "text-[#E2553C] hover:bg-white/10 hover:text-[#E2553C]";
   return (
     <Link
       to={to}
@@ -26,7 +26,7 @@ export function LatestUpdatesButton({ variant = "header", tone = "light", classN
       aria-label="Latest updates"
       title="Latest Updates"
     >
-      <Bell className="h-[19px] w-[19px]" aria-hidden="true" />
+      <Bell className="h-[19px] w-[19px] text-[#E2553C]" aria-hidden="true" />
       <span className="absolute right-[9px] top-[9px] flex h-2 w-2">
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-75" />
         <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
