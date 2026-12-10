@@ -304,11 +304,15 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
     [fares]
   );
 
-  // The featured Group Fare advances when the board's progress bar finishes
-  // (9 seconds), and pauses while a visitor hovers or focuses the board.
+  // The featured Group Fare advances every 9 seconds and pauses while a
+  // visitor hovers or focuses the board.
   const HERO_FARE_MS = 9000;
   const [heroPaused, setHeroPaused] = useState(false);
-  const nextHeroFare = () => setHeroIdx((i) => (heroFares.length ? (i + 1) % heroFares.length : 0));
+  useEffect(() => {
+    if (heroPaused || heroFares.length <= 1) return;
+    const t = setTimeout(() => setHeroIdx((i) => (i + 1) % heroFares.length), HERO_FARE_MS);
+    return () => clearTimeout(t);
+  }, [heroIdx, heroPaused, heroFares.length]);
 
   // Preload the next hero image so the crossfade is seamless
   useEffect(() => {
@@ -434,7 +438,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                 onBlurCapture={() => setHeroPaused(false)}
                 className="relative mx-auto w-full max-w-xl overflow-hidden rounded-[26px] bg-[#141413] p-3 text-[#FAF9F5] shadow-[0_40px_80px_-30px_rgba(20,20,19,.55)] sm:p-4"
               >
-                <style>{`@keyframes heroFareProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}`}</style>
+
                 {/* Header */}
                 <div className="mb-3 flex items-center justify-between px-1 pt-1">
                   <span className="inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.04em] text-[#F0A487]">
@@ -564,15 +568,7 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                 </div>
 
                 {heroFares.length > 1 && (
-                  <div className="mt-3 flex items-center gap-3 px-1 pb-0.5">
-                    <div className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-[#2a2522]">
-                      <div
-                        key={hero.id}
-                        className="absolute inset-0 origin-left rounded-full bg-[#F0A487]"
-                        style={{ animation: `heroFareProgress ${HERO_FARE_MS}ms linear forwards`, animationPlayState: heroPaused ? "paused" : "running" }}
-                        onAnimationEnd={nextHeroFare}
-                      />
-                    </div>
+                  <div className="mt-3 flex items-center justify-center gap-3 px-1 pb-0.5">
                     <div className="flex items-center gap-1.5" role="tablist" aria-label="Choose fare">
                       {heroFares.slice(0, 8).map((f, i) => (
                         <button
