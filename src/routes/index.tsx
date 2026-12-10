@@ -304,12 +304,11 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
     [fares]
   );
 
-  // Auto-rotate the featured Group Fare every 4.5 seconds.
-  useEffect(() => {
-    if (heroFares.length <= 1) return;
-    const t = setInterval(() => setHeroIdx((i) => (i + 1) % heroFares.length), 4500);
-    return () => clearInterval(t);
-  }, [heroFares.length]);
+  // The featured Group Fare advances when the board's progress bar finishes
+  // (9 seconds), and pauses while a visitor hovers or focuses the board.
+  const HERO_FARE_MS = 9000;
+  const [heroPaused, setHeroPaused] = useState(false);
+  const nextHeroFare = () => setHeroIdx((i) => (heroFares.length ? (i + 1) % heroFares.length : 0));
 
   // Preload the next hero image so the crossfade is seamless
   useEffect(() => {
@@ -429,8 +428,13 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
               <motion.div
                 animate={shouldReduceMotion ? undefined : { y: [0, -6, 0] }}
                 transition={{ duration: 6, delay: 1.2, repeat: Infinity, ease: "easeInOut" }}
+                onMouseEnter={() => setHeroPaused(true)}
+                onMouseLeave={() => setHeroPaused(false)}
+                onFocusCapture={() => setHeroPaused(true)}
+                onBlurCapture={() => setHeroPaused(false)}
                 className="relative mx-auto w-full max-w-xl overflow-hidden rounded-[26px] bg-[#141413] p-3 text-[#FAF9F5] shadow-[0_40px_80px_-30px_rgba(20,20,19,.55)] sm:p-4"
               >
+                <style>{`@keyframes heroFareProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}`}</style>
                 {/* Header */}
                 <div className="mb-3 flex items-center justify-between px-1 pt-1">
                   <span className="inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.04em] text-[#F0A487]">
@@ -441,55 +445,60 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                     Live fares
                   </span>
                   <span className="text-[12px] tabular-nums text-[#a8a29e]">
-                    {isFetching ? "Updating…" : `${heroIdx + 1} / ${heroFares.length}`}
+                    {heroPaused && heroFares.length > 1 ? "Paused" : isFetching ? "Updating…" : `${heroIdx + 1} / ${heroFares.length}`}
                   </span>
                 </div>
 
-                <div className="[perspective:1000px]">
+                <div>
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                       key={hero.id}
-                      initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, rotateX: -60, y: 24, filter: "blur(6px)" }}
-                      animate={{ opacity: 1, rotateX: 0, y: 0, filter: "blur(0px)" }}
-                      exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, rotateX: 60, y: -24, filter: "blur(6px)" }}
-                      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                      style={{ transformOrigin: "50% 0%" }}
+                      initial="hidden"
+                      animate="show"
+                      exit="leave"
+                      variants={{
+                        hidden: { opacity: shouldReduceMotion ? 0 : 1 },
+                        show: { opacity: 1, transition: { duration: 0.6, staggerChildren: shouldReduceMotion ? 0 : 0.18 } },
+                        leave: { opacity: 0, y: shouldReduceMotion ? 0 : -6, transition: { duration: 0.55, ease: "easeInOut" } },
+                      }}
                     >
                       {/* Red fare row */}
-                      <button
+                      <motion.button
                         type="button"
                         onClick={() => openWhatsApp(buildBookNowText(hero, heroLines))}
                         aria-label={`Book ${hero.origin} to ${hero.destination} with ${hero.airline} on WhatsApp`}
+                        variants={{
+                          hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0.4, clipPath: "inset(0 100% 0 0 round 16px)" },
+                          show: { opacity: 1, clipPath: "inset(0 0% 0 0 round 16px)", transition: { duration: 1.1, ease: [0.65, 0, 0.35, 1] } },
+                        }}
                         className="relative flex w-full items-center gap-3.5 overflow-hidden rounded-2xl bg-[#E2553C] px-3.5 py-3 text-left text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0A487]"
                       >
-                        {!shouldReduceMotion && (
-                          <motion.span
-                            aria-hidden="true"
-                            className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 skew-x-[-20deg] bg-white/20"
-                            initial={{ x: "0%" }}
-                            animate={{ x: "450%" }}
-                            transition={{ duration: 1.1, delay: 0.4, ease: "easeOut" }}
-                          />
-                        )}
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#FAF9F5] p-1.5">
+                        <motion.span
+                          initial={shouldReduceMotion ? false : { scale: 0.6, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          transition={{ duration: 0.7, delay: 0.5, ease: [0.34, 1.56, 0.64, 1] }}
+                          className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#FAF9F5] p-1.5">
                           <AirlineLogo name={hero.airline} height={24} className="max-h-6 w-auto" />
-                        </span>
-                        <span className="min-w-0 flex-1">
+                        </motion.span>
+                        <motion.span initial={shouldReduceMotion ? false : { opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.7, ease: "easeOut" }} className="min-w-0 flex-1">
                           <span className="block truncate text-[17px] font-bold">
                             {hero.origin_code || hero.origin} <span className="opacity-80">→</span> {hero.destination_code || hero.destination}
                           </span>
                           <span className="mt-0.5 block truncate text-xs text-[#fde4da]">
                             {[hero.airline, classifyRoute(hero) === "DIRECT" ? "Direct" : classifyRoute(hero) === "CONNECTING" ? "Connecting" : "", normalizeBaggageText(hero.baggage)].filter(Boolean).join(" · ")}
                           </span>
-                        </span>
-                        <span className="font-urdu shrink-0 text-2xl leading-[1.6] sm:text-[30px]" lang="ur" dir="rtl">
+                        </motion.span>
+                        <motion.span initial={shouldReduceMotion ? false : { opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.9, delay: 0.95, ease: "easeOut" }} className="font-urdu shrink-0 text-2xl leading-[1.6] sm:text-[30px]" lang="ur" dir="rtl">
                           {urduName(hero.origin, hero.origin_code)} {urduName(hero.destination, hero.destination_code)}
-                        </span>
-                      </button>
+                        </motion.span>
+                      </motion.button>
 
                       {/* White featured fare panel */}
-                      <div className="mt-3 rounded-xl bg-white p-4 text-black sm:p-5">
-                        <div className="flex items-start justify-between gap-3 border-b border-border pb-3">
+                      <motion.div
+                        variants={{ hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.9, delay: shouldReduceMotion ? 0 : 0.35, ease: [0.16, 1, 0.3, 1], staggerChildren: shouldReduceMotion ? 0 : 0.2, delayChildren: shouldReduceMotion ? 0 : 0.6 } } }}
+                        className="mt-3 rounded-xl bg-white p-4 text-black sm:p-5"
+                      >
+                        <motion.div variants={{ hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } } }} className="flex items-start justify-between gap-3 border-b border-border pb-3">
                           <div className="min-w-0">
                             <Text variant="small" className="text-xs font-medium text-[#666] leading-[normal]">Featured live fare</Text>
                             <Text variant="body" className="mt-1 font-sans text-[22px] font-semibold uppercase leading-[1.1] tracking-[-0.02em] !text-black sm:text-[26px]">{hero.origin} <span className="text-[#E2553C]">→</span> {hero.destination}</Text>
@@ -503,22 +512,31 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                             )}
                           </div>
                           <span className="shrink-0 pt-5 text-xs font-semibold text-[#555]">{classifyRoute(hero) === "DIRECT" ? "Direct" : classifyRoute(hero) === "CONNECTING" ? "Connecting" : "Direct / Connecting"}</span>
-                        </div>
-                        <div className="space-y-2.5 border-b border-border py-3 text-sm">
+                        </motion.div>
+                        <motion.div variants={{ hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } } }} className="space-y-2.5 border-b border-border py-3 text-sm">
                           <div>
                             <Text variant="small" className="text-xs text-[#777] leading-[normal]">Flight details</Text>
                             <div className="mt-1 space-y-0.5 font-sans tabular-nums text-[15px] font-medium uppercase leading-snug tracking-wide">
-                              {heroLines.map((line) => (
-                                <Text variant="body" key={line} className="text-[inherit] leading-[inherit] !text-black">{line}</Text>
+                              {heroLines.map((line, i) => (
+                                <motion.div key={line} initial={shouldReduceMotion ? false : { opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 1.2 + i * 0.22, ease: "easeOut" }}>
+                                  <Text variant="body" className="text-[inherit] leading-[inherit] !text-black">{line}</Text>
+                                </motion.div>
                               ))}
                             </div>
                           </div>
                           <div><Text variant="small" className="text-xs text-[#777] leading-[normal]">Baggage</Text><Text variant="body" className="mt-0.5 font-semibold !text-black leading-[normal]">{normalizeBaggageText(hero.baggage) || "Included"}</Text></div>
-                        </div>
-                        <div className="flex flex-wrap items-end justify-between gap-3 pt-3">
+                        </motion.div>
+                        <motion.div variants={{ hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } } }} className="flex flex-wrap items-end justify-between gap-3 pt-3">
                           <div>
                             <Text variant="small" className="text-xs text-[#777] leading-[normal]">Current fare</Text>
-                            <Text variant="body" className="mt-0.5 text-lg font-bold uppercase !text-black leading-[normal]">{formatFare(applyCommission(hero.price_text, commission))}</Text>
+                            <motion.div
+                              initial={shouldReduceMotion ? false : { scale: 0.96, color: "#E2553C" }}
+                              animate={{ scale: 1, color: "#000000" }}
+                              transition={{ duration: 1.4, delay: 1.9, ease: "easeOut" }}
+                              className="mt-0.5 w-fit origin-left text-lg font-bold uppercase leading-[normal]"
+                            >
+                              {formatFare(applyCommission(hero.price_text, commission))}
+                            </motion.div>
                             <motion.button
                               type="button"
                               whileHover={shouldReduceMotion ? undefined : { y: -2 }}
@@ -539,8 +557,8 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                           >
                             <CopyIcon className="h-3.5 w-3.5" /> {heroCopied ? "Copied" : "Copy fare"}
                           </Button>
-                        </div>
-                      </div>
+                        </motion.div>
+                      </motion.div>
                     </motion.div>
                   </AnimatePresence>
                 </div>
@@ -548,12 +566,11 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
                 {heroFares.length > 1 && (
                   <div className="mt-3 flex items-center gap-3 px-1 pb-0.5">
                     <div className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-[#2a2522]">
-                      <motion.div
+                      <div
                         key={hero.id}
-                        className="absolute inset-y-0 left-0 rounded-full bg-[#F0A487]"
-                        initial={{ width: "0%" }}
-                        animate={{ width: "100%" }}
-                        transition={{ duration: shouldReduceMotion ? 0 : 4.5, ease: "linear" }}
+                        className="absolute inset-0 origin-left rounded-full bg-[#F0A487]"
+                        style={{ animation: `heroFareProgress ${HERO_FARE_MS}ms linear forwards`, animationPlayState: heroPaused ? "paused" : "running" }}
+                        onAnimationEnd={nextHeroFare}
                       />
                     </div>
                     <div className="flex items-center gap-1.5" role="tablist" aria-label="Choose fare">
