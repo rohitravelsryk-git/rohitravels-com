@@ -85,8 +85,7 @@ export function SiteHeader() {
       <div className="hidden border-b border-white/10 bg-[#242424] lg:block">
         <div className="mx-auto flex h-[32px] max-w-[1440px] items-center justify-end gap-9 px-6 text-[12px] font-semibold text-white/65">
           <Link to="/agent/login" className="text-white transition-colors hover:text-[#E2553C]">Agent Login +</Link>
-          <Link to="/contact-us" className="transition-colors hover:text-white">Support &amp; training +</Link>
-          <Link to="/contact-us" className="transition-colors hover:text-white">Contact</Link>
+          <Link to="/contact-us" className="transition-colors hover:text-white">Contact Us +</Link>
         </div>
       </div>
 
