@@ -17,11 +17,9 @@ const STARTERS = [
 type Turn = { role: "user" | "assistant"; content: string; failed?: boolean };
 
 function whatsappUrl(text?: string) {
-  const query = text ? `&text=${encodeURIComponent(text)}` : "";
-  if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-    return `whatsapp://send?phone=${PHONE}${query}`;
-  }
-  return `https://web.whatsapp.com/send?phone=${PHONE}${query}`;
+  const query = text ? `?text=${encodeURIComponent(text)}` : "";
+  // wa.me is the universal click-to-chat link and redirects to the app or web.
+  return `https://wa.me/${PHONE}${query}`;
 }
 
 /**
