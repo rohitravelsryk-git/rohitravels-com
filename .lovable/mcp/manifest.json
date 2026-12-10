@@ -35,7 +35,7 @@
       {
         "name": "list_vouchers",
         "title": "List public voucher inventory",
-        "description": "Return the public discount voucher inventory (airline, expiry, passenger name). Does not include PNRs, agent names, voucher amounts, or notes.",
+        "description": "Return voucher inventory to authorized Rohi administrators, permitted staff, or approved agents. Does not include passenger names, PNRs, agent names, voucher amounts, or notes.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
