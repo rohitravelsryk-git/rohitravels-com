@@ -182,16 +182,20 @@ function AdminVisaLinksPage() {
     }
     setBusy(true);
     try {
-      if (editing) {
-        await update({ data: { id: editing.id, ...draft, country: draft.country.trim(), purpose: draft.purpose.trim(), url: draft.url.trim() } });
-      } else {
-        await create({ data: { ...draft, country: draft.country.trim(), purpose: draft.purpose.trim(), url: draft.url.trim() } });
-      }
-      await syncAddonsAfterSave();
+      const payload = { ...draft, country: draft.country.trim(), purpose: draft.purpose.trim(), url: draft.url.trim() };
+      const saved = editing
+        ? await update({ data: { id: editing.id, ...payload } })
+        : await create({ data: payload });
+      qc.setQueryData<VisaLink[]>(["visa-links"], (current = []) =>
+        editing ? current.map((item) => item.id === saved.id ? saved : item) : [...current, saved]
+      );
       setDraft(emptyDraft);
       setEditing(null);
       setAddOpen(false);
-      await router.invalidate();
+      setBusy(false);
+      void syncAddonsAfterSave();
+      void qc.invalidateQueries({ queryKey: ["visa-links"] });
+      void qc.invalidateQueries({ queryKey: ["countries"] });
     } catch (e: any) {
       window.dispatchEvent(new CustomEvent("rohi:message", { detail: { message: e?.message || `Unable to ${editing ? "update" : "add"} visa link.`, kind: "error" } }));
     } finally {
@@ -204,8 +208,10 @@ function AdminVisaLinksPage() {
     setBusy(true);
     try {
       await remove({ data: { id: link.id } });
-      await syncAddonsAfterSave();
-      await router.invalidate();
+      qc.setQueryData<VisaLink[]>(["visa-links"], (current = []) => current.filter((item) => item.id !== link.id));
+      setBusy(false);
+      void syncAddonsAfterSave();
+      void qc.invalidateQueries({ queryKey: ["visa-links"] });
     } catch (e: any) {
       window.dispatchEvent(new CustomEvent("rohi:message", { detail: { message: e?.message || "Unable to delete visa link.", kind: "error" } }));
     } finally {
@@ -485,7 +491,9 @@ function AdminVisaLinksPage() {
                           if (!editingCtryName.trim()) return;
                           await updateCtry({ data: { id: c.id, name: editingCtryName.trim(), code: editingCtryCode.trim().toUpperCase() || null } });
                           setEditingCtryId(null);
-                          refetchCountries();
+                          await qc.invalidateQueries({ queryKey: ["countries"] });
+                          await qc.invalidateQueries({ queryKey: ["visa-links"] });
+                          await refetchCountries();
                         }}
                         className="rounded-lg bg-[#000000] px-2.5 py-1 font-bold text-white"
                       >
@@ -524,7 +532,8 @@ function AdminVisaLinksPage() {
                           onClick={async () => {
                             if (!confirm(`Delete country ${c.name}?`)) return;
                             await deleteCtry({ data: { id: c.id } });
-                            refetchCountries();
+                            await qc.invalidateQueries({ queryKey: ["countries"] });
+                            await refetchCountries();
                           }}
                           className="rounded-lg border border-red-200 bg-red-50 p-1.5 text-red-600 hover:bg-red-100"
                           title="Delete"
