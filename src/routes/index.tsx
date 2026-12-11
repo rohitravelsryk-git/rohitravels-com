@@ -750,68 +750,83 @@ Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
       </section>
       </main>
 
-      {/* Our Services — rotating marquee */}
+      {/* Our Services — editorial grid (Rohi Warm Clay) */}
       {services.length > 0 && (
-        <section id="our-services" className="bg-gradient-to-b from-secondary/40 via-white to-secondary/40 py-16 mb-12 md:mb-16 animate-premium-fade-up">
+        <section id="our-services" aria-label="Our Services" className="bg-[#FAF9F5] py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-4">
-            <div className="mb-8 text-center">
-              <Text variant="small" className="text-[11px] font-semibold uppercase tracking-[0.3em] text-gold leading-[normal]">What we offer</Text>
-              <Heading level={2} className="mt-1 font-sans text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#111111] md:text-[36px]">Our Services</Heading>
-              <div className="mx-auto mt-2 block h-0.5 w-16 rounded-full bg-gold" aria-hidden="true" />
-              <Text variant="small" className="mx-auto mt-3 max-w-xl text-sm text-muted-foreground leading-[normal]">Tap any service to send an instant inquiry — we reply within minutes.</Text>
+            <div className="mb-10 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-2xl">
+                <Text variant="small" className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#D97757] leading-[normal]">
+                  <span className="block h-px w-8 bg-[#D97757]" aria-hidden="true" />
+                  What we offer
+                </Text>
+                <Heading level={2} className="mt-3 font-sans text-[32px] font-semibold leading-[1.08] tracking-[-0.035em] text-[#141413] md:text-[46px]">
+                  Our Services
+                </Heading>
+                <Text variant="small" className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#141413]/65">
+                  From group fares to Umrah, visas and hotels — one trusted team since 1991. Tap any service to send an instant inquiry; we reply within minutes.
+                </Text>
+              </div>
+              <Link
+                to="/inquiry"
+                className="inline-flex h-11 w-fit items-center justify-center gap-2 rounded-full bg-[#141413] px-6 text-sm font-semibold text-[#FAF9F5] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#D97757] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97757] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF9F5]"
+              >
+                Send Your Query
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
-            <div role="region" aria-label="Our services, scrolling automatically — hover or focus to pause" className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
-              <div className="flex w-max gap-5 animate-marquee group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused] py-2">
-                {[...services, ...services].map((s, i) => {
-                  const img = serviceImageFor(s.label);
-                  return (
+
+            <ul className="grid auto-rows-[220px] grid-cols-1 gap-4 sm:grid-cols-2 md:auto-rows-[240px] lg:grid-cols-4 lg:gap-5">
+              {services.map((s, i) => {
+                const img = serviceImageFor(s.label);
+                const blurb = (s as { description?: string | null }).description?.trim() || serviceBlurbFor(s.label);
+                const featured = i === 0;
+                return (
+                  <li key={s.id} className={featured ? "sm:col-span-2 sm:row-span-2" : ""}>
                     <Link
-                      key={`${s.id}-${i}`}
                       to="/inquiry"
                       search={{ service: s.label }}
-                      className="group/card relative flex h-44 w-64 flex-shrink-0 overflow-hidden rounded-2xl border border-gold/30 shadow-lg ring-1 ring-black/5 transition-all duration-[var(--duration-base)] ease-[var(--ease-premium)] hover:-translate-y-1.5 hover:shadow-xl hover:ring-gold"
+                      className="group/card relative flex h-full w-full overflow-hidden rounded-[22px] bg-[#141413] ring-1 ring-[#141413]/10 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(20,20,19,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97757] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF9F5]"
                     >
                       <img
                         src={img}
-                        alt={`Travel service: ${s.label}`}
-                        loading="lazy"
-                        width={800} height={600} decoding="async"
+                        alt=""
+                        loading={i < 2 ? "eager" : "lazy"}
+                        width={1200}
+                        height={900}
+                        decoding="async"
                         onError={(e) => {
-                          // Hotlinked photo went missing: swap to the default once instead of showing a grey box.
                           const el = e.currentTarget;
-                          if (el.src !== SERVICE_DEFAULT_IMAGE) el.src = SERVICE_DEFAULT_IMAGE;
+                          if (!el.src.endsWith(SERVICE_DEFAULT_IMAGE)) el.src = SERVICE_DEFAULT_IMAGE;
                         }}
-                        className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover/card:scale-110"
+                        className="absolute inset-0 h-full w-full object-cover transition duration-700 ease-out group-hover/card:scale-[1.06]"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-transparent" />
-                      <div className="relative z-10 mt-auto flex w-full items-end justify-between gap-2 p-4">
-                        <div>
-                          <Text variant="small" className="text-[10px] font-semibold uppercase tracking-[0.25em] text-gold leading-[normal]">Book now</Text>
-                          <Heading level={3} className="mt-1 font-sans text-lg font-black leading-tight text-white drop-shadow tracking-normal">{s.label}</Heading>
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#141413] via-[#141413]/45 to-[#141413]/0" aria-hidden="true" />
+                      <span className="absolute left-4 top-4 z-10 rounded-full bg-[#FAF9F5]/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#141413] backdrop-blur-sm">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <div className="relative z-10 mt-auto flex w-full items-end justify-between gap-4 p-5 md:p-6">
+                        <div className="min-w-0">
+                          <Heading level={3} className={`font-sans font-semibold leading-tight tracking-[-0.02em] text-[#FAF9F5] ${featured ? "text-2xl md:text-[32px]" : "text-lg md:text-xl"}`}>
+                            {s.label}
+                          </Heading>
+                          <Text variant="small" className={`mt-1.5 text-[#FAF9F5]/75 leading-snug ${featured ? "max-w-md text-sm md:text-[15px]" : "line-clamp-2 text-[13px]"}`}>
+                            {blurb}
+                          </Text>
                         </div>
-                        <span className="inline-flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-gold text-white shadow-lg transition group-hover/card:scale-110">
-                          <Plane className="h-4 w-4" aria-hidden="true" />
+                        <span className="inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[#D97757] text-[#FAF9F5] transition duration-300 group-hover/card:rotate-45 group-hover/card:bg-[#FAF9F5] group-hover/card:text-[#141413]">
+                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                          <span className="sr-only">Send an inquiry about {s.label}</span>
                         </span>
                       </div>
                     </Link>
-                  );
-                })}
-              </div>
-            </div>
-            <div className="mt-8 text-center">
-              <Text variant="small" className="text-xs text-muted-foreground leading-[normal]">Need one of these?</Text>
-              <Link
-                to="/inquiry"
-                className="mt-3 inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[#E2553C] px-5 text-xs font-semibold normal-case tracking-normal text-white shadow-[0_4px_12px_rgba(226,85,60,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C94B35] hover:shadow-[0_6px_16px_rgba(226,85,60,0.28)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2553C] focus-visible:ring-offset-2"
-              >
-                Send Your Query
-              </Link>
-            </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
       )}
-
-
 
       {/* Footer rendered globally by __root.tsx */}
 
@@ -1269,18 +1284,33 @@ const KAABA_HERO = "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa
 
 
 const SERVICE_IMAGE_RULES: Array<[RegExp, string]> = [
-  [/umrah|makkah|mecca|hajj|ziarat/i, KAABA_HERO],
-  [/madinah|medina|nabawi/i, NABAWI],
-  [/visa|passport|appointment|navttc|embass/i, "https://images.unsplash.com/photo-1569503689347-cddac6ba64f5?auto=format&fit=crop&w=800&q=80"],
-  [/void|dummy|itinerary/i, "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80"],
-  [/discount|voucher|deal|offer|promo/i, "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80"],
-  [/hotel|stay|accommodation/i, "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80"],
-  [/tour|holiday|package|vacation/i, "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80"],
-  [/transfer|transport|car/i, "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=800&q=80"],
-  [/insurance/i, "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80"],
-  [/group|fare|ticket|flight|airline/i, "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80"],
+  [/hajj|mina|arafat/i, "/assets/services/hajj.webp"],
+  [/umrah|makkah|mecca|ziarat|madinah|medina|nabawi/i, "/assets/services/umrah.webp"],
+  [/visa|passport|appointment|navttc|embass/i, "/assets/services/visa.webp"],
+  [/ok\s*to\s*board|otb|boarding|void|dummy|itinerary/i, "/assets/services/boarding.webp"],
+  [/discount|voucher|deal|offer|promo/i, "/assets/services/vouchers.webp"],
+  [/hotel|stay|accommodation/i, "/assets/services/hotel.webp"],
+  [/group/i, "/assets/services/group.webp"],
+  [/tour|holiday|package|vacation/i, "/assets/services/group.webp"],
+  [/fare|ticket|flight|airline/i, "/assets/services/flights.webp"],
 ];
-const SERVICE_DEFAULT_IMAGE = "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=80";
+const SERVICE_DEFAULT_IMAGE = "/assets/services/flights.webp";
+
+/** Short line shown under each service on the homepage when the admin hasn't written one. */
+const SERVICE_BLURB_RULES: Array<[RegExp, string]> = [
+  [/hajj/i, "Guided Hajj packages with trusted arrangements, start to finish."],
+  [/umrah/i, "Flights, visa and hotels near the Haram in one simple package."],
+  [/visa|passport/i, "Fast, accurate visa processing for the Gulf and beyond."],
+  [/ok\s*to\s*board|otb|boarding/i, "OK to Board clearance sorted before you reach the airport."],
+  [/discount|voucher/i, "Exclusive travel vouchers that make every trip lighter."],
+  [/hotel|stay/i, "Handpicked hotels at rates you won't find on your own."],
+  [/group/i, "Live group fare inventory at the best seats and prices."],
+  [/ticket|flight|airline/i, "Tickets on 20+ airlines, issued quickly by IATA experts."],
+];
+export function serviceBlurbFor(label: string): string {
+  for (const [rx, text] of SERVICE_BLURB_RULES) if (rx.test(label)) return text;
+  return "Tell us what you need and our team will reply within minutes.";
+}
 export function serviceImageFor(label: string): string {
   for (const [rx, url] of SERVICE_IMAGE_RULES) if (rx.test(label)) return url;
   return SERVICE_DEFAULT_IMAGE;
