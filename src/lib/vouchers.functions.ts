@@ -23,8 +23,9 @@ export type Voucher = {
 export type PublicVoucher = Pick<Voucher, "id" | "sr" | "airline" | "expiry_date" | "created_at" | "updated_at">;
 
 export const listVouchers = createServerFn({ method: "GET" }).handler(async () => {
-  const { requirePanelTabOrApprovedAgent } = await import("./panel-gate");
-  await requirePanelTabOrApprovedAgent(["vouchers"]);
+  // This is the public-facing voucher availability list. Return only the
+  // explicitly public columns below; never expose PNR, passenger, agent, or
+  // voucher amount data from the admin inventory.
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data, error } = await supabaseAdmin.from("vouchers").select("id,sr,airline,expiry_date,created_at,updated_at").order("sr", { ascending: true }).order("created_at", { ascending: true });
   if (error) {
