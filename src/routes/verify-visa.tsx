@@ -170,7 +170,7 @@ function VerifyVisaPage() {
                         <span className="truncate text-[10px] opacity-40" title={link.url}>{portalLabel(link.url)}</span>
                       </div>
                       <h4 className="mt-4 text-base font-bold leading-6">{link.purpose}</h4>
-                      <a href={link.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#d97757] px-4 py-3 text-xs font-black text-[#000000] transition hover:opacity-90">
+                      <a href={link.url} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#d97757] px-4 py-3 text-xs font-black text-[#000000] transition hover:opacity-90">
                         Open official portal <ExternalLink className="h-4 w-4" />
                       </a>
                     </article>
