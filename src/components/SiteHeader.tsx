@@ -121,7 +121,7 @@ export function SiteHeader() {
         <nav aria-label="Main" className="relative hidden min-w-0 flex-1 items-center justify-center xl:flex">
           <div className="flex h-full items-center gap-0.5">
             {[
-              { id: "travel", label: "Our Services", items: [{ label: "Group Fares", to: "/#live-fares", desc: "Live group fare inventory and booking" }, { label: "Our Services", to: "/our-services", desc: "Flights, visas and travel support" }, { label: "Discount Vouchers", to: "/discount-vouchers", desc: "Explore available travel savings" }] },
+              { id: "travel", label: "Our Services", items: [{ label: "Group Fares", to: "/#live-fares", desc: "Live group fare inventory and booking" }, { label: "Discount Vouchers", to: "/discount-vouchers", desc: "Explore available travel savings" }, { label: "All Other Services", to: "/our-services", desc: "Flights, Umrah, Hajj, visas, hotels, transfers and more" }] },
               { id: "tools", label: "Travel tools", items: [{ label: "Verify Visa", to: "/verify-visa", desc: "Check visa information and documents" }, { label: "Calculators", to: "/calculators", desc: "Useful travel calculations" }, { label: "PDF Tools", to: "/pdf-tools", desc: "Manage travel documents" }] },
               { id: "resources", label: "Resources", items: [{ label: "Latest Updates", to: "/latest-updates", desc: "New fares and announcements" }, { label: "Send Your Query", to: "/inquiry", desc: "Fill in a short form — we reply on WhatsApp" }] },
               { id: "company", label: "Company", items: [{ label: "About & Services", to: "/our-services", desc: "Discover Rohi International Travels" }, { label: "Contact Us", to: "/contact-us", desc: "Speak with our travel team" }, { label: "Agent Login", to: "/agent/login", desc: "Access your B2B agent portal" }] },
@@ -270,9 +270,17 @@ export function SiteHeader() {
 
               <div className="border-t border-black/10 py-3">
                 <p className="px-2 pb-1 pt-1 text-[10px] font-black uppercase tracking-[0.16em] text-black/55">Our Services</p>
+                <Link to="/#live-fares" onClick={() => setMobileOpen(false)} className="flex items-start gap-3 rounded-none px-2 py-3 hover:bg-secondary">
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-none bg-[#E2553C]/10 text-[#E2553C]"><Plane className="h-4 w-4" /></span>
+                  <span><span className="block text-sm font-semibold text-foreground">Group Fares</span><span className="block text-[11px] leading-4 text-muted-foreground">Live group fare inventory and booking.</span></span>
+                </Link>
+                <Link to="/discount-vouchers" onClick={() => setMobileOpen(false)} className={`flex items-start gap-3 rounded-none px-2 py-3 hover:bg-secondary ${isActive("/discount-vouchers") ? "bg-secondary" : ""}`}>
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-none bg-[#E2553C]/10 text-[#E2553C]"><BadgePercent className="h-4 w-4" /></span>
+                  <span><span className="block text-sm font-semibold text-foreground">Discount Vouchers</span><span className="block text-[11px] leading-4 text-muted-foreground">Explore available travel savings.</span></span>
+                </Link>
                 <Link to="/our-services" onClick={() => setMobileOpen(false)} className={`flex items-start gap-3 rounded-none px-2 py-3 hover:bg-secondary ${isActive("/our-services") ? "bg-secondary" : ""}`}>
-                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-none bg-gold/10 text-gold"><BriefcaseBusiness className="h-4 w-4" /></span>
-                  <span><span className="block text-sm font-semibold text-foreground">Our Services</span><span className="block text-[11px] leading-4 text-muted-foreground">Flights, visas and travel support.</span></span>
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-none bg-[#E2553C]/10 text-[#E2553C]"><BriefcaseBusiness className="h-4 w-4" /></span>
+                  <span><span className="block text-sm font-semibold text-foreground">All Other Services</span><span className="block text-[11px] leading-4 text-muted-foreground">Flights, Umrah, Hajj, visas, hotels, transfers and more.</span></span>
                 </Link>
                 <Link to="/verify-visa" onClick={() => setMobileOpen(false)} className={`flex items-start gap-3 rounded-none px-2 py-3 hover:bg-secondary ${isActive("/verify-visa") ? "bg-secondary" : ""}`}>
                   <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-none bg-gold/10 text-gold"><FileCheck2 className="h-4 w-4" /></span>
@@ -290,10 +298,6 @@ export function SiteHeader() {
 
               <div className="border-t border-black/10 py-3">
                 <p className="px-2 pb-1 pt-1 text-[10px] font-black uppercase tracking-[0.16em] text-black/55">Offers & Updates</p>
-                <Link to="/discount-vouchers" onClick={() => setMobileOpen(false)} className={`flex items-start gap-3 rounded-none px-2 py-3 hover:bg-secondary ${isActive("/discount-vouchers") ? "bg-secondary" : ""}`}>
-                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-none bg-gold/10 text-gold"><BadgePercent className="h-4 w-4" /></span>
-                  <span><span className="block text-sm font-semibold text-foreground">Discount Vouchers</span><span className="block text-[11px] leading-4 text-muted-foreground">Explore available travel savings.</span></span>
-                </Link>
                 <Link to="/latest-updates" onClick={() => setMobileOpen(false)} className={`flex items-start gap-3 rounded-none px-2 py-3 hover:bg-secondary ${isActive("/latest-updates") ? "bg-secondary" : ""}`}>
                   <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-none bg-gold/10 text-gold"><Newspaper className="h-4 w-4" /></span>
                   <span><span className="block text-sm font-semibold text-foreground">Latest Updates</span><span className="block text-[11px] leading-4 text-muted-foreground">New fares, announcements and news.</span></span>
