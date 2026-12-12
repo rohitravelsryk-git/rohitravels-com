@@ -55,6 +55,10 @@ function RootComponent() {
   const router = useRouter();
   const isAdmin = router.state.location.pathname.startsWith("/admin");
 
+  useEffect(() => {
+    window.dispatchEvent(new Event("rohi:route-change"));
+  }, [router.state.location.pathname]);
+
   return (
     <QueryClientProvider client={queryClient}>
       <RootDocument>
@@ -97,11 +101,13 @@ function RootDocument({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <html lang="en" translate="no">
+    <html lang="en" translate="no" data-type="service">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="google" content="notranslate" />
+        <meta name="page-type" content="service" />
+        <meta name="site-kind" content="other" />
         <link rel="icon" type="image/png" href="/favicon.png" />
         <link rel="stylesheet" href={appCss} />
         <link rel="stylesheet" href={brandCss} />
@@ -109,6 +115,7 @@ function RootDocument({ children }: { children: ReactNode }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" />
+        <script type="module" src="/assets/moments/moments.js" />
         <HeadContent />
       </head>
       <body>
