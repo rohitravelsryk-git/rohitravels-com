@@ -139,14 +139,20 @@ export function LatestUpdatesFeed({ compact = false }: { compact?: boolean }) {
       {/* Detailed Full View Modal */}
       {selectedUpdate && (
         <div
+          role="presentation"
           className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm transition-opacity duration-300"
           onClick={() => setSelectedUpdate(null)}
         >
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="update-dialog-title"
             className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border border-black/10 bg-white animate-premium-scale shadow-[0_24px_70px_rgba(0,0,0,0.24)]"
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              type="button"
+              aria-label="Close update details"
               onClick={() => setSelectedUpdate(null)}
               className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[#171717] shadow-lg backdrop-blur hover:bg-white hover:text-[#B83D2B] transition-colors"
             >
@@ -175,7 +181,7 @@ export function LatestUpdatesFeed({ compact = false }: { compact?: boolean }) {
                   const { title, body } = splitCaption(selectedUpdate.text);
                   return (
                     <>
-                      <h2 id="update-dialog-title" className="mb-3 text-xl font-semibold leading-snug text-navy sm:text-2xl">
+                      <h2 id="update-dialog-title" className="mb-3 text-xl font-semibold leading-snug text-[#171717] sm:text-2xl">
                         {title || "Update Details"}
                       </h2>
                       {body && (
