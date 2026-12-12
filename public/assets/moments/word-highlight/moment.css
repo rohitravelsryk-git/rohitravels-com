@@ -16,7 +16,7 @@
   color: #171717;
 }
 .rohi-moment-word {
-  color: rgb(23 23 23 / 48%);
+  color: rgb(23 23 23 / 58%);
   transition: color 180ms ease;
 }
 .rohi-moment-word.is-on { color: #171717; }
