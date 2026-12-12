@@ -258,43 +258,40 @@ function Home() {
 
   const buildBookNowText = (f: Fare, lines: string[]) => {
     const isReturn = isReturnFare(f);
-    let body = "";
+    let body = lines.join("\n");
     if (isReturn) {
       const [dep, ret] = (f.flight_details || "").split("--- RETURN ---").map(s => s.trim());
       body = `*Departure:*\n${dep}\n\n*Return:*\n${ret}`;
-    } else {
-      body = lines.join("\n\n");
     }
-
-    return `Salaam, I want to book this fare:
-*${f.origin.toUpperCase()} → ${f.destination.toUpperCase()}*
+    const baggage = normalizeBaggageText(f.baggage) || "Included";
+    const fare = applyCommission(f.price_text, psfData?.psf ?? 0).trim() || "FARE ON WHATSAPP";
+    return `*${f.origin.toUpperCase()} → ${f.destination.toUpperCase()}*
 
 *${f.airline.toUpperCase()}*
 
 ${body}
 
-Baggage: *${normalizeBaggageText(f.baggage)}*
+Baggage: *${baggage}*
 
-Fare: *${applyCommission(f.price_text, psfData?.psf ?? 0)}*`;
+Fare: *${fare}*`;
   };
 
   // Hero schedule rows and the WhatsApp-ready copy both come from the same
   // list, so what an agent copies is exactly what the card shows.
   const heroScheduleLines = (f: Fare) => cleanFlightLines(f).slice(0, 3).map(formatScheduleLine);
   const buildHeroCopyText = (f: Fare, lines: string[]) => {
-    const flag = URDU_MAP[f.destination.toUpperCase().replace(/\s+/g, "")] ? "🇸🇦" : "✈️";
-    const baggage = normalizeBaggageText(f.baggage);
+    const baggage = normalizeBaggageText(f.baggage) || "Included";
     const fare = applyCommission(f.price_text, commission).trim() || "FARE ON WHATSAPP";
     return [
-      `${flag} *${f.origin.toUpperCase()} → ${f.destination.toUpperCase()}*`,
+      `*${f.origin.toUpperCase()} → ${f.destination.toUpperCase()}*`,
       "",
-      f.airline.toUpperCase(),
+      `*${f.airline.toUpperCase()}*`,
       "",
       lines.join("\n"),
       "",
-      `Baggage: ${baggage || "Included"}`,
+      `Baggage: *${baggage}*`,
       "",
-      `Fare: ${fare}`,
+      `Fare: *${fare}*`,
     ].join("\n");
   };
   // Hero spotlights Group Fares only — the ones agents can book as a block,
@@ -986,25 +983,19 @@ function cleanFlightLines(f: Fare) {
 }
 
 function buildBookNowText(f: Fare, scheduleLines: string[]) {
-  const baggage = normalizeBaggageText(f.baggage);
+  const baggage = normalizeBaggageText(f.baggage) || "Included";
   const fareText = (f.price_text || "FARE ON WHATSAPP").replace(/^fare\s*:\s*/i, "").trim() || "FARE ON WHATSAPP";
-  const firstLeg = scheduleLines[0];
-  const flag = firstLeg ? (URDU_MAP[f.destination.toUpperCase().replace(/\s+/g, "")] ? "🇸🇦" : "✈️") : "✈️";
-
-  // Check if it's a direct flight: 
-  // 1. Only one schedule line
-  // 2. The flight codes in that line match the fare's origin/destination codes
-  const isDirect = scheduleLines.length === 1;
   return [
-    `${flag} *${f.origin.toUpperCase()} → ${f.destination.toUpperCase()}*`,
+    `*${f.origin.toUpperCase()} → ${f.destination.toUpperCase()}*`,
     "",
     `*${f.airline.toUpperCase()}*`,
     "",
-    scheduleLines.join("\n\n"),
+    scheduleLines.join("\n"),
     "",
-    baggage ? `Baggage: *${baggage}*` : "",
+    `Baggage: *${baggage}*`,
+    "",
     `Fare: *${fareText}*`,
-  ].filter(line => line !== undefined).join("\n");
+  ].join("\n");
 }
 
 /** "2340" -> "23:40"; leaves anything else untouched. */
