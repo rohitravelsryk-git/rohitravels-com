@@ -122,7 +122,7 @@ function TrendingCard({ index, city, code, count, low, onSelect }: { index: numb
   const shouldReduceMotion = useReducedMotion();
   return (
     <motion.div
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+      initial={false}
       whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ delay: Math.min(index, 7) * 0.04, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
@@ -750,7 +750,7 @@ Fare: *${fare}*`;
         <section id="our-services" className="mb-12 bg-[#F7F7F7] py-14 md:mb-16 md:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.35 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
