@@ -81,6 +81,12 @@ export function SiteHeader() {
         scrolled ? "shadow-[0_5px_18px_-10px_rgba(0,0,0,0.28)]" : ""
       }`}
     >
+      <a
+        href="#route-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[70] focus:rounded-md focus:bg-white focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-black focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
       {/* Slim utility bar */}
       <div className="hidden border-b border-white/10 bg-[#242424] lg:block">
         <div className="mx-auto flex h-[32px] max-w-[1440px] items-center justify-end gap-9 px-6 text-[12px] font-semibold text-white/65">
