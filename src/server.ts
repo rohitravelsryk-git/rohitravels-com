@@ -92,7 +92,7 @@ function withSecurityHeaders(request: Request, response: Response): Response {
   headers.set("Cross-Origin-Opener-Policy", "same-origin");
   const url = new URL(request.url);
   if (url.protocol === "https:") headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
-  if (url.pathname.startsWith("/admin") || url.pathname.startsWith("/auth") || url.pathname.toLowerCase().startsWith("/_serverfn/")) {
+  if (url.pathname.startsWith("/admin") || url.pathname.startsWith("/agent") || url.pathname.startsWith("/auth") || url.pathname.toLowerCase().startsWith("/_serverfn/")) {
     headers.set("Cache-Control", "no-store, max-age=0");
     headers.set("Pragma", "no-cache");
   }
