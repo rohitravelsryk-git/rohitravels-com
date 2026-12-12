@@ -316,7 +316,7 @@ function DiscountCalculator({ title, note }: ToolProps) {
           <p className="text-[10px] font-bold uppercase tracking-widest text-[#171717]/70">Total Discount Received</p>
           <p className="mt-1 font-sans text-xl font-black text-[#171717]">{money(discountReceived)}</p>
         </div>
-        <div className="rounded-lg bg-navy px-4 py-3">
+        <div className="rounded-lg bg-[#171717] px-4 py-3">
           <p className="text-[11px] font-semibold tracking-[0.04em] text-[#F08A76]">Net Invoice (All Pax)</p>
           <p className="mt-1 font-sans text-xl font-black text-white">{money(netInvoice)}</p>
         </div>
@@ -395,7 +395,7 @@ export function CalculatorsBoard({
                 onClick={() => setActiveId(tab.id)}
                 className={`flex items-center gap-2 border-b-2 px-3 py-3 text-xs font-bold transition sm:px-4 ${
                   selected
-                    ? "border-[#C94B35] text-[#171717]"
+                    ? "border-[#C94B35] text-[#B83D2B]"
                     : "border-transparent text-muted-foreground hover:border-[#C94B35]/50 hover:text-[#171717]"
                 } ${!tab.visible ? "opacity-45" : ""}`}
               >
