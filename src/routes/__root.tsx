@@ -24,23 +24,23 @@ import { GlobalMessageDialog } from "../components/GlobalMessageDialog";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
+    <div className="flex min-h-screen items-center justify-center bg-white px-4">
+      <div className="max-w-md rounded-2xl border border-black/10 bg-white p-8 text-center shadow-[0_16px_48px_rgba(0,0,0,0.08)]">
+        <h1 className="text-7xl font-semibold tracking-[-0.05em] text-[#C94B35]">404</h1>
+        <h2 className="mt-4 text-xl font-semibold text-[#171717]">Page not found</h2>
+        <p className="mt-2 text-sm leading-6 text-[#666666]">
           The page you're looking for doesn't exist or has been moved.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
           <Link
             to="/"
-            className="rounded-md bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition hover:opacity-90"
+            className="rounded-md bg-[#C94B35] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#A83B2B]"
           >
             Go home
           </Link>
           <button
             onClick={() => window.history.back()}
-            className="rounded-md border border-border px-6 py-3 text-sm font-bold text-foreground transition hover:bg-secondary"
+            className="rounded-md border border-black/15 px-6 py-3 text-sm font-semibold text-[#171717] transition-colors hover:bg-[#F5F5F5]"
           >
             Go back
           </button>
