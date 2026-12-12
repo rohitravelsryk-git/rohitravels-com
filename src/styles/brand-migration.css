@@ -31,8 +31,8 @@ body {
 /* Legacy brand aliases: progressively moves older routes onto the canonical palette. */
 .bg-navy { background-color: var(--rohi-brand-onyx) !important; }
 .text-navy { color: var(--rohi-brand-onyx) !important; }
-.bg-gold { background-color: var(--rohi-brand-rust) !important; }
-.text-gold { color: var(--rohi-brand-rust) !important; }
+.bg-gold { background-color: var(--accent-hover) !important; }
+.text-gold { color: #B83D2B !important; }
 .text-gold-foreground { color: #fff !important; }
 .border-gold { border-color: color-mix(in srgb, var(--rohi-brand-rust) 45%, transparent) !important; }
 .ring-gold { --tw-ring-color: color-mix(in srgb, var(--rohi-brand-rust) 45%, transparent) !important; }
@@ -485,7 +485,10 @@ html, body {
   border-radius: 6px;
 }
 .rohi-public-page :where(button, a[role="button"]) {
-  min-height: 40px;
+  min-height: 44px;
+}
+.rohi-public-page :where(input, select, textarea) {
+  min-height: 44px;
 }
 .rohi-public-page :where(a, button, input, select, textarea):focus-visible {
   outline: 2px solid #C94B35;
@@ -515,6 +518,7 @@ html, body {
   background-color: #FFFFFF;
 }
 .agent-portal :where(button, a[role="button"]) {
+  min-height: 44px;
   transition: color 160ms cubic-bezier(.16, 1, .3, 1),
     background-color 160ms cubic-bezier(.16, 1, .3, 1),
     border-color 160ms cubic-bezier(.16, 1, .3, 1),
