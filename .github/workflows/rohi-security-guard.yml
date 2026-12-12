@@ -1,6 +1,8 @@
 name: ROHI Security Guard
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
   schedule:
@@ -24,8 +26,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Audit locked dependencies
-        run: npm audit --audit-level=high
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Audit the actual Bun lockfile
+        run: bun audit --audit-level=high
 
       - name: Check tracked environment files
         shell: bash
