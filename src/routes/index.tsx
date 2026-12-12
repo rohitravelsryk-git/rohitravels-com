@@ -354,7 +354,7 @@ Fare: *${fare}*`;
 
   return (
 
-    <div className="min-h-screen bg-background">
+    <div className="rohi-public-page min-h-screen bg-white">
       {/* Latest updates notification is mounted globally in __root via <GlobalAnnouncement /> */}
 
       
@@ -425,7 +425,7 @@ Fare: *${fare}*`;
             </motion.div>
           </motion.div>
 
-          {/* Right: dark live board — one real fare at a time, auto-rotating */}
+          {/* Right: featured live fare board — one real fare at a time, visitor-controlled */}
           {hero && (
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0, x: 50 }}
