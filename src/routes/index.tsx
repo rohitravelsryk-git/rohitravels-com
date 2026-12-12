@@ -119,17 +119,18 @@ function fareAmount(text: string | null | undefined): number | null {
 }
 
 function TrendingCard({ index, city, code, count, low, onSelect }: { index: number; city: string; code: string; count: number; low: number | null; onSelect: () => void }) {
+  const shouldReduceMotion = useReducedMotion();
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+      whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ delay: Math.min(index, 7) * 0.04, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
     >
       <button
         type="button"
         onClick={onSelect}
-        className="group relative flex h-48 w-full flex-col justify-between overflow-hidden rounded-2xl border border-black/5 bg-black p-5 text-left text-white shadow-[0_8px_24px_rgba(0,0,0,0.10)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(0,0,0,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2553C] focus-visible:ring-offset-2 sm:h-52"
+        className="group relative flex h-48 w-full flex-col justify-between overflow-hidden rounded-2xl border border-black/5 bg-black p-5 text-left text-white shadow-[0_8px_24px_rgba(0,0,0,0.10)] transition-[transform,box-shadow] duration-300 ease-out motion-safe:hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(0,0,0,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2553C] focus-visible:ring-offset-2 sm:h-52"
         aria-label={`See ${count} live ${count === 1 ? "fare" : "fares"} to ${city}`}
       >
         <img
@@ -140,7 +141,7 @@ function TrendingCard({ index, city, code, count, low, onSelect }: { index: numb
           height={600}
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]"
         />
         <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
         <span aria-hidden="true" className="absolute inset-0 bg-[#E2553C]/10 mix-blend-multiply" />
@@ -790,7 +791,7 @@ Fare: *${fare}*`;
                           const el = e.currentTarget;
                           if (el.src !== SERVICE_DEFAULT_IMAGE) el.src = SERVICE_DEFAULT_IMAGE;
                         }}
-                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover/card:scale-[1.03]"
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover/card:scale-[1.03]"
                       />
                       <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/5" />
                       <div className="relative z-10 mt-auto flex w-full items-end justify-between gap-4 p-5">
@@ -811,7 +812,7 @@ Fare: *${fare}*`;
               <Text variant="small" className="text-sm text-[#555555] leading-[normal]">Need help choosing the right service?</Text>
               <Link
                 to="/inquiry"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#E2553C] px-5 text-sm font-semibold normal-case tracking-normal text-white shadow-[0_4px_12px_rgba(226,85,60,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C94B35] hover:shadow-[0_8px_18px_rgba(226,85,60,0.24)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2553C] focus-visible:ring-offset-2"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#E2553C] px-5 text-sm font-semibold normal-case tracking-normal text-white shadow-[0_4px_12px_rgba(226,85,60,0.18)] transition-all duration-200 motion-safe:hover:-translate-y-0.5 hover:bg-[#C94B35] hover:shadow-[0_8px_18px_rgba(226,85,60,0.24)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2553C] focus-visible:ring-offset-2"
               >
                 Send Your Query <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
