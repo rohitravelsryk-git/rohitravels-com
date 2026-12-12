@@ -5,6 +5,13 @@ const mount = async (element) => {
   if (id !== "word-highlight") return;
   element.dataset.momentLoading = "1";
   try {
+    const cssHref = new URL(`./${id}/moment.css`, import.meta.url).href;
+    if (![...document.querySelectorAll('link[rel="stylesheet"]')].some((link) => link.href === cssHref)) {
+      const stylesheet = document.createElement("link");
+      stylesheet.rel = "stylesheet";
+      stylesheet.href = cssHref;
+      document.head.append(stylesheet);
+    }
     const module = await import(`./${id}/moment.js`);
     const instance = module.default(element) || {};
     element.__rohiMoment = instance;
