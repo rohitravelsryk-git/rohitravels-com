@@ -4,6 +4,12 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/rohi-taste-visual-qa.yml"
+      - "src/routes/index.tsx"
+      - "src/components/SiteHeader.tsx"
+      - "src/components/SiteFooter.tsx"
+      - "src/components/InquiryFab.tsx"
+      - "src/components/WhatsAppWidget.tsx"
+      - "src/components/AirlineLogo.tsx"
   workflow_dispatch:
 concurrency:
   group: rohi-taste-visual-qa
