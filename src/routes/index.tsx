@@ -393,7 +393,7 @@ Fare: *${fare}*`;
                 <span className="h-2 w-2 rounded-full bg-[#C94B35]" /> Live group fares
               </div>
               <Heading level={1} className="max-w-2xl text-4xl font-bold !normal-case leading-[1.08] tracking-[-.035em] !text-black sm:text-5xl lg:text-[56px]">
-                Your journey. <motion.span className="relative inline-block text-[#E2553C]" initial={shouldReduceMotion ? false : { backgroundSize: "0% 3px" }} animate={{ backgroundSize: "100% 3px" }} transition={{ duration: 0.65, delay: 0.25, ease: [0.16, 1, 0.3, 1] }} style={{ backgroundImage: "linear-gradient(#E2553C, #E2553C)", backgroundRepeat: "no-repeat", backgroundPosition: "left bottom" }}>Our best</motion.span> group fares.
+                Your journey. <motion.span className="relative inline-block text-[#E2553C]" initial={shouldReduceMotion ? false : { backgroundSize: "0% 3px" }} animate={{ backgroundSize: "100% 3px" }} transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.65, delay: 0.25, ease: [0.16, 1, 0.3, 1] }} style={{ backgroundImage: "linear-gradient(#E2553C, #E2553C)", backgroundRepeat: "no-repeat", backgroundPosition: "left bottom" }}>Our best</motion.span> group fares.
               </Heading>
               <Text variant="small" className="mt-5 max-w-xl text-sm leading-relaxed !text-black/70 sm:text-base">
                 Discover live airline group fares, current flight schedules and direct WhatsApp booking from Rohi Travels.
