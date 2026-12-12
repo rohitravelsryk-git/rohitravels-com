@@ -179,7 +179,7 @@ function RegisterPage() {
               <div className="mt-7">
                 <button
                   onClick={() => navigate({ to: "/agent/login" })}
-                  className="w-full rounded-full bg-[#E2553C] px-6 py-3 text-sm font-black uppercase tracking-wider text-white shadow-md transition hover:bg-[#A83B2B]"
+                  className="w-full rounded-md bg-[#C94B35] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#A83B2B]"
                 >
                   Go to sign in →
                 </button>
