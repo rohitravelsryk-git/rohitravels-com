@@ -50,30 +50,30 @@ function CalculatorPage() {
   if (!content) return <div className="min-h-screen bg-background" />;
 
   return (
-    <div className="min-h-screen bg-background text-navy animate-premium-fade">
-      <section className="bg-navy text-navy-foreground">
+    <div className="rohi-public-page min-h-screen bg-white text-[#171717] animate-premium-fade">
+      <section className="border-b border-black/10 bg-white text-[#171717]">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:py-14">
           {content.eyebrow && (
-            <div className="flex items-center gap-3 text-gold">
+            <div className="flex items-center gap-3 text-[#B83D2B]">
               <CalcIcon className="h-5 w-5" aria-hidden="true" />
-              <span className="text-xs font-bold uppercase tracking-[0.3em]">{content.eyebrow}</span>
+              <span className="text-[12px] font-semibold tracking-[0.08em]">{content.eyebrow}</span>
             </div>
           )}
-          <h1 className="mt-3 font-sans text-4xl font-black sm:text-5xl">{content.title}</h1>
+          <h1 className="mt-3 font-sans text-[36px] font-semibold leading-[1.08] tracking-[-0.04em] sm:text-[44px] md:text-[52px]">{content.title}</h1>
           {content.intro && (
-            <p className="mt-3 max-w-2xl text-sm text-navy-foreground/75 sm:text-base">{content.intro}</p>
+            <p className="mt-3 max-w-2xl max-w-2xl text-[15px] leading-7 text-[#555555] sm:text-base">{content.intro}</p>
           )}
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
         <div className="mb-8 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gold/15 text-navy">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#FCEDEC] text-[#B83D2B]">
             <CalcIcon className="h-5 w-5" />
           </div>
           {(content.heading || content.subheading) && (
             <div>
-              {content.heading && <h2 className="font-sans text-2xl font-black text-navy">{content.heading}</h2>}
+              {content.heading && <h2 className="font-sans text-[26px] font-semibold tracking-[-0.03em] text-[#171717]">{content.heading}</h2>}
               {content.subheading && <p className="text-sm text-muted-foreground">{content.subheading}</p>}
             </div>
           )}
