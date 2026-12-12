@@ -34,12 +34,11 @@ export const Route = createFileRoute("/our-services")({
   }),
 
   component: ServicesPage,
-  errorComponent: ({ error }) => (
+  errorComponent: () => (
     <div className="min-h-screen bg-background px-4 py-16">
       <div className="mx-auto max-w-2xl rounded-2xl border border-destructive/20 bg-destructive/5 p-8 text-center">
         <h1 className="text-2xl font-black text-foreground">Travel services are temporarily unavailable</h1>
         <p className="mt-3 text-sm leading-6 text-muted-foreground">We could not reach our live database. Your services have not been removed. Please refresh shortly or contact Rohi International Travels.</p>
-        <p className="mt-3 break-words text-xs text-destructive/80">{error instanceof Error ? error.message : String(error)}</p>
       </div>
     </div>
   ),
@@ -53,11 +52,11 @@ function ServicesPage() {
     : [{ id: "placeholder", label: "General Travel Services", sort_order: 0 }];
 
   return (
-    <div className="min-h-screen bg-white text-[#171717] animate-premium-fade">
+    <div className="min-h-screen bg-white text-[#171717]">
       <section className="border-b border-black/10 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-3xl"
@@ -109,6 +108,10 @@ function ServicesPage() {
                       width={800}
                       height={640}
                       decoding="async"
+                      onError={(e) => {
+                        const el = e.currentTarget;
+                        if (!el.src.endsWith("/assets/agent-airplane-hero.jpg")) el.src = "/assets/agent-airplane-hero.jpg";
+                      }}
                       className="h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
                     />
                     <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/35 to-transparent" />
@@ -141,7 +144,7 @@ function ServicesPage() {
             to="/inquiry"
             className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-md bg-[#C94B35] px-6 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#A83B2B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#171717]"
           >
-            Send your query <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            Send Your Query <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </section>
