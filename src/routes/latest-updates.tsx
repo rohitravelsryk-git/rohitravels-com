@@ -25,16 +25,16 @@ export const Route = createFileRoute("/latest-updates")({
 
 function UpdatesPage() {
   return (
-    <main className="min-h-screen bg-background text-navy font-sans relative animate-premium-fade">
+    <main className="rohi-public-page min-h-screen bg-white text-[#171717] font-sans relative animate-premium-fade">
       {/* Hero Header */}
-      <div className="bg-navy py-14 text-white mt-[-1px]">
+      <div className="border-b border-black/10 bg-white py-12 text-[#171717] mt-[-1px] sm:py-14">
         <div className="mx-auto max-w-6xl px-4">
-          <div className="flex items-center gap-3 text-gold">
+          <div className="flex items-center gap-3 text-[#B83D2B]">
             <Bell className="h-6 w-6" />
-            <span className="text-xs font-bold uppercase tracking-[0.3em]">Updates &amp; News</span>
+            <span className="text-[12px] font-semibold tracking-[0.08em]">Updates &amp; News</span>
           </div>
-          <h1 className="mt-3 font-sans text-4xl font-black md:text-5xl">Latest Updates</h1>
-          <p className="mt-3 max-w-2xl text-white/80">
+          <h1 className="mt-3 font-sans text-[36px] font-semibold leading-[1.08] tracking-[-0.04em] sm:text-[44px] md:text-[52px]">Latest Updates</h1>
+          <p className="mt-3 max-w-2xl text-[#555555]">
             Stay informed with the latest news and media from Rohi Travels
           </p>
         </div>
