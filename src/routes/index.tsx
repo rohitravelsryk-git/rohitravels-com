@@ -470,7 +470,7 @@ Fare: *${fare}*`;
                           hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0.4, clipPath: "inset(0 100% 0 0 round 16px)" },
                           show: { opacity: 1, clipPath: "inset(0 0% 0 0 round 16px)", transition: { duration: 1.1, ease: [0.65, 0, 0.35, 1] } },
                         }}
-                        className="relative flex w-full items-center gap-3.5 overflow-hidden rounded-2xl bg-[#E2553C] px-3.5 py-3 text-left text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F0A487]"
+                        className="relative flex w-full items-center gap-3.5 overflow-hidden rounded-2xl bg-[#E2553C] px-3.5 py-3 text-left text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A83B2B]"
                       >
                         <motion.span
                           initial={shouldReduceMotion ? false : { scale: 0.6, opacity: 0 }}
@@ -483,7 +483,7 @@ Fare: *${fare}*`;
                           <span className="block truncate text-[17px] font-bold">
                             {hero.origin_code || hero.origin} <span className="opacity-80">→</span> {hero.destination_code || hero.destination}
                           </span>
-                          <span className="mt-0.5 block truncate text-xs text-[#fde4da]">
+                          <span className="mt-0.5 block truncate text-xs text-black/75">
                             {[hero.airline, classifyRoute(hero) === "DIRECT" ? "Direct" : classifyRoute(hero) === "CONNECTING" ? "Connecting" : "", normalizeBaggageText(hero.baggage)].filter(Boolean).join(" · ")}
                           </span>
                         </motion.span>
