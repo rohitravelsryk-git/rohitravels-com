@@ -321,10 +321,10 @@ Fare: *${fare}*`;
   const HERO_FARE_MS = 9000;
   const [heroPaused, setHeroPaused] = useState(false);
   useEffect(() => {
-    if (heroPaused || heroFares.length <= 1) return;
+    if (heroPaused || shouldReduceMotion || heroFares.length <= 1) return;
     const t = setTimeout(() => setHeroIdx((i) => (i + 1) % heroFares.length), HERO_FARE_MS);
     return () => clearTimeout(t);
-  }, [heroIdx, heroPaused, heroFares.length]);
+  }, [heroIdx, heroPaused, heroFares.length, shouldReduceMotion]);
 
   // Preload the next hero image so the crossfade is seamless
   useEffect(() => {
@@ -372,7 +372,7 @@ Fare: *${fare}*`;
 
 
       {/* Hero */}
-      <section className="hero-premium hero-home-motion relative isolate flex min-h-[calc(100svh-80px)] items-center overflow-hidden bg-white px-4 py-8 text-black sm:px-6 md:px-8 md:py-10 lg:min-h-[calc(100svh-112px)]">
+      <section className="hero-premium hero-home-motion relative isolate flex min-h-[calc(100svh-80px)] items-center overflow-hidden bg-white px-4 py-5 text-black sm:px-6 sm:py-7 md:px-8 md:py-8 lg:min-h-[calc(100svh-112px)]">
         <img
           src={hero ? heroImageFor(hero) : KAABA_HERO}
           alt=""
@@ -386,14 +386,14 @@ Fare: *${fare}*`;
         />
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,.96)_0%,rgba(255,255,255,.88)_55%,rgba(255,255,255,.72)_100%)]" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white/90 via-white/10 to-white/70" aria-hidden="true" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-[1fr_1.05fr] lg:gap-16">
-          <motion.div initial={false} animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.08 } } }} className="relative text-left">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-6 md:grid-cols-[1fr_1.05fr] md:gap-8 lg:gap-16">
+          <motion.div initial={shouldReduceMotion ? false : "hidden"} animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.04 } } }} className="relative text-left">
             <motion.div variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } } }} className="max-w-2xl">
               <div className="mb-4 inline-flex items-center gap-2 border border-[#E2553C]/30 bg-white/85 px-3 py-1.5 text-[11px] font-semibold tracking-[0.04em] text-[#C94B35] backdrop-blur-sm">
                 <span className="h-2 w-2 rounded-full bg-[#C94B35]" /> Live group fares
               </div>
               <Heading level={1} className="max-w-2xl text-4xl font-bold !normal-case leading-[1.08] tracking-[-.035em] !text-black sm:text-5xl lg:text-[56px]">
-                Your journey. <motion.span className="relative inline-block text-[#E2553C]" initial={shouldReduceMotion ? false : { backgroundSize: "0% 3px" }} animate={{ backgroundSize: "100% 3px" }} transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.65, delay: 0.25, ease: [0.16, 1, 0.3, 1] }} style={{ backgroundImage: "linear-gradient(#E2553C, #E2553C)", backgroundRepeat: "no-repeat", backgroundPosition: "left bottom" }}>Our best</motion.span> group fares.
+                Better group fares. <motion.span className="relative inline-block text-[#E2553C]" initial={shouldReduceMotion ? false : { backgroundSize: "0% 3px" }} animate={{ backgroundSize: "100% 3px" }} transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.65, delay: 0.25, ease: [0.16, 1, 0.3, 1] }} style={{ backgroundImage: "linear-gradient(#E2553C, #E2553C)", backgroundRepeat: "no-repeat", backgroundPosition: "left bottom" }}>Our best</motion.span> group fares.
               </Heading>
               <Text variant="small" className="mt-5 max-w-xl text-sm leading-relaxed !text-black/70 sm:text-base">
                 Discover live airline group fares, current flight schedules and direct WhatsApp booking from Rohi Travels.
@@ -503,8 +503,8 @@ Fare: *${fare}*`;
 
                       {/* White featured fare panel */}
                       <motion.div
-                        variants={{ hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.9, delay: shouldReduceMotion ? 0 : 0.35, ease: [0.16, 1, 0.3, 1], staggerChildren: shouldReduceMotion ? 0 : 0.2, delayChildren: shouldReduceMotion ? 0 : 0.6 } } }}
-                        className="mt-3 rounded-xl border border-black/5 bg-[#F7F7F7] p-4 text-black sm:p-5"
+                        variants={{ hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.9, delay: shouldReduceMotion ? 0 : 0.12, ease: [0.16, 1, 0.3, 1], staggerChildren: shouldReduceMotion ? 0 : 0.2, delayChildren: shouldReduceMotion ? 0 : 0.18 } } }}
+                        className="mt-3 rounded-xl border border-black/5 bg-white p-4 text-black sm:p-5"
                       >
                         <motion.div variants={{ hidden: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } } }} className="flex items-start justify-between gap-3 pb-3">
                           <div className="min-w-0">
@@ -526,7 +526,7 @@ Fare: *${fare}*`;
                             <Text variant="small" className="text-xs text-[#777] leading-[normal]">Flight details</Text>
                             <div className="mt-1 space-y-0.5 font-sans tabular-nums text-[15px] font-medium uppercase leading-snug tracking-wide">
                               {heroLines.map((line, i) => (
-                                <motion.div key={line} initial={shouldReduceMotion ? false : { opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 1.2 + i * 0.22, ease: "easeOut" }}>
+                                <motion.div key={line} initial={shouldReduceMotion ? false : { opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.2 + i * 0.06, ease: "easeOut" }}>
                                   <Text variant="body" className="text-[inherit] leading-[inherit] !text-black">{line}</Text>
                                 </motion.div>
                               ))}
@@ -540,7 +540,7 @@ Fare: *${fare}*`;
                             <motion.div
                               initial={shouldReduceMotion ? false : { scale: 0.96, color: "#E2553C" }}
                               animate={{ scale: 1, color: "#000000" }}
-                              transition={{ duration: 1.4, delay: 1.9, ease: "easeOut" }}
+                              transition={{ duration: 1.4, delay: 0.45, ease: "easeOut" }}
                               className="mt-0.5 w-fit origin-left text-lg font-bold uppercase leading-[normal]"
                             >
                               {formatFare(applyCommission(hero.price_text, commission))}
