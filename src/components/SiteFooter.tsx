@@ -11,20 +11,20 @@ const FONT = `"Hanken Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif`;
 const WA_LINK = "https://wa.me/923056622988";
 const WA_CHANNEL = "https://whatsapp.com/channel/0029VaDCohpDuMReHyrIgs1f";
 const WA_COMMUNITY = "https://chat.whatsapp.com/K295wuWsea1I5TP026UGqA";
-const MAPS = "https://www.google.com/maps/place/Rohi+International+Travels/@28.4225455,70.3078476,17z";
+const MAPS = "https://www.google.com/maps/search/?api=1&query=Rohi+International+Travels+Rahim+Yar+Khan+Pakistan";
 const REVIEWS = "https://g.page/r/CU1NtsPDbGPiEAE/review";
 
 type FooterLink = { label: string; href: string; external?: boolean };
 
 const linkCls =
-  "group inline-flex w-fit items-center gap-1 text-[14px] leading-snug text-black transition-colors hover:text-black hover:underline underline-offset-4 decoration-1 focus-visible:outline-none focus-visible:underline";
+  "group inline-flex min-h-11 w-fit items-center gap-1 text-[14px] leading-snug text-black transition-colors hover:text-black hover:underline underline-offset-4 decoration-1 focus-visible:outline-none focus-visible:underline";
 const headCls = "mb-3 text-[13px] leading-[1.2] font-bold tracking-[0] text-[#000000] sm:text-[14px]";
 
 function LinkGroup({ title, links }: { title: string; links: FooterLink[] }) {
   return (
     <nav aria-label={title}>
       <h2 className={headCls}>{title}</h2>
-      <ul className="space-y-3">
+      <ul className="space-y-1">
         {links.map((l) => (
           <li key={l.label}>
             <a
@@ -123,7 +123,7 @@ export function SiteFooter() {
     <footer className="print:hidden text-[#000000]" style={{ backgroundColor: SABRE_RED, fontFamily: FONT }}>
       <div className="grid grid-cols-1 md:grid-cols-[minmax(240px,1fr)_3fr]">
         {/* Left rail: socials on top, brand at the bottom (Sabre layout) */}
-        <aside className="flex flex-col justify-between gap-12 border-b border-black px-6 py-10 md:border-b-0 md:border-r md:px-8 md:py-12">
+        <aside className="flex flex-col justify-between gap-12 border-b border-black px-4 py-10 sm:px-6 md:border-b-0 md:border-r md:px-8 md:py-12">
           <div>
             <h2 className={headCls}>Our socials</h2>
             <div className="flex items-center gap-2">
@@ -150,12 +150,12 @@ export function SiteFooter() {
         </aside>
 
         <div className="min-w-0">
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-black px-6 py-10 md:px-8 md:py-12 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-black px-4 py-10 sm:px-6 md:px-8 md:py-12 lg:grid-cols-4">
             {ROW_ONE.map((g) => (
               <LinkGroup key={g.title} title={g.title} links={g.links} />
             ))}
           </div>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 px-6 py-10 md:px-8 md:py-12 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 px-4 py-10 sm:px-6 md:px-8 md:py-12 lg:grid-cols-4">
             {ROW_TWO.map((g) => (
               <LinkGroup key={g.title} title={g.title} links={g.links} />
             ))}
@@ -173,7 +173,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-1 border-t border-black px-6 py-5 text-[13px] text-black sm:flex-row sm:items-center sm:justify-between md:px-8">
+      <div className="flex flex-col gap-1 border-t border-black px-4 py-5 text-[13px] text-black sm:flex-row sm:items-center sm:justify-between sm:px-6 md:px-8">
         <p>© 1991–{new Date().getFullYear()} Rohi International Travels. All rights reserved.</p>
         <p className="font-medium">www.rohitravels.com</p>
       </div>
