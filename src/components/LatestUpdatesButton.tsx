@@ -27,10 +27,7 @@ export function LatestUpdatesButton({ variant = "header", tone = "light", classN
       title="Latest Updates"
     >
       <Bell className="h-[19px] w-[19px] text-[#E2553C]" aria-hidden="true" />
-      <span className="absolute right-[9px] top-[9px] flex h-2 w-2">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-75" />
-        <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
-      </span>
+      <span className="absolute right-[9px] top-[9px] h-2 w-2 rounded-full bg-[#E2553C] ring-2 ring-black" aria-hidden="true" />
     </Link>
   );
 }
