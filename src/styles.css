@@ -659,14 +659,14 @@ h1, h2, h3, h4, h5, h6 {
 }
 /* Consistent compact footer section headings, including Our socials and every link group. */
 footer h2 {
-  font-size: 13px !important;
-  line-height: 1.2 !important;
+  font-size: 14px !important;
+  line-height: 1.25 !important;
   font-weight: 700 !important;
   letter-spacing: 0 !important;
   margin-bottom: 0.75rem;
 }
 @media (max-width: 639px) {
-  footer h2 { font-size: 12px !important; }
+  footer h2 { font-size: 13px !important; }
 }
 /* Prefer sentence case across UI labels; do not force all-caps styling. */
 :where(body *) { text-transform: none; }
