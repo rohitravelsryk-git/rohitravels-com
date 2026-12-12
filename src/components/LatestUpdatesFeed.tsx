@@ -117,7 +117,7 @@ export function LatestUpdatesFeed({ compact = false }: { compact?: boolean }) {
                   })()}
 
                   <div className="mt-auto border-t border-black/10 pt-4">
-                    <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.15em] text-gold transition-colors group-hover:text-[#171717]">
+                    <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.15em] text-[#B83D2B] transition-colors group-hover:text-[#171717]">
                       More Info <span className="text-sm">→</span>
                     </span>
                   </div>
