@@ -39,7 +39,7 @@ export const Route = createFileRoute("/verify-visa")({
     await context.queryClient.ensureQueryData({ queryKey: visaLinksQuery.queryKey, queryFn: () => listVisaLinks() });
   },
   errorComponent: ({ error, reset }) => (
-    <div className="grid min-h-screen place-items-center bg-[#e3dacc] p-8 text-[#171717]">
+    <div className="grid min-h-screen place-items-center bg-white p-8 text-[#171717]">
       <div className="rounded-2xl bg-white p-8 text-center shadow-sm">
         <p className="mb-4">Failed to load visa links: {error instanceof Error ? error.message : String(error)}</p>
         <button onClick={reset} className="rounded-lg bg-[#C94B35] px-4 py-2 font-semibold text-white">Retry</button>
@@ -166,8 +166,8 @@ function VerifyVisaPage() {
                   {links.map((link) => (
                     <article key={link.id} className="group rounded-2xl border border-black/10 bg-white p-5 transition hover:-translate-y-0.5 hover:border-[#E2553C]/50 hover:shadow-md">
                       <div className="flex items-start justify-between gap-3">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#000000] px-2.5 py-1 text-[9px] font-black uppercase tracking-wider text-white"><ShieldCheck className="h-3 w-3" /> Official</span>
-                        <span className="truncate text-[10px] opacity-40" title={link.url}>{portalLabel(link.url)}</span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#A83B2B] px-2.5 py-1 text-[10px] font-semibold tracking-wide text-white"><ShieldCheck className="h-3 w-3" /> Official</span>
+                        <span className="truncate text-[11px] text-[#777777]" title={link.url}>{portalLabel(link.url)}</span>
                       </div>
                       <h4 className="mt-4 text-base font-bold leading-6">{link.purpose}</h4>
                       <a href={link.url} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#C94B35] px-4 py-3 text-[13px] font-semibold text-white transition hover:opacity-90">
@@ -181,7 +181,7 @@ function VerifyVisaPage() {
           </div>
         )}
 
-        <p className="mt-8 rounded-2xl border border-black/10 bg-white/70 p-4 text-center text-[11px] leading-5 opacity-60">
+        <p className="mt-8 rounded-2xl border border-black/10 bg-white/70 p-4 text-center text-[12px] leading-6 text-[#666666]">
           Always verify sensitive visa information on the linked official government or authority website. Rohi International Travels does not replace the issuing authority.
         </p>
       </main>
