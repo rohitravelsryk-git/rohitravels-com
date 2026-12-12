@@ -92,16 +92,16 @@ function RegisterPage() {
   }
 
   return (
-    <main className="min-h-screen bg-background px-4 py-10 animate-premium-fade">
+    <main className="min-h-screen bg-[#F7F7F7] px-4 py-8 sm:py-12 animate-premium-fade">
       <div className="mx-auto max-w-4xl">
         <div className="mb-6 flex items-center justify-end">
-          <Link to="/agent/login" className="rounded-lg border border-gold/40 px-4 py-2 text-sm font-semibold text-[color:var(--ledger-brown)] transition hover:bg-gold/10">Already registered? Sign in →</Link>
+          <Link to="/agent/login" className="rounded-md border border-black/15 bg-white px-4 py-2.5 text-sm font-semibold text-[#171717] transition-colors hover:border-[#E2553C]/50 hover:text-[#B83D2B]">Already registered? Sign in →</Link>
         </div>
 
-        <div className="rounded-2xl border border-border bg-card p-8 shadow-2xl backdrop-blur">
-          <p className="text-center text-[11px] font-bold uppercase tracking-[0.25em] text-[color:var(--ledger-brown)]">Rohi Travels B2B</p>
+        <div className="rounded-2xl border border-black/10 bg-white p-5 shadow-[0_16px_48px_rgba(0,0,0,0.08)] sm:p-8">
+          <p className="text-center text-[11px] font-bold uppercase tracking-[0.25em] text-[#B83D2B]">Rohi Travels B2B</p>
           <h1 className="mt-2 text-center font-sans text-4xl font-bold text-foreground">Register Your Agency</h1>
-          <div className="mx-auto mt-3 h-0.5 w-16 bg-gold" />
+          <div className="mx-auto mt-3 h-0.5 w-16 bg-[#C94B35]" />
           <p className="mt-2 text-center text-sm text-muted-foreground">Join Most trusted B2B travel network</p>
 
           <form onSubmit={submit} className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -113,11 +113,11 @@ function RegisterPage() {
 
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[color:var(--ledger-brown)]">Country Code *</label>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#B83D2B]">Country Code *</label>
                 <select
                   value={form.country_code}
                   onChange={(e) => upd("country_code", e.target.value)}
-                  className="mt-2 w-full rounded-lg border border-border bg-secondary/50 px-4 py-3 text-foreground outline-none focus:border-gold"
+                  className="mt-2 w-full rounded-lg border border-black/15 bg-white px-4 py-3 text-foreground outline-none focus:border-[#C94B35]"
                 >
                   {COUNTRY_CODES.map((c) => (
                     <option key={c.code} value={c.code} className="bg-[#000000] text-white">{c.label}</option>
@@ -149,8 +149,8 @@ function RegisterPage() {
 
       {ok && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/70 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-[#E2553C]/30 bg-background shadow-2xl">
-            <div className="bg-[#000000] px-8 py-7 text-center text-white">
+          <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-[#E2553C]/30 bg-white shadow-2xl">
+            <div className="bg-[#171717] px-8 py-7 text-center text-white">
               <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-[#E2553C] text-3xl text-white font-bold">✓</div>
               <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#E2553C]">Rohi International Travels</p>
               <h2 className="mt-2 font-sans text-3xl font-bold">Registration Received</h2>
@@ -160,12 +160,12 @@ function RegisterPage() {
             <div className="px-8 py-7">
               <p className="text-center text-sm leading-relaxed text-muted-foreground">
                 Thank you, <span className="font-bold text-foreground">{ok.agency_name}</span>. Your application is
-                now <span className="font-bold text-[color:var(--ledger-brown)]">pending admin approval</span>.
+                now <span className="font-bold text-[#B83D2B]">pending admin approval</span>.
                 A confirmation has been emailed to <span className="font-semibold text-foreground">{ok.email}</span>.
               </p>
 
-              <div className="mt-6 rounded-xl border border-border bg-card p-5 text-center">
-                <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[color:var(--ledger-brown)]">Your Agency Code</p>
+              <div className="mt-6 rounded-xl border border-black/15 bg-card p-5 text-center">
+                <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#B83D2B]">Your Agency Code</p>
                 <p className="mt-2 font-sans text-3xl font-black tracking-[0.2em] text-[#E2553C]">{ok.user_code}</p>
                 <p className="mt-2 text-[11px] text-muted-foreground">Keep this code for all correspondence with our team.</p>
               </div>
@@ -179,7 +179,7 @@ function RegisterPage() {
               <div className="mt-7">
                 <button
                   onClick={() => navigate({ to: "/agent/login" })}
-                  className="w-full rounded-full bg-[#E2553C] px-6 py-3 text-sm font-black uppercase tracking-wider text-white shadow-md transition hover:bg-[#c26243]"
+                  className="w-full rounded-full bg-[#E2553C] px-6 py-3 text-sm font-black uppercase tracking-wider text-white shadow-md transition hover:bg-[#A83B2B]"
                 >
                   Go to sign in →
                 </button>
@@ -201,7 +201,7 @@ function Field({
 }) {
   return (
     <div>
-      <label className="block text-[11px] font-bold uppercase tracking-wider text-[color:var(--ledger-brown)]">{label}{required ? " *" : ""}</label>
+      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#B83D2B]">{label}{required ? " *" : ""}</label>
       <input
         type={type}
         required={required}
@@ -209,7 +209,7 @@ function Field({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="mt-2 w-full rounded-lg border border-border bg-secondary/50 px-4 py-3 text-foreground placeholder:text-muted-foreground outline-none focus:border-gold"
+        className="mt-2 min-h-11 w-full rounded-md border border-black/15 bg-white px-4 py-3 text-[#171717] placeholder:text-[#777777] outline-none transition focus:border-[#C94B35] focus:ring-2 focus:ring-[#C94B35]/15"
       />
     </div>
   );
