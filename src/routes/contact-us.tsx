@@ -144,7 +144,7 @@ function ContactUsPage() {
         <div className="grid gap-5 lg:grid-cols-[1.55fr_1fr]">
           <div>
             <div className="mb-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-black/70">Visit us</div>
-            <div className="bg-white">
+            <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
               <iframe
                 title="Rohi International Travels — Google Maps"
                 src="https://www.google.com/maps?q=Rohi+International+Travels,+Rahim+Yar+Khan&output=embed"
