@@ -23,7 +23,7 @@ const headCls = "mb-3 text-[13px] leading-[1.2] font-bold tracking-[0] text-[#00
 function LinkGroup({ title, links }: { title: string; links: FooterLink[] }) {
   return (
     <nav aria-label={title}>
-      <h2 className={headCls}>{title}</h2>
+      <h3 className={headCls}>{title}</h3>
       <ul className="space-y-1">
         {links.map((l) => (
           <li key={l.label}>
@@ -120,12 +120,12 @@ export function SiteFooter() {
   if (path === "/print-format" || path === "/testing" || path.startsWith("/admin") || path === "/agent/login" || (path.startsWith("/agent") && path !== "/agent/register")) return null;
 
   return (
-    <footer className="print:hidden text-[#000000]" style={{ backgroundColor: SABRE_RED, fontFamily: FONT }}>
-      <div className="grid grid-cols-1 md:grid-cols-[minmax(240px,1fr)_3fr]">
+    <footer className="closing print:hidden text-[#000000]" style={{ backgroundColor: SABRE_RED, fontFamily: FONT }}>
+      <h2 className="sr-only">Rohi Travels contact and service links</h2>\n      <div className="wrap mx-auto grid max-w-[1440px] grid-cols-1 md:grid-cols-[minmax(240px,1fr)_3fr]">
         {/* Left rail: socials on top, brand at the bottom (Sabre layout) */}
         <aside className="flex flex-col justify-between gap-12 border-b border-black px-4 py-10 sm:px-6 md:border-b-0 md:border-r md:px-8 md:py-12">
           <div>
-            <h2 className={headCls}>Our socials</h2>
+            <h3 className={headCls}>Our socials</h3>
             <div className="flex items-center gap-2">
               {SOCIALS.map((s) => (
                 <a
@@ -160,7 +160,7 @@ export function SiteFooter() {
               <LinkGroup key={g.title} title={g.title} links={g.links} />
             ))}
             <div>
-              <h2 className={headCls}>Plan a trip</h2>
+              <h3 className={headCls}>Plan a trip</h3>
               <a
                 href="/contact-us"
                 className="inline-flex h-11 items-center gap-3 rounded-md px-5 text-[14px] font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
