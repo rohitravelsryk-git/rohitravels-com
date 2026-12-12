@@ -538,9 +538,9 @@ Fare: *${fare}*`;
                               whileHover={shouldReduceMotion ? undefined : { y: -2 }}
                               whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
                               onClick={() => openWhatsApp(buildBookNowText(hero, heroLines))}
-                              className="mt-3 inline-flex items-center gap-2 rounded-md bg-[#E2553C] px-6 py-3 text-sm font-semibold text-white shadow-[0_2px_6px_rgba(226,85,60,.18)] transition-colors hover:bg-[#C94B35]"
+                              className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-md bg-[#E2553C] px-4 text-xs font-semibold text-white shadow-[0_2px_6px_rgba(226,85,60,.16)] transition-colors hover:bg-[#C94B35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2553C] focus-visible:ring-offset-2"
                             >
-                              Book this fare <ArrowUpRight className="h-4 w-4" />
+                              Book this fare <ArrowUpRight className="h-3.5 w-3.5" />
                             </motion.button>
                           </div>
                           <Button
