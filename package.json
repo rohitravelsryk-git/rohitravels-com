@@ -114,14 +114,16 @@
   "overrides": {
     "@modelcontextprotocol/sdk": "^1.32.0",
     "esbuild": "^0.28.1",
-    "uuid": "^11.1.1"
+    "uuid": "^11.1.1",
+    "unzipper": "0.12.5"
   },
   "pnpm": {
     "overrides": {
       "entities": "4.5.0",
       "@modelcontextprotocol/sdk": "^1.32.0",
       "esbuild": "^0.28.1",
-      "uuid": "^11.1.1"
+      "uuid": "^11.1.1",
+      "unzipper": "0.12.5"
     }
   }
 }
