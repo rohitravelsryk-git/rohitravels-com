@@ -5,6 +5,7 @@ on:
     paths:
       - ".github/workflows/rohi-taste-visual-qa.yml"
       - "src/routes/index.tsx"
+      - "src/styles.css"
       - "src/components/SiteHeader.tsx"
       - "src/components/SiteFooter.tsx"
       - "src/components/InquiryFab.tsx"
