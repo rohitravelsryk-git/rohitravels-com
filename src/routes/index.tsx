@@ -138,6 +138,10 @@ function TrendingCard({ index, city, code, count, low, onSelect }: { index: numb
           height={600}
           loading="lazy"
           decoding="async"
+          onError={(e) => {
+            const el = e.currentTarget;
+            if (!el.src.endsWith("/assets/agent-airplane-hero.jpg")) el.src = "/assets/agent-airplane-hero.jpg";
+          }}
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]"
         />
         <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
@@ -385,7 +389,7 @@ Fare: *${fare}*`;
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-[1fr_1.05fr] lg:gap-16">
           <motion.div initial={false} animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.08 } } }} className="relative text-left">
             <motion.div variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } } }} className="max-w-2xl">
-              <div className="mb-4 inline-flex items-center gap-2 border border-[#E2553C]/30 bg-white/85 px-3 py-1.5 text-[11px] font-semibold tracking-[0.04em] text-[#E2553C] backdrop-blur-sm">
+              <div className="mb-4 inline-flex items-center gap-2 border border-[#E2553C]/30 bg-white/85 px-3 py-1.5 text-[11px] font-semibold tracking-[0.04em] text-[#C94B35] backdrop-blur-sm">
                 <span className="h-2 w-2 rounded-full bg-[#C94B35]" /> Live group fares
               </div>
               <Heading level={1} className="max-w-2xl text-4xl font-bold !normal-case leading-[1.08] tracking-[-.035em] !text-black sm:text-5xl lg:text-[56px]">
@@ -444,7 +448,7 @@ Fare: *${fare}*`;
 
                 {/* Header */}
                 <div className="mb-3 flex items-center justify-between px-1 pt-1">
-                  <span className="inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.04em] text-[#E2553C]">
+                  <span className="inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.04em] text-[#C94B35]">
                     <span className="inline-flex h-2 w-2 rounded-full bg-[#E2553C]" />
                     Live fares
                   </span>
@@ -628,7 +632,7 @@ Fare: *${fare}*`;
         <div className="mx-auto max-w-7xl px-4">
           <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Text variant="small" className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C94B35] leading-[normal]">Live group fares</Text>
+              <Text variant="small" className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B83D2B] leading-[normal]">Live group fares</Text>
               <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-2">
                 <Heading level={2} className="font-sans text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#111111] md:text-[36px]">Trending Destinations</Heading>
                 <span className="inline-flex items-center rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-semibold tabular-nums text-black/70">{fares.length} live fares</span>
@@ -1281,7 +1285,7 @@ const SERVICE_IMAGE_RULES: Array<[RegExp, string]> = [
   [/insurance/i, "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80"],
   [/group|fare|ticket|flight|airline/i, "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80"],
 ];
-const SERVICE_DEFAULT_IMAGE = "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=80";
+const SERVICE_DEFAULT_IMAGE = "/assets/agent-airplane-hero.jpg";
 export function serviceImageFor(label: string): string {
   for (const [rx, url] of SERVICE_IMAGE_RULES) if (rx.test(label)) return url;
   return SERVICE_DEFAULT_IMAGE;
