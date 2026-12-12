@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
-import { BriefcaseBusiness } from "lucide-react";
+import { BriefcaseBusiness, ArrowUpRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { listServices } from "@/lib/fares.functions";
 import { serviceImageFor } from "./index";
 
@@ -46,98 +47,104 @@ export const Route = createFileRoute("/our-services")({
 
 function ServicesPage() {
   const { data: services } = useSuspenseQuery(servicesQuery);
+  const shouldReduceMotion = useReducedMotion();
   const items = services.length
     ? services
     : [{ id: "placeholder", label: "General Travel Services", sort_order: 0 }];
 
   return (
-    <div className="min-h-screen bg-background text-navy animate-premium-fade">
-      {/* Hero */}
-      <section className="bg-navy text-white mt-[-1px]">
-        <div className="mx-auto max-w-6xl px-4 py-14">
-          <div className="flex items-center gap-3 text-gold">
-            <BriefcaseBusiness className="h-6 w-6" />
-            <span className="text-xs font-bold uppercase tracking-[0.3em]">Travel Services</span>
-          </div>
-          <h1 className="mt-3 font-sans text-4xl font-black md:text-5xl">Our Services</h1>
-          <p className="mt-3 max-w-2xl text-white/80">
-            From your first inquiry to touchdown — one trusted partner for tickets, group fares,
-            travel insurance, appointments, Umrah packages, visit visas, hotels, transfers and more.
-          </p>
+    <div className="min-h-screen bg-white text-[#171717] animate-premium-fade">
+      <section className="border-b border-black/10 bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-3xl"
+          >
+            <div className="flex items-center gap-2 text-[13px] font-semibold text-[#B83D2B]">
+              <BriefcaseBusiness className="h-4 w-4" aria-hidden="true" />
+              Travel services
+            </div>
+            <h1 className="mt-4 text-[38px] font-semibold leading-[1.08] tracking-[-0.04em] text-[#111111] sm:text-[48px] md:text-[56px]">
+              Travel support, <span className="text-[#E2553C]">all in one place.</span>
+            </h1>
+            <p className="mt-5 max-w-2xl text-[16px] leading-[1.7] text-[#555555] sm:text-[17px]">
+              From your first inquiry to touchdown — explore flight bookings, group fares, Umrah,
+              visas, hotels, transfers and the travel essentials handled by Rohi.
+            </p>
+          </motion.div>
         </div>
       </section>
 
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 md:py-14">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-[13px] font-semibold text-[#B83D2B]">Explore what we do</p>
+            <h2 className="mt-1 text-[26px] font-semibold tracking-[-0.03em] text-[#111111] sm:text-[30px]">Our services</h2>
+          </div>
+          <p className="max-w-md text-[14px] leading-6 text-[#666666]">Choose a service to tell our team what you need.</p>
+        </div>
 
-      {/* Catalogue grid */}
-      <section className="mx-auto max-w-6xl px-4 py-14">
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {items.map((s, i) => {
             const img = s.photo_url || serviceImageFor(s.label);
             return (
-              <Link
+              <motion.div
                 key={s.id}
-                to="/inquiry"
-                search={{ service: s.label }}
-                className="group relative block overflow-hidden rounded-xl border border-navy/10 bg-white shadow-md transition-all duration-500 hover:-translate-y-1 hover:border-gold/60 hover:shadow-xl animate-fade-in"
-                style={{ animationDelay: `${i * 50}ms`, animationFillMode: "backwards" }}
+                whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.995 }}
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
               >
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <img
-                    src={img}
-                    alt={`Travel service: ${s.label}`}
-                    loading="lazy"
-                    width={800} height={600} decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/30 to-transparent" />
-                  <div className="absolute left-2 top-2 rounded-full bg-gold/95 px-2 py-0.5 text-[9px] font-black uppercase tracking-widest text-navy">
-                    0{i + 1}
+                <Link
+                  to="/inquiry"
+                  search={{ service: s.label }}
+                  className="group relative flex h-full min-h-[290px] flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_4px_18px_rgba(0,0,0,0.045)] transition-[border-color,box-shadow] duration-200 hover:border-[#E2553C]/55 hover:shadow-[0_14px_34px_rgba(0,0,0,0.10)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C94B35] focus-visible:ring-offset-2"
+                >
+                  <div className="relative aspect-[5/4] overflow-hidden bg-[#F5F5F5]">
+                    <img
+                      src={img}
+                      alt={`Travel service: ${s.label}`}
+                      loading="lazy"
+                      width={800}
+                      height={640}
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
+                    />
+                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/35 to-transparent" />
                   </div>
-                </div>
-                <div className="relative -mt-12 p-3">
-                  <h3 className="font-sans text-sm font-black leading-tight text-white drop-shadow-lg line-clamp-2 min-h-[2.5rem]">
-                    {s.label}
-                  </h3>
-                  {s.description && (
-                    <p className="mt-1 line-clamp-2 text-[11px] text-white/90 drop-shadow">
-                      {s.description}
-                    </p>
-                  )}
-                  <div className="mt-3 flex items-center justify-between">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-navy/60">
-                      Inquire now
-                    </span>
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gold text-navy text-xs transition-transform group-hover:translate-x-1">
-                      →
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="text-[18px] font-semibold leading-snug tracking-[-0.02em] text-[#171717]">{s.label}</h3>
+                    {s.description && (
+                      <p className="mt-2 line-clamp-2 text-[14px] leading-6 text-[#666666]">{s.description}</p>
+                    )}
+                    <span className="mt-auto flex items-center justify-between pt-5 text-[14px] font-semibold text-[#B83D2B]">
+                      <span>Enquire about this service</span>
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FCEDEC] text-[#B83D2B] transition-colors group-hover:bg-[#E2553C] group-hover:text-white">
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </span>
                     </span>
                   </div>
-                </div>
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-gold via-gold to-success transition-transform duration-500 group-hover:scale-x-100" />
-              </Link>
+                </Link>
+              </motion.div>
             );
           })}
         </div>
 
-        {/* CTA band */}
-        <div className="relative mt-14 overflow-hidden rounded-3xl border border-gold/30 bg-gradient-to-r from-gold/10 via-navy/5 to-success/10 p-8 text-center md:p-10">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(222,115,86,0.15),transparent_60%)]" />
-          <div className="relative">
-            <h2 className="font-sans text-2xl font-black text-navy md:text-3xl">
-              Don't see what you need?
-            </h2>
-            <p className="mx-auto mt-2 max-w-xl text-navy/70">
-              Send us a query — we respond in minutes.
-            </p>
-            <Link
-              to="/inquiry"
-              className="mt-6 inline-flex rounded-full bg-gold px-8 py-3 text-sm font-bold uppercase tracking-wide text-navy shadow-lg shadow-gold/30 transition hover:scale-105"
-            >
-              Send Your Query
-            </Link>
+        <div className="mt-12 flex flex-col gap-5 rounded-2xl bg-[#171717] p-7 text-white sm:p-9 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="text-[13px] font-semibold text-[#F29A86]">Need something else?</p>
+            <h2 className="mt-2 text-[25px] font-semibold tracking-[-0.03em] sm:text-[30px]">Tell us what you have in mind.</h2>
+            <p className="mt-2 max-w-xl text-[15px] leading-6 text-white/70">Share your travel requirements and our team will help you with the next step.</p>
           </div>
+          <Link
+            to="/inquiry"
+            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-md bg-[#C94B35] px-6 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#A83B2B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#171717]"
+          >
+            Send your query <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </section>
     </div>
   );
 }
-
