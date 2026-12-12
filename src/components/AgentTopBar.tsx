@@ -121,7 +121,7 @@ export function AgentTopBar({
             <Home className="h-3.5 w-3.5" /> Home
           </a>
           {agencyName && (
-            <span className="max-w-[240px] items-center gap-1.5 truncate rounded-lg border border-gold/50 bg-gold px-3 py-2 text-[10px] font-black uppercase tracking-wide text-[#F08A76]-foreground shadow-sm lg:inline-flex" title={agencyName}>
+            <span className="max-w-[240px] items-center gap-1.5 truncate rounded-lg border border-[#E2553C]/40 bg-[#FCEDEC] px-3 py-2 text-[11px] font-semibold tracking-wide text-[#171717] shadow-sm lg:inline-flex" title={agencyName}>
               <Building2 className="h-3.5 w-3.5 shrink-0" /><span className="truncate">{agencyName}</span>
             </span>
           )}
