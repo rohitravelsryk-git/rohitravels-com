@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -204,6 +204,7 @@ export function applyCommission(priceText: string | null | undefined, commission
 }
 
 function Home() {
+  const navigate = useNavigate();
   const shouldReduceMotion = useReducedMotion();
   const qc = useQueryClient();
   const { failedFeeds } = Route.useLoaderData();
@@ -371,7 +372,7 @@ Fare: *${fare}*`;
 
       {/* Hero */}
       <main>
-      <section className="hero-premium hero-home-motion relative isolate overflow-hidden bg-white px-4 py-8 text-black sm:px-6 md:px-8 md:py-12">
+      <section className="hero-premium hero-home-motion relative isolate flex min-h-[calc(100svh-80px)] items-center overflow-hidden bg-white px-4 py-8 text-black sm:px-6 md:px-8 md:py-10 lg:min-h-[calc(100svh-112px)]">
         <img
           src={hero ? heroImageFor(hero) : KAABA_HERO}
           alt=""
@@ -386,10 +387,10 @@ Fare: *${fare}*`;
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,.96)_0%,rgba(255,255,255,.88)_55%,rgba(255,255,255,.72)_100%)]" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white/90 via-white/10 to-white/70" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-[1fr_1.05fr] lg:gap-16">
-          <motion.div initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.08 } } }} className="relative text-left">
+          <motion.div initial={false} animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.08 } } }} className="relative text-left">
             <motion.div variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } } }} className="max-w-2xl">
               <div className="mb-4 inline-flex items-center gap-2 border border-[#E2553C]/30 bg-white/85 px-3 py-1.5 text-[11px] font-semibold tracking-[0.04em] text-[#E2553C] backdrop-blur-sm">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-[#E2553C]/70" /> Live group fares
+                <span className="h-2 w-2 rounded-full bg-[#C94B35]" /> Live group fares
               </div>
               <Heading level={1} className="max-w-2xl text-4xl font-bold !normal-case leading-[1.08] tracking-[-.035em] !text-black sm:text-5xl lg:text-[56px]">
                 Your journey. <span className="text-[#E2553C]">Our best</span> group fares.
@@ -397,6 +398,10 @@ Fare: *${fare}*`;
               <Text variant="small" className="mt-5 max-w-xl text-sm leading-relaxed !text-black/70 sm:text-base">
                 Discover live airline group fares, current flight schedules and direct WhatsApp booking from Rohi Travels.
               </Text>
+              <div className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#333333]">
+                <ShieldCheck className="h-4 w-4 text-[#C94B35]" aria-hidden="true" />
+                Trusted by travellers since 1991
+              </div>
               {hero && (
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
@@ -414,8 +419,14 @@ Fare: *${fare}*`;
               )}
             </motion.div>
             <motion.div variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.6 } } }} className="mt-6 flex flex-wrap items-center gap-3">
-              <Button asChild size="lg" className="!normal-case rounded-sm bg-[#E2553C] text-white hover:bg-[#C94B35]"><a href="#live-fares">Explore live fares <ArrowUpRight className="ml-1 h-4 w-4" /></a></Button>
-              {!psfData?.registrationHidden && <Button asChild size="lg" variant="outline" className="!normal-case rounded-sm border-[#E2553C]/50 bg-white text-black hover:bg-[#E2553C]/10"><Link to="/agent/register">Register your agency</Link></Button>}
+              <button
+                type="button"
+                onClick={() => document.getElementById("live-fares")?.scrollIntoView({ behavior: shouldReduceMotion ? "auto" : "smooth", block: "start" })}
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-[#C94B35] px-5 text-sm font-semibold text-white shadow-[0_4px_12px_rgba(201,75,53,0.20)] transition-colors hover:bg-[#B83D2B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C94B35] focus-visible:ring-offset-2"
+              >
+                Explore live fares <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+              {!psfData?.registrationHidden && <Button asChild size="lg" variant="outline" className="!normal-case rounded-md border-[#E2553C]/50 bg-white text-black hover:bg-[#E2553C]/10"><Link to="/agent/register">Register your agency</Link></Button>}
             </motion.div>
           </motion.div>
 
@@ -539,7 +550,7 @@ Fare: *${fare}*`;
                               whileHover={shouldReduceMotion ? undefined : { y: -2 }}
                               whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
                               onClick={() => openWhatsApp(buildBookNowText(hero, heroLines))}
-                              className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-md bg-[#E2553C] px-4 text-xs font-semibold text-white shadow-[0_2px_6px_rgba(226,85,60,.16)] transition-colors hover:bg-[#C94B35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2553C] focus-visible:ring-offset-2"
+                              className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-md bg-[#C94B35] px-4 text-xs font-semibold text-white shadow-[0_2px_6px_rgba(201,75,53,.18)] transition-colors hover:bg-[#B83D2B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C94B35] focus-visible:ring-offset-2"
                             >
                               Book this fare <ArrowUpRight className="h-3.5 w-3.5" />
                             </motion.button>
@@ -594,7 +605,7 @@ Fare: *${fare}*`;
             {[...PARTNER_AIRLINES, ...PARTNER_AIRLINES].map((a, i) => (
               <div key={`${a.name}-${i}`} aria-hidden={i >= PARTNER_AIRLINES.length} className="flex h-16 shrink-0 items-center justify-center">
                 <span className="flex h-16 w-[132px] items-center justify-center px-3">
-                  <img src={a.src} alt={i < PARTNER_AIRLINES.length ? a.name : ""} loading="lazy" decoding="async" className="block max-h-10 max-w-full object-contain object-center" />
+                  <AirlineLogo name={a.name} height={40} className="max-h-10 max-w-[110px]" loading="eager" />
                 </span>
               </div>
             ))}
@@ -621,7 +632,7 @@ Fare: *${fare}*`;
         <div className="mx-auto max-w-7xl px-4">
           <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Text variant="small" className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E2553C] leading-[normal]">Live group fares</Text>
+              <Text variant="small" className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C94B35] leading-[normal]">Live group fares</Text>
               <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-2">
                 <Heading level={2} className="font-sans text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#111111] md:text-[36px]">Trending Destinations</Heading>
                 <span className="inline-flex items-center rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-semibold tabular-nums text-black/70">{fares.length} live fares</span>
@@ -658,7 +669,7 @@ Fare: *${fare}*`;
               onClick={() => setActiveCat(c)}
               className={`min-h-10 shrink-0 snap-start rounded-full px-5 text-xs font-bold uppercase transition ${
                 activeCat === c
-                  ? "bg-primary text-primary-foreground shadow-md ring-2 ring-accent/40"
+                  ? "bg-[#E2553C] text-black shadow-md ring-2 ring-accent/40"
                   : "border border-border bg-card text-card-foreground hover:border-accent hover:bg-secondary"
               }`}
             >
@@ -669,11 +680,11 @@ Fare: *${fare}*`;
       </section>
 
       {/* Fare list */}
-      <section id="live-fares" className="mx-auto mt-12 max-w-7xl px-4 pb-16 animate-premium-fade-up scroll-mt-24">
+      <section id="live-fares" className="mx-auto mt-10 max-w-7xl px-4 pb-10 animate-premium-fade-up scroll-mt-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <Text variant="small" className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.28em] text-[#E2553C] leading-[normal]">
-              <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E2553C] opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#E2553C]" /></span>
+            <Text variant="small" className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.28em] text-[#C94B35] leading-[normal]">
+              <span className="inline-flex h-2 w-2 rounded-full bg-[#C94B35]" />
               Live now
             </Text>
             <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -745,38 +756,29 @@ Fare: *${fare}*`;
       </section>
       </main>
 
-      {/* Services — a calm, responsive photo grid with direct inquiry paths */}
+      {/* Services — responsive photo grid with clear, accessible labels */}
       {services.length > 0 && (
-        <section id="our-services" className="mb-12 bg-[#F7F7F7] py-14 md:mb-16 md:py-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <motion.div
-              initial={false}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.35 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
-            >
+        <section id="our-services" className="bg-[#F7F7F7] py-10 md:py-12">
+          <div className="mx-auto max-w-7xl px-4 lg:px-0">
+            <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <Text variant="small" className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E2553C] leading-[normal]">Travel, made simpler</Text>
+                <Text variant="small" className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C94B35] leading-[normal]">Travel, made simpler</Text>
                 <Heading level={2} className="mt-2 font-sans text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#111111] md:text-[36px]">Travel services</Heading>
-                <Text variant="small" className="mt-3 max-w-xl text-sm leading-relaxed text-[#555555]">Practical travel support, from flight bookings and Umrah to visas and trip essentials.</Text>
+                <Text variant="small" className="mt-3 max-w-xl text-sm leading-relaxed text-[#4B4B4B]">Practical travel support, from flight bookings and Umrah to visas and trip essentials.</Text>
               </div>
-            </motion.div>
+            </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {services.map((s, i) => {
-                const img = serviceImageFor(s.label);
+              {services.map((service) => {
+                const img = serviceImageFor(service.label);
                 return (
                   <motion.div
-                    key={s.id}
-                    initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.15 }}
+                    key={service.id}
                     whileHover={shouldReduceMotion ? undefined : { y: -3 }}
-                    transition={{ duration: 0.28, delay: Math.min(i, 5) * 0.035, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                   >
                     <Link
                       to="/inquiry"
-                      search={{ service: s.label }}
+                      search={{ service: service.label }}
                       className="group/card relative flex min-h-[220px] w-full overflow-hidden rounded-2xl bg-black text-white shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-shadow duration-300 hover:shadow-[0_16px_34px_rgba(0,0,0,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2553C] focus-visible:ring-offset-2"
                     >
                       <img
@@ -793,15 +795,17 @@ Fare: *${fare}*`;
                         }}
                         className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover/card:scale-[1.03]"
                       />
-                      <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/5" />
-                      <div className="relative z-10 mt-auto flex w-full items-end justify-between gap-4 p-5">
-                        <div className="min-w-0">
-                          <Text variant="small" className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/75 leading-[normal]">Explore service</Text>
-                          <Heading level={3} className="mt-1 font-sans text-xl font-semibold leading-tight tracking-[-0.02em] text-white">{s.label}</Heading>
+                      <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/5" />
+                      <div className="relative z-10 mt-auto w-full p-3 sm:p-4">
+                        <div className="flex items-end justify-between gap-4 rounded-xl border border-white/10 bg-black/90 p-4 shadow-lg backdrop-blur-sm">
+                          <div className="min-w-0">
+                            <Text variant="small" className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/85 leading-[normal]">Explore service</Text>
+                            <Heading level={3} className="mt-1 font-sans text-xl font-semibold leading-tight tracking-[-0.02em] text-white">{service.label}</Heading>
+                          </div>
+                          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#C94B35] text-white shadow-md transition-transform duration-200 motion-safe:group-hover/card:translate-x-0.5">
+                            <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
+                          </span>
                         </div>
-                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E2553C] text-white shadow-md transition-transform duration-200 group-hover/card:translate-x-0.5">
-                          <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
-                        </span>
                       </div>
                     </Link>
                   </motion.div>
@@ -809,20 +813,18 @@ Fare: *${fare}*`;
               })}
             </div>
             <div className="mt-8 flex flex-col items-start gap-3 border-t border-black/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <Text variant="small" className="text-sm text-[#555555] leading-[normal]">Need help choosing the right service?</Text>
-              <Link
-                to="/inquiry"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#E2553C] px-5 text-sm font-semibold normal-case tracking-normal text-white shadow-[0_4px_12px_rgba(226,85,60,0.18)] transition-all duration-200 motion-safe:hover:-translate-y-0.5 hover:bg-[#C94B35] hover:shadow-[0_8px_18px_rgba(226,85,60,0.24)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2553C] focus-visible:ring-offset-2"
+              <Text variant="small" className="text-sm text-[#4B4B4B] leading-[normal]">Need help choosing the right service?</Text>
+              <button
+                type="button"
+                onClick={() => navigate({ to: "/inquiry" })}
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-[#C94B35] px-5 text-sm font-semibold text-white shadow-[0_4px_12px_rgba(201,75,53,0.20)] transition-colors hover:bg-[#B83D2B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C94B35] focus-visible:ring-offset-2"
               >
                 Send Your Query <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              </button>
             </div>
           </div>
         </section>
       )}
-
-
-
       {/* Footer rendered globally by __root.tsx */}
 
     </div>
@@ -1275,7 +1277,7 @@ const KAABA_HERO = "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa
 const SERVICE_IMAGE_RULES: Array<[RegExp, string]> = [
   [/umrah|makkah|mecca|hajj|ziarat/i, KAABA_HERO],
   [/madinah|medina|nabawi/i, NABAWI],
-  [/visa|passport|appointment|navttc|embass/i, "https://images.unsplash.com/photo-1569503689347-cddac6ba64f5?auto=format&fit=crop&w=800&q=80"],
+  [/visa|passport|appointment|navttc|embass/i, "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80"],
   [/void|dummy|itinerary/i, "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80"],
   [/discount|voucher|deal|offer|promo/i, "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80"],
   [/hotel|stay|accommodation/i, "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80"],
