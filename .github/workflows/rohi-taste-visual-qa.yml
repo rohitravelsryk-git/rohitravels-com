@@ -21,11 +21,23 @@ jobs:
           bun-version: 1.4.2
       - uses: browser-actions/setup-chrome@v1
         id: chrome
+      - name: Configure Chrome for headless CI
+        env:
+          CHROME_REAL_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          cat > /tmp/chrome-wrapper <<'EOF'
+          #!/usr/bin/env bash
+          exec "$CHROME_REAL_PATH" --no-sandbox --disable-dev-shm-usage "$@"
+          EOF
+          chmod +x /tmp/chrome-wrapper
       - name: Install dependencies and build
         run: |
           bun install --frozen-lockfile
           bun run build
       - name: Start local development server for browser checks
+        env:
+          SUPABASE_URL: https://zxcenmkxxshnlawnwans.supabase.co
+          ROHI_SERVICE_ROLE_KEY: taste-visual-qa-placeholder-not-a-secret
         run: |
           bun run dev -- --host 127.0.0.1 --port 5173 > /tmp/rohi-dev.log 2>&1 &
           for i in $(seq 1 40); do
@@ -39,7 +51,8 @@ jobs:
           exit 1
       - name: Run Taste Skill finish gate
         env:
-          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+          CHROME_PATH: /tmp/chrome-wrapper
+          CHROME_REAL_PATH: ${{ steps.chrome.outputs.chrome-path }}
         shell: bash
         run: |
           set +e
