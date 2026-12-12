@@ -1,0 +1,54 @@
+name: Rohi Taste Skill Visual QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/rohi-taste-visual-qa.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+      - name: Install dependencies and build
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+      - name: Start local production preview
+        run: |
+          bun run preview -- --host 127.0.0.1 --port 4173 > /tmp/rohi-preview.log 2>&1 &
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then
+              echo "Preview is ready."
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/rohi-preview.log
+          exit 1
+      - name: Run Taste Skill finish gate
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        shell: bash
+        run: |
+          set +e
+          node .agents/skills/design-taste-frontend/scripts/gate.mjs --start http://127.0.0.1:4173/ --kind service --category "travel agency and group fare booking" --primary "Explore live fares" --rounds 2 --new 2>&1 | tee /tmp/taste-gate-report.txt
+          node .agents/skills/design-taste-frontend/scripts/gate.mjs http://127.0.0.1:4173/ --kind service --category "travel agency and group fare booking" --primary "Explore live fares" --rounds 2 2>&1 | tee -a /tmp/taste-gate-report.txt
+          echo "Taste gate completed. See report artifact for detailed findings."
+      - name: Upload visual QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rohi-taste-visual-qa-report
+          path: |
+            /tmp/taste-gate-report.txt
+            /tmp/rohi-preview.log
+          if-no-files-found: warn
