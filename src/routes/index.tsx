@@ -354,7 +354,7 @@ Fare: *${fare}*`;
 
   return (
 
-    <div className="rohi-public-page min-h-screen bg-white">
+    <div className="min-h-screen bg-white">
       {/* Latest updates notification is mounted globally in __root via <GlobalAnnouncement /> */}
 
       
@@ -367,7 +367,7 @@ Fare: *${fare}*`;
 
 
       {/* Hero */}
-      <section className="hero-premium hero-home-motion relative isolate flex min-h-[calc(100svh-80px)] items-center overflow-hidden bg-white px-4 py-5 text-black sm:px-6 sm:py-7 md:px-8 md:py-8 lg:min-h-[calc(100svh-112px)]">
+      <section className="hero hero-premium hero-home-motion relative isolate flex min-h-[calc(100svh-80px)] items-center overflow-hidden bg-white px-4 py-5 text-black sm:px-6 sm:py-7 md:px-8 md:py-8 lg:min-h-[calc(100svh-112px)]" data-enter="on">
         <img
           src={hero ? heroImageFor(hero) : KAABA_HERO}
           alt=""
@@ -377,12 +377,12 @@ Fare: *${fare}*`;
           loading="eager"
           decoding="async"
           fetchPriority="high"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-[0.08]"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-[0.03]"
         />
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,.96)_0%,rgba(255,255,255,.88)_55%,rgba(255,255,255,.72)_100%)]" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white/90 via-white/10 to-white/70" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-6 md:grid-cols-[1fr_1.05fr] md:gap-8 lg:gap-16">
-          <motion.div initial={shouldReduceMotion ? false : "hidden"} animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.04 } } }} className="relative text-left">
+          <motion.div initial={false} animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.04 } } }} className="relative text-left">
             <motion.div variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } } }} className="max-w-2xl">
               <div className="mb-4 inline-flex items-center gap-2 border border-[#E2553C]/30 bg-white/85 px-3 py-1.5 text-[11px] font-semibold tracking-[0.04em] text-[#C94B35] backdrop-blur-sm">
                 <span className="h-2 w-2 rounded-full bg-[#C94B35]" /> Live group fares
@@ -586,21 +586,23 @@ Fare: *${fare}*`;
 
       </section>
 
+      <section data-moment="word-highlight" className="rohi-moment-section">
+        <div className="wrap mx-auto max-w-7xl px-4">
+          <p className="mb-5 text-[12px] font-semibold uppercase tracking-[0.1em] text-[#B83D2B]">Rohi International Travels · Trusted since 1991</p>
+          <p className="rohi-moment-copy">
+            From the first fare search to the final boarding call, <strong>trusted travel support</strong> brings every journey closer to a smooth departure.
+          </p>
+        </div>
+      </section>
 
-
-
-      {/* Airline logos — clean, unboxed ticker */}
-      <section id="airline-partners" aria-label="Airline logos" className="scroll-mt-24 relative flex min-h-[88px] items-center overflow-hidden bg-transparent py-3 sm:min-h-[96px]">
-        <div className="group relative mx-auto flex h-full w-full max-w-7xl items-center overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
-          <div className="flex w-max items-center gap-5 py-2 animate-[marquee-x_40s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
-            {[...PARTNER_AIRLINES, ...PARTNER_AIRLINES].map((a, i) => (
-              <div key={`${a.name}-${i}`} aria-hidden={i >= PARTNER_AIRLINES.length} className="flex h-16 shrink-0 items-center justify-center">
-                <span className="flex h-16 w-[132px] items-center justify-center px-3">
-                  <AirlineLogo name={a.name} height={40} className="max-h-10 max-w-[110px]" loading="eager" />
-                </span>
-              </div>
-            ))}
-          </div>
+      {/* Airline logos — centered, unboxed partner strip */}
+      <section id="airline-partners" aria-label="Airline partners" className="scroll-mt-24 border-y border-black/5 bg-white py-5 sm:py-6">
+        <div className="wrap mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-7 gap-y-4 px-4">
+          {PARTNER_AIRLINES.map((airline) => (
+            <div key={airline.name} className="flex h-14 min-w-[112px] items-center justify-center">
+              <AirlineLogo name={airline.name} height={44} className="max-h-11 max-w-[124px]" loading="eager" />
+            </div>
+          ))}
         </div>
       </section>
 
@@ -620,7 +622,7 @@ Fare: *${fare}*`;
         const dests = Array.from(m.values()).sort((a, b) => b.count - a.count).slice(0, 8);
         return (
       <section id="trending-destinations" className="mt-12 scroll-mt-24 bg-[#F7F7F7] py-14">
-        <div className="mx-auto max-w-7xl px-4">
+        <div className="wrap mx-auto max-w-7xl px-4">
           <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <Text variant="small" className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B83D2B] leading-[normal]">Live group fares</Text>
@@ -658,7 +660,7 @@ Fare: *${fare}*`;
             <button
               key={c}
               onClick={() => setActiveCat(c)}
-              className={`min-h-11 shrink-0 snap-start rounded-md px-4 text-xs font-bold uppercase transition ${
+              onFocus={(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })}\n              className={`min-h-11 shrink-0 snap-start rounded-md px-4 text-xs font-bold uppercase transition focus-visible:relative focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-[#C94B35] focus-visible:ring-offset-2 ${
                 activeCat === c
                   ? "bg-[#E2553C] text-black shadow-md ring-2 ring-accent/40"
                   : "border border-border bg-card text-card-foreground hover:border-accent hover:bg-secondary"
