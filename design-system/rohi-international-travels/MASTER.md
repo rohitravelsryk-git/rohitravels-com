@@ -19,35 +19,36 @@
 
 | Role | Hex | CSS Variable |
 |------|-----|--------------|
-| Primary | `#1E3A8A` | `--color-primary` |
+| Primary | `#000000` | `--color-primary` |
 | On Primary | `#FFFFFF` | `--color-on-primary` |
-| Secondary | `#3B82F6` | `--color-secondary` |
+| Secondary | `#F2F2F2` | `--color-secondary` |
 | On Secondary | `#000000` | `--color-on-secondary` |
-| Accent/CTA | `#EA580C` | `--color-accent` |
+| Accent/CTA | `#E2553C` | `--color-accent` |
 | On Accent/CTA | `#000000` | `--color-on-accent` |
-| Background | `#EFF6FF` | `--color-background` |
-| Foreground | `#1E40AF` | `--color-foreground` |
+| Background | `#FFFFFF` | `--color-background` |
+| Foreground | `#000000` | `--color-foreground` |
 | Card | `#FFFFFF` | `--color-card` |
-| Card Foreground | `#1E40AF` | `--color-card-foreground` |
-| Muted | `#E9EEF5` | `--color-muted` |
-| Muted Foreground | `#475569` | `--color-muted-foreground` |
-| Border | `#BFDBFE` | `--color-border` |
-| Destructive | `#DC2626` | `--color-destructive` |
+| Card Foreground | `#000000` | `--color-card-foreground` |
+| Muted | `#F7F7F7` | `--color-muted` |
+| Muted Foreground | `#555555` | `--color-muted-foreground` |
+| Border | `#E5E5E5` | `--color-border` |
+| Destructive | `#C53E35` | `--color-destructive` |
 | On Destructive | `#FFFFFF` | `--color-on-destructive` |
-| Ring | `#1E3A8A` | `--color-ring` |
+| Ring | `#000000` | `--color-ring` |
 
-**Color Notes:** Sky blue + booking orange [Accent adjusted from #F97316]
+**Color Notes:** Rohi Cinnabar (#E2553C), black and white; retain the existing brand palette
 
 ### Typography
 
-- **Heading Font:** Atkinson Hyperlegible
-- **Body Font:** Atkinson Hyperlegible
-- **Mood:** accessible, readable, inclusive, WCAG, dyslexia-friendly, clear
-- **Google Fonts:** [Atkinson Hyperlegible + Atkinson Hyperlegible](https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap)
+- **Heading Font:** Hanken Grotesk (already loaded by the application)
+- **Body Font:** Inter (already loaded by the application)
+- **Urdu Font:** Noto Nastaliq Urdu (already loaded by the application)
+- **Mood:** premium, clear, confident, highly readable
+- **Font rule:** do not introduce another font download or replace existing Urdu typography.
 
 **CSS Import:**
 ```css
-@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap');
+/* Use the Hanken Grotesk, Inter and Noto Nastaliq Urdu fonts already loaded in src/routes/__root.tsx. */
 ```
 
 ### Spacing Variables
@@ -82,7 +83,7 @@
 ```css
 /* Primary Button */
 .btn-primary {
-  background: #EA580C;
+  background: #E2553C;
   color: #000000;
   padding: 12px 24px;
   border-radius: 8px;
@@ -99,8 +100,8 @@
 /* Secondary Button */
 .btn-secondary {
   background: transparent;
-  color: #1E3A8A;
-  border: 2px solid #1E3A8A;
+  color: #000000;
+  border: 2px solid #000000;
   padding: 12px 24px;
   border-radius: 8px;
   font-weight: 600;
@@ -113,7 +114,7 @@
 
 ```css
 .card {
-  background: #EFF6FF;
+  background: #FFFFFF;
   border-radius: 12px;
   padding: 24px;
   box-shadow: var(--shadow-md);
@@ -132,16 +133,16 @@
 ```css
 .input {
   padding: 12px 16px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #E5E5E5;
   border-radius: 8px;
   font-size: 16px;
   transition: border-color 200ms ease;
 }
 
 .input:focus {
-  border-color: #1E3A8A;
+  border-color: #000000;
   outline: none;
-  box-shadow: 0 0 0 3px #1E3A8A20;
+  box-shadow: 0 0 0 3px #00000020;
 }
 ```
 
@@ -231,3 +232,19 @@ Before delivering any UI code, verify:
 - [ ] Responsive: 375px, 768px, 1024px, 1440px
 - [ ] No content hidden behind fixed navbars
 - [ ] No horizontal scroll on mobile
+
+
+## Rohi brand lock and implementation overrides
+
+The generated airline-industry palette is subordinate to the existing Rohi brand. Do not introduce blue or orange as new brand colors. Keep the live site identity consistent with the user's approved Sabre-inspired black/white/Cinnabar direction:
+
+- Primary ink: #000000
+- Main surface: #FFFFFF
+- Soft surface: #F7F7F7
+- Accent and primary action: #E2553C (Cinnabar)
+- Accent hover: #C94B35
+- Border: #E5E5E5
+- Body text: #333333; muted text: #777777
+- Heading/display font: Hanken Grotesk; body font: Inter; Urdu: Noto Nastaliq Urdu.
+
+Use the existing CSS variables in src/styles.css and existing Lucide icon family. Do not replace live fare data, booking links, WhatsApp handoff, public voucher rules, agent portal behavior, authentication, RLS or security headers during visual work. Motion must remain short, purposeful, and disabled/reduced under prefers-reduced-motion. Avoid autoplaying service carousels and endless decorative loops. Keep the user's Cinnabar and black/white palette even if a generic catalog recommends another palette.
