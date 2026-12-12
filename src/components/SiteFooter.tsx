@@ -45,7 +45,7 @@ function LinkGroup({ title, links }: { title: string; links: FooterLink[] }) {
 
 const ROW_ONE: { title: string; links: FooterLink[] }[] = [
   {
-    title: "Our Services",
+    title: "Travel Services",
     links: [
       { label: "Group fares", href: "/#live-fares" },
       { label: "Umrah packages", href: "/our-services" },
