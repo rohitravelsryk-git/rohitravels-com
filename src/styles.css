@@ -705,3 +705,7 @@ input[type="submit"]:not(:disabled):active {
     transform: translateY(-1px);
   }
 }
+
+
+/* Remove the decorative Cinnabar horizontal line from the homepage hero. */
+.hero-home-motion .hero-flight-line { display: none !important; }
