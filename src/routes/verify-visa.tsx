@@ -18,7 +18,7 @@ const COUNTRY_ISO: Record<string, string> = {
 function FlagImg({ country, size = 24 }: { country: string; size?: number }) {
   const normalized = country.trim().toUpperCase();
   const iso = COUNTRY_ISO[normalized] ?? (/^[A-Z]{2}$/.test(normalized) ? normalized.toLowerCase() : null);
-  if (!iso) return <Globe2 className="text-[#d97757]" style={{ width: size, height: size }} />;
+  if (!iso) return <Globe2 className="text-[#B83D2B]" style={{ width: size, height: size }} />;
   const w = size >= 40 ? 80 : size >= 25 ? 40 : 20;
   return <img src={`https://flagcdn.com/w${w}/${iso}.png`} alt="" width={Math.round(size * 1.4)} height={size} loading="lazy" className="rounded-sm object-cover ring-1 ring-black/10" style={{ width: Math.round(size * 1.4), height: size }} />;
 }
@@ -39,10 +39,10 @@ export const Route = createFileRoute("/verify-visa")({
     await context.queryClient.ensureQueryData({ queryKey: visaLinksQuery.queryKey, queryFn: () => listVisaLinks() });
   },
   errorComponent: ({ error, reset }) => (
-    <div className="grid min-h-screen place-items-center bg-[#e3dacc] p-8 text-[#000000]">
+    <div className="grid min-h-screen place-items-center bg-[#e3dacc] p-8 text-[#171717]">
       <div className="rounded-2xl bg-white p-8 text-center shadow-sm">
         <p className="mb-4">Failed to load visa links: {error instanceof Error ? error.message : String(error)}</p>
-        <button onClick={reset} className="rounded-lg bg-[#d97757] px-4 py-2 font-semibold">Retry</button>
+        <button onClick={reset} className="rounded-lg bg-[#C94B35] px-4 py-2 font-semibold text-white">Retry</button>
       </div>
     </div>
   ),
@@ -69,18 +69,18 @@ function VerifyVisaPage() {
   }, [data, search, country]);
 
   return (
-    <div className="min-h-screen bg-[#e3dacc] text-[#000000]" style={{ fontFamily: "var(--font-anthropic-sans, ui-sans-serif, system-ui)" }}>
-      <section className="relative overflow-hidden bg-[#000000] text-[#e3dacc]">
+    <div className="min-h-screen bg-white text-[#171717]" style={{ fontFamily: "var(--font-anthropic-sans, ui-sans-serif, system-ui)" }}>
+      <section className="relative overflow-hidden bg-white text-[#171717]">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <div className="mb-5 flex items-center gap-3">
-            <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#d97757] text-[#000000]"><ShieldCheck className="h-5 w-5" /></div>
+            <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#FCEDEC] text-[#B83D2B]"><ShieldCheck className="h-5 w-5" /></div>
             <div>
-              <p className="text-[10px] font-black uppercase tracking-[0.28em] text-[#d97757]">Rohi International Travels</p>
+              <p className="text-[10px] font-black uppercase tracking-[0.28em] text-[#B83D2B]">Rohi International Travels</p>
               <p className="text-xs opacity-65">Official visa verification directory</p>
             </div>
           </div>
-          <h1 className="max-w-3xl text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">Verify your visa from the official source.</h1>
-          <p className="mt-5 max-w-2xl text-sm leading-6 opacity-72 sm:text-base">
+          <h1 className="max-w-3xl text-[36px] font-semibold leading-[1.08] tracking-[-0.04em] sm:text-[44px] lg:text-[52px]">Verify your visa from the official source.</h1>
+          <p className="mt-5 max-w-2xl max-w-2xl text-[15px] leading-7 text-[#555555] sm:text-base">
             Choose your destination and open the relevant government or official authority portal. We keep the links organized by country so you can find the right service quickly.
           </p>
         </div>
@@ -95,8 +95,8 @@ function VerifyVisaPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search destination country, official visa service or portal URL…"
-                className="h-13 w-full rounded-xl border border-black/15 bg-white pl-12 pr-4 text-sm sm:text-base outline-none transition focus:border-[#d97757] focus:ring-2 shadow-sm"
-                style={{ ["--tw-ring-color" as any]: "#d97757" }}
+                className="h-13 w-full rounded-xl border border-black/15 bg-white pl-12 pr-4 text-sm sm:text-base outline-none transition focus:border-[#C94B35] focus:ring-2 shadow-sm"
+                style={{ ["--tw-ring-color" as any]: "#C94B35" }}
               />
               {search && (
                 <button
@@ -113,7 +113,7 @@ function VerifyVisaPage() {
                 type="button"
                 onClick={() => setCountry("ALL")}
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs sm:text-sm font-bold transition hover:opacity-90"
-                style={country === "ALL" ? { background: "#d97757", color: "#000000" } : { background: "#eee9e1", color: "#000000" }}
+                style={country === "ALL" ? { background: "#171717", color: "#FFFFFF" } : { background: "#eee9e1", color: "#000000" }}
               >
                 <Globe2 className="h-3.5 w-3.5" /> All countries ({data.length})
               </button>
@@ -125,7 +125,7 @@ function VerifyVisaPage() {
                     type="button"
                     onClick={() => setCountry(c)}
                     className="inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-2 text-xs sm:text-sm font-bold transition hover:opacity-90"
-                    style={country === c ? { background: "#000000", color: "#e3dacc" } : { background: "#eee9e1", color: "#000000" }}
+                    style={country === c ? { background: "#171717", color: "#FFFFFF" } : { background: "#eee9e1", color: "#000000" }}
                   >
                     <FlagImg country={c} size={16} />
                     <span>{c}</span>
@@ -139,7 +139,7 @@ function VerifyVisaPage() {
 
         <div className="mb-5 flex items-end justify-between gap-4">
           <div>
-            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#d97757]">Official portals</p>
+            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#B83D2B]">Official portals</p>
             <h2 className="mt-1 text-2xl font-black tracking-tight">{country === "ALL" ? "Visa verification by country" : country}</h2>
           </div>
           <p className="text-xs opacity-50">{grouped.reduce((n, [, links]) => n + links.length, 0)} link{grouped.reduce((n, [, links]) => n + links.length, 0) === 1 ? "" : "s"}</p>
@@ -155,7 +155,7 @@ function VerifyVisaPage() {
           <div className="space-y-7">
             {grouped.map(([countryName, links]) => (
               <section key={countryName} className="overflow-hidden rounded-3xl border border-black/10 bg-white shadow-[0_8px_28px_rgba(0,0,0,.06)]">
-                <header className="flex items-center gap-3 border-b border-black/10 bg-[#f1ece4] px-5 py-5 sm:px-6">
+                <header className="flex items-center gap-3 border-b border-black/10 bg-[#F7F7F7] px-5 py-5 sm:px-6">
                   <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white shadow-sm"><FlagImg country={countryName} size={25} /></div>
                   <div>
                     <h3 className="text-xl font-black tracking-tight">{countryName}</h3>
@@ -164,13 +164,13 @@ function VerifyVisaPage() {
                 </header>
                 <div className="grid gap-3 p-4 sm:p-5 md:grid-cols-2">
                   {links.map((link) => (
-                    <article key={link.id} className="group rounded-2xl border border-black/10 bg-[#fbfaf8] p-5 transition hover:-translate-y-0.5 hover:border-[#d97757]/50 hover:shadow-md">
+                    <article key={link.id} className="group rounded-2xl border border-black/10 bg-white p-5 transition hover:-translate-y-0.5 hover:border-[#E2553C]/50 hover:shadow-md">
                       <div className="flex items-start justify-between gap-3">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#000000] px-2.5 py-1 text-[9px] font-black uppercase tracking-wider text-[#e3dacc]"><ShieldCheck className="h-3 w-3" /> Official</span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#000000] px-2.5 py-1 text-[9px] font-black uppercase tracking-wider text-white"><ShieldCheck className="h-3 w-3" /> Official</span>
                         <span className="truncate text-[10px] opacity-40" title={link.url}>{portalLabel(link.url)}</span>
                       </div>
                       <h4 className="mt-4 text-base font-bold leading-6">{link.purpose}</h4>
-                      <a href={link.url} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#d97757] px-4 py-3 text-xs font-black text-[#000000] transition hover:opacity-90">
+                      <a href={link.url} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#C94B35] px-4 py-3 text-[13px] font-semibold text-white transition hover:opacity-90">
                         Open official portal <ExternalLink className="h-4 w-4" />
                       </a>
                     </article>
