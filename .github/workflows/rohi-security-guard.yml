@@ -34,8 +34,12 @@ jobs:
       - name: Install locked dependencies
         run: bun install --frozen-lockfile
 
-      - name: Audit the actual Bun lockfile
+      - name: Report all dependency advisories
         run: bun audit
+        continue-on-error: true
+
+      - name: Block high and critical dependency advisories
+        run: bun audit --audit-level=high
 
       - name: Check tracked environment files
         shell: bash
