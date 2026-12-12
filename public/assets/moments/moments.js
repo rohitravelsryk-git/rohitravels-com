@@ -10,7 +10,9 @@ const mount = async (element) => {
       const stylesheet = document.createElement("link");
       stylesheet.rel = "stylesheet";
       stylesheet.href = cssHref;
+      const loaded = new Promise((resolve) => { stylesheet.onload = resolve; stylesheet.onerror = resolve; });
       document.head.append(stylesheet);
+      await loaded;
     }
     const module = await import(`./${id}/moment.js`);
     const instance = module.default(element) || {};
@@ -23,7 +25,15 @@ const mount = async (element) => {
   }
 };
 export function mountAll(root = document) {
-  root.querySelectorAll("[data-moment]").forEach((element) => { void mount(element); });
+  const current = new Set(root.querySelectorAll("[data-moment]"));
+  document.querySelectorAll("[data-moment-mounted='1']").forEach((element) => {
+    if (!current.has(element)) {
+      try { element.__rohiMoment?.destroy?.(); } catch { /* route element already removed */ }
+      delete element.__rohiMoment;
+      delete element.dataset.momentMounted;
+    }
+  });
+  current.forEach((element) => { void mount(element); });
 }
 export function unmountAll(root = document) {
   root.querySelectorAll("[data-moment-mounted='1']").forEach((element) => {
