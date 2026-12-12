@@ -557,3 +557,18 @@ html, body {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Keep the travel-company hero polished and calm: one entrance, no perpetual motion. */
+.hero-ambient-glow,
+.hero-sweep,
+.hero-flight-line,
+.hero-featured-card {
+  animation: none !important;
+}
+.hero-ambient-glow { opacity: .32; }
+.hero-sweep { display: none !important; }
+.hero-featured-card {
+  transform: none !important;
+  box-shadow: 0 18px 46px -32px rgb(0 0 0 / 34%);
+}
