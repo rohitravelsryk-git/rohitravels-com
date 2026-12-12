@@ -34,9 +34,24 @@ export function WhatsAppWidget() {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [busy, setBusy] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [footerVisible, setFooterVisible] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
 
   useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    setFooterVisible(false);
+    const footer = document.querySelector("footer");
+    if (!footer || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setFooterVisible(Boolean(entry?.isIntersecting)),
+      { rootMargin: "0px 0px 96px 0px", threshold: 0.01 },
+    );
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, [pathname]);
+  useEffect(() => {
+    if (footerVisible) setOpen(false);
+  }, [footerVisible]);
   useEffect(() => {
     setChatPanelOpen(open);
     return () => setChatPanelOpen(false);
@@ -47,7 +62,7 @@ export function WhatsAppWidget() {
     if (el) el.scrollTop = el.scrollHeight;
   }, [turns, busy, open]);
 
-  if (pathname.startsWith("/admin")) return null;
+  if (pathname.startsWith("/admin") || footerVisible) return null;
   if (!mounted) return null;
 
   const history = turns.filter((t) => !t.failed).slice(-8);
@@ -221,9 +236,6 @@ export function WhatsAppWidget() {
         className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl ring-4 ring-[#25D366]/15 transition duration-200 hover:scale-105 hover:shadow-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366]/35"
         aria-label="Chat with Rohi assistant"
       >
-        {!open && (
-          <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-40" />
-        )}
         {open ? <X className="h-5 w-5" /> : <MessageCircle className="h-7 w-7" />}
       </button>
     </div>
