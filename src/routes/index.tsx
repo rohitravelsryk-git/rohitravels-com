@@ -654,13 +654,14 @@ Fare: *${fare}*`;
       })()}
 
       {/* Destination filter pills */}
-      <section className="mx-auto mt-8 max-w-7xl px-4">
+      <section className="wrap mx-auto mt-8 max-w-7xl px-4">
         <div className="flex snap-x flex-wrap gap-2 pb-2" role="group" aria-label="Filter fares by destination">
           {categories.map((c) => (
             <button
               key={c}
               onClick={() => setActiveCat(c)}
-              onFocus={(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })}\n              className={`min-h-11 shrink-0 snap-start rounded-md px-4 text-xs font-bold uppercase transition focus-visible:relative focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-[#C94B35] focus-visible:ring-offset-2 ${
+              onFocus={(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })}
+              className={`min-h-11 shrink-0 snap-start rounded-md px-4 text-xs font-bold uppercase transition focus-visible:relative focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-[#C94B35] focus-visible:ring-offset-2 ${
                 activeCat === c
                   ? "bg-[#E2553C] text-black shadow-md ring-2 ring-accent/40"
                   : "border border-border bg-card text-card-foreground hover:border-accent hover:bg-secondary"
