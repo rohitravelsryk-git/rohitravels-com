@@ -77,7 +77,7 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full bg-black text-white transition-shadow duration-300 print:hidden ${
+      className={`nav sticky top-0 z-40 w-full bg-black text-white transition-shadow duration-300 print:hidden ${
         scrolled ? "shadow-[0_5px_18px_-10px_rgba(0,0,0,0.28)]" : ""
       }`}
     >
