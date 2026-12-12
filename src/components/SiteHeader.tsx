@@ -270,10 +270,10 @@ export function SiteHeader() {
 
               <div className="border-t border-black/10 py-3">
                 <p className="px-2 pb-1 pt-1 text-[10px] font-black uppercase tracking-[0.16em] text-black/55">Our Services</p>
-                <Link to="/#live-fares" onClick={() => setMobileOpen(false)} className="flex items-start gap-3 rounded-none px-2 py-3 hover:bg-secondary">
+                <a href="/#live-fares" onClick={() => setMobileOpen(false)} className="flex items-start gap-3 rounded-none px-2 py-3 hover:bg-secondary">
                   <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-none bg-[#E2553C]/10 text-[#E2553C]"><Plane className="h-4 w-4" /></span>
                   <span><span className="block text-sm font-semibold text-foreground">Group Fares</span><span className="block text-[11px] leading-4 text-muted-foreground">Live group fare inventory and booking.</span></span>
-                </Link>
+                </a>
                 <Link to="/discount-vouchers" onClick={() => setMobileOpen(false)} className={`flex items-start gap-3 rounded-none px-2 py-3 hover:bg-secondary ${isActive("/discount-vouchers") ? "bg-secondary" : ""}`}>
                   <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-none bg-[#E2553C]/10 text-[#E2553C]"><BadgePercent className="h-4 w-4" /></span>
                   <span><span className="block text-sm font-semibold text-foreground">Discount Vouchers</span><span className="block text-[11px] leading-4 text-muted-foreground">Explore available travel savings.</span></span>
