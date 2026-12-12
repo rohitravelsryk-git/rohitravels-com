@@ -49,7 +49,7 @@ export function AgentTopBar({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
 
-  useEffect(() => setMobileOpen(false), [pathname]);
+  useEffect(() => { setMobileOpen(false); setOpenGroup(null); }, [pathname]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -78,7 +78,7 @@ export function AgentTopBar({
           target={tab.external ? "_blank" : undefined}
           rel={tab.external ? "noopener noreferrer" : undefined}
           onClick={() => mobile && setMobileOpen(false)}
-          className={`flex items-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors ${active ? "bg-white/10 text-[#F08A76]" : "text-white/70 hover:bg-white/5 hover:text-white"}`}
+          className={`flex min-h-11 items-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors ${active ? "bg-white/10 text-[#F08A76]" : "text-white/70 hover:bg-white/5 hover:text-white"}`}
         >
           <Icon className="h-4 w-4 shrink-0" />
           <span>{tab.label}</span>
@@ -121,7 +121,7 @@ export function AgentTopBar({
             <Home className="h-3.5 w-3.5" /> Home
           </a>
           {agencyName && (
-            <span className="max-w-[240px] items-center gap-1.5 truncate rounded-lg border border-[#E2553C]/40 bg-[#FCEDEC] px-3 py-2 text-[11px] font-semibold tracking-wide text-[#171717] shadow-sm lg:inline-flex" title={agencyName}>
+            <span className="hidden max-w-[112px] items-center gap-1.5 truncate rounded-lg border border-[#E2553C]/40 bg-[#FCEDEC] px-2.5 py-2 text-[10px] font-semibold tracking-wide text-[#171717] shadow-sm sm:inline-flex md:max-w-[170px] lg:max-w-[240px] lg:px-3" title={agencyName}>
               <Building2 className="h-3.5 w-3.5 shrink-0" /><span className="truncate">{agencyName}</span>
             </span>
           )}
@@ -158,7 +158,7 @@ export function AgentTopBar({
         })}
       </nav>
 
-      <div className={`fixed inset-0 z-[60] lg:hidden ${mobileOpen ? "pointer-events-auto" : "pointer-events-none"}`} aria-hidden={!mobileOpen}>
+      <div className={`fixed inset-0 z-[60] lg:hidden ${mobileOpen ? "pointer-events-auto" : "pointer-events-none"}`} aria-hidden={!mobileOpen} inert={!mobileOpen}>
         <button
           type="button"
           aria-label="Close agent navigation"
