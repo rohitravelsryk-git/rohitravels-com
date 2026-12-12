@@ -112,6 +112,7 @@ function RootDocument({ children }: { children: ReactNode }) {
         <link rel="stylesheet" href={appCss} />
         <link rel="stylesheet" href={brandCss} />
         <link rel="stylesheet" href={brandMigrationCss} />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)" }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" />
