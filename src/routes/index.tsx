@@ -123,9 +123,6 @@ function TrendingCard({ index, city, code, count, low, onSelect }: { index: numb
   return (
     <motion.div
       initial={false}
-      whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ delay: Math.min(index, 7) * 0.04, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
     >
       <button
         type="button"
@@ -371,7 +368,6 @@ Fare: *${fare}*`;
 
 
       {/* Hero */}
-      <main>
       <section className="hero-premium hero-home-motion relative isolate flex min-h-[calc(100svh-80px)] items-center overflow-hidden bg-white px-4 py-8 text-black sm:px-6 md:px-8 md:py-10 lg:min-h-[calc(100svh-112px)]">
         <img
           src={hero ? heroImageFor(hero) : KAABA_HERO}
@@ -754,7 +750,6 @@ Fare: *${fare}*`;
         </div>
         </div>
       </section>
-      </main>
 
       {/* Services — responsive photo grid with clear, accessible labels */}
       {services.length > 0 && (
@@ -762,7 +757,7 @@ Fare: *${fare}*`;
           <div className="mx-auto max-w-7xl px-4 lg:px-0">
             <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <Text variant="small" className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C94B35] leading-[normal]">Travel, made simpler</Text>
+                <Text variant="small" className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B83D2B] leading-[normal]">Travel, made simpler</Text>
                 <Heading level={2} className="mt-2 font-sans text-[30px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#111111] md:text-[36px]">Travel services</Heading>
                 <Text variant="small" className="mt-3 max-w-xl text-sm leading-relaxed text-[#4B4B4B]">Practical travel support, from flight bookings and Umrah to visas and trip essentials.</Text>
               </div>
