@@ -118,7 +118,7 @@ export function SiteHeader() {
         </div>
 
         {/* Desktop category navigation with wide dropdown panels */}
-        <nav aria-label="Main" className="relative hidden min-w-0 flex-1 items-center justify-center xl:flex">
+        <nav aria-label="Main" onMouseLeave={() => setOpenMenu(null)} onKeyDown={(event) => { if (event.key === "Escape") setOpenMenu(null); }} className="relative hidden min-w-0 flex-1 items-center justify-center xl:flex">
           <div className="flex h-full items-center gap-0.5">
             {[
               { id: "travel", label: "Our Services", items: [{ label: "Group Fares", to: "/#live-fares", desc: "Live group fare inventory and booking" }, { label: "Discount Vouchers", to: "/discount-vouchers", desc: "Explore available travel savings" }, { label: "All Other Services", to: "/our-services", desc: "Flights, Umrah, Hajj, visas, hotels, transfers and more" }] },
