@@ -63,10 +63,12 @@ export function AirlineLogo({
   name,
   height = 40,
   className = "",
+  loading = "lazy",
 }: {
   name: string;
   height?: number;
   className?: string;
+  loading?: "lazy" | "eager";
 }) {
   const code = airlineIata(name);
   const sources = useMemo(() => {
@@ -104,7 +106,7 @@ export function AirlineLogo({
       src={src}
       alt={`${name} official logo`}
       title={name}
-      loading="lazy"
+      loading={loading}
       decoding="async"
       width={180}
       height={72}
