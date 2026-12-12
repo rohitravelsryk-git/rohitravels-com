@@ -224,7 +224,7 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-none text-muted-foreground hover:bg-secondary hover:text-foreground"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2553C]"
               aria-label="Close navigation"
             >
               <X className="h-5 w-5" />
@@ -251,7 +251,7 @@ export function SiteHeader() {
                 <button
                   type="button"
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-none border border-border text-muted-foreground hover:bg-secondary hover:text-foreground"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2553C]"
                   aria-label="Close navigation"
                 >
                   <X className="h-4 w-4" />
