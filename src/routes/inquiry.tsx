@@ -229,7 +229,7 @@ function SendQueryPage() {
             <div className="mb-3 text-[13px] font-semibold tracking-[0.01em] text-black/70">Enquiry form</div>
             <div className="rounded-2xl border border-black/10 bg-white p-5 shadow-[0_8px_30px_rgba(0,0,0,0.045)] sm:p-7 md:p-10">
               {done && (
-                <div className="mb-6 flex items-start gap-3 border-l-4 border-success bg-success-soft p-4">
+                <div role="status" aria-live="polite" className="mb-6 flex items-start gap-3 border-l-4 border-success bg-success-soft p-4">
                   <CheckCircle2 className="mt-0.5 h-5 w-5 text-success" />
                   <div className="text-sm">
                     <p className="font-bold text-success">Query submitted!</p>
@@ -239,7 +239,7 @@ function SendQueryPage() {
               )}
 
               {submitError && (
-                <div className="mb-6 flex items-start gap-3 border-l-4 border-error bg-error-soft p-4">
+                <div role="alert" className="mb-6 flex items-start gap-3 border-l-4 border-error bg-error-soft p-4">
                   <AlertCircle className="mt-0.5 h-5 w-5 text-error" />
                   <div className="text-sm">
                     <p className="font-bold text-error">Couldn't send your query</p>
@@ -267,10 +267,11 @@ function SendQueryPage() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-[13px] font-semibold tracking-[0.01em] text-black/70">
+                  <label htmlFor="inquiry-service" className="mb-2 block text-[13px] font-semibold tracking-[0.01em] text-black/70">
                     Service / product
                   </label>
                   <select
+                    id="inquiry-service"
                     value={service}
                     onChange={(e) => { setService(e.target.value); setUserSelectedService(true); }}
                     className="w-full rounded-none border-0 border-b border-black/25 bg-transparent px-0 py-2.5 text-[16px] text-black outline-none transition focus:border-[#C94B35]"
@@ -288,10 +289,13 @@ function SendQueryPage() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-[13px] font-semibold tracking-[0.01em] text-black/70">
+                  <label htmlFor="inquiry-message" className="mb-2 block text-[13px] font-semibold tracking-[0.01em] text-black/70">
                     Your message *
                   </label>
                   <textarea
+                    id="inquiry-message"
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? "inquiry-message-error" : undefined}
                     value={message}
                     onChange={(e) => { setMessage(e.target.value); if (errors.message) setErrors((er) => ({ ...er, message: undefined })); }}
                     rows={5}
@@ -300,7 +304,7 @@ function SendQueryPage() {
                     className={`w-full resize-none rounded-none border bg-white px-4 py-3 text-[16px] text-black outline-none transition placeholder:text-black/35 focus:border-[#C94B35] ${errors.message ? "border-error" : "border-black/15"}`}
                   />
                   {errors.message && (
-                    <p className="mt-1.5 flex items-center gap-1 text-xs font-medium text-error">
+                    <p id="inquiry-message-error" className="mt-1.5 flex items-center gap-1 text-xs font-medium text-error">
                       <AlertCircle className="h-3.5 w-3.5" /> {errors.message}
                     </p>
                   )}
@@ -310,14 +314,15 @@ function SendQueryPage() {
                   <label className="mb-2 block text-[13px] font-semibold tracking-[0.01em] text-black/70">
                     Files <span className="font-normal normal-case tracking-normal text-black/45">(optional — up to 2, JPG / PNG / PDF, max 8 MB each)</span>
                   </label>
-                  <label className="flex cursor-pointer items-center justify-center gap-2 border border-dashed border-black/25 bg-[#FAF9F5] px-3 py-4 text-sm text-black/65 transition hover:border-[#C94B35] hover:text-[#A83B2B]">
+                  <label className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-black/25 bg-white px-3 py-4 text-sm text-black/65 transition hover:border-[#C94B35] hover:text-[#A83B2B] focus-within:ring-2 focus-within:ring-[#C94B35] focus-within:ring-offset-2">
                     <Paperclip className="h-4 w-4" />
                     {files.length >= 2 ? "Maximum 2 files selected" : "Click to attach files"}
                     <input
                       type="file"
                       accept="image/jpeg,image/png,application/pdf"
                       multiple
-                      className="hidden"
+                      className="sr-only"
+                      aria-label="Attach JPG, PNG or PDF files"
                       disabled={files.length >= 2}
                       onChange={(e) => { onPickFiles(e.target.files); e.target.value = ""; }}
                     />
@@ -400,21 +405,25 @@ function Field({
 }: {
   label: string; value: string; onChange: (v: string) => void; placeholder?: string; error?: string;
 }) {
+  const fieldId = `inquiry-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   return (
     <div>
-      <label className="mb-2 block text-[13px] font-semibold tracking-[0.01em] text-black/70">
+      <label htmlFor={fieldId} className="mb-2 block text-[13px] font-semibold tracking-[0.01em] text-black/70">
         {label}
       </label>
       <input
+        id={fieldId}
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         dir="ltr"
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? `${fieldId}-error` : undefined}
         className={`w-full rounded-none border-0 border-b bg-transparent px-0 py-2.5 text-[16px] text-black outline-none transition placeholder:text-black/35 focus:border-[#C94B35] ${error ? "border-error" : "border-black/25"}`}
       />
       {error && (
-        <p className="mt-1.5 flex items-center gap-1 text-xs font-medium text-error">
+        <p id={`${fieldId}-error`} className="mt-1.5 flex items-center gap-1 text-xs font-medium text-error">
           <AlertCircle className="h-3.5 w-3.5" /> {error}
         </p>
       )}
