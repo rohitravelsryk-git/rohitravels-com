@@ -157,7 +157,7 @@ export function SiteHeader() {
           </div>
         </nav>
 
-        <div className="ml-auto flex shrink-0 items-center gap-3">
+        <nav aria-label="Contact and account actions" className="ml-auto flex shrink-0 items-center gap-3">
           <LatestUpdatesButton key="latest-updates-btn" className="inline-flex" />
 
           <a
@@ -165,15 +165,15 @@ export function SiteHeader() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with Rohi International Travels on WhatsApp"
-            className="hidden h-11 items-center gap-2 bg-[#25D366] px-4 text-[13px] font-semibold text-white transition-opacity hover:opacity-90 sm:inline-flex"
+            className="hidden h-11 items-center gap-2 bg-[#25D366] px-4 text-[13px] font-semibold text-black transition-opacity hover:opacity-90 xl:inline-flex"
             style={{ clipPath: "polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px))" }}
           >
-            <Phone className="h-4 w-4" aria-hidden="true" /> +92 305 6622988
+            <Phone className="h-4 w-4 text-white" aria-hidden="true" /> +92 305 6622988
           </a>
 
           <Link
             to="/agent/login"
-            className="hidden items-center gap-1.5 rounded-none px-3 py-2 text-[12px] font-semibold text-navy/70 transition-colors hover:bg-secondary hover:text-navy md:inline-flex lg:hidden"
+            className="hidden items-center gap-1.5 rounded-md px-3 py-2 text-[12px] font-semibold text-white/80 transition-colors hover:bg-white/10 hover:text-white xl:inline-flex"
           >
             <UserRound className="h-4 w-4" /> Login
           </Link>
@@ -181,7 +181,7 @@ export function SiteHeader() {
           {hydrated && !psfData?.registrationHidden && (
             <Link
               to="/agent/register"
-              className="hidden h-10 items-center gap-1.5 rounded-none bg-gold px-4 text-[12px] font-bold text-gold-foreground shadow-sm transition-all hover:opacity-90 active:scale-[0.98] sm:inline-flex"
+              className="hidden h-10 items-center gap-1.5 rounded-md bg-[#C94B35] px-4 text-[12px] font-bold text-white shadow-sm transition-all hover:bg-[#B83D2B] active:scale-[0.98] xl:inline-flex"
             >
               Register Agency
             </Link>
@@ -197,23 +197,21 @@ export function SiteHeader() {
             <Menu className="h-5 w-5" />
             <span className="text-xs font-bold">Menu</span>
           </button>
-        </div>
+        </nav>
       </div>
 
       {/* Mobile / tablet navigation drawer */}
-      <div
-        className={`fixed inset-0 z-[60] 2xl:hidden ${mobileOpen ? "pointer-events-auto" : "pointer-events-none"}`}
-        aria-hidden={!mobileOpen}
-      >
+      {mobileOpen && (
+      <div className="fixed inset-0 z-[60] 2xl:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
         <button
           type="button"
           aria-label="Close navigation"
           onClick={() => setMobileOpen(false)}
-          className={`absolute inset-0 bg-navy/55 backdrop-blur-sm transition-opacity ${mobileOpen ? "opacity-100" : "opacity-0"}`}
+          className="absolute inset-0 bg-navy/55 backdrop-blur-sm animate-in fade-in duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2553C]"
         />
 
         <aside
-          className={`absolute inset-y-0 right-0 flex w-[min(90vw,390px)] flex-col bg-background shadow-2xl transition-transform duration-300 ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}
+          className="absolute inset-y-0 right-0 flex w-[min(90vw,390px)] max-w-full flex-col bg-background shadow-2xl animate-in slide-in-from-right duration-200"
           aria-label="Mobile navigation"
         >
           <div className="flex min-h-[68px] items-center justify-between border-b border-border px-4">
@@ -238,7 +236,7 @@ export function SiteHeader() {
               <Link
                 to="/agent/register"
                 onClick={() => setMobileOpen(false)}
-                className="mb-4 flex min-h-12 w-full items-center justify-center rounded-none bg-gold px-4 text-sm font-bold text-gold-foreground shadow-sm"
+                className="mb-4 flex min-h-12 w-full items-center justify-center rounded-md bg-[#C94B35] px-4 text-sm font-bold text-white shadow-sm"
               >
                 Register Your Agency
               </Link>
@@ -321,6 +319,7 @@ export function SiteHeader() {
           </div>
         </aside>
       </div>
+      )}
 
     </header>
   );
