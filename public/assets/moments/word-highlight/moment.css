@@ -1,0 +1,28 @@
+.rohi-moment-section {
+  display: flex;
+  min-height: min(88svh, 900px);
+  align-items: center;
+  background: #F7F7F7;
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+.rohi-moment-copy {
+  max-width: 960px;
+  font-family: var(--font-apk-galeria, "Hanken Grotesk", sans-serif);
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  font-weight: 500;
+  line-height: 1.13;
+  letter-spacing: -0.045em;
+  text-wrap: pretty;
+  color: #171717;
+}
+.rohi-moment-word {
+  color: rgb(23 23 23 / 48%);
+  transition: color 180ms ease;
+}
+.rohi-moment-word.is-on { color: #171717; }
+.rohi-moment-copy strong { font-weight: inherit; }
+.rohi-moment-copy strong .rohi-moment-word.is-on { color: #B83D2B; }
+@media (prefers-reduced-motion: reduce) {
+  .rohi-moment-word { color: #171717; transition: none; }
+  .rohi-moment-copy strong .rohi-moment-word { color: #B83D2B; }
+}
