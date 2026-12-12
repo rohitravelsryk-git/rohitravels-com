@@ -78,7 +78,7 @@ export function AgentTopBar({
           target={tab.external ? "_blank" : undefined}
           rel={tab.external ? "noopener noreferrer" : undefined}
           onClick={() => mobile && setMobileOpen(false)}
-          className={`flex items-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors ${active ? "bg-white/10 text-gold" : "text-white/70 hover:bg-white/5 hover:text-white"}`}
+          className={`flex items-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors ${active ? "bg-white/10 text-[#F08A76]" : "text-white/70 hover:bg-white/5 hover:text-white"}`}
         >
           <Icon className="h-4 w-4 shrink-0" />
           <span>{tab.label}</span>
@@ -87,7 +87,7 @@ export function AgentTopBar({
     });
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-navy text-navy-foreground shadow-sm print:hidden">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#111111] text-white shadow-sm print:hidden">
       <div className="mx-auto flex min-h-[68px] max-w-[1600px] items-center justify-between gap-3 px-4 py-3">
         <div className="flex min-w-0 items-center gap-3">
           <button
@@ -101,7 +101,7 @@ export function AgentTopBar({
           </button>
 
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/10">
-            <Plane className="h-5 w-5 -rotate-45 text-gold" />
+            <Plane className="h-5 w-5 -rotate-45 text-[#F08A76]" />
           </span>
 
           <Link to="/agent/dashboard" className="min-w-0">
@@ -121,7 +121,7 @@ export function AgentTopBar({
             <Home className="h-3.5 w-3.5" /> Home
           </a>
           {agencyName && (
-            <span className="max-w-[240px] items-center gap-1.5 truncate rounded-lg border border-gold/50 bg-gold px-3 py-2 text-[10px] font-black uppercase tracking-wide text-gold-foreground shadow-sm lg:inline-flex" title={agencyName}>
+            <span className="max-w-[240px] items-center gap-1.5 truncate rounded-lg border border-gold/50 bg-gold px-3 py-2 text-[10px] font-black uppercase tracking-wide text-[#F08A76]-foreground shadow-sm lg:inline-flex" title={agencyName}>
               <Building2 className="h-3.5 w-3.5 shrink-0" /><span className="truncate">{agencyName}</span>
             </span>
           )}
@@ -149,7 +149,7 @@ export function AgentTopBar({
                 <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
               </button>
               {open && (
-                <div className="absolute left-0 top-full z-50 mt-2 w-64 rounded-xl border border-white/10 bg-navy p-2 shadow-2xl">
+                <div className="absolute left-0 top-full z-50 mt-2 w-64 rounded-xl border border-white/10 bg-[#111111] p-2 shadow-2xl">
                   {renderLinks(group.id)}
                 </div>
               )}
@@ -163,9 +163,9 @@ export function AgentTopBar({
           type="button"
           aria-label="Close agent navigation"
           onClick={() => setMobileOpen(false)}
-          className={`absolute inset-0 bg-navy/60 backdrop-blur-sm transition-opacity ${mobileOpen ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 bg-black/65 backdrop-blur-sm transition-opacity ${mobileOpen ? "opacity-100" : "opacity-0"}`}
         />
-        <aside className={`absolute inset-y-0 left-0 flex w-[min(90vw,360px)] flex-col bg-navy shadow-2xl transition-transform duration-300 ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`} aria-label="Agent portal navigation">
+        <aside className={`absolute inset-y-0 left-0 flex w-[min(90vw,360px)] flex-col bg-[#111111] shadow-2xl transition-transform duration-300 ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`} aria-label="Agent portal navigation">
           <div className="flex min-h-16 items-center justify-between border-b border-white/10 px-4">
             <span className="text-base font-black text-white">Agent Menu</span>
             <button type="button" onClick={() => setMobileOpen(false)} className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-white/80 hover:bg-white/10" aria-label="Close menu">
@@ -184,7 +184,7 @@ export function AgentTopBar({
                 <Home className="h-4 w-4" /> Website home
               </a>
               {onSignOut && (
-                <button onClick={onSignOut} className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-xs font-semibold text-gold hover:bg-white/5">
+                <button onClick={onSignOut} className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-xs font-semibold text-[#F08A76] hover:bg-white/5">
                   <LogOut className="h-4 w-4" /> Logout
                 </button>
               )}
