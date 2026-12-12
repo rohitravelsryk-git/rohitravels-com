@@ -69,7 +69,7 @@ function VerifyVisaPage() {
   }, [data, search, country]);
 
   return (
-    <div className="min-h-screen bg-white text-[#171717]" style={{ fontFamily: "var(--font-anthropic-sans, ui-sans-serif, system-ui)" }}>
+    <div className="rohi-public-page min-h-screen bg-white text-[#171717]" style={{ fontFamily: "var(--font-anthropic-sans, ui-sans-serif, system-ui)" }}>
       <section className="relative overflow-hidden bg-white text-[#171717]">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <div className="mb-5 flex items-center gap-3">
@@ -113,7 +113,7 @@ function VerifyVisaPage() {
                 type="button"
                 onClick={() => setCountry("ALL")}
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs sm:text-sm font-bold transition hover:opacity-90"
-                style={country === "ALL" ? { background: "#171717", color: "#FFFFFF" } : { background: "#eee9e1", color: "#000000" }}
+                style={country === "ALL" ? { background: "#171717", color: "#FFFFFF" } : { background: "#F5F5F5", color: "#171717" }}
               >
                 <Globe2 className="h-3.5 w-3.5" /> All countries ({data.length})
               </button>
@@ -125,7 +125,7 @@ function VerifyVisaPage() {
                     type="button"
                     onClick={() => setCountry(c)}
                     className="inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-2 text-xs sm:text-sm font-bold transition hover:opacity-90"
-                    style={country === c ? { background: "#171717", color: "#FFFFFF" } : { background: "#eee9e1", color: "#000000" }}
+                    style={country === c ? { background: "#171717", color: "#FFFFFF" } : { background: "#F5F5F5", color: "#171717" }}
                   >
                     <FlagImg country={c} size={16} />
                     <span>{c}</span>
