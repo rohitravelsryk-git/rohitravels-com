@@ -123,6 +123,8 @@ function TrendingCard({ index, city, code, count, low, onSelect }: { index: numb
   return (
     <motion.div
       initial={false}
+      whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
     >
       <button
         type="button"
