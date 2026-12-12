@@ -53,20 +53,20 @@ function parseDate(v: string): Date | null {
 }
 
 const inputCls =
-  "w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm text-navy outline-none focus:border-gold focus:ring-2 focus:ring-gold/30";
+  "w-full min-h-11 rounded-md border border-black/15 bg-white px-3 py-2.5 text-sm text-[#171717] outline-none transition focus:border-[#C94B35] focus:ring-2 focus:ring-[#C94B35]/15";
 
 type ToolProps = { title: string; note?: string };
 
 function Card({ icon, title, note, children }: ToolProps & { icon: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="rounded-xl border border-border bg-card p-5 shadow-sm sm:p-6">
+    <div className="rounded-xl border border-black/10 bg-white p-5 shadow-[0_4px_18px_rgba(0,0,0,0.045)] sm:p-6">
       <div className="mb-4 flex items-center gap-3">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gold/15 text-navy">{icon}</div>
-        <h2 className="font-sans text-lg font-black text-navy">{title}</h2>
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#FCEDEC] text-[#B83D2B]">{icon}</div>
+        <h2 className="font-sans text-[17px] font-semibold tracking-[-0.02em] text-[#171717]">{title}</h2>
       </div>
       {children}
       {note && (
-        <p className="mt-4 rounded-lg bg-secondary px-4 py-3 text-xs leading-relaxed text-navy/80">{note}</p>
+        <p className="mt-4 rounded-lg bg-[#F7F7F7] px-4 py-3 text-[13px] leading-relaxed text-[#555555]">{note}</p>
       )}
     </div>
   );
@@ -75,7 +75,7 @@ function Card({ icon, title, note, children }: ToolProps & { icon: React.ReactNo
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-[10px] font-black uppercase tracking-widest text-navy/70">{label}</span>
+      <span className="mb-1 block text-[12px] font-semibold tracking-[0.02em] text-[#555555]">{label}</span>
       {children}
     </label>
   );
@@ -83,8 +83,8 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 function Result({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mt-5 rounded-lg bg-navy px-4 py-3 text-center">
-      <p className="text-[10px] font-bold uppercase tracking-widest text-gold">Result</p>
+    <div className="mt-5 rounded-lg bg-[#171717] px-4 py-3 text-center">
+      <p className="text-[11px] font-semibold tracking-[0.04em] text-[#F08A76]">Result</p>
       <p className="mt-1 font-sans text-xl font-black text-white">{children}</p>
     </div>
   );
@@ -126,14 +126,14 @@ function AddSubtractDays({ title, note }: ToolProps) {
               <button
                 type="button"
                 onClick={() => setMode("add")}
-                className={`px-3 py-2.5 text-xs font-bold ${mode === "add" ? "bg-navy text-white" : "bg-white text-navy"}`}
+                className={`px-3 py-2.5 text-xs font-bold ${mode === "add" ? "bg-[#C94B35] text-white" : "bg-white text-[#171717]"}`}
               >
                 +
               </button>
               <button
                 type="button"
                 onClick={() => setMode("sub")}
-                className={`px-3 py-2.5 text-xs font-bold ${mode === "sub" ? "bg-navy text-white" : "bg-white text-navy"}`}
+                className={`px-3 py-2.5 text-xs font-bold ${mode === "sub" ? "bg-[#C94B35] text-white" : "bg-white text-[#171717]"}`}
               >
                 −
               </button>
@@ -248,17 +248,17 @@ function HoursBetween({ title, note }: ToolProps) {
       </div>
       {result && (
         <div className="mt-5 grid gap-3 md:grid-cols-2">
-          <div className="rounded-lg bg-navy px-4 py-3 text-center">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-gold">Duration</p>
+          <div className="rounded-lg bg-[#171717] px-4 py-3 text-center">
+            <p className="text-[11px] font-semibold tracking-[0.04em] text-[#F08A76]">Duration</p>
             <p className="mt-1 font-sans text-xl font-black text-white">
               {result.sign < 0 ? "− " : ""}
               {result.days > 0 && `${result.days}d `}
               {result.hours}h {result.minutes}m
             </p>
           </div>
-          <div className="rounded-lg bg-gold/15 px-4 py-3 text-center">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-navy/70">Total Hours</p>
-            <p className="mt-1 font-sans text-xl font-black text-navy">
+          <div className="rounded-lg bg-[#FCEDEC] px-4 py-3 text-center">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-[#171717]/70">Total Hours</p>
+            <p className="mt-1 font-sans text-xl font-black text-[#171717]">
               {result.totalHours.toLocaleString("en-US", { maximumFractionDigits: 2 })} hrs
             </p>
           </div>
@@ -309,15 +309,15 @@ function DiscountCalculator({ title, note }: ToolProps) {
 
       <div className="mt-5 grid gap-3 md:grid-cols-3">
         <div className="rounded-lg bg-secondary px-4 py-3">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-navy/70">Total Fare (All Pax)</p>
-          <p className="mt-1 font-sans text-xl font-black text-navy">{money(totalAll)}</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-[#171717]/70">Total Fare (All Pax)</p>
+          <p className="mt-1 font-sans text-xl font-black text-[#171717]">{money(totalAll)}</p>
         </div>
-        <div className="rounded-lg bg-gold/15 px-4 py-3">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-navy/70">Total Discount Received</p>
-          <p className="mt-1 font-sans text-xl font-black text-navy">{money(discountReceived)}</p>
+        <div className="rounded-lg bg-[#FCEDEC] px-4 py-3">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-[#171717]/70">Total Discount Received</p>
+          <p className="mt-1 font-sans text-xl font-black text-[#171717]">{money(discountReceived)}</p>
         </div>
         <div className="rounded-lg bg-navy px-4 py-3">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-gold">Net Invoice (All Pax)</p>
+          <p className="text-[11px] font-semibold tracking-[0.04em] text-[#F08A76]">Net Invoice (All Pax)</p>
           <p className="mt-1 font-sans text-xl font-black text-white">{money(netInvoice)}</p>
         </div>
       </div>
@@ -395,8 +395,8 @@ export function CalculatorsBoard({
                 onClick={() => setActiveId(tab.id)}
                 className={`flex items-center gap-2 border-b-2 px-3 py-3 text-xs font-bold transition sm:px-4 ${
                   selected
-                    ? "border-gold text-navy"
-                    : "border-transparent text-muted-foreground hover:border-gold/50 hover:text-navy"
+                    ? "border-[#C94B35] text-[#171717]"
+                    : "border-transparent text-muted-foreground hover:border-[#C94B35]/50 hover:text-[#171717]"
                 } ${!tab.visible ? "opacity-45" : ""}`}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
@@ -413,11 +413,11 @@ export function CalculatorsBoard({
       </div>
 
       {editable && active && (
-        <div className="mt-4 rounded-xl border border-dashed border-gold/60 bg-gold/5 p-4">
-          <p className="mb-3 text-[10px] font-black uppercase tracking-widest text-gold">Edit this tool</p>
+        <div className="mt-4 rounded-xl border border-dashed border-[#C94B35]/60 bg-[#FCEDEC] p-4">
+          <p className="mb-3 text-[10px] font-black uppercase tracking-widest text-[#B83D2B]">Edit this tool</p>
           <div className="flex flex-wrap items-end gap-3">
             <label className="block min-w-[220px] flex-1">
-              <span className="mb-1 block text-[10px] font-black uppercase tracking-widest text-navy/70">Name shown on the tab</span>
+              <span className="mb-1 block text-[12px] font-semibold tracking-[0.02em] text-[#555555]">Name shown on the tab</span>
               <input
                 value={active.label}
                 onChange={(e) => patchActive({ label: e.target.value })}
@@ -454,7 +454,7 @@ export function CalculatorsBoard({
             </div>
           </div>
           <label className="mt-3 block">
-            <span className="mb-1 block text-[10px] font-black uppercase tracking-widest text-navy/70">Note under this tool (optional)</span>
+            <span className="mb-1 block text-[12px] font-semibold tracking-[0.02em] text-[#555555]">Note under this tool (optional)</span>
             <textarea
               value={active.note}
               onChange={(e) => patchActive({ note: e.target.value })}
