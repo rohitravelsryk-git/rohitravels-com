@@ -23,5 +23,13 @@ export default defineConfig({
   },
   vite: {
     plugins: skipMcpPlugin ? [] : [mcpPlugin()],
+    build: {
+      // ExcelJS uses unzipper for XLSX files. Its optional S3 v3 adapter
+      // dynamically imports the AWS SDK, which Rohi does not use. Keep that
+      // optional adapter external instead of bundling an unused AWS SDK.
+      rolldownOptions: {
+        external: ["@aws-sdk/client-s3"],
+      },
+    },
   },
 });
