@@ -248,3 +248,8 @@ The generated airline-industry palette is subordinate to the existing Rohi brand
 - Heading/display font: Hanken Grotesk; body font: Inter; Urdu: Noto Nastaliq Urdu.
 
 Use the existing CSS variables in src/styles.css and existing Lucide icon family. Do not replace live fare data, booking links, WhatsApp handoff, public voucher rules, agent portal behavior, authentication, RLS or security headers during visual work. Motion must remain short, purposeful, and disabled/reduced under prefers-reduced-motion. Avoid autoplaying service carousels and endless decorative loops. Keep the user's Cinnabar and black/white palette even if a generic catalog recommends another palette.
+
+
+### Accessible button colour rule
+
+Keep #E2553C as the signature Cinnabar accent. For small white-label primary buttons, use the accessible deeper Cinnabar #C94B35 (white text contrast exceeds 4.5:1) and hover #B83D2B. Use black text when a control uses the brighter #E2553C fill. Never reduce contrast to preserve a decorative shade.
