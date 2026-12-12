@@ -21,6 +21,9 @@ jobs:
           bun-version: 1.4.2
       - uses: browser-actions/setup-chrome@v1
         id: chrome
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Configure Chrome for headless CI
         env:
           CHROME_REAL_PATH: ${{ steps.chrome.outputs.chrome-path }}
