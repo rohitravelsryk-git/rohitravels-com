@@ -76,15 +76,15 @@ function VouchersPage() {
 
 
   return (
-    <div className="min-h-screen bg-background animate-premium-fade">
-      <section className="-mt-px bg-navy text-white">
-        <div className="mx-auto max-w-6xl px-4 py-14">
-          <div className="flex items-center gap-3 text-gold">
+    <div className="rohi-public-page min-h-screen bg-white animate-premium-fade">
+      <section className="-mt-px border-b border-black/10 bg-white text-[#171717]">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:py-14">
+          <div className="flex items-center gap-3 text-[#B83D2B]">
             <Ticket className="h-6 w-6" />
-            <span className="text-xs font-bold uppercase tracking-[0.3em]">Voucher Availability</span>
+            <span className="text-[12px] font-semibold tracking-[0.08em]">Voucher Availability</span>
           </div>
-          <h1 className="mt-3 font-sans text-4xl font-black md:text-5xl">Discount Vouchers</h1>
-          <p className="mt-3 max-w-2xl text-white/80">
+          <h1 className="mt-3 font-sans text-[36px] font-semibold leading-[1.08] tracking-[-0.04em] sm:text-[44px] md:text-[52px]">Discount Vouchers</h1>
+          <p className="mt-3 max-w-2xl text-[#555555]">
             Check current voucher availability, airlines, expiry dates and status.
           </p>
         </div>
@@ -104,7 +104,7 @@ function VouchersPage() {
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search vouchers…"
-                className="h-9 w-full rounded-lg border border-input bg-card pl-9 pr-3 text-sm shadow-xs outline-none transition-colors focus:border-gold focus:ring-2 focus:ring-gold/30"
+                className="h-11 w-full rounded-md border border-black/15 bg-white pl-9 pr-3 text-sm shadow-sm outline-none transition-colors focus:border-[#C94B35] focus:ring-2 focus:ring-[#C94B35]/20"
               />
             </div>
             <div className="flex justify-end gap-2">
@@ -130,15 +130,15 @@ function VouchersPage() {
         </div>
 
         <motion.div
-          className="mt-4 overflow-x-auto rounded-lg border border-border bg-card shadow-[var(--shadow-card)]"
+          className="mt-4 overflow-x-auto rounded-xl border border-black/10 bg-white shadow-[0_8px_28px_rgba(0,0,0,0.05)]"
           initial={{ opacity: 0, scale: 0.995 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.08, duration: 0.4 }}
         >
           <table className="w-full min-w-max table-auto text-sm">
-            <thead className="bg-navy text-[10px] font-bold uppercase tracking-widest text-navy-foreground">
+            <thead className="bg-[#171717] text-[11px] font-semibold tracking-[0.04em] text-white">
               <tr>
-                <th className="whitespace-nowrap px-3 py-2.5 text-left">Sr</th>
+                <th className="whitespace-nowrap px-4 py-3 text-left">Sr</th>
                 <th className="whitespace-nowrap px-3 py-2.5 text-left">Passenger Name</th>
                 <th className="whitespace-nowrap px-3 py-2.5 text-left">Airline</th>
                 <th className="whitespace-nowrap px-3 py-2.5 text-left">PNR Expiry</th>
@@ -161,17 +161,17 @@ function VouchersPage() {
                       transition={{ duration: 0.2, delay: Math.min(i * 0.025, 0.2) }}
                       className={`${i % 2 === 0 ? "bg-background" : "bg-secondary/40"} border-b border-border/60 transition-colors last:border-b-0 hover:bg-accent/5`}
                     >
-                      <td className="whitespace-nowrap px-3 py-2 font-sans tabular-nums text-xs text-muted-foreground">{i + 1}</td>
-                      <td className="whitespace-nowrap px-3 py-2 text-xs font-medium">{v.passenger_name || "—"}</td>
-                      <td className="whitespace-nowrap px-3 py-2 text-xs">{v.airline || "Air Arabia / FlyJinnah"}</td>
+                      <td className="whitespace-nowrap px-4 py-3 font-sans tabular-nums text-[13px] text-muted-foreground">{i + 1}</td>
+                      <td className="whitespace-nowrap px-4 py-3 text-[13px] font-medium">{v.passenger_name || "—"}</td>
+                      <td className="whitespace-nowrap px-4 py-3 text-[13px]">{v.airline || "Air Arabia / FlyJinnah"}</td>
                       <td className="whitespace-nowrap px-3 py-2 font-sans tabular-nums text-xs">{displayExpiry(v.expiry_date)}</td>
-                      <td className="whitespace-nowrap px-3 py-2 text-center">
+                      <td className="whitespace-nowrap px-4 py-3 text-center">
                         <span className={`inline-flex min-w-8 items-center justify-center rounded-md px-2 py-0.5 text-[11px] ${daysPill(days)}`}>
                           {days == null ? "—" : days}
                         </span>
                       </td>
                       <td className="whitespace-nowrap px-3 py-2 text-center">
-                        <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest ${st.cls}`}>
+                        <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide ${st.cls}`}>
                           {st.label}
                         </span>
                       </td>
