@@ -1,0 +1,31 @@
+// Small, dependency-free loader for Rohi's one-page statement moment.
+const mount = async (element) => {
+  if (element.dataset.momentMounted === "1" || element.dataset.momentLoading === "1") return;
+  const id = element.dataset.moment;
+  if (id !== "word-highlight") return;
+  element.dataset.momentLoading = "1";
+  try {
+    const module = await import(`./${id}/moment.js`);
+    const instance = module.default(element) || {};
+    element.__rohiMoment = instance;
+    element.dataset.momentMounted = "1";
+  } catch (error) {
+    element.dataset.momentFailed = error instanceof Error ? error.message : "Moment unavailable";
+  } finally {
+    delete element.dataset.momentLoading;
+  }
+};
+export function mountAll(root = document) {
+  root.querySelectorAll("[data-moment]").forEach((element) => { void mount(element); });
+}
+export function unmountAll(root = document) {
+  root.querySelectorAll("[data-moment-mounted='1']").forEach((element) => {
+    try { element.__rohiMoment?.destroy?.(); } catch { /* element may already be gone */ }
+    delete element.__rohiMoment;
+    delete element.dataset.momentMounted;
+  });
+}
+const start = () => mountAll(document);
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+else start();
+document.addEventListener("rohi:route-change", start);
