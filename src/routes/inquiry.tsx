@@ -188,7 +188,7 @@ function SendQueryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F3EFE4] font-sans text-[#141413] animate-premium-fade">
+    <div className="min-h-screen bg-white font-sans text-[#171717] animate-premium-fade">
       {/* Breadcrumb */}
       <div className="border-b border-black/10">
         <nav aria-label="Breadcrumb" className="mx-auto flex max-w-7xl items-center gap-1.5 px-4 py-4 text-[13px] text-black/55 md:px-6">
@@ -213,9 +213,9 @@ function SendQueryPage() {
               possible, every day.
             </p>
             <ol className="mt-6 grid gap-3 text-[14px] text-black/70 sm:grid-cols-3">
-              <li className="flex items-start gap-2"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#141413] text-[12px] font-semibold text-white">1</span> Fill in the form</li>
-              <li className="flex items-start gap-2"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#141413] text-[12px] font-semibold text-white">2</span> WhatsApp opens with your query</li>
-              <li className="flex items-start gap-2"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#141413] text-[12px] font-semibold text-white">3</span> Our team replies to you</li>
+              <li className="flex items-start gap-2"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#C94B35] text-[12px] font-semibold text-white">1</span> Fill in the form</li>
+              <li className="flex items-start gap-2"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#C94B35] text-[12px] font-semibold text-white">2</span> WhatsApp opens with your query</li>
+              <li className="flex items-start gap-2"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#C94B35] text-[12px] font-semibold text-white">3</span> Our team replies to you</li>
             </ol>
           </div>
         </div>
@@ -226,8 +226,8 @@ function SendQueryPage() {
         <div className="grid gap-5 lg:grid-cols-[1.7fr_1fr]">
           {/* Query form panel */}
           <div>
-            <div className="mb-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-black/70">Enquiry form</div>
-            <div className="bg-white p-6 md:p-10">
+            <div className="mb-3 text-[13px] font-semibold tracking-[0.01em] text-black/70">Enquiry form</div>
+            <div className="rounded-2xl border border-black/10 bg-white p-5 shadow-[0_8px_30px_rgba(0,0,0,0.045)] sm:p-7 md:p-10">
               {done && (
                 <div className="mb-6 flex items-start gap-3 border-l-4 border-success bg-success-soft p-4">
                   <CheckCircle2 className="mt-0.5 h-5 w-5 text-success" />
@@ -267,13 +267,13 @@ function SendQueryPage() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.08em] text-black/60">
+                  <label className="mb-2 block text-[13px] font-semibold tracking-[0.01em] text-black/70">
                     Service / product
                   </label>
                   <select
                     value={service}
                     onChange={(e) => { setService(e.target.value); setUserSelectedService(true); }}
-                    className="w-full rounded-none border-0 border-b border-black/25 bg-transparent px-0 py-2.5 text-[16px] text-black outline-none transition focus:border-black"
+                    className="w-full rounded-none border-0 border-b border-black/25 bg-transparent px-0 py-2.5 text-[16px] text-black outline-none transition focus:border-[#C94B35]"
                   >
                     {serviceOptions.map((s) => (
                       <option key={s.id} value={s.label}>{s.label}</option>
@@ -288,7 +288,7 @@ function SendQueryPage() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.08em] text-black/60">
+                  <label className="mb-2 block text-[13px] font-semibold tracking-[0.01em] text-black/70">
                     Your message *
                   </label>
                   <textarea
@@ -297,7 +297,7 @@ function SendQueryPage() {
                     rows={5}
                     placeholder="How can we help you?"
                     dir="ltr"
-                    className={`w-full resize-none rounded-none border bg-[#FAF9F5] px-4 py-3 text-[16px] text-black outline-none transition placeholder:text-black/35 focus:border-black ${errors.message ? "border-error" : "border-black/15"}`}
+                    className={`w-full resize-none rounded-none border bg-white px-4 py-3 text-[16px] text-black outline-none transition placeholder:text-black/35 focus:border-[#C94B35] ${errors.message ? "border-error" : "border-black/15"}`}
                   />
                   {errors.message && (
                     <p className="mt-1.5 flex items-center gap-1 text-xs font-medium text-error">
@@ -307,10 +307,10 @@ function SendQueryPage() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.08em] text-black/60">
+                  <label className="mb-2 block text-[13px] font-semibold tracking-[0.01em] text-black/70">
                     Files <span className="font-normal normal-case tracking-normal text-black/45">(optional — up to 2, JPG / PNG / PDF, max 8 MB each)</span>
                   </label>
-                  <label className="flex cursor-pointer items-center justify-center gap-2 border border-dashed border-black/25 bg-[#FAF9F5] px-3 py-4 text-sm text-black/65 transition hover:border-black hover:text-black">
+                  <label className="flex cursor-pointer items-center justify-center gap-2 border border-dashed border-black/25 bg-[#FAF9F5] px-3 py-4 text-sm text-black/65 transition hover:border-[#C94B35] hover:text-[#A83B2B]">
                     <Paperclip className="h-4 w-4" />
                     {files.length >= 2 ? "Maximum 2 files selected" : "Click to attach files"}
                     <input
@@ -344,7 +344,7 @@ function SendQueryPage() {
                 <button
                   type="submit"
                   disabled={busy}
-                  className="group inline-flex w-full items-center justify-between gap-2 rounded-[4px] bg-[#141413] px-6 py-4 text-[15px] font-medium text-white transition hover:bg-black disabled:opacity-60 md:w-auto md:min-w-[240px]"
+                  className="group inline-flex w-full items-center justify-between gap-2 rounded-[4px] bg-[#C94B35] px-6 py-4 text-[15px] font-semibold text-white transition-colors hover:bg-[#A83B2B] disabled:cursor-not-allowed disabled:opacity-60 md:w-auto md:min-w-[240px]"
                 >
                   <span className="inline-flex items-center gap-2"><Send className="h-4 w-4" /> {busy ? "Sending…" : "Send query"}</span>
                   <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
@@ -355,7 +355,7 @@ function SendQueryPage() {
 
           {/* Side help */}
           <aside className="flex flex-col gap-5 lg:sticky lg:top-24 lg:self-start">
-            <div className="bg-[#141413] p-6 text-white md:p-8">
+            <div className="rounded-2xl bg-[#171717] p-6 text-white md:p-8">
               <div className="text-[12px] font-semibold uppercase tracking-[0.08em] text-white/60">Tips for a fast reply</div>
               <ul className="mt-4 space-y-3 text-[14px] leading-[1.5] text-white/85">
                 <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#E2553C]" /> Mention route and travel date</li>
@@ -365,7 +365,7 @@ function SendQueryPage() {
             </div>
 
             {selectedService && (
-              <div key={selectedService.label} className="animate-premium-fade overflow-hidden bg-white">
+              <div key={selectedService.label} className="animate-premium-fade overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_6px_24px_rgba(0,0,0,0.045)]">
                 <div className="aspect-[4/3] overflow-hidden bg-[#F3EFE4]">
                   <img
                     src={selectedImage}
@@ -402,7 +402,7 @@ function Field({
 }) {
   return (
     <div>
-      <label className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.08em] text-black/60">
+      <label className="mb-2 block text-[13px] font-semibold tracking-[0.01em] text-black/70">
         {label}
       </label>
       <input
@@ -411,7 +411,7 @@ function Field({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         dir="ltr"
-        className={`w-full rounded-none border-0 border-b bg-transparent px-0 py-2.5 text-[16px] text-black outline-none transition placeholder:text-black/35 focus:border-black ${error ? "border-error" : "border-black/25"}`}
+        className={`w-full rounded-none border-0 border-b bg-transparent px-0 py-2.5 text-[16px] text-black outline-none transition placeholder:text-black/35 focus:border-[#C94B35] ${error ? "border-error" : "border-black/25"}`}
       />
       {error && (
         <p className="mt-1.5 flex items-center gap-1 text-xs font-medium text-error">
