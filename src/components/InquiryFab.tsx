@@ -13,7 +13,7 @@ export function InquiryFab() {
   return (
     <motion.div
       className="fixed bottom-5 right-5 z-[9990] print:hidden"
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       whileHover={shouldReduceMotion ? undefined : { y: -2 }}
       whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
