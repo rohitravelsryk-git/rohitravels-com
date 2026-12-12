@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "audit:fix": "bun audit fix"
+    "audit:fix": "bun audit fix",
+    "audit:report": "bun audit"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",
