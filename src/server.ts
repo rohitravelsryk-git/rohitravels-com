@@ -66,7 +66,7 @@ export default {
         }
       }
       const target = resolveLegacyRedirect(new URL(request.url).pathname);
-      if (target) return legacyRedirect(request, target);
+      if (target) return withSecurityHeaders(request, legacyRedirect(request, target));
 
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
@@ -75,10 +75,10 @@ export default {
 
     } catch (error) {
       console.error(error);
-      return new Response(renderErrorPage(), {
+      return withSecurityHeaders(request, new Response(renderErrorPage(), {
         status: 500,
         headers: { "content-type": "text/html; charset=utf-8" },
-      });
+      }));
     }
   },
 };
