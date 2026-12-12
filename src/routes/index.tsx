@@ -318,15 +318,8 @@ Fare: *${fare}*`;
     [fares]
   );
 
-  // The featured Group Fare advances every 9 seconds and pauses while a
-  // visitor hovers or focuses the board.
-  const HERO_FARE_MS = 9000;
-  const [heroPaused, setHeroPaused] = useState(false);
-  useEffect(() => {
-    if (heroPaused || shouldReduceMotion || heroFares.length <= 1) return;
-    const t = setTimeout(() => setHeroIdx((i) => (i + 1) % heroFares.length), HERO_FARE_MS);
-    return () => clearTimeout(t);
-  }, [heroIdx, heroPaused, heroFares.length, shouldReduceMotion]);
+  // Featured fares are visitor-controlled: the selected fare stays in place
+  // until the visitor chooses another, keeping booking details stable and readable.
 
   // Preload the next hero image so the crossfade is seamless
   useEffect(() => {
@@ -441,10 +434,6 @@ Fare: *${fare}*`;
               className="relative w-full"
             >
               <motion.div
-                onMouseEnter={() => setHeroPaused(true)}
-                onMouseLeave={() => setHeroPaused(false)}
-                onFocusCapture={() => setHeroPaused(true)}
-                onBlurCapture={() => setHeroPaused(false)}
                 className="relative mx-auto w-full max-w-xl overflow-hidden rounded-[24px] border border-black/5 bg-white p-3 text-black shadow-[0_20px_55px_rgba(20,20,19,0.12)] sm:p-4"
               >
 
@@ -455,7 +444,7 @@ Fare: *${fare}*`;
                     Live fares
                   </span>
                   <span className="text-[12px] tabular-nums text-black/45">
-                    {heroPaused && heroFares.length > 1 ? "Paused" : isFetching ? "Updating…" : `${heroIdx + 1} / ${heroFares.length}`}
+                    {isFetching ? "Updating…" : `${heroIdx + 1} / ${heroFares.length}`}
                   </span>
                 </div>
 
