@@ -393,7 +393,7 @@ Fare: *${fare}*`;
                 <span className="h-2 w-2 rounded-full bg-[#C94B35]" /> Live group fares
               </div>
               <Heading level={1} className="max-w-2xl text-4xl font-bold !normal-case leading-[1.08] tracking-[-.035em] !text-black sm:text-5xl lg:text-[56px]">
-                Your journey. <span className="text-[#E2553C]">Our best</span> group fares.
+                Your journey. <motion.span className="relative inline-block text-[#E2553C]" initial={shouldReduceMotion ? false : { backgroundSize: "0% 3px" }} animate={{ backgroundSize: "100% 3px" }} transition={{ duration: 0.65, delay: 0.25, ease: [0.16, 1, 0.3, 1] }} style={{ backgroundImage: "linear-gradient(#E2553C, #E2553C)", backgroundRepeat: "no-repeat", backgroundPosition: "left bottom" }}>Our best</motion.span> group fares.
               </Heading>
               <Text variant="small" className="mt-5 max-w-xl text-sm leading-relaxed !text-black/70 sm:text-base">
                 Discover live airline group fares, current flight schedules and direct WhatsApp booking from Rohi Travels.
@@ -667,7 +667,7 @@ Fare: *${fare}*`;
             <button
               key={c}
               onClick={() => setActiveCat(c)}
-              className={`min-h-10 shrink-0 snap-start rounded-full px-5 text-xs font-bold uppercase transition ${
+              className={`min-h-11 shrink-0 snap-start rounded-md px-4 text-xs font-bold uppercase transition ${
                 activeCat === c
                   ? "bg-[#E2553C] text-black shadow-md ring-2 ring-accent/40"
                   : "border border-border bg-card text-card-foreground hover:border-accent hover:bg-secondary"
@@ -680,7 +680,7 @@ Fare: *${fare}*`;
       </section>
 
       {/* Fare list */}
-      <section id="live-fares" className="mx-auto mt-10 max-w-7xl px-4 pb-10 animate-premium-fade-up scroll-mt-24">
+      <section id="live-fares" className="mx-auto mt-10 max-w-7xl px-4 pb-6 animate-premium-fade-up scroll-mt-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <Text variant="small" className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.28em] text-[#C94B35] leading-[normal]">
@@ -757,7 +757,7 @@ Fare: *${fare}*`;
 
       {/* Services — responsive photo grid with clear, accessible labels */}
       {services.length > 0 && (
-        <section id="our-services" className="bg-[#F7F7F7] py-10 md:py-12">
+        <section id="our-services" className="-mt-6 bg-[#F7F7F7] py-6 md:py-12">
           <div className="mx-auto max-w-7xl px-4 lg:px-0">
             <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
@@ -766,7 +766,7 @@ Fare: *${fare}*`;
                 <Text variant="small" className="mt-3 max-w-xl text-sm leading-relaxed text-[#4B4B4B]">Practical travel support, from flight bookings and Umrah to visas and trip essentials.</Text>
               </div>
             </div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {services.map((service) => {
                 const img = serviceImageFor(service.label);
                 return (
@@ -796,10 +796,10 @@ Fare: *${fare}*`;
                       />
                       <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/5" />
                       <div className="relative z-10 mt-auto w-full p-3 sm:p-4">
-                        <div className="flex items-end justify-between gap-4 rounded-xl border border-white/10 bg-black/90 p-4 shadow-lg backdrop-blur-sm">
+                        <div className="flex items-end justify-between gap-4 rounded-xl border border-black/10 bg-white p-4 shadow-lg">
                           <div className="min-w-0">
-                            <Text variant="small" className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/85 leading-[normal]">Explore service</Text>
-                            <Heading level={3} className="mt-1 font-sans text-xl font-semibold leading-tight tracking-[-0.02em] text-white">{service.label}</Heading>
+                            <Text variant="small" className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#B83D2B] leading-[normal]">Explore service</Text>
+                            <Heading level={3} className="mt-1 font-sans text-xl font-semibold leading-tight tracking-[-0.02em] text-[#111111]">{service.label}</Heading>
                           </div>
                           <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#C94B35] text-white shadow-md transition-transform duration-200 motion-safe:group-hover/card:translate-x-0.5">
                             <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
