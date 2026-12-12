@@ -63,7 +63,7 @@ function ContactUsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F3EFE4] font-sans text-[#141413] animate-premium-fade">
+    <div className="min-h-screen bg-white font-sans text-[#171717] animate-premium-fade">
       {/* Breadcrumb */}
       <div className="border-b border-black/10">
         <nav aria-label="Breadcrumb" className="mx-auto flex max-w-7xl items-center gap-1.5 px-4 py-4 text-[13px] text-black/55 md:px-6">
@@ -77,7 +77,7 @@ function ContactUsPage() {
       <section className="border-b border-black/10">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:grid-cols-2 md:gap-16 md:px-6 md:py-24">
           <h1 className="text-[44px] font-normal leading-[1.05] tracking-[-0.035em] md:text-[64px] lg:text-[72px]">
-            Talk to <br className="hidden md:block" />our team.
+            Talk to <br className="hidden md:block" /><span className="text-[#E2553C]">our team.</span>
           </h1>
           <div className="flex flex-col justify-center">
             <p className="text-[17px] leading-[1.6] text-black/75 md:text-[19px]">
@@ -89,13 +89,13 @@ function ContactUsPage() {
                 href={WA_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-3 rounded-[4px] bg-[#141413] px-5 py-3.5 text-[14px] font-medium text-white transition hover:bg-black"
+                className="group inline-flex min-h-11 items-center gap-3 rounded-md bg-[#25D366] px-5 py-3 text-[14px] font-semibold text-[#063B25] transition-colors hover:bg-[#1EBE5D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#128C4A] focus-visible:ring-offset-2"
               >
                 WhatsApp us <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
               </a>
               <a
                 href={`tel:${PHONE_TEL}`}
-                className="inline-flex items-center gap-3 rounded-[4px] border border-black/80 px-5 py-3.5 text-[14px] font-medium text-black transition hover:bg-black hover:text-white"
+                className="inline-flex min-h-11 items-center gap-3 rounded-md border border-black/20 px-5 py-3 text-[14px] font-semibold text-[#171717] transition-colors hover:border-black hover:bg-black hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C94B35] focus-visible:ring-offset-2"
               >
                 <Phone className="h-4 w-4" /> {PHONE_DISPLAY}
               </a>
@@ -119,7 +119,7 @@ function ContactUsPage() {
       <section className="mx-auto max-w-7xl px-4 pt-5 md:px-6">
         <Link
           to="/inquiry"
-          className="group flex flex-col gap-6 bg-[#141413] p-8 text-white transition hover:bg-black md:flex-row md:items-center md:justify-between md:p-12"
+          className="group flex flex-col gap-6 rounded-2xl border border-[#E2553C]/20 bg-[#FCEDEC] p-7 text-[#171717] transition-colors hover:bg-[#F9E3DF] sm:p-8 md:flex-row md:items-center md:justify-between md:p-10"
         >
           <div className="flex items-start gap-5">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#E2553C] text-white">
@@ -127,13 +127,13 @@ function ContactUsPage() {
             </span>
             <div>
               <div className="text-[26px] font-normal leading-tight tracking-[-0.02em] md:text-[32px]">Send your query</div>
-              <p className="mt-2 max-w-xl text-[15px] leading-[1.6] text-white/70">
+              <p className="mt-2 max-w-xl text-[15px] leading-[1.6] text-black/65">
                 Group fares, visas, Umrah or hotels — fill in a short form, attach files if needed, and we reply on
                 WhatsApp.
               </p>
             </div>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-3 self-start rounded-[4px] bg-white px-6 py-4 text-[15px] font-medium text-[#141413] md:self-auto">
+          <span className="inline-flex shrink-0 items-center gap-3 self-start rounded-md bg-[#C94B35] px-6 py-4 text-[14px] font-semibold text-white transition-colors hover:bg-[#A83B2B] md:self-auto">
             Open query form <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
           </span>
         </Link>
@@ -177,7 +177,7 @@ function ContactUsPage() {
 
           <div>
             <div className="mb-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-black/70">Follow us</div>
-            <div className="bg-white px-6 py-2 md:px-8">
+            <div className="rounded-2xl border border-black/10 bg-white px-6 py-2 shadow-[0_6px_24px_rgba(0,0,0,0.04)] md:px-8">
               {socials.map((s) => (
                 <a
                   key={s.href}
@@ -213,10 +213,10 @@ function ReachCard({
       href={href}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
-      className="group flex min-h-[190px] flex-col justify-between bg-white p-6 transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-18px_rgba(20,20,19,0.35)]"
+      className="group flex min-h-[190px] flex-col justify-between rounded-xl border border-black/10 bg-white p-6 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#E2553C]/45 hover:shadow-[0_12px_30px_-18px_rgba(20,20,19,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C94B35] focus-visible:ring-offset-2"
     >
       <div className="flex items-center justify-between">
-        <span className="flex h-11 w-11 items-center justify-center bg-[#F3EFE4] text-black transition group-hover:bg-[#141413] group-hover:text-white">
+        <span className="flex h-11 w-11 items-center justify-center bg-[#FCEDEC] text-[#B83D2B] transition-colors group-hover:bg-[#E2553C] group-hover:text-white">
           {icon}
         </span>
         <ArrowUpRight className="h-5 w-5 text-black/35 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-black" />
