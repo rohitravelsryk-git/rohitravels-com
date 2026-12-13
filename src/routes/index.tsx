@@ -1262,7 +1262,7 @@ export function urduName(name: string, code?: string) {
 }
 
 const KAABA = "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1920&q=80"; // High-quality Kaaba
-const NABAWI = "https://images.unsplash.com/photo-1566492031773-4f4e44671857?auto=format&fit=crop&w=1920&q=80"; // High-quality Madinah Mosque
+const NABAWI = "https://images.pexels.com/photos/29102586/pexels-photo-29102586.jpeg?auto=compress&cs=tinysrgb&w=1920"; // High-quality Madinah Mosque
 const KAABA_HERO = "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1920&q=80";
 
 
@@ -1292,7 +1292,7 @@ const DESTINATION_IMAGES: Record<string, string> = {
   UMRAH: KAABA_HERO,
   MEDINA: NABAWI,
   MADINAH: NABAWI,
-  RIYADH: "https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&w=1920&q=80",
+  RIYADH: "https://images.pexels.com/photos/31849530/pexels-photo-31849530.jpeg?auto=compress&cs=tinysrgb&w=1920",
   DAMMAM: "https://images.unsplash.com/photo-1627932681534-1f5927c3e742?auto=format&fit=crop&w=1920&q=80",
   MUSCAT: "https://images.unsplash.com/photo-1549468057-5b7fa1a41d7a?auto=format&fit=crop&w=1920&q=80",
   DUBAI: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1920&q=80",
