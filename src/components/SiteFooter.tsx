@@ -121,7 +121,8 @@ export function SiteFooter() {
 
   return (
     <footer className="closing print:hidden text-[#000000]" style={{ backgroundColor: SABRE_RED, fontFamily: FONT }}>
-      <h2 className="sr-only">Rohi Travels contact and service links</h2>\n      <div className="wrap mx-auto grid max-w-[1440px] grid-cols-1 md:grid-cols-[minmax(240px,1fr)_3fr]">
+      <h2 className="sr-only">Rohi Travels contact and service links</h2>
+      <div className="wrap mx-auto grid max-w-[1440px] grid-cols-1 md:grid-cols-[minmax(240px,1fr)_3fr]">
         {/* Left rail: socials on top, brand at the bottom (Sabre layout) */}
         <aside className="flex flex-col justify-between gap-12 border-b border-black px-4 py-10 sm:px-6 md:border-b-0 md:border-r md:px-8 md:py-12">
           <div>
