@@ -612,3 +612,88 @@ html, body {
   .wrap { width: min(calc(100% - 32px), 1280px); }
   .rohi-moment-section { min-height: 72svh; }
 }
+
+
+/* Rohi brand refinement — December 2026.
+   Visual-only shared layer: preserves all route, fare, booking, auth and API logic. */
+:root {
+  --rohi-brand-hex: #E2553C;
+  --rohi-brand-rgb: 226 85 60;
+  --rohi-brand-hsl: 9 74% 56%;
+  --accent: #E2553C;
+  --accent-ink: #E2553C;
+  --accent-hover: #C94B35;
+  --accent-subtle: rgb(226 85 60 / 8%);
+  --border-focus: #E2553C;
+  --whatsapp: #25D366;
+  --rohi-canvas: #F7F6F1;
+  --rohi-panel: #FFFFFF;
+  --rohi-line: #E4E1D8;
+  --rohi-ink: #111210;
+  --rohi-ink-muted: #62635E;
+  --rohi-shadow-card: 0 3px 14px rgb(17 18 16 / 5%);
+  --rohi-shadow-floating: 0 18px 48px rgb(17 18 16 / 12%);
+}
+
+/* Consistent premium brand finish without changing component geometry or behavior. */
+html, body { background-color: var(--rohi-canvas); color: var(--rohi-ink); }
+#route-content { background-color: var(--rohi-canvas); }
+::selection { background: rgb(226 85 60 / 18%); color: #111210; }
+:focus-visible { outline: 2px solid #E2553C; outline-offset: 3px; }
+a { text-underline-offset: 3px; }
+button, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  transition-property: color, background-color, border-color, box-shadow, transform;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(.16, 1, .3, 1);
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  border-color: #E2553C;
+  box-shadow: 0 0 0 3px rgb(226 85 60 / 12%);
+}
+[data-slot="card"], .rohi-surface, .rohi-surface-strong {
+  border-color: var(--rohi-line);
+  box-shadow: var(--rohi-shadow-card);
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-slot="card"], .rohi-surface, .rohi-surface-strong {
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  }
+  [data-slot="card"]:hover, .rohi-surface:hover, .rohi-surface-strong:hover {
+    border-color: rgb(226 85 60 / 28%);
+    box-shadow: 0 10px 28px rgb(17 18 16 / 8%);
+    transform: translateY(-2px);
+  }
+}
+
+/* Main public navigation: crisp onyx bar, warm-white dropdowns, Cinnabar focus. */
+.nav {
+  background: #101110 !important;
+  color: #FFFFFF !important;
+  border-bottom: 1px solid rgb(255 255 255 / 9%);
+}
+.nav a, .nav button { text-decoration: none; }
+.nav a:hover, .nav button:hover, .nav [aria-expanded="true"] { color: #F07862; }
+.nav [class*="bg-white"] { color: #111210; }
+.nav [class*="border-[#E2553C]"] { border-color: #E2553C; }
+
+/* Keep WhatsApp recognizable and separate from Rohi's Cinnabar brand accent. */
+a[href*="wa.me"], a[href*="whatsapp.com"] { --whatsapp: #25D366; }
+.text-whatsapp, .bg-whatsapp { color: #FFFFFF; }
+.bg-whatsapp { background-color: #25D366; }
+
+/* Responsive polish: prevent long labels and wide tables from breaking small screens. */
+#route-content, #route-root, main { min-width: 0; }
+img, video, canvas, svg { max-width: 100%; }
+@media (max-width: 767px) {
+  #route-content { overflow-x: clip; }
+  [data-slot="card"] { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
