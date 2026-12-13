@@ -6,6 +6,16 @@
  * styles token-based; do not introduce page-specific color systems.
  */
 :root {
+  /* Canonical Cinnabar brand color. HEX, RGB and HSL describe the same color. */
+  --rohi-brand-hex: #E2553C;
+  --rohi-brand-rgb: 226, 85, 60;
+  --rohi-brand-hsl: 9 74% 56%;
+  --accent: var(--rohi-brand-hex);
+  --accent-ink: var(--rohi-brand-hex);
+  --accent-subtle: rgb(var(--rohi-brand-rgb) / 8%);
+  --accent-hover: #C94B35;
+  --border-focus: var(--rohi-brand-hex);
+
   /* Core surface, text, border, z-index and motion tokens */
   --rohi-surface: #ffffff;
   --rohi-surface-muted: #FFFFFF;
