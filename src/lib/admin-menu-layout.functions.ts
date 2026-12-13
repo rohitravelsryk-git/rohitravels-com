@@ -35,6 +35,12 @@ export type AdminMenuLayout = { groups: AdminMenuGroup[]; favorites: string[] };
  */
 export const getAdminMenuLayout = createServerFn({ method: "GET" }).handler(
   async (): Promise<AdminMenuLayout | null> => {
+    // The layout (including custom links) is admin-panel data read with the
+    // service role, so it must never be returned to a visitor without an
+    // unlocked panel session. Locked callers get null, matching "no layout".
+    const { getPanelCaller } = await import("./panel-gate");
+    const caller = await getPanelCaller().catch(() => null);
+    if (!caller) return null;
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data, error } = await supabaseAdmin
       .from("site_settings")

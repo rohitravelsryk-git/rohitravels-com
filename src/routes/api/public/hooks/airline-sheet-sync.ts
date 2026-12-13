@@ -30,14 +30,11 @@ async function handle(request: Request) {
   const expected = typeof process !== "undefined" ? process.env.AIRLINE_SYNC_HOOK_TOKEN : undefined;
 
   if (!expected) {
-    return Response.json(
-      {
-        ok: false,
-        error:
-          "AIRLINE_SYNC_HOOK_TOKEN is not configured. Add it to the project secrets, and create the matching vault secret 'airline_sheet_sync_token' in Supabase.",
-      },
-      { status: 503 },
+    // Setup details stay in server logs; public callers only learn the hook is off.
+    console.warn(
+      "[airline-sheet-sync] AIRLINE_SYNC_HOOK_TOKEN is not configured. Add it to the project secrets and create the matching Supabase Vault secret 'airline_sheet_sync_token'.",
     );
+    return Response.json({ ok: false, error: "Hook disabled" }, { status: 503 });
   }
   const { createHash, timingSafeEqual } = await import("node:crypto");
   const providedDigest = createHash("sha256").update(provided).digest();
