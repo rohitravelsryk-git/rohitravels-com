@@ -576,8 +576,8 @@ Fare: *${fare}*`;
                     aria-pressed={i === heroIdx}
                     className={`group relative flex min-h-[76px] items-center gap-3 overflow-hidden rounded-md border px-3 py-2.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2553C] ${i === heroIdx ? "border-[#E2553C]/60 bg-white shadow-[0_4px_16px_rgba(226,85,60,.09)]" : "border-[#DCD7CA] bg-white/55 hover:border-[#E2553C]/35 hover:bg-white"}`}
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded bg-[#F3F0E6] p-1.5">
-                      <AirlineLogo name={f.airline} height={22} className="max-h-5 w-auto" />
+                    <span className="relative h-12 w-14 shrink-0 overflow-hidden rounded bg-[#F3F0E6]">
+                      <img src={heroImageFor(f)} alt="" aria-hidden="true" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[11px] font-semibold uppercase text-[#292A25]">{f.origin_code || f.origin} <span className="text-[#E2553C]">→</span> {f.destination_code || f.destination}</span>
