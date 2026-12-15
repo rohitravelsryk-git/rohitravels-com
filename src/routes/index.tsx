@@ -318,8 +318,19 @@ Fare: *${fare}*`;
     [fares]
   );
 
-  // Featured fares are visitor-controlled: the selected fare stays in place
-  // until the visitor chooses another, keeping booking details stable and readable.
+  // Automatically rotate through every published group fare. The interval is
+  // restarted when the live fare list changes, so newly added fares join the
+  // rotation without requiring a page refresh.
+  useEffect(() => {
+    if (heroFares.length <= 1) {
+      setHeroIdx(0);
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setHeroIdx((current) => (current + 1) % heroFares.length);
+    }, 6500);
+    return () => window.clearInterval(timer);
+  }, [heroFares.length]);
 
   // Preload the next hero image so the crossfade is seamless
   useEffect(() => {
