@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Phone, MessageCircle, MapPin, Check, ShieldCheck, Headphones, Copy as CopyIcon, Luggage, Printer, Facebook, Instagram, Mail, Users, Radio, Star, Zap, Bell, ArrowUpRight } from "lucide-react";
+import { Phone, MessageCircle, MapPin, Check, ShieldCheck, Headphones, Copy as CopyIcon, Luggage, Printer, Facebook, Instagram, Mail, Users, Radio, Star, Zap, Bell, ArrowUpRight, Plane } from "lucide-react";
 import { listFares, listAirlines, listServices, getPsf, getAnnouncement, getBannerSettings, type Fare, supabase } from "@/lib/fares.functions";
 import { LatestUpdatesButton } from "@/components/LatestUpdatesButton";
 import { AnnouncementBanner } from "@/components/AnnouncementBanner";
@@ -374,6 +374,37 @@ Fare: *${fare}*`;
         <div aria-hidden="true" className="pointer-events-none absolute -right-28 -top-32 h-[28rem] w-[28rem] rounded-full bg-[#E2553C]/[0.055] blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-36 -left-28 h-[26rem] w-[26rem] rounded-full bg-white/80 blur-3xl" />
 
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <svg className="absolute right-[-8%] top-[4%] h-[58%] w-[72%] max-w-[980px] opacity-70" viewBox="0 0 900 360" fill="none">
+            <motion.path
+              d="M18 280 C190 48 350 70 470 190 S720 320 882 58"
+              stroke="#E2553C"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeDasharray="5 10"
+              initial={false}
+              animate={shouldReduceMotion ? { opacity: 0.22 } : { opacity: [0.16, 0.42, 0.16], pathLength: [0.72, 1, 0.72] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <motion.circle
+              r="4.5"
+              fill="#E2553C"
+              animate={shouldReduceMotion ? { cx: 470, cy: 190 } : { cx: [18, 240, 470, 680, 882], cy: [280, 70, 190, 286, 58] }}
+              transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+            />
+          </svg>
+          {!shouldReduceMotion && (
+            <motion.div
+              className="absolute right-[8%] top-[13%] text-[#E2553C]/65"
+              animate={{ x: [0, -34, -72, -110], y: [0, 28, 8, -18], rotate: [-8, -3, -8, -12] }}
+              transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <Plane className="h-7 w-7 drop-shadow-sm sm:h-9 sm:w-9" strokeWidth={1.35} />
+            </motion.div>
+          )}
+          <div className="absolute right-[12%] top-[17%] h-24 w-24 rounded-full bg-[#E2553C]/[0.06] blur-2xl sm:h-40 sm:w-40" />
+        </div>
+
         <div className="relative mx-auto max-w-[1320px]">
           <div className="grid items-center gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-12 xl:gap-16">
             {/* Editorial brand message */}
@@ -458,7 +489,7 @@ Fare: *${fare}*`;
               >
                 <div className="overflow-hidden rounded-[10px] border border-[#E3DED2] bg-white shadow-[0_22px_65px_rgba(39,35,25,.09)]">
                   <div className="relative h-[150px] overflow-hidden bg-[#D8D2C4] sm:h-[178px]">
-                    <img
+                    <motion.img
                       src={heroImageFor(hero)}
                       alt=""
                       aria-hidden="true"
@@ -467,6 +498,9 @@ Fare: *${fare}*`;
                       loading="eager"
                       decoding="async"
                       fetchPriority="high"
+                      initial={false}
+                      animate={shouldReduceMotion ? { scale: 1 } : { scale: [1, 1.055, 1] }}
+                      transition={{ duration: 22, repeat: shouldReduceMotion ? 0 : Infinity, ease: "easeInOut" }}
                       className="absolute inset-0 h-full w-full object-cover object-center"
                     />
                     <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#171815]/65 via-[#171815]/20 to-transparent" />
