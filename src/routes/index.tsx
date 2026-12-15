@@ -624,7 +624,7 @@ Fare: *${fare}*`;
             </div>
           )}
         </div>
-      </section>ction>
+      </section>
 
       <section data-moment="word-highlight" className="rohi-moment-section">
         <div className="wrap mx-auto max-w-7xl px-4">
