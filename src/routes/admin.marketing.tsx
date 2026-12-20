@@ -1378,6 +1378,11 @@ function SocialMediaTab({ fares }: { fares: Fare[] }) {
               </div>
             </div>
 
+            {editingId && (
+              <p className="mt-3 text-xs leading-5 text-muted-foreground">
+                Existing access tokens and secrets are masked for security. Leave a masked value unchanged to keep the saved credential, or replace it to rotate that credential.
+              </p>
+            )}
             <div className="mt-4 grid gap-4 md:grid-cols-2">
               {PLATFORM_FIELDS[formPlatform].map((field) => (
                 <div key={field.key}>
