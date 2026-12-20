@@ -66,6 +66,35 @@ async function requireAdminUnlocked() {
   await gate();
 }
 
+// Social-platform credentials are used only by server-side publishing code.
+// Never return reusable tokens or secrets to the browser, even to an admin UI.
+const MASKED_CREDENTIAL_VALUE = "••••••••";
+const SECRET_CREDENTIAL_KEYS = new Set([
+  "access_token",
+  "access_token_secret",
+  "api_secret",
+  "client_secret",
+  "refresh_token",
+  "secret",
+  "token",
+  "password",
+]);
+
+function redactSocialAccount<T extends { credentials?: Record<string, string> }>(account: T): T {
+  const credentials = account.credentials ?? {};
+  return {
+    ...account,
+    credentials: Object.fromEntries(
+      Object.entries(credentials).map(([key, value]) => [
+        key,
+        SECRET_CREDENTIAL_KEYS.has(key.toLowerCase()) && value
+          ? MASKED_CREDENTIAL_VALUE
+          : value,
+      ]),
+    ),
+  };
+}
+
 /* ---------------------------- ACCOUNT CRUD ---------------------------- */
 
 export const listSocialAccounts = createServerFn({ method: "GET" }).handler(async () => {
@@ -84,7 +113,7 @@ export const listSocialAccounts = createServerFn({ method: "GET" }).handler(asyn
       console.warn("[listSocialAccounts] notice:", error.message);
       return [] as SocialAccount[];
     }
-    return (data ?? []) as SocialAccount[];
+    return (data ?? []).map((row: SocialAccount) => redactSocialAccount(row)) as SocialAccount[];
   } catch (err) {
     console.warn("[listSocialAccounts] error:", err);
     return [] as SocialAccount[];
@@ -110,7 +139,7 @@ export const createSocialAccount = createServerFn({ method: "POST" })
       .select()
       .single();
     if (error) throw new Error(error.message);
-    return row as SocialAccount;
+    return redactSocialAccount(row as SocialAccount);
   });
 
 export const updateSocialAccount = createServerFn({ method: "POST" })
@@ -127,7 +156,26 @@ export const updateSocialAccount = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const patch: Record<string, unknown> = { updated_at: new Date().toISOString() };
     if (data.label !== undefined) patch.label = data.label;
-    if (data.credentials !== undefined) patch.credentials = data.credentials;
+    if (data.credentials !== undefined) {
+      // The UI receives a mask for existing secrets. Preserve those values
+      // unless the administrator supplies a replacement; never store the mask.
+      const { data: current, error: currentError } = await (supabaseAdmin as any)
+        .from("social_accounts")
+        .select("credentials")
+        .eq("id", data.id)
+        .maybeSingle();
+      if (currentError || !current) throw new Error("Social account could not be loaded.");
+      const mergedCredentials: Record<string, string> = {
+        ...((current.credentials ?? {}) as Record<string, string>),
+      };
+      for (const [key, value] of Object.entries(data.credentials)) {
+        if (SECRET_CREDENTIAL_KEYS.has(key.toLowerCase()) && value === MASKED_CREDENTIAL_VALUE) {
+          continue;
+        }
+        mergedCredentials[key] = value;
+      }
+      patch.credentials = mergedCredentials;
+    }
     if (data.is_active !== undefined) patch.is_active = data.is_active;
     const { data: row, error } = await (supabaseAdmin as any)
       .from("social_accounts")
@@ -136,7 +184,7 @@ export const updateSocialAccount = createServerFn({ method: "POST" })
       .select()
       .single();
     if (error) throw new Error(error.message);
-    return row as SocialAccount;
+    return redactSocialAccount(row as SocialAccount);
   });
 
 export const deleteSocialAccount = createServerFn({ method: "POST" })
