@@ -86,7 +86,19 @@ function AgentLayout() {
             // The profile is available, so a failed browser read is not shown as a load error.
             readErrors.length = 0;
           } else if (own.reason === "verify") {
-            hint = "Your email verification for this sign-in could not be confirmed. Please sign out and sign in again with the emailed code.";
+            // The emailed-code approval for this browser session has expired
+            // (it lasts 24 hours) or is missing. Send the agent straight back to
+            // sign in so a fresh code re-approves the session.
+            try {
+              sessionStorage.setItem(
+                "rohi_agent_login_notice",
+                "Your secure session expired. Please sign in again and enter the emailed code.",
+              );
+            } catch {
+              // Ignore unavailable browser storage.
+            }
+            await signOut();
+            return;
           }
         } catch (ownErr) {
           console.warn("Own agent profile lookup failed:", ownErr);

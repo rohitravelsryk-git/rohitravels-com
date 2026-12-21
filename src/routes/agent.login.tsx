@@ -67,6 +67,17 @@ function LoginPage() {
   const [maskedEmail, setMaskedEmail] = useState("");
   const [code, setCode] = useState("");
   const [note, setNote] = useState<string | null>(null);
+  useEffect(() => {
+    try {
+      const notice = sessionStorage.getItem("rohi_agent_login_notice");
+      if (notice) {
+        sessionStorage.removeItem("rohi_agent_login_notice");
+        setNote(notice);
+      }
+    } catch {
+      // Ignore unavailable browser storage.
+    }
+  }, []);
   const [showForgotModal, setShowForgotModal] = useState(false);
 
   // The app never stores the agent email itself; saving/suggesting is left to the browser's password manager.
