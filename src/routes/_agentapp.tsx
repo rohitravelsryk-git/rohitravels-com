@@ -1,6 +1,6 @@
 import { createFileRoute, Outlet, useNavigate, redirect, useLocation, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { revokeAgentMfaSession } from "@/lib/agent-otp.functions";
+import { revokeAgentMfaSession, getMyAgentProfile } from "@/lib/agent-otp.functions";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { IdleSessionGuard } from "@/components/IdleSessionGuard";
@@ -33,6 +33,8 @@ export const Route = createFileRoute("/_agentapp")({
 function AgentLayout() {
   const navigate = useNavigate();
   const revokeMfaSession = useServerFn(revokeAgentMfaSession);
+  const fetchOwnProfile = useServerFn(getMyAgentProfile);
+  const [accessHint, setAccessHint] = useState<string | null>(null);
   const location = useLocation();
   const [agent, setAgent] = useState<AgentRow | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -71,6 +73,26 @@ function AgentLayout() {
       
       let finalAgent = a as AgentRow | null;
       let finalIsAdmin = !rolesErr && (roles ?? []).length > 0;
+      let hint: string | null = null;
+
+      // The browser read is RLS-scoped. If it returns no row (or fails), ask the
+      // server to verify this exact session and return only this agent's own
+      // bound profile. This never matches by email and never widens access.
+      if (!finalAgent && !finalIsAdmin) {
+        try {
+          const own = await fetchOwnProfile();
+          if (own.ok && own.agent) {
+            finalAgent = own.agent as AgentRow;
+            // The profile is available, so a failed browser read is not shown as a load error.
+            readErrors.length = 0;
+          } else if (own.reason === "verify") {
+            hint = "Your email verification for this sign-in could not be confirmed. Please sign out and sign in again with the emailed code.";
+          }
+        } catch (ownErr) {
+          console.warn("Own agent profile lookup failed:", ownErr);
+        }
+      }
+      setAccessHint(hint);
 
 
 
@@ -132,7 +154,7 @@ function AgentLayout() {
       <div className="flex min-h-screen items-center justify-center bg-secondary/40 px-4">
         <div className="max-w-md rounded-2xl border border-border bg-card p-8 text-center shadow-lg">
           <h1 className="text-xl font-semibold text-foreground">Agent access unavailable</h1>
-          <p className="mt-2 text-sm text-muted-foreground">This sign-in is not linked to an agent profile. Please contact the Rohi support desk.</p>
+          <p className="mt-2 text-sm text-muted-foreground">{accessHint ?? "This sign-in is not linked to an agent profile. Please contact the Rohi support desk."}</p>
           <button onClick={signOut} className="mt-6 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Sign out</button>
         </div>
       </div>

@@ -225,6 +225,33 @@ export const syncAgentProfile = createServerFn({ method: "POST" })
   });
 
 
+/**
+ * Server-verified read of the signed-in agent's OWN profile.
+ * Used by the portal when the browser (RLS-scoped) read returns no row, so a
+ * database policy drift cannot lock out an approved, correctly bound agent.
+ * Identity comes only from the verified JWT + OTP session + confirmed email
+ * bound to this exact auth user id (see getAgentCaller); no email lookup, no
+ * cross-account access, no RLS change.
+ */
+export const getMyAgentProfile = createServerFn({ method: "POST" }).handler(async () => {
+  try {
+    const { getAgentCaller } = await import("./panel-gate");
+    const caller = await getAgentCaller();
+    if (!caller) return { ok: false as const, reason: "verify" as const, agent: null };
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: agent, error } = await supabaseAdmin
+      .from("agents")
+      .select("user_id, agency_name, contact_person, email, city, cell_number, country_code, status")
+      .eq("user_id", caller.userId)
+      .maybeSingle();
+    if (error) return { ok: false as const, reason: "error" as const, agent: null };
+    if (!agent) return { ok: false as const, reason: "missing" as const, agent: null };
+    return { ok: true as const, reason: null, agent };
+  } catch {
+    return { ok: false as const, reason: "error" as const, agent: null };
+  }
+});
+
 export const revokeAgentMfaSession = createServerFn({ method: "POST" }).handler(async () => {
   const { getRequest } = await import("@tanstack/react-start/server");
   const token = getRequest()?.headers.get("authorization")?.replace(/^Bearer\\s+/i, "").trim();
